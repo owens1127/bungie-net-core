@@ -101,7 +101,8 @@ export async function applyToListing(
  * change or disappear without notice. The path parameters are unnamed and the
  * response shape is unknown.
  * @undocumented
- * @access Answered WebAuthRequired to a call with only an API key, so it needs a signed-in user. Key-only probe answer: WebAuthRequired.
+ * @access Denied with AccessNotPermittedByApplicationScope even when signed in with every scope the portal offers. Key-only probe answer: WebAuthRequired.
+ * @restricted A third-party application cannot call this route.
  */
 export async function bulkGetListingStatus(
   http: BungieHttpProtocol,
@@ -573,7 +574,8 @@ export async function respondToOffer(
  * change or disappear without notice. The path parameters are unnamed and the
  * response shape is unknown.
  * @undocumented
- * @access Answered WebAuthRequired to a call with only an API key, so it needs a signed-in user. Key-only probe answer: WebAuthRequired.
+ * @access Denied with AccessNotPermittedByApplicationScope even when signed in with every scope the portal offers. Key-only probe answer: WebAuthRequired.
+ * @restricted A third-party application cannot call this route.
  */
 export async function searchListingsByClan(
   http: BungieHttpProtocol,
@@ -598,7 +600,8 @@ export async function searchListingsByClan(
  * change or disappear without notice. The path parameters are unnamed and the
  * response shape is unknown.
  * @undocumented
- * @access Answered WebAuthRequired to a call with only an API key, so it needs a signed-in user. Key-only probe answer: WebAuthRequired.
+ * @access Denied with AccessNotPermittedByApplicationScope even when signed in with every scope the portal offers. Key-only probe answer: WebAuthRequired.
+ * @restricted A third-party application cannot call this route.
  */
 export async function searchListingsByFilters(
   http: BungieHttpProtocol,

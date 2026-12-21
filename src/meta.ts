@@ -1,6 +1,14 @@
 export type EndpointStatus = 'public' | 'scoped' | 'restricted' | 'preview' | 'obsolete' | 'disabled' | 'undocumented';
 
-export type ObservedAccess = 'user-auth' | 'signed-in' | 'key-only' | 'restricted' | 'retired' | 'broken' | 'unknown';
+export type ObservedAccess =
+  | 'user-auth'
+  | 'signed-in'
+  | 'web-session'
+  | 'key-only'
+  | 'restricted'
+  | 'retired'
+  | 'broken'
+  | 'unknown';
 
 export interface EndpointMeta {
   status: EndpointStatus;
@@ -1038,8 +1046,8 @@ export const endpointMeta = {
   'Undocumented.App.privateApplicationSearch': {
     status: 'undocumented',
     scopes: [],
-    access: 'user-auth',
-    note: 'Answered WebAuthRequired to a call with only an API key, so it needs a signed-in user.',
+    access: 'restricted',
+    note: 'Denied with AccessNotPermittedByApplicationScope even when signed in with every scope the portal offers.',
     evidence: 'called by the bungie.net web app; probed with an API key and no user authentication'
   },
   'Undocumented.App.revokeAuthorization': {
@@ -1220,8 +1228,8 @@ export const endpointMeta = {
   'Undocumented.Destiny2.queryUnlocks': {
     status: 'undocumented',
     scopes: [],
-    access: 'user-auth',
-    note: 'Answered WebAuthRequired to a call with only an API key, so it needs a signed-in user.',
+    access: 'restricted',
+    note: 'Denied with AccessNotPermittedByApplicationScope even when signed in with every scope the portal offers.',
     evidence: 'called by the bungie.net web app; probed with an API key and no user authentication'
   },
   'Undocumented.Destiny2.searchDestinyPlayer': {
@@ -1339,8 +1347,8 @@ export const endpointMeta = {
   'Undocumented.FireteamFinder.bulkGetListingStatus': {
     status: 'undocumented',
     scopes: [],
-    access: 'user-auth',
-    note: 'Answered WebAuthRequired to a call with only an API key, so it needs a signed-in user.',
+    access: 'restricted',
+    note: 'Denied with AccessNotPermittedByApplicationScope even when signed in with every scope the portal offers.',
     evidence: 'called by the bungie.net web app; probed with an API key and no user authentication'
   },
   'Undocumented.FireteamFinder.fireteamFinderNetworkSessionInvite': {
@@ -1479,15 +1487,15 @@ export const endpointMeta = {
   'Undocumented.FireteamFinder.searchListingsByClan': {
     status: 'undocumented',
     scopes: [],
-    access: 'user-auth',
-    note: 'Answered WebAuthRequired to a call with only an API key, so it needs a signed-in user.',
+    access: 'restricted',
+    note: 'Denied with AccessNotPermittedByApplicationScope even when signed in with every scope the portal offers.',
     evidence: 'called by the bungie.net web app; probed with an API key and no user authentication'
   },
   'Undocumented.FireteamFinder.searchListingsByFilters': {
     status: 'undocumented',
     scopes: [],
-    access: 'user-auth',
-    note: 'Answered WebAuthRequired to a call with only an API key, so it needs a signed-in user.',
+    access: 'restricted',
+    note: 'Denied with AccessNotPermittedByApplicationScope even when signed in with every scope the portal offers.',
     evidence: 'called by the bungie.net web app; probed with an API key and no user authentication'
   },
   'Undocumented.FireteamFinder.updateLobbySettings': {
@@ -1633,8 +1641,8 @@ export const endpointMeta = {
   'Undocumented.Forum.verifyCreatePostAvailability': {
     status: 'undocumented',
     scopes: [],
-    access: 'user-auth',
-    note: 'Answered WebAuthRequired to a call with only an API key, so it needs a signed-in user.',
+    access: 'restricted',
+    note: 'Denied with AccessNotPermittedByApplicationScope even when signed in with every scope the portal offers.',
     evidence: 'called by the bungie.net web app; probed with an API key and no user authentication'
   },
   'Undocumented.GroupV2.createGroup': {
@@ -1689,8 +1697,8 @@ export const endpointMeta = {
   'Undocumented.Ignore.getIgnoresForUser': {
     status: 'undocumented',
     scopes: [],
-    access: 'user-auth',
-    note: 'Answered WebAuthRequired to a call with only an API key, so it needs a signed-in user.',
+    access: 'restricted',
+    note: 'Denied with AccessNotPermittedByApplicationScope even when signed in with every scope the portal offers.',
     evidence: 'called by the bungie.net web app; probed with an API key and no user authentication'
   },
   'Undocumented.Ignore.getReportContext': {
@@ -2354,8 +2362,8 @@ export const endpointMeta = {
   'Undocumented.User.checkPhoneValidation': {
     status: 'undocumented',
     scopes: [],
-    access: 'user-auth',
-    note: 'Answered WebAuthRequired to a call with only an API key, so it needs a signed-in user.',
+    access: 'restricted',
+    note: 'Denied with AccessNotPermittedByApplicationScope even when signed in with every scope the portal offers.',
     evidence: 'called by the bungie.net web app; probed with an API key and no user authentication'
   },
   'Undocumented.User.closeAllCompanionSessions': {
@@ -2382,8 +2390,8 @@ export const endpointMeta = {
   'Undocumented.User.decodeInviteToken': {
     status: 'undocumented',
     scopes: [],
-    access: 'user-auth',
-    note: 'Answered WebAuthRequired to a call with only an API key, so it needs a signed-in user.',
+    access: 'restricted',
+    note: 'Denied with AccessNotPermittedByApplicationScope even when signed in with every scope the portal offers.',
     evidence: 'called by the bungie.net web app; probed with an API key and no user authentication'
   },
   'Undocumented.User.editBirthdayAndCountry': {
@@ -2655,8 +2663,8 @@ export const endpointMeta = {
   'Undocumented.User.validateBungieName': {
     status: 'undocumented',
     scopes: [],
-    access: 'user-auth',
-    note: 'Answered WebAuthRequired to a call with only an API key, so it needs a signed-in user.',
+    access: 'restricted',
+    note: 'Denied with AccessNotPermittedByApplicationScope even when signed in with every scope the portal offers.',
     evidence: 'called by the bungie.net web app; probed with an API key and no user authentication'
   },
   'Undocumented.User.validateEmail': {
