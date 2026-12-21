@@ -14,6 +14,8 @@ export interface HiddenRoute {
   access: Exclude<ObservedAccess, 'signed-in'>;
   errorStatus: string | null;
   /** What the same GET route did when called signed in with every scope the portal offers. */
+  /** What the same route did with a bungie.net session cookie instead of an OAuth token. */
+  webSession?: { errorStatus: string | null; outcome: 'accepted' | 'rejected' | 'scope-not-granted' | 'unknown' };
   signedIn?: {
     errorStatus: string | null;
     outcome: 'accepted' | 'scope-not-granted' | 'needs-web-session' | 'unknown';
@@ -21,6 +23,8 @@ export interface HiddenRoute {
 }
 
 const ACCESS_NOTES: Record<ObservedAccess, string> = {
+  'web-session':
+    'Denied to OAuth applications, but accepted with a bungie.net session cookie, so it can work from a browser extension or the site itself, never from a server application.',
   'signed-in': 'Accepted a signed-in OAuth token carrying every scope the portal offers.',
   'user-auth': 'Answered WebAuthRequired to a call with only an API key, so it needs a signed-in user.',
   'key-only': 'Answered to a call with only an API key.',
@@ -77,12 +81,13 @@ export class UndocumentedEndpointGenerator {
   /** The key-only probe, refined by the signed-in probe where there was one. */
   private effectiveAccess(route: HiddenRoute): ObservedAccess {
     if (route.signedIn?.outcome === 'accepted') return 'signed-in';
+    if (route.webSession?.outcome === 'accepted') return 'web-session';
     if (route.signedIn?.outcome === 'scope-not-granted') return 'restricted';
     return route.access;
   }
 
   private noteFor(route: HiddenRoute): string {
-    if (route.signedIn?.outcome === 'scope-not-granted') {
+    if (route.signedIn?.outcome === 'scope-not-granted' && route.webSession?.outcome !== 'accepted') {
       return 'Denied with AccessNotPermittedByApplicationScope even when signed in with every scope the portal offers.';
     }
     return ACCESS_NOTES[this.effectiveAccess(route)];
