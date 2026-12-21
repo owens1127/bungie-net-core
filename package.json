@@ -33,6 +33,11 @@
       "import": "./dist/esm/restricted/*.js",
       "require": "./dist/cjs/restricted/*.js"
     },
+    "./undocumented/*": {
+      "types": "./dist/types/undocumented/*.d.ts",
+      "import": "./dist/esm/undocumented/*.js",
+      "require": "./dist/cjs/undocumented/*.js"
+    },
     "./models": {
       "types": "./dist/types/models/index.d.ts"
     },
@@ -70,6 +75,9 @@
       ],
       "restricted/*": [
         "dist/types/restricted/*.d.ts"
+      ],
+      "undocumented/*": [
+        "dist/types/undocumented/*.d.ts"
       ],
       "models": [
         "dist/types/models/index.d.ts"

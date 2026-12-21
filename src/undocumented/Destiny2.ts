@@ -10,15 +10,15 @@
  */
 //
 
-import { BungieHttpProtocol } from '../../index.js';
-import { BungieNetResponse } from '../../interfaces/BungieNetResponse.js';
+import { BungieHttpProtocol } from '../index.js';
+import { BungieNetResponse } from '../interfaces/BungieNetResponse.js';
 
 /**
  * Not in the published spec: found by reading the bungie.net web app, so it can
  * change or disappear without notice. The path parameters are unnamed and the
  * response shape is unknown.
  * @undocumented
- * @restricted Answered WebAuthRequired to a call with only an API key, so it needs a signed-in user. Probe answer: WebAuthRequired.
+ * @access Answered WebAuthRequired to a call with only an API key, so it needs a signed-in user. Probe answer: WebAuthRequired.
  */
 export async function claimSeasonPassReward(
   http: BungieHttpProtocol,
@@ -40,7 +40,7 @@ export async function claimSeasonPassReward(
  * change or disappear without notice. The path parameters are unnamed and the
  * response shape is unknown.
  * @undocumented
- * @restricted Answered WebAuthRequired to a call with only an API key, so it needs a signed-in user. Probe answer: WebAuthRequired.
+ * @access Answered WebAuthRequired to a call with only an API key, so it needs a signed-in user. Probe answer: WebAuthRequired.
  */
 export async function copyCharactersInPreview(
   http: BungieHttpProtocol,
@@ -63,7 +63,7 @@ export async function copyCharactersInPreview(
  * change or disappear without notice. The path parameters are unnamed and the
  * response shape is unknown.
  * @undocumented
- * @restricted No usable answer was observed.
+ * @access No usable answer was observed.
  */
 export async function getActivityBlob(
   http: BungieHttpProtocol,
@@ -79,7 +79,7 @@ export async function getActivityBlob(
  * change or disappear without notice. The path parameters are unnamed and the
  * response shape is unknown.
  * @undocumented
- * @restricted Bungie answers with an error for every call. Probe answer: UnhandledException.
+ * @access Bungie answers with an error for every call. Probe answer: UnhandledException.
  */
 export async function getArmoryItems(
   http: BungieHttpProtocol,
@@ -132,7 +132,7 @@ export async function getArmoryItems(
  * change or disappear without notice. The path parameters are unnamed and the
  * response shape is unknown.
  * @undocumented
- * @restricted Answered to a call with only an API key. Probe answer: Success.
+ * @access Answered to a call with only an API key. Probe answer: Success.
  */
 export async function getDestinyLiveTileContentItems(http: BungieHttpProtocol): Promise<BungieNetResponse<unknown>> {
   const baseUrl = `https://www.bungie.net/Platform/Destiny2/LiveTiles/`;
@@ -145,7 +145,7 @@ export async function getDestinyLiveTileContentItems(http: BungieHttpProtocol): 
  * change or disappear without notice. The path parameters are unnamed and the
  * response shape is unknown.
  * @undocumented
- * @restricted Answered WebAuthRequired to a call with only an API key, so it needs a signed-in user. Probe answer: WebAuthRequired.
+ * @access Answered WebAuthRequired to a call with only an API key, so it needs a signed-in user. Probe answer: WebAuthRequired.
  */
 export async function getLeaderboardsForPsn(
   http: BungieHttpProtocol,
@@ -163,7 +163,7 @@ export async function getLeaderboardsForPsn(
  * change or disappear without notice. The path parameters are unnamed and the
  * response shape is unknown.
  * @undocumented
- * @restricted Answered WebAuthRequired to a call with only an API key, so it needs a signed-in user. Probe answer: WebAuthRequired.
+ * @access Answered WebAuthRequired to a call with only an API key, so it needs a signed-in user. Probe answer: WebAuthRequired.
  */
 export async function getOriginalProfileSummaryForMembershipType(
   http: BungieHttpProtocol,
@@ -179,7 +179,7 @@ export async function getOriginalProfileSummaryForMembershipType(
  * change or disappear without notice. The path parameters are unnamed and the
  * response shape is unknown.
  * @undocumented
- * @restricted Answered to a call with only an API key. Probe answer: ParameterInvalidRange.
+ * @access Answered to a call with only an API key. Probe answer: ParameterInvalidRange.
  */
 export async function getProfileInternal(
   http: BungieHttpProtocol,
@@ -196,7 +196,7 @@ export async function getProfileInternal(
  * change or disappear without notice. The path parameters are unnamed and the
  * response shape is unknown.
  * @undocumented
- * @restricted Answered WebAuthRequired to a call with only an API key, so it needs a signed-in user. Probe answer: WebAuthRequired.
+ * @access Answered WebAuthRequired to a call with only an API key, so it needs a signed-in user. Probe answer: WebAuthRequired.
  */
 export async function getTriumphsDiscountThrowaway(
   http: BungieHttpProtocol,
@@ -219,7 +219,7 @@ export async function getTriumphsDiscountThrowaway(
  * change or disappear without notice. The path parameters are unnamed and the
  * response shape is unknown.
  * @undocumented
- * @restricted Bungie answers that this route is retired. Probe answer: SystemDisabled.
+ * @access Bungie answers that this route is retired. Probe answer: SystemDisabled.
  */
 export async function getTriumphsThrowaway(
   http: BungieHttpProtocol,
@@ -236,7 +236,7 @@ export async function getTriumphsThrowaway(
  * change or disappear without notice. The path parameters are unnamed and the
  * response shape is unknown.
  * @undocumented
- * @restricted Answered WebAuthRequired to a call with only an API key, so it needs a signed-in user. Probe answer: WebAuthRequired.
+ * @access Answered WebAuthRequired to a call with only an API key, so it needs a signed-in user. Probe answer: WebAuthRequired.
  */
 export async function queryUnlocks(
   http: BungieHttpProtocol,
@@ -260,7 +260,7 @@ export async function queryUnlocks(
  * change or disappear without notice. The path parameters are unnamed and the
  * response shape is unknown.
  * @undocumented
- * @restricted Answered to a call with only an API key. Probe answer: Success.
+ * @access Answered to a call with only an API key. Probe answer: Success.
  */
 export async function searchDestinyPlayer(
   http: BungieHttpProtocol,

@@ -10,18 +10,22 @@
  */
 //
 
-import { BungieHttpProtocol } from '../../index.js';
-import { BungieNetResponse } from '../../interfaces/BungieNetResponse.js';
+import { BungieHttpProtocol } from '../index.js';
+import { BungieNetResponse } from '../interfaces/BungieNetResponse.js';
 
 /**
  * Not in the published spec: found by reading the bungie.net web app, so it can
  * change or disappear without notice. The path parameters are unnamed and the
  * response shape is unknown.
  * @undocumented
- * @restricted Answered WebAuthRequired to a call with only an API key, so it needs a signed-in user. Probe answer: WebAuthRequired.
+ * @access Answered WebAuthRequired to a call with only an API key, so it needs a signed-in user. Probe answer: WebAuthRequired.
  */
-export async function createGroup(http: BungieHttpProtocol, body?: unknown): Promise<BungieNetResponse<unknown>> {
-  const baseUrl = `https://www.bungie.net/Platform/GroupV2/Create/`;
+export async function alterApprovalState(
+  http: BungieHttpProtocol,
+  pathParam1: string | number,
+  body?: unknown
+): Promise<BungieNetResponse<unknown>> {
+  const baseUrl = `https://www.bungie.net/Platform/CommunityContent/AlterApprovalState/${pathParam1}/`;
   const searchParams = undefined;
   return await http<BungieNetResponse<unknown>, unknown>({
     method: 'POST',
@@ -37,15 +41,14 @@ export async function createGroup(http: BungieHttpProtocol, body?: unknown): Pro
  * change or disappear without notice. The path parameters are unnamed and the
  * response shape is unknown.
  * @undocumented
- * @restricted Answered WebAuthRequired to a call with only an API key, so it needs a signed-in user. Probe answer: WebAuthRequired.
+ * @access Answered WebAuthRequired to a call with only an API key, so it needs a signed-in user. Probe answer: WebAuthRequired.
  */
-export async function requestGroupMembership(
+export async function editContent(
   http: BungieHttpProtocol,
   pathParam1: string | number,
-  pathParam2: string | number,
   body?: unknown
 ): Promise<BungieNetResponse<unknown>> {
-  const baseUrl = `https://www.bungie.net/Platform/GroupV2/${pathParam1}/Members/Apply/${pathParam2}/`;
+  const baseUrl = `https://www.bungie.net/Platform/CommunityContent/Edit/${pathParam1}/`;
   const searchParams = undefined;
   return await http<BungieNetResponse<unknown>, unknown>({
     method: 'POST',
@@ -61,23 +64,17 @@ export async function requestGroupMembership(
  * change or disappear without notice. The path parameters are unnamed and the
  * response shape is unknown.
  * @undocumented
- * @restricted Answered WebAuthRequired to a call with only an API key, so it needs a signed-in user. Probe answer: WebAuthRequired.
+ * @access Answered WebAuthRequired to a call with only an API key, so it needs a signed-in user. Probe answer: WebAuthRequired.
  */
-export async function rescindGroupMembership(
+export async function getApprovalQueue(
   http: BungieHttpProtocol,
   pathParam1: string | number,
   pathParam2: string | number,
-  body?: unknown
+  pathParam3: string | number
 ): Promise<BungieNetResponse<unknown>> {
-  const baseUrl = `https://www.bungie.net/Platform/GroupV2/${pathParam1}/Members/Rescind/${pathParam2}/`;
+  const baseUrl = `https://www.bungie.net/Platform/CommunityContent/Queue/${pathParam1}/${pathParam2}/${pathParam3}/`;
   const searchParams = undefined;
-  return await http<BungieNetResponse<unknown>, unknown>({
-    method: 'POST',
-    baseUrl,
-    searchParams,
-    body,
-    contentType: 'application/json'
-  });
+  return await http<BungieNetResponse<unknown>>({ method: 'GET', baseUrl, searchParams, body: undefined });
 }
 
 /**
@@ -85,15 +82,10 @@ export async function rescindGroupMembership(
  * change or disappear without notice. The path parameters are unnamed and the
  * response shape is unknown.
  * @undocumented
- * @restricted Answered WebAuthRequired to a call with only an API key, so it needs a signed-in user. Probe answer: WebAuthRequired.
+ * @access Answered WebAuthRequired to a call with only an API key, so it needs a signed-in user. Probe answer: WebAuthRequired.
  */
-export async function setUserClanInviteSetting(
-  http: BungieHttpProtocol,
-  pathParam1: string | number,
-  pathParam2: string | number,
-  body?: unknown
-): Promise<BungieNetResponse<unknown>> {
-  const baseUrl = `https://www.bungie.net/Platform/GroupV2/SetUserClanInviteSetting/${pathParam1}/${pathParam2}/`;
+export async function submitContent(http: BungieHttpProtocol, body?: unknown): Promise<BungieNetResponse<unknown>> {
+  const baseUrl = `https://www.bungie.net/Platform/CommunityContent/Submit/`;
   const searchParams = undefined;
   return await http<BungieNetResponse<unknown>, unknown>({
     method: 'POST',

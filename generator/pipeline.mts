@@ -84,8 +84,14 @@ export class GeneratorPipeline {
       {},
       ...Object.entries(operationsByTag).map(([tag, operations]) => endpoints.generateService(tag, operations))
     );
-    new MetaFileGenerator(writer).generate(endpointMeta);
-    new UndocumentedEndpointGenerator(this.paths.hiddenRoutesFile, comments, imports, writer, fileHeader).generate();
+    const undocumentedMeta = new UndocumentedEndpointGenerator(
+      this.paths.hiddenRoutesFile,
+      comments,
+      imports,
+      writer,
+      fileHeader
+    ).generate();
+    new MetaFileGenerator(writer).generate({ ...endpointMeta, ...undocumentedMeta });
 
     new JsonSchemaGenerator(reader, optionality).generate(operationsByTag, this.paths.jsonSchemaFile);
     new OutOfSpecReport(this.paths.hiddenRoutesFile, this.paths.outOfSpecReportFile).write(

@@ -10,15 +10,15 @@
  */
 //
 
-import { BungieHttpProtocol } from '../../index.js';
-import { BungieNetResponse } from '../../interfaces/BungieNetResponse.js';
+import { BungieHttpProtocol } from '../index.js';
+import { BungieNetResponse } from '../interfaces/BungieNetResponse.js';
 
 /**
  * Not in the published spec: found by reading the bungie.net web app, so it can
  * change or disappear without notice. The path parameters are unnamed and the
  * response shape is unknown.
  * @undocumented
- * @restricted Answered WebAuthRequired to a call with only an API key, so it needs a signed-in user. Probe answer: WebAuthRequired.
+ * @access Answered WebAuthRequired to a call with only an API key, so it needs a signed-in user. Probe answer: WebAuthRequired.
  */
 export async function addPhoneNumber(
   http: BungieHttpProtocol,
@@ -41,7 +41,7 @@ export async function addPhoneNumber(
  * change or disappear without notice. The path parameters are unnamed and the
  * response shape is unknown.
  * @undocumented
- * @restricted Answered WebAuthRequired to a call with only an API key, so it needs a signed-in user. Probe answer: WebAuthRequired.
+ * @access Answered WebAuthRequired to a call with only an API key, so it needs a signed-in user. Probe answer: WebAuthRequired.
  */
 export async function changeBungieName(http: BungieHttpProtocol, body?: unknown): Promise<BungieNetResponse<unknown>> {
   const baseUrl = `https://www.bungie.net/Platform/User/ChangeBungieName/`;
@@ -60,7 +60,7 @@ export async function changeBungieName(http: BungieHttpProtocol, body?: unknown)
  * change or disappear without notice. The path parameters are unnamed and the
  * response shape is unknown.
  * @undocumented
- * @restricted Answered WebAuthRequired to a call with only an API key, so it needs a signed-in user. Probe answer: WebAuthRequired.
+ * @access Answered WebAuthRequired to a call with only an API key, so it needs a signed-in user. Probe answer: WebAuthRequired.
  */
 export async function checkPhoneValidation(
   http: BungieHttpProtocol,
@@ -83,7 +83,7 @@ export async function checkPhoneValidation(
  * change or disappear without notice. The path parameters are unnamed and the
  * response shape is unknown.
  * @undocumented
- * @restricted Answered WebAuthRequired to a call with only an API key, so it needs a signed-in user. Probe answer: WebAuthRequired.
+ * @access Answered WebAuthRequired to a call with only an API key, so it needs a signed-in user. Probe answer: WebAuthRequired.
  */
 export async function closeAllCompanionSessions(
   http: BungieHttpProtocol,
@@ -105,7 +105,7 @@ export async function closeAllCompanionSessions(
  * change or disappear without notice. The path parameters are unnamed and the
  * response shape is unknown.
  * @undocumented
- * @restricted Answered to a call with only an API key. Probe answer: ValidationMissingFieldError.
+ * @access Answered to a call with only an API key. Probe answer: ValidationMissingFieldError.
  */
 export async function createEmailUser(http: BungieHttpProtocol, body?: unknown): Promise<BungieNetResponse<unknown>> {
   const baseUrl = `https://www.bungie.net/Platform/User/CreateEmailUser/`;
@@ -124,7 +124,7 @@ export async function createEmailUser(http: BungieHttpProtocol, body?: unknown):
  * change or disappear without notice. The path parameters are unnamed and the
  * response shape is unknown.
  * @undocumented
- * @restricted Answered to a call with only an API key. Probe answer: ValidationMissingFieldError.
+ * @access Answered to a call with only an API key. Probe answer: ValidationMissingFieldError.
  */
 export async function createUser(http: BungieHttpProtocol, body?: unknown): Promise<BungieNetResponse<unknown>> {
   const baseUrl = `https://www.bungie.net/Platform/User/CreateUser/`;
@@ -143,7 +143,7 @@ export async function createUser(http: BungieHttpProtocol, body?: unknown): Prom
  * change or disappear without notice. The path parameters are unnamed and the
  * response shape is unknown.
  * @undocumented
- * @restricted Answered WebAuthRequired to a call with only an API key, so it needs a signed-in user. Probe answer: WebAuthRequired.
+ * @access Answered WebAuthRequired to a call with only an API key, so it needs a signed-in user. Probe answer: WebAuthRequired.
  */
 export async function decodeInviteToken(http: BungieHttpProtocol, body?: unknown): Promise<BungieNetResponse<unknown>> {
   const baseUrl = `https://www.bungie.net/Platform/User/DecodeInviteToken`;
@@ -162,7 +162,7 @@ export async function decodeInviteToken(http: BungieHttpProtocol, body?: unknown
  * change or disappear without notice. The path parameters are unnamed and the
  * response shape is unknown.
  * @undocumented
- * @restricted Answered WebAuthRequired to a call with only an API key, so it needs a signed-in user. Probe answer: WebAuthRequired.
+ * @access Answered WebAuthRequired to a call with only an API key, so it needs a signed-in user. Probe answer: WebAuthRequired.
  */
 export async function editBirthdayAndCountry(
   http: BungieHttpProtocol,
@@ -184,7 +184,7 @@ export async function editBirthdayAndCountry(
  * change or disappear without notice. The path parameters are unnamed and the
  * response shape is unknown.
  * @undocumented
- * @restricted Answered WebAuthRequired to a call with only an API key, so it needs a signed-in user. Probe answer: WebAuthRequired.
+ * @access Answered WebAuthRequired to a call with only an API key, so it needs a signed-in user. Probe answer: WebAuthRequired.
  */
 export async function editBirthdayOrCountryAdmin(
   http: BungieHttpProtocol,
@@ -207,7 +207,7 @@ export async function editBirthdayOrCountryAdmin(
  * change or disappear without notice. The path parameters are unnamed and the
  * response shape is unknown.
  * @undocumented
- * @restricted Answered WebAuthRequired to a call with only an API key, so it needs a signed-in user. Probe answer: WebAuthRequired.
+ * @access Answered WebAuthRequired to a call with only an API key, so it needs a signed-in user. Probe answer: WebAuthRequired.
  */
 export async function editSuccessMessageFlags(
   http: BungieHttpProtocol,
@@ -230,7 +230,7 @@ export async function editSuccessMessageFlags(
  * change or disappear without notice. The path parameters are unnamed and the
  * response shape is unknown.
  * @undocumented
- * @restricted Answered WebAuthRequired to a call with only an API key, so it needs a signed-in user. Probe answer: WebAuthRequired.
+ * @access Answered WebAuthRequired to a call with only an API key, so it needs a signed-in user. Probe answer: WebAuthRequired.
  */
 export async function generateKwsAdultVerificationUrl(http: BungieHttpProtocol): Promise<BungieNetResponse<unknown>> {
   const baseUrl = `https://www.bungie.net/Platform/User/GenerateKwsAdultVerificationUrl/`;
@@ -243,7 +243,7 @@ export async function generateKwsAdultVerificationUrl(http: BungieHttpProtocol):
  * change or disappear without notice. The path parameters are unnamed and the
  * response shape is unknown.
  * @undocumented
- * @restricted Answered WebAuthRequired to a call with only an API key, so it needs a signed-in user. Probe answer: WebAuthRequired.
+ * @access Answered WebAuthRequired to a call with only an API key, so it needs a signed-in user. Probe answer: WebAuthRequired.
  */
 export async function getAvailableAvatars(http: BungieHttpProtocol): Promise<BungieNetResponse<unknown>> {
   const baseUrl = `https://www.bungie.net/Platform/User/GetAvailableAvatars/`;
@@ -256,7 +256,7 @@ export async function getAvailableAvatars(http: BungieHttpProtocol): Promise<Bun
  * change or disappear without notice. The path parameters are unnamed and the
  * response shape is unknown.
  * @undocumented
- * @restricted Answered WebAuthRequired to a call with only an API key, so it needs a signed-in user. Probe answer: WebAuthRequired.
+ * @access Answered WebAuthRequired to a call with only an API key, so it needs a signed-in user. Probe answer: WebAuthRequired.
  */
 export async function getAvailableAvatarsAdmin(
   http: BungieHttpProtocol,
@@ -272,7 +272,7 @@ export async function getAvailableAvatarsAdmin(
  * change or disappear without notice. The path parameters are unnamed and the
  * response shape is unknown.
  * @undocumented
- * @restricted Answered WebAuthRequired to a call with only an API key, so it needs a signed-in user. Probe answer: WebAuthRequired.
+ * @access Answered WebAuthRequired to a call with only an API key, so it needs a signed-in user. Probe answer: WebAuthRequired.
  */
 export async function getBlizzardToSteamDestinyMigrationStatus(
   http: BungieHttpProtocol,
@@ -288,7 +288,7 @@ export async function getBlizzardToSteamDestinyMigrationStatus(
  * change or disappear without notice. The path parameters are unnamed and the
  * response shape is unknown.
  * @undocumented
- * @restricted Answered WebAuthRequired to a call with only an API key, so it needs a signed-in user. Probe answer: WebAuthRequired.
+ * @access Answered WebAuthRequired to a call with only an API key, so it needs a signed-in user. Probe answer: WebAuthRequired.
  */
 export async function getCountsForCurrentUser(http: BungieHttpProtocol): Promise<BungieNetResponse<unknown>> {
   const baseUrl = `https://www.bungie.net/Platform/User/GetCounts/`;
@@ -301,7 +301,7 @@ export async function getCountsForCurrentUser(http: BungieHttpProtocol): Promise
  * change or disappear without notice. The path parameters are unnamed and the
  * response shape is unknown.
  * @undocumented
- * @restricted Answered WebAuthRequired to a call with only an API key, so it needs a signed-in user. Probe answer: WebAuthRequired.
+ * @access Answered WebAuthRequired to a call with only an API key, so it needs a signed-in user. Probe answer: WebAuthRequired.
  */
 export async function getCredentialTypesForAccount(http: BungieHttpProtocol): Promise<BungieNetResponse<unknown>> {
   const baseUrl = `https://www.bungie.net/Platform/User/GetCredentialTypesForAccount/`;
@@ -314,7 +314,7 @@ export async function getCredentialTypesForAccount(http: BungieHttpProtocol): Pr
  * change or disappear without notice. The path parameters are unnamed and the
  * response shape is unknown.
  * @undocumented
- * @restricted Answered WebAuthRequired to a call with only an API key, so it needs a signed-in user. Probe answer: WebAuthRequired.
+ * @access Answered WebAuthRequired to a call with only an API key, so it needs a signed-in user. Probe answer: WebAuthRequired.
  */
 export async function getCurrentBungieNetUser(http: BungieHttpProtocol): Promise<BungieNetResponse<unknown>> {
   const baseUrl = `https://www.bungie.net/Platform/User/GetCurrentBungieNetUser/`;
@@ -327,7 +327,7 @@ export async function getCurrentBungieNetUser(http: BungieHttpProtocol): Promise
  * change or disappear without notice. The path parameters are unnamed and the
  * response shape is unknown.
  * @undocumented
- * @restricted Answered WebAuthRequired to a call with only an API key, so it needs a signed-in user. Probe answer: WebAuthRequired.
+ * @access Answered WebAuthRequired to a call with only an API key, so it needs a signed-in user. Probe answer: WebAuthRequired.
  */
 export async function getCurrentUser(http: BungieHttpProtocol): Promise<BungieNetResponse<unknown>> {
   const baseUrl = `https://www.bungie.net/Platform/User/GetBungieNetUser/`;
@@ -340,7 +340,7 @@ export async function getCurrentUser(http: BungieHttpProtocol): Promise<BungieNe
  * change or disappear without notice. The path parameters are unnamed and the
  * response shape is unknown.
  * @undocumented
- * @restricted Answered WebAuthRequired to a call with only an API key, so it needs a signed-in user. Probe answer: WebAuthRequired.
+ * @access Answered WebAuthRequired to a call with only an API key, so it needs a signed-in user. Probe answer: WebAuthRequired.
  */
 export async function getCurrentUserAuthContextState(http: BungieHttpProtocol): Promise<BungieNetResponse<unknown>> {
   const baseUrl = `https://www.bungie.net/Platform/User/CurrentAuthContextSessionState/`;
@@ -353,7 +353,7 @@ export async function getCurrentUserAuthContextState(http: BungieHttpProtocol): 
  * change or disappear without notice. The path parameters are unnamed and the
  * response shape is unknown.
  * @undocumented
- * @restricted Answered WebAuthRequired to a call with only an API key, so it needs a signed-in user. Probe answer: WebAuthRequired.
+ * @access Answered WebAuthRequired to a call with only an API key, so it needs a signed-in user. Probe answer: WebAuthRequired.
  */
 export async function getForumUser(http: BungieHttpProtocol): Promise<BungieNetResponse<unknown>> {
   const baseUrl = `https://www.bungie.net/Platform/User/GetForumUser/`;
@@ -366,7 +366,7 @@ export async function getForumUser(http: BungieHttpProtocol): Promise<BungieNetR
  * change or disappear without notice. The path parameters are unnamed and the
  * response shape is unknown.
  * @undocumented
- * @restricted Answered WebAuthRequired to a call with only an API key, so it needs a signed-in user. Probe answer: WebAuthRequired.
+ * @access Answered WebAuthRequired to a call with only an API key, so it needs a signed-in user. Probe answer: WebAuthRequired.
  */
 export async function getMarathonFriendInviteUrls(
   http: BungieHttpProtocol,
@@ -382,7 +382,7 @@ export async function getMarathonFriendInviteUrls(
  * change or disappear without notice. The path parameters are unnamed and the
  * response shape is unknown.
  * @undocumented
- * @restricted Answered WebAuthRequired to a call with only an API key, so it needs a signed-in user. Probe answer: WebAuthRequired.
+ * @access Answered WebAuthRequired to a call with only an API key, so it needs a signed-in user. Probe answer: WebAuthRequired.
  */
 export async function getMobileAppPairingsUncached(http: BungieHttpProtocol): Promise<BungieNetResponse<unknown>> {
   const baseUrl = `https://www.bungie.net/Platform/User/GetMobileAppPairingsUncached/`;
@@ -395,7 +395,7 @@ export async function getMobileAppPairingsUncached(http: BungieHttpProtocol): Pr
  * change or disappear without notice. The path parameters are unnamed and the
  * response shape is unknown.
  * @undocumented
- * @restricted Answered WebAuthRequired to a call with only an API key, so it needs a signed-in user. Probe answer: WebAuthRequired.
+ * @access Answered WebAuthRequired to a call with only an API key, so it needs a signed-in user. Probe answer: WebAuthRequired.
  */
 export async function getNotificationSettings(http: BungieHttpProtocol): Promise<BungieNetResponse<unknown>> {
   const baseUrl = `https://www.bungie.net/Platform/User/GetNotificationSettings/`;
@@ -408,7 +408,7 @@ export async function getNotificationSettings(http: BungieHttpProtocol): Promise
  * change or disappear without notice. The path parameters are unnamed and the
  * response shape is unknown.
  * @undocumented
- * @restricted Answered WebAuthRequired to a call with only an API key, so it needs a signed-in user. Probe answer: WebAuthRequired.
+ * @access Answered WebAuthRequired to a call with only an API key, so it needs a signed-in user. Probe answer: WebAuthRequired.
  */
 export async function getSmsValidationStatus(http: BungieHttpProtocol): Promise<BungieNetResponse<unknown>> {
   const baseUrl = `https://www.bungie.net/Platform/User/GetSmsValidationStatus/`;
@@ -421,7 +421,7 @@ export async function getSmsValidationStatus(http: BungieHttpProtocol): Promise<
  * change or disappear without notice. The path parameters are unnamed and the
  * response shape is unknown.
  * @undocumented
- * @restricted Answered WebAuthRequired to a call with only an API key, so it needs a signed-in user. Probe answer: WebAuthRequired.
+ * @access Answered WebAuthRequired to a call with only an API key, so it needs a signed-in user. Probe answer: WebAuthRequired.
  */
 export async function getSubscriptionStatusForCurrentUser(
   http: BungieHttpProtocol,
@@ -437,7 +437,7 @@ export async function getSubscriptionStatusForCurrentUser(
  * change or disappear without notice. The path parameters are unnamed and the
  * response shape is unknown.
  * @undocumented
- * @restricted Answered WebAuthRequired to a call with only an API key, so it needs a signed-in user. Probe answer: WebAuthRequired.
+ * @access Answered WebAuthRequired to a call with only an API key, so it needs a signed-in user. Probe answer: WebAuthRequired.
  */
 export async function getUserBirthdayAndCountryAdmin(
   http: BungieHttpProtocol,
@@ -453,7 +453,7 @@ export async function getUserBirthdayAndCountryAdmin(
  * change or disappear without notice. The path parameters are unnamed and the
  * response shape is unknown.
  * @undocumented
- * @restricted Answered WebAuthRequired to a call with only an API key, so it needs a signed-in user. Probe answer: WebAuthRequired.
+ * @access Answered WebAuthRequired to a call with only an API key, so it needs a signed-in user. Probe answer: WebAuthRequired.
  */
 export async function initiateBlizzardToSteamDestinyMigration(
   http: BungieHttpProtocol,
@@ -475,7 +475,7 @@ export async function initiateBlizzardToSteamDestinyMigration(
  * change or disappear without notice. The path parameters are unnamed and the
  * response shape is unknown.
  * @undocumented
- * @restricted Answered WebAuthRequired to a call with only an API key, so it needs a signed-in user. Probe answer: WebAuthRequired.
+ * @access Answered WebAuthRequired to a call with only an API key, so it needs a signed-in user. Probe answer: WebAuthRequired.
  */
 export async function linkOverride(http: BungieHttpProtocol, body?: unknown): Promise<BungieNetResponse<unknown>> {
   const baseUrl = `https://www.bungie.net/Platform/User/LinkOverride/`;
@@ -494,7 +494,7 @@ export async function linkOverride(http: BungieHttpProtocol, body?: unknown): Pr
  * change or disappear without notice. The path parameters are unnamed and the
  * response shape is unknown.
  * @undocumented
- * @restricted Answered WebAuthRequired to a call with only an API key, so it needs a signed-in user. Probe answer: WebAuthRequired.
+ * @access Answered WebAuthRequired to a call with only an API key, so it needs a signed-in user. Probe answer: WebAuthRequired.
  */
 export async function nameChangesAvailable(http: BungieHttpProtocol): Promise<BungieNetResponse<unknown>> {
   const baseUrl = `https://www.bungie.net/Platform/User/NameChangesAvailable/`;
@@ -507,7 +507,7 @@ export async function nameChangesAvailable(http: BungieHttpProtocol): Promise<Bu
  * change or disappear without notice. The path parameters are unnamed and the
  * response shape is unknown.
  * @undocumented
- * @restricted Answered WebAuthRequired to a call with only an API key, so it needs a signed-in user. Probe answer: WebAuthRequired.
+ * @access Answered WebAuthRequired to a call with only an API key, so it needs a signed-in user. Probe answer: WebAuthRequired.
  */
 export async function registerMobileAppPair(
   http: BungieHttpProtocol,
@@ -529,7 +529,7 @@ export async function registerMobileAppPair(
  * change or disappear without notice. The path parameters are unnamed and the
  * response shape is unknown.
  * @undocumented
- * @restricted Answered WebAuthRequired to a call with only an API key, so it needs a signed-in user. Probe answer: WebAuthRequired.
+ * @access Answered WebAuthRequired to a call with only an API key, so it needs a signed-in user. Probe answer: WebAuthRequired.
  */
 export async function removeBirthdayAndCountryAdmin(
   http: BungieHttpProtocol,
@@ -552,7 +552,7 @@ export async function removeBirthdayAndCountryAdmin(
  * change or disappear without notice. The path parameters are unnamed and the
  * response shape is unknown.
  * @undocumented
- * @restricted Answered WebAuthRequired to a call with only an API key, so it needs a signed-in user. Probe answer: WebAuthRequired.
+ * @access Answered WebAuthRequired to a call with only an API key, so it needs a signed-in user. Probe answer: WebAuthRequired.
  */
 export async function removePhoneNumber(http: BungieHttpProtocol, body?: unknown): Promise<BungieNetResponse<unknown>> {
   const baseUrl = `https://www.bungie.net/Platform/User/RemovePhoneNumber/`;
@@ -571,7 +571,7 @@ export async function removePhoneNumber(http: BungieHttpProtocol, body?: unknown
  * change or disappear without notice. The path parameters are unnamed and the
  * response shape is unknown.
  * @undocumented
- * @restricted Answered WebAuthRequired to a call with only an API key, so it needs a signed-in user. Probe answer: WebAuthRequired.
+ * @access Answered WebAuthRequired to a call with only an API key, so it needs a signed-in user. Probe answer: WebAuthRequired.
  */
 export async function revalidateEmail(http: BungieHttpProtocol, body?: unknown): Promise<BungieNetResponse<unknown>> {
   const baseUrl = `https://www.bungie.net/Platform/User/RevalidateEmail/`;
@@ -590,7 +590,7 @@ export async function revalidateEmail(http: BungieHttpProtocol, body?: unknown):
  * change or disappear without notice. The path parameters are unnamed and the
  * response shape is unknown.
  * @undocumented
- * @restricted Bungie answers that this route is retired. Probe answer: ServiceRetired.
+ * @access Bungie answers that this route is retired. Probe answer: ServiceRetired.
  */
 export async function searchUsers(
   http: BungieHttpProtocol,
@@ -607,7 +607,7 @@ export async function searchUsers(
  * change or disappear without notice. The path parameters are unnamed and the
  * response shape is unknown.
  * @undocumented
- * @restricted Bungie answers that this route is retired. Probe answer: ServiceRetired.
+ * @access Bungie answers that this route is retired. Probe answer: ServiceRetired.
  */
 export async function searchUsersPagedV2(
   http: BungieHttpProtocol,
@@ -625,7 +625,7 @@ export async function searchUsersPagedV2(
  * change or disappear without notice. The path parameters are unnamed and the
  * response shape is unknown.
  * @undocumented
- * @restricted Answered WebAuthRequired to a call with only an API key, so it needs a signed-in user. Probe answer: WebAuthRequired.
+ * @access Answered WebAuthRequired to a call with only an API key, so it needs a signed-in user. Probe answer: WebAuthRequired.
  */
 export async function sendPhoneVerificationMessage(
   http: BungieHttpProtocol,
@@ -647,7 +647,7 @@ export async function sendPhoneVerificationMessage(
  * change or disappear without notice. The path parameters are unnamed and the
  * response shape is unknown.
  * @undocumented
- * @restricted Answered WebAuthRequired to a call with only an API key, so it needs a signed-in user. Probe answer: WebAuthRequired.
+ * @access Answered WebAuthRequired to a call with only an API key, so it needs a signed-in user. Probe answer: WebAuthRequired.
  */
 export async function setAcknowledged(
   http: BungieHttpProtocol,
@@ -670,7 +670,7 @@ export async function setAcknowledged(
  * change or disappear without notice. The path parameters are unnamed and the
  * response shape is unknown.
  * @undocumented
- * @restricted Answered WebAuthRequired to a call with only an API key, so it needs a signed-in user. Probe answer: WebAuthRequired.
+ * @access Answered WebAuthRequired to a call with only an API key, so it needs a signed-in user. Probe answer: WebAuthRequired.
  */
 export async function unregisterMobileAppPair(
   http: BungieHttpProtocol,
@@ -693,7 +693,7 @@ export async function unregisterMobileAppPair(
  * change or disappear without notice. The path parameters are unnamed and the
  * response shape is unknown.
  * @undocumented
- * @restricted Answered to a call with only an API key. Probe answer: EmailUnsubscribeFailNew.
+ * @access Answered to a call with only an API key. Probe answer: EmailUnsubscribeFailNew.
  */
 export async function unsubscribeEmail(http: BungieHttpProtocol, body?: unknown): Promise<BungieNetResponse<unknown>> {
   const baseUrl = `https://www.bungie.net/Platform/User/UnsubscribeEmail/`;
@@ -712,7 +712,7 @@ export async function unsubscribeEmail(http: BungieHttpProtocol, body?: unknown)
  * change or disappear without notice. The path parameters are unnamed and the
  * response shape is unknown.
  * @undocumented
- * @restricted Answered WebAuthRequired to a call with only an API key, so it needs a signed-in user. Probe answer: WebAuthRequired.
+ * @access Answered WebAuthRequired to a call with only an API key, so it needs a signed-in user. Probe answer: WebAuthRequired.
  */
 export async function updateDestinyEmblemAvatar(
   http: BungieHttpProtocol,
@@ -734,7 +734,7 @@ export async function updateDestinyEmblemAvatar(
  * change or disappear without notice. The path parameters are unnamed and the
  * response shape is unknown.
  * @undocumented
- * @restricted Answered WebAuthRequired to a call with only an API key, so it needs a signed-in user. Probe answer: WebAuthRequired.
+ * @access Answered WebAuthRequired to a call with only an API key, so it needs a signed-in user. Probe answer: WebAuthRequired.
  */
 export async function updateNotificationSetting(
   http: BungieHttpProtocol,
@@ -756,7 +756,7 @@ export async function updateNotificationSetting(
  * change or disappear without notice. The path parameters are unnamed and the
  * response shape is unknown.
  * @undocumented
- * @restricted Answered WebAuthRequired to a call with only an API key, so it needs a signed-in user. Probe answer: WebAuthRequired.
+ * @access Answered WebAuthRequired to a call with only an API key, so it needs a signed-in user. Probe answer: WebAuthRequired.
  */
 export async function updateStateInfoForMobileAppPair(
   http: BungieHttpProtocol,
@@ -780,7 +780,7 @@ export async function updateStateInfoForMobileAppPair(
  * change or disappear without notice. The path parameters are unnamed and the
  * response shape is unknown.
  * @undocumented
- * @restricted Answered WebAuthRequired to a call with only an API key, so it needs a signed-in user. Probe answer: WebAuthRequired.
+ * @access Answered WebAuthRequired to a call with only an API key, so it needs a signed-in user. Probe answer: WebAuthRequired.
  */
 export async function updateUser(http: BungieHttpProtocol, body?: unknown): Promise<BungieNetResponse<unknown>> {
   const baseUrl = `https://www.bungie.net/Platform/User/UpdateUser/`;
@@ -799,7 +799,7 @@ export async function updateUser(http: BungieHttpProtocol, body?: unknown): Prom
  * change or disappear without notice. The path parameters are unnamed and the
  * response shape is unknown.
  * @undocumented
- * @restricted Answered WebAuthRequired to a call with only an API key, so it needs a signed-in user. Probe answer: WebAuthRequired.
+ * @access Answered WebAuthRequired to a call with only an API key, so it needs a signed-in user. Probe answer: WebAuthRequired.
  */
 export async function updateUserAdmin(
   http: BungieHttpProtocol,
@@ -822,7 +822,7 @@ export async function updateUserAdmin(
  * change or disappear without notice. The path parameters are unnamed and the
  * response shape is unknown.
  * @undocumented
- * @restricted Answered WebAuthRequired to a call with only an API key, so it needs a signed-in user. Probe answer: WebAuthRequired.
+ * @access Answered WebAuthRequired to a call with only an API key, so it needs a signed-in user. Probe answer: WebAuthRequired.
  */
 export async function updateUserAttributes(
   http: BungieHttpProtocol,
@@ -844,7 +844,7 @@ export async function updateUserAttributes(
  * change or disappear without notice. The path parameters are unnamed and the
  * response shape is unknown.
  * @undocumented
- * @restricted Answered WebAuthRequired to a call with only an API key, so it needs a signed-in user. Probe answer: WebAuthRequired.
+ * @access Answered WebAuthRequired to a call with only an API key, so it needs a signed-in user. Probe answer: WebAuthRequired.
  */
 export async function validateBungieName(
   http: BungieHttpProtocol,
@@ -866,7 +866,7 @@ export async function validateBungieName(
  * change or disappear without notice. The path parameters are unnamed and the
  * response shape is unknown.
  * @undocumented
- * @restricted Answered to a call with only an API key. Probe answer: UserEmailValidationUnknown.
+ * @access Answered to a call with only an API key. Probe answer: UserEmailValidationUnknown.
  */
 export async function validateEmail(http: BungieHttpProtocol, body?: unknown): Promise<BungieNetResponse<unknown>> {
   const baseUrl = `https://www.bungie.net/Platform/User/ValidateEmail/`;
@@ -885,7 +885,7 @@ export async function validateEmail(http: BungieHttpProtocol, body?: unknown): P
  * change or disappear without notice. The path parameters are unnamed and the
  * response shape is unknown.
  * @undocumented
- * @restricted Answered WebAuthRequired to a call with only an API key, so it needs a signed-in user. Probe answer: WebAuthRequired.
+ * @access Answered WebAuthRequired to a call with only an API key, so it needs a signed-in user. Probe answer: WebAuthRequired.
  */
 export async function zendeskHelpAuthenticate(http: BungieHttpProtocol): Promise<BungieNetResponse<unknown>> {
   const baseUrl = `https://www.bungie.net/Platform/User/ZendeskHelpAuthenticate/`;

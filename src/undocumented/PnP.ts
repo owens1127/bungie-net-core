@@ -10,15 +10,15 @@
  */
 //
 
-import { BungieHttpProtocol } from '../../index.js';
-import { BungieNetResponse } from '../../interfaces/BungieNetResponse.js';
+import { BungieHttpProtocol } from '../index.js';
+import { BungieNetResponse } from '../interfaces/BungieNetResponse.js';
 
 /**
  * Not in the published spec: found by reading the bungie.net web app, so it can
  * change or disappear without notice. The path parameters are unnamed and the
  * response shape is unknown.
  * @undocumented
- * @restricted Answered WebAuthRequired to a call with only an API key, so it needs a signed-in user. Probe answer: WebAuthRequired.
+ * @access Answered WebAuthRequired to a call with only an API key, so it needs a signed-in user. Probe answer: WebAuthRequired.
  */
 export async function bulkUpdatePermissionsForChild(
   http: BungieHttpProtocol,
@@ -41,7 +41,7 @@ export async function bulkUpdatePermissionsForChild(
  * change or disappear without notice. The path parameters are unnamed and the
  * response shape is unknown.
  * @undocumented
- * @restricted Answered WebAuthRequired to a call with only an API key, so it needs a signed-in user. Probe answer: WebAuthRequired.
+ * @access Answered WebAuthRequired to a call with only an API key, so it needs a signed-in user. Probe answer: WebAuthRequired.
  */
 export async function bulkUpdatePreferencesForChild(
   http: BungieHttpProtocol,
@@ -64,7 +64,7 @@ export async function bulkUpdatePreferencesForChild(
  * change or disappear without notice. The path parameters are unnamed and the
  * response shape is unknown.
  * @undocumented
- * @restricted Answered WebAuthRequired to a call with only an API key, so it needs a signed-in user. Probe answer: WebAuthRequired.
+ * @access Answered WebAuthRequired to a call with only an API key, so it needs a signed-in user. Probe answer: WebAuthRequired.
  */
 export async function generateKwsVerificationUrl(
   http: BungieHttpProtocol,
@@ -88,7 +88,7 @@ export async function generateKwsVerificationUrl(
  * change or disappear without notice. The path parameters are unnamed and the
  * response shape is unknown.
  * @undocumented
- * @restricted Answered WebAuthRequired to a call with only an API key, so it needs a signed-in user. Probe answer: WebAuthRequired.
+ * @access Answered WebAuthRequired to a call with only an API key, so it needs a signed-in user. Probe answer: WebAuthRequired.
  */
 export async function getEncodedInviteUrlSequence(http: BungieHttpProtocol): Promise<BungieNetResponse<unknown>> {
   const baseUrl = `https://www.bungie.net/Platform/PnP/Invite/Encode/`;
@@ -101,7 +101,7 @@ export async function getEncodedInviteUrlSequence(http: BungieHttpProtocol): Pro
  * change or disappear without notice. The path parameters are unnamed and the
  * response shape is unknown.
  * @undocumented
- * @restricted Answered WebAuthRequired to a call with only an API key, so it needs a signed-in user. Probe answer: WebAuthRequired.
+ * @access Answered WebAuthRequired to a call with only an API key, so it needs a signed-in user. Probe answer: WebAuthRequired.
  */
 export async function getPlayerContext(
   http: BungieHttpProtocol,
@@ -117,7 +117,7 @@ export async function getPlayerContext(
  * change or disappear without notice. The path parameters are unnamed and the
  * response shape is unknown.
  * @undocumented
- * @restricted Answered WebAuthRequired to a call with only an API key, so it needs a signed-in user. Probe answer: WebAuthRequired.
+ * @access Answered WebAuthRequired to a call with only an API key, so it needs a signed-in user. Probe answer: WebAuthRequired.
  */
 export async function getPlayerContextWithEncodedMembershipId(
   http: BungieHttpProtocol,
@@ -133,7 +133,7 @@ export async function getPlayerContextWithEncodedMembershipId(
  * change or disappear without notice. The path parameters are unnamed and the
  * response shape is unknown.
  * @undocumented
- * @restricted Answered to a call with only an API key.
+ * @access Answered to a call with only an API key.
  */
 export async function kwsWebhook(http: BungieHttpProtocol, body?: unknown): Promise<BungieNetResponse<unknown>> {
   const baseUrl = `https://www.bungie.net/Platform/PnP/KWS/Webhook/`;
@@ -152,7 +152,7 @@ export async function kwsWebhook(http: BungieHttpProtocol, body?: unknown): Prom
  * change or disappear without notice. The path parameters are unnamed and the
  * response shape is unknown.
  * @undocumented
- * @restricted Answered WebAuthRequired to a call with only an API key, so it needs a signed-in user. Probe answer: WebAuthRequired.
+ * @access Answered WebAuthRequired to a call with only an API key, so it needs a signed-in user. Probe answer: WebAuthRequired.
  */
 export async function sendVerificationEmail(
   http: BungieHttpProtocol,
@@ -176,7 +176,7 @@ export async function sendVerificationEmail(
  * change or disappear without notice. The path parameters are unnamed and the
  * response shape is unknown.
  * @undocumented
- * @restricted Answered WebAuthRequired to a call with only an API key, so it needs a signed-in user. Probe answer: WebAuthRequired.
+ * @access Answered WebAuthRequired to a call with only an API key, so it needs a signed-in user. Probe answer: WebAuthRequired.
  */
 export async function setParentOrGuardianAsAssignedForChild(
   http: BungieHttpProtocol,
@@ -198,7 +198,7 @@ export async function setParentOrGuardianAsAssignedForChild(
  * change or disappear without notice. The path parameters are unnamed and the
  * response shape is unknown.
  * @undocumented
- * @restricted Answered WebAuthRequired to a call with only an API key, so it needs a signed-in user. Probe answer: WebAuthRequired.
+ * @access Answered WebAuthRequired to a call with only an API key, so it needs a signed-in user. Probe answer: WebAuthRequired.
  */
 export async function setParentOrGuardianAsPendingForChild(
   http: BungieHttpProtocol,
@@ -222,7 +222,7 @@ export async function setParentOrGuardianAsPendingForChild(
  * change or disappear without notice. The path parameters are unnamed and the
  * response shape is unknown.
  * @undocumented
- * @restricted Answered WebAuthRequired to a call with only an API key, so it needs a signed-in user. Probe answer: WebAuthRequired.
+ * @access Answered WebAuthRequired to a call with only an API key, so it needs a signed-in user. Probe answer: WebAuthRequired.
  */
 export async function unassignParentOrGuardianFromChild(
   http: BungieHttpProtocol,

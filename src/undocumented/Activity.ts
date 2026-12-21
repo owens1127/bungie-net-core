@@ -10,15 +10,15 @@
  */
 //
 
-import { BungieHttpProtocol } from '../../index.js';
-import { BungieNetResponse } from '../../interfaces/BungieNetResponse.js';
+import { BungieHttpProtocol } from '../index.js';
+import { BungieNetResponse } from '../interfaces/BungieNetResponse.js';
 
 /**
  * Not in the published spec: found by reading the bungie.net web app, so it can
  * change or disappear without notice. The path parameters are unnamed and the
  * response shape is unknown.
  * @undocumented
- * @restricted Answered to a call with only an API key. Probe answer: Success.
+ * @access Answered to a call with only an API key. Probe answer: Success.
  */
 export async function captureActivity(
   http: BungieHttpProtocol,
@@ -41,7 +41,7 @@ export async function captureActivity(
  * change or disappear without notice. The path parameters are unnamed and the
  * response shape is unknown.
  * @undocumented
- * @restricted Answered WebAuthRequired to a call with only an API key, so it needs a signed-in user. Probe answer: WebAuthRequired.
+ * @access Answered WebAuthRequired to a call with only an API key, so it needs a signed-in user. Probe answer: WebAuthRequired.
  */
 export async function followTag(
   http: BungieHttpProtocol,
@@ -65,7 +65,7 @@ export async function followTag(
  * change or disappear without notice. The path parameters are unnamed and the
  * response shape is unknown.
  * @undocumented
- * @restricted Answered WebAuthRequired to a call with only an API key, so it needs a signed-in user. Probe answer: WebAuthRequired.
+ * @access Answered WebAuthRequired to a call with only an API key, so it needs a signed-in user. Probe answer: WebAuthRequired.
  */
 export async function followUser(
   http: BungieHttpProtocol,
@@ -88,7 +88,7 @@ export async function followUser(
  * change or disappear without notice. The path parameters are unnamed and the
  * response shape is unknown.
  * @undocumented
- * @restricted Answered to a call with only an API key. Probe answer: ParameterNotFound.
+ * @access Answered to a call with only an API key. Probe answer: ParameterNotFound.
  */
 export async function getApplicationActivityForUser(
   http: BungieHttpProtocol,
@@ -108,7 +108,7 @@ export async function getApplicationActivityForUser(
  * change or disappear without notice. The path parameters are unnamed and the
  * response shape is unknown.
  * @undocumented
- * @restricted Answered WebAuthRequired to a call with only an API key, so it needs a signed-in user. Probe answer: WebAuthRequired.
+ * @access Answered WebAuthRequired to a call with only an API key, so it needs a signed-in user. Probe answer: WebAuthRequired.
  */
 export async function getDestinyItemActivities(
   http: BungieHttpProtocol,
@@ -138,7 +138,7 @@ export async function getDestinyItemActivities(
  * change or disappear without notice. The path parameters are unnamed and the
  * response shape is unknown.
  * @undocumented
- * @restricted Answered WebAuthRequired to a call with only an API key, so it needs a signed-in user. Probe answer: WebAuthRequired.
+ * @access Answered WebAuthRequired to a call with only an API key, so it needs a signed-in user. Probe answer: WebAuthRequired.
  */
 export async function getEntitiesFollowedByCurrentUserV2(
   http: BungieHttpProtocol,
@@ -155,7 +155,7 @@ export async function getEntitiesFollowedByCurrentUserV2(
  * change or disappear without notice. The path parameters are unnamed and the
  * response shape is unknown.
  * @undocumented
- * @restricted Answered to a call with only an API key. Probe answer: Success.
+ * @access Answered to a call with only an API key. Probe answer: Success.
  */
 export async function getEntitiesFollowedByUserV2(
   http: BungieHttpProtocol,
@@ -173,7 +173,7 @@ export async function getEntitiesFollowedByUserV2(
  * change or disappear without notice. The path parameters are unnamed and the
  * response shape is unknown.
  * @undocumented
- * @restricted Answered to a call with only an API key. Probe answer: ActivitySearchInvalidParameters.
+ * @access Answered to a call with only an API key. Probe answer: ActivitySearchInvalidParameters.
  */
 export async function getFollowersOfTag(
   http: BungieHttpProtocol,
@@ -196,7 +196,7 @@ export async function getFollowersOfTag(
  * change or disappear without notice. The path parameters are unnamed and the
  * response shape is unknown.
  * @undocumented
- * @restricted Answered to a call with only an API key. Probe answer: Success.
+ * @access Answered to a call with only an API key. Probe answer: Success.
  */
 export async function getFollowersOfUser(
   http: BungieHttpProtocol,
@@ -215,7 +215,7 @@ export async function getFollowersOfUser(
  * change or disappear without notice. The path parameters are unnamed and the
  * response shape is unknown.
  * @undocumented
- * @restricted Answered to a call with only an API key. Probe answer: ParameterNotFound.
+ * @access Answered to a call with only an API key. Probe answer: ParameterNotFound.
  */
 export async function getForumActivityForUser(
   http: BungieHttpProtocol,
@@ -239,7 +239,7 @@ export async function getForumActivityForUser(
  * change or disappear without notice. The path parameters are unnamed and the
  * response shape is unknown.
  * @undocumented
- * @restricted Answered to a call with only an API key. Probe answer: ParameterNotFound.
+ * @access Answered to a call with only an API key. Probe answer: ParameterNotFound.
  */
 export async function getForumActivityForUserV2(
   http: BungieHttpProtocol,
@@ -258,7 +258,7 @@ export async function getForumActivityForUserV2(
  * change or disappear without notice. The path parameters are unnamed and the
  * response shape is unknown.
  * @undocumented
- * @restricted Answered to a call with only an API key. Probe answer: ParameterNotFound.
+ * @access Answered to a call with only an API key. Probe answer: ParameterNotFound.
  */
 export async function getLikeAndShareActivityForUser(
   http: BungieHttpProtocol,
@@ -282,7 +282,7 @@ export async function getLikeAndShareActivityForUser(
  * change or disappear without notice. The path parameters are unnamed and the
  * response shape is unknown.
  * @undocumented
- * @restricted Answered to a call with only an API key. Probe answer: ParameterNotFound.
+ * @access Answered to a call with only an API key. Probe answer: ParameterNotFound.
  */
 export async function getLikeAndShareActivityForUserV2(
   http: BungieHttpProtocol,
@@ -301,7 +301,7 @@ export async function getLikeAndShareActivityForUserV2(
  * change or disappear without notice. The path parameters are unnamed and the
  * response shape is unknown.
  * @undocumented
- * @restricted Answered to a call with only an API key. Probe answer: ParameterNotFound.
+ * @access Answered to a call with only an API key. Probe answer: ParameterNotFound.
  */
 export async function getLikeShareAndForumActivityForUser(
   http: BungieHttpProtocol,
@@ -320,7 +320,7 @@ export async function getLikeShareAndForumActivityForUser(
  * change or disappear without notice. The path parameters are unnamed and the
  * response shape is unknown.
  * @undocumented
- * @restricted Answered to a call with only an API key. Probe answer: Success.
+ * @access Answered to a call with only an API key. Probe answer: Success.
  */
 export async function getUsersFollowedByCurrentUser(http: BungieHttpProtocol): Promise<BungieNetResponse<unknown>> {
   const baseUrl = `https://www.bungie.net/Platform/Activity/Following/Users/`;
@@ -333,7 +333,7 @@ export async function getUsersFollowedByCurrentUser(http: BungieHttpProtocol): P
  * change or disappear without notice. The path parameters are unnamed and the
  * response shape is unknown.
  * @undocumented
- * @restricted Answered WebAuthRequired to a call with only an API key, so it needs a signed-in user. Probe answer: WebAuthRequired.
+ * @access Answered WebAuthRequired to a call with only an API key, so it needs a signed-in user. Probe answer: WebAuthRequired.
  */
 export async function logProductBuyButtonActivity(
   http: BungieHttpProtocol,
@@ -363,7 +363,7 @@ export async function logProductBuyButtonActivity(
  * change or disappear without notice. The path parameters are unnamed and the
  * response shape is unknown.
  * @undocumented
- * @restricted Answered WebAuthRequired to a call with only an API key, so it needs a signed-in user. Probe answer: WebAuthRequired.
+ * @access Answered WebAuthRequired to a call with only an API key, so it needs a signed-in user. Probe answer: WebAuthRequired.
  */
 export async function unfollowTag(
   http: BungieHttpProtocol,
@@ -387,7 +387,7 @@ export async function unfollowTag(
  * change or disappear without notice. The path parameters are unnamed and the
  * response shape is unknown.
  * @undocumented
- * @restricted Answered WebAuthRequired to a call with only an API key, so it needs a signed-in user. Probe answer: WebAuthRequired.
+ * @access Answered WebAuthRequired to a call with only an API key, so it needs a signed-in user. Probe answer: WebAuthRequired.
  */
 export async function unfollowUser(
   http: BungieHttpProtocol,

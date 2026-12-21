@@ -10,22 +10,25 @@
  */
 //
 
-import { BungieHttpProtocol } from '../../index.js';
-import { BungieNetResponse } from '../../interfaces/BungieNetResponse.js';
+import { BungieHttpProtocol } from '../index.js';
+import { BungieNetResponse } from '../interfaces/BungieNetResponse.js';
 
 /**
  * Not in the published spec: found by reading the bungie.net web app, so it can
  * change or disappear without notice. The path parameters are unnamed and the
  * response shape is unknown.
  * @undocumented
- * @restricted No usable answer was observed.
+ * @access Answered to a call with only an API key. Probe answer: Success.
  */
-export async function getCurrentUser(
+export async function getNews(
   http: BungieHttpProtocol,
-  query?: { callback?: string | number | boolean }
+  pathParam1: string | number,
+  pathParam2: string | number,
+  query?: { itemsperpage?: string | number | boolean; currentpage?: string | number | boolean }
 ): Promise<BungieNetResponse<unknown>> {
-  const baseUrl = `https://www.bungie.net/Platform/JSONP/GetBungieNetUser/`;
+  const baseUrl = `https://www.bungie.net/Platform/Content/Site/News/${pathParam1}/${pathParam2}/`;
   const searchParams = new URLSearchParams();
-  if (query?.callback !== undefined) searchParams.append('callback', query.callback.toString());
+  if (query?.itemsperpage !== undefined) searchParams.append('itemsperpage', query.itemsperpage.toString());
+  if (query?.currentpage !== undefined) searchParams.append('currentpage', query.currentpage.toString());
   return await http<BungieNetResponse<unknown>>({ method: 'GET', baseUrl, searchParams, body: undefined });
 }

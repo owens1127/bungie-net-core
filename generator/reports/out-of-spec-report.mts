@@ -135,7 +135,7 @@ export class OutOfSpecReport {
         'Routes the bungie.net site calls that the spec does not document',
         `The bungie.net web app calls ${
           hiddenRoutes.length
-        } routes that are not in the spec, found by reading its published JavaScript and probing each GET route with only an API key (the full inventory is generator/overrides.hidden-routes.json). Every one has a generated client under \`bungie-net-core/restricted/undocumented/<Service>\` with unnamed positional path parameters and an unknown response. ${
+        } routes that are not in the spec, found by reading its published JavaScript and probing each GET route with only an API key (the full inventory is generator/overrides.hidden-routes.json). Every one has a generated client under \`bungie-net-core/undocumented/<Service>\` with unnamed positional path parameters and an unknown response. ${
           (hiddenByAccess['user-auth'] ?? []).length
         } need a signed-in user (${hiddenCountsByService('user-auth')}). ${
           (hiddenByAccess['retired'] ?? []).length + (hiddenByAccess['broken'] ?? []).length

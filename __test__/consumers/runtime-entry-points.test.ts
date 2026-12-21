@@ -39,7 +39,7 @@ describe('every runtime entry point loads in plain Node', () => {
         'bungie-net-core/http',
         'bungie-net-core/endpoints/Destiny2',
         'bungie-net-core/restricted/Destiny2',
-        'bungie-net-core/restricted/undocumented/Destiny2'
+        'bungie-net-core/undocumented/Destiny2'
       ])
     );
   });

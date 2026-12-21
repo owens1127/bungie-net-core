@@ -1,5 +1,5 @@
 import { BungieHttpProtocol } from '../../src';
-import { followTag, captureActivity } from '../../src/restricted/undocumented/Activity';
+import { followTag, captureActivity } from '../../src/undocumented/Activity';
 
 describe('undocumented route clients', () => {
   const requests: { baseUrl: string; method: string; query: string; body: unknown }[] = [];

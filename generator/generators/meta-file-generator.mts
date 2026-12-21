@@ -7,7 +7,9 @@ export class MetaFileGenerator {
 
   generate(entries: Record<string, EndpointMeta>): void {
     const body = [
-      "export type EndpointStatus = 'public' | 'scoped' | 'restricted' | 'preview' | 'obsolete' | 'disabled';",
+      "export type EndpointStatus = 'public' | 'scoped' | 'restricted' | 'preview' | 'obsolete' | 'disabled' | 'undocumented';",
+      '',
+      "export type ObservedAccess = 'user-auth' | 'key-only' | 'restricted' | 'retired' | 'broken' | 'unknown';",
       '',
       'export interface EndpointMeta {',
       '  status: EndpointStatus;',
@@ -15,6 +17,8 @@ export class MetaFileGenerator {
       '  throttleSeconds?: number;',
       '  note?: string;',
       '  evidence?: string;',
+      '  /** Only for undocumented endpoints: what a probe with only an API key saw. */',
+      '  access?: ObservedAccess;',
       '}',
       '',
       '/** Access requirements for every endpoint, keyed by `Service.functionName`. */',

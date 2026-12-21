@@ -10,23 +10,23 @@
  */
 //
 
-import { BungieHttpProtocol } from '../../index.js';
-import { BungieNetResponse } from '../../interfaces/BungieNetResponse.js';
+import { BungieHttpProtocol } from '../index.js';
+import { BungieNetResponse } from '../interfaces/BungieNetResponse.js';
 
 /**
  * Not in the published spec: found by reading the bungie.net web app, so it can
  * change or disappear without notice. The path parameters are unnamed and the
  * response shape is unknown.
  * @undocumented
- * @restricted Answered to a call with only an API key. Probe answer: Success.
+ * @access Answered WebAuthRequired to a call with only an API key, so it needs a signed-in user. Probe answer: WebAuthRequired.
  */
-export async function getAggregatedSocialFeed(
+export async function getExploreSections(
   http: BungieHttpProtocol,
   pathParam1: string | number,
-  query?: { types?: string | number | boolean }
+  pathParam2: string | number,
+  pathParam3: string | number
 ): Promise<BungieNetResponse<unknown>> {
-  const baseUrl = `https://www.bungie.net/Platform/ExternalSocial/GetAggregatedSocialFeed/${pathParam1}/`;
-  const searchParams = new URLSearchParams();
-  if (query?.types !== undefined) searchParams.append('types', query.types.toString());
+  const baseUrl = `https://www.bungie.net/Platform/Explore/${pathParam1}/Profile/${pathParam2}/Character/${pathParam3}/`;
+  const searchParams = undefined;
   return await http<BungieNetResponse<unknown>>({ method: 'GET', baseUrl, searchParams, body: undefined });
 }
