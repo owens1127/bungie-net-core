@@ -10,7 +10,7 @@
  */
 //
 
-import { DestinyPartyMemberStates } from '../../DestinyPartyMemberStates';
+import { DestinyPartyMemberStates } from '../../DestinyPartyMemberStates.js';
 
 /**
  * This is some bare minimum information about a party member in a Fireteam.

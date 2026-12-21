@@ -10,8 +10,8 @@
  */
 //
 
-import { DestinyItemActionRequiredItemDefinition } from './DestinyItemActionRequiredItemDefinition';
-import { DestinyProgressionRewardDefinition } from './DestinyProgressionRewardDefinition';
+import { DestinyItemActionRequiredItemDefinition } from './DestinyItemActionRequiredItemDefinition.js';
+import { DestinyProgressionRewardDefinition } from './DestinyProgressionRewardDefinition.js';
 
 /**
  * If an item can have an action performed on it (like "Dismantle"), it will be
@@ -30,9 +30,9 @@ export interface DestinyItemActionBlockDefinition {
    * If the action has an overlay screen associated with it, this is the name of that
    * screen. Unfortunately, we cannot return the screen's data itself.
    */
-  readonly overlayScreenName: string;
+  readonly overlayScreenName?: string;
   /** The icon associated with the overlay screen for the action, if any. */
-  readonly overlayIcon: string;
+  readonly overlayIcon?: string;
   /** The number of seconds to delay before allowing this action to be performed again. */
   readonly requiredCooldownSeconds: number;
   /**
@@ -46,13 +46,13 @@ export interface DestinyItemActionBlockDefinition {
    */
   readonly progressionRewards: DestinyProgressionRewardDefinition[];
   /** The internal identifier for the action. */
-  readonly actionTypeLabel: string;
+  readonly actionTypeLabel?: string;
   /**
    * Theoretically, an item could have a localized string for a hint about the
    * location in which the action should be performed. In practice, no items yet have
    * this property.
    */
-  readonly requiredLocation: string;
+  readonly requiredLocation?: string;
   /**
    * The identifier hash for the Cooldown associated with this action. We have not
    * pulled this data yet for you to have more data to use for cooldowns.
@@ -69,4 +69,10 @@ export interface DestinyItemActionBlockDefinition {
    * multiple items.
    */
   readonly useOnAcquire: boolean;
+  /** Not documented in the spec; observed in live Bungie data. */
+  readonly rewardItemHash?: number;
+  /** Not documented in the spec; observed in live Bungie data. */
+  readonly rewardSheetHash?: number;
+  /** Not documented in the spec; observed in live Bungie data. */
+  readonly rewardSiteHash?: number;
 }

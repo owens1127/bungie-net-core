@@ -10,7 +10,7 @@
  */
 //
 
-import { DestinyItemQuantity } from '../../DestinyItemQuantity';
+import { DestinyItemQuantity } from '../../DestinyItemQuantity.js';
 
 /**
  * Has character-agnostic information about an item being sold by a vendor.

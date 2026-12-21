@@ -1,6 +1,6 @@
 {
   "name": "bungie-net-core",
-  "version": "3.0.2",
+  "version": "4.0.0",
   "homepage": "https://github.com/owens1127/bungie-net-core",
   "description": "An easy way to interact with the Bungie.net API",
   "bugs": "https://github.com/owens1127/bungie-net-core/issues",
@@ -15,82 +15,143 @@
     "TypeScript",
     "REST API"
   ],
-  "openapi": "2.21.0",
-  "types": "index.d.ts",
+  "openapi": "2.21.9",
+  "types": "./dist/types/index.d.ts",
   "exports": {
     ".": {
-      "types": "./index.d.ts"
-    },
-    "./models": {
-      "types": "./models/index.d.ts"
-    },
-    "./enums": {
-      "types": "./enums/index.d.ts",
-      "default": "./enums/index.js"
-    },
-    "./manifest": {
-      "types": "./manifest/index.d.ts",
-      "default": "./manifest/index.js"
-    },
-    "./auth": {
-      "types": "./auth.d.ts",
-      "default": "./auth.js"
+      "types": "./dist/types/index.d.ts",
+      "import": "./dist/esm/index.js",
+      "require": "./dist/cjs/index.js"
     },
     "./endpoints/*": {
-      "types": "./endpoints/*.d.ts",
-      "default": "./endpoints/*.js"
+      "types": "./dist/types/endpoints/*.d.ts",
+      "import": "./dist/esm/endpoints/*.js",
+      "require": "./dist/cjs/endpoints/*.js"
+    },
+    "./restricted/*": {
+      "types": "./dist/types/restricted/*.d.ts",
+      "import": "./dist/esm/restricted/*.js",
+      "require": "./dist/cjs/restricted/*.js"
+    },
+    "./undocumented/*": {
+      "types": "./dist/types/undocumented/*.d.ts",
+      "import": "./dist/esm/undocumented/*.js",
+      "require": "./dist/cjs/undocumented/*.js"
+    },
+    "./models": {
+      "types": "./dist/types/models/index.d.ts"
+    },
+    "./enums": {
+      "types": "./dist/types/enums/index.d.ts",
+      "import": "./dist/esm/enums/index.js",
+      "require": "./dist/cjs/enums/index.js"
+    },
+    "./manifest": {
+      "types": "./dist/types/manifest/index.d.ts",
+      "import": "./dist/esm/manifest/index.js",
+      "require": "./dist/cjs/manifest/index.js"
+    },
+    "./auth": {
+      "types": "./dist/types/auth.d.ts",
+      "import": "./dist/esm/auth.js",
+      "require": "./dist/cjs/auth.js"
+    },
+    "./meta": {
+      "types": "./dist/types/meta.d.ts",
+      "import": "./dist/esm/meta.js",
+      "require": "./dist/cjs/meta.js"
+    },
+    "./package.json": "./package.json",
+    "./http": {
+      "types": "./dist/types/http.d.ts",
+      "import": "./dist/esm/http.js",
+      "require": "./dist/cjs/http.js"
+    }
+  },
+  "typesVersions": {
+    "*": {
+      "endpoints/*": [
+        "dist/types/endpoints/*.d.ts"
+      ],
+      "restricted/*": [
+        "dist/types/restricted/*.d.ts"
+      ],
+      "undocumented/*": [
+        "dist/types/undocumented/*.d.ts"
+      ],
+      "models": [
+        "dist/types/models/index.d.ts"
+      ],
+      "enums": [
+        "dist/types/enums/index.d.ts"
+      ],
+      "manifest": [
+        "dist/types/manifest/index.d.ts"
+      ],
+      "auth": [
+        "dist/types/auth.d.ts"
+      ],
+      "meta": [
+        "dist/types/meta.d.ts"
+      ],
+      "http": [
+        "dist/types/http.d.ts"
+      ]
     }
   },
   "scripts": {
     "create": "git submodule add https://github.com/Bungie-net/api api-src && git submodule init",
-    "sync": "git submodule update --remote --merge",
-    "clean": "git checkout HEAD -- ./src/endpoints ./src/models ./src/manifest ./__test__/endpoints",
-    "build": "sh ./build.sh",
-    "rebuild": "npm run sync && npm run build",
-    "generate": "sh ./generate.sh",
-    "format": "prettier --config .prettierrc '{generator,src,__test__}/**/*.ts' --write",
-    "lint": "tslint -p tsconfig.json",
+    "build": "rm -rf build && tsc -p generator/tsconfig.generator.json",
+    "generate": "npm run build && node build/cli.mjs && tsc -p tsconfig.json --noEmit",
+    "format": "prettier --config .prettierrc '{generator,scripts,__test__}/**/*.{ts,mts,js}' --write",
     "test": "jest",
-    "checks": "npm run lint && npm test",
-    "try": "rm -rf ./node_modules/bungie-net-core && mkdir -p node_modules/bungie-net-core/lib && cp -R ./* ./node_modules/bungie-net-core/lib && cp ./package.json ./node_modules/bungie-net-core/",
-    "push": "git push && git push --tags",
-    "version": "npm run rebuild && npm run generate && npm run checks && git add -A .",
-    "prepublish": "cp -R lib/* ./",
-    "postpublish": "npm run push"
+    "checks": "npm run lint && npm run test:unit && npm run contract && npm run build:lib",
+    "capture": "jest -c jest.contract.config.js 'capture\\.test|auth-capture'",
+    "contract": "jest -c jest.contract.config.js contract.test",
+    "capture:undocumented": "node scripts/capture-undocumented-responses.js",
+    "infer:undocumented": "node scripts/infer-undocumented-responses.js",
+    "probe:post-auth": "node scripts/probe-routes-post-auth.js",
+    "probe:signed-in": "node scripts/probe-routes-signed-in.js",
+    "probe:web-session": "node scripts/probe-routes-web-session.js",
+    "discover": "node scripts/discover-routes.js && node scripts/probe-routes.js",
+    "suggest": "node scripts/suggest-overrides.js",
+    "verify": "npm run generate && npm run contract",
+    "verify:refresh": "npm run generate && npm run capture && npm run discover && npm run payloads && npm run contract",
+    "build:lib": "rm -rf dist && tsc -p tsconfig.esm.json && tsc -p tsconfig.cjs.json && echo '{\"type\":\"module\"}' > dist/esm/package.json && echo '{\"type\":\"commonjs\"}' > dist/cjs/package.json",
+    "prepublishOnly": "npm run build:lib",
+    "lint": "tsc -p tsconfig.json --noEmit && prettier --config .prettierrc --check '{generator,scripts,__test__}/**/*.{ts,mts,js}'",
+    "clean": "npm run build && node build/cli.mjs --clean",
+    "spec:update": "node scripts/spec-update.js",
+    "manifest:refresh": "node scripts/refresh-manifest-tables.js",
+    "preversion": "npm run verify && npm run build:lib",
+    "test:unit": "jest -c jest.unit.config.js",
+    "test:consumers": "npm run build:lib && jest -c jest.consumers.config.js",
+    "payloads": "jest -c jest.contract.config.js payloads.probe",
+    "auth:login": "node scripts/auth-login.js",
+    "capture:auth": "jest -c jest.contract.config.js auth-capture",
+    "infer-tables": "node scripts/infer-tables.js",
+    "coverage": "node scripts/coverage.js",
+    "capture:variants": "jest -c jest.contract.config.js capture-variants"
   },
   "files": [
-    "endpoints/**/*",
-    "enums/**/*",
-    "interfaces/**/*",
-    "manifest/**/*",
-    "models/**/*",
-    "auth.d.ts",
-    "auth.js",
-    "index.d.ts",
-    "index.js",
-    "util.d.ts",
-    "util.js",
+    "dist",
     "README.md",
+    "OUT_OF_SPEC.md",
     "bungie-api-LICENSE"
   ],
   "devDependencies": {
-    "@babel/cli": "^7.21.0",
-    "@babel/core": "^7.21.4",
-    "@babel/preset-env": "^7.21.4",
-    "@babel/preset-typescript": "^7.21.4",
-    "@jest/globals": "^29.4.3",
-    "@types/jest": "^29.4.0",
-    "@types/mkdirp": "1.0.0",
-    "@types/node": "^16.11.9",
+    "@jest/globals": "^29.7.0",
+    "@types/jest": "^29.5.14",
+    "@types/node": "^22.20.8",
+    "@types/prettier": "^2.7.3",
     "@types/underscore": "^1.11.3",
-    "dotenv": "^16.0.3",
-    "jest": "^29.4.3",
-    "mkdirp": "1.0.3",
+    "ajv": "^8.17.1",
+    "dotenv": "^16.6.1",
+    "jest": "^29.7.0",
     "openapi3-ts": "^2.0.2",
-    "prettier": "^2.8.7",
-    "ts-jest": "^29.1.0",
-    "tslint": "^6.1.3",
-    "typescript": "^5.1.0",
+    "prettier": "^2.8.8",
+    "ts-jest": "^29.4.15",
+    "typescript": "^5.9.3",
     "underscore": "1.13.6"
   },
   "jest": {
@@ -107,6 +168,20 @@
     "testMatch": [
       "**/**.test.ts"
     ],
-    "globalSetup": "<rootDir>/__test__/global-setup.ts"
+    "globalSetup": "<rootDir>/__test__/global-setup.ts",
+    "testPathIgnorePatterns": [
+      "/node_modules/",
+      "/__test__/contract/",
+      "/__test__/unit/"
+    ],
+    "moduleNameMapper": {
+      "^(\\.{1,2}/.*)\\.js$": "$1"
+    }
+  },
+  "main": "./dist/cjs/index.js",
+  "module": "./dist/esm/index.js",
+  "sideEffects": false,
+  "engines": {
+    "node": ">=18"
   }
 }

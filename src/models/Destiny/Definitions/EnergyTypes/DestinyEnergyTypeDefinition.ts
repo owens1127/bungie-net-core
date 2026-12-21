@@ -10,8 +10,8 @@
  */
 //
 
-import { DestinyDisplayPropertiesDefinition } from '../Common/DestinyDisplayPropertiesDefinition';
-import { DestinyEnergyType } from '../../DestinyEnergyType';
+import { DestinyDisplayPropertiesDefinition } from '../Common/DestinyDisplayPropertiesDefinition.js';
+import { DestinyEnergyType } from '../../DestinyEnergyType.js';
 
 /**
  * Represents types of Energy that can be used for costs and payments related to
@@ -23,7 +23,7 @@ export interface DestinyEnergyTypeDefinition {
   /** The description of the energy type, icon etc... */
   readonly displayProperties: DestinyDisplayPropertiesDefinition;
   /** A variant of the icon that is transparent and colorless. */
-  readonly transparentIconPath: string;
+  readonly transparentIconPath?: string;
   /**
    * If TRUE, the game shows this Energy type's icon. Otherwise, it doesn't. Whether
    * you show it or not is up to you.
@@ -64,4 +64,6 @@ export interface DestinyEnergyTypeDefinition {
    * but BNet is not yet allowed to show it. Sorry!
    */
   readonly redacted: boolean;
+  /** Not documented in the spec; observed in live Bungie data. */
+  readonly blacklisted?: boolean;
 }

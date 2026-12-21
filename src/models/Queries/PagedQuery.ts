@@ -15,5 +15,25 @@
 export interface PagedQuery {
   readonly itemsPerPage: number;
   readonly currentPage: number;
-  readonly requestContinuationToken: string;
+  readonly requestContinuationToken?: string;
+  /** Not documented in the spec; observed in live Bungie data. */
+  readonly contentType?: string;
+  /** Not documented in the spec; observed in live Bungie data. */
+  readonly creationDate?: number;
+  /** Not documented in the spec; observed in live Bungie data. */
+  readonly groupType?: number;
+  /** Not documented in the spec; observed in live Bungie data. */
+  readonly localeFilter?: string;
+  /** Not documented in the spec; observed in live Bungie data. */
+  readonly name?: string;
+  /** Not documented in the spec; observed in live Bungie data. */
+  readonly searchText?: string;
+  /** Not documented in the spec; observed in live Bungie data. */
+  readonly sortBy?: number;
+  /** Not documented in the spec; observed in live Bungie data. */
+  readonly tag?: string;
+  /** Not documented in the spec; observed in live Bungie data. */
+  readonly tags?: string[];
+  /** Not documented in the spec; observed in live Bungie data. */
+  readonly cTypes?: string[];
 }

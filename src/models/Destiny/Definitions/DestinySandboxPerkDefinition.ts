@@ -10,8 +10,8 @@
  */
 //
 
-import { DestinyDisplayPropertiesDefinition } from './Common/DestinyDisplayPropertiesDefinition';
-import { DamageType } from '../DamageType';
+import { DestinyDisplayPropertiesDefinition } from './Common/DestinyDisplayPropertiesDefinition.js';
+import { DamageType } from '../DamageType.js';
 
 /**
  * Perks are modifiers to a character or item that can be applied situationally.
@@ -43,7 +43,7 @@ export interface DestinySandboxPerkDefinition {
    */
   readonly displayProperties: DestinyDisplayPropertiesDefinition;
   /** The string identifier for the perk. */
-  readonly perkIdentifier: string;
+  readonly perkIdentifier?: string;
   /**
    * If true, you can actually show the perk in the UI. Otherwise, it doesn't have
    * useful player-facing information.
@@ -81,4 +81,6 @@ export interface DestinySandboxPerkDefinition {
    * but BNet is not yet allowed to show it. Sorry!
    */
   readonly redacted: boolean;
+  /** Not documented in the spec; observed in live Bungie data. */
+  readonly blacklisted?: boolean;
 }

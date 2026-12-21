@@ -10,7 +10,8 @@
  */
 //
 
-import { PlatformFriendType } from './PlatformFriendType';
+import { PlatformFriendType } from './PlatformFriendType.js';
+import { BungieMembershipType } from '../../BungieMembershipType.js';
 
 /** @see {@link https://bungie-net.github.io/#/components/schemas/Social.Friends.PlatformFriend} */
 
@@ -18,7 +19,7 @@ export interface PlatformFriend {
   readonly platformDisplayName: string;
   readonly friendPlatform: PlatformFriendType;
   readonly destinyMembershipId?: string;
-  readonly destinyMembershipType?: number;
+  readonly destinyMembershipType?: BungieMembershipType;
   readonly bungieNetMembershipId?: string;
   readonly bungieGlobalDisplayName: string;
   readonly bungieGlobalDisplayNameCode?: number;

@@ -10,17 +10,17 @@
  */
 //
 
-import { DestinyDisplayPropertiesDefinition } from '../Common/DestinyDisplayPropertiesDefinition';
-import { DestinyColor } from '../../Misc/DestinyColor';
+import { DestinyDisplayPropertiesDefinition } from '../Common/DestinyDisplayPropertiesDefinition.js';
+import { DestinyColor } from '../../Misc/DestinyColor.js';
 
 /** @see {@link https://bungie-net.github.io/#/components/schemas/Destiny.Definitions.Social.DestinySocialCommendationNodeDefinition} */
 
 export interface DestinySocialCommendationNodeDefinition {
-  readonly displayProperties: DestinyDisplayPropertiesDefinition;
+  readonly displayProperties?: DestinyDisplayPropertiesDefinition;
   /** The color associated with this group of commendations. */
-  readonly color: DestinyColor;
+  readonly color?: DestinyColor;
   /** A version of the displayProperties icon tinted with the color of this node. */
-  readonly tintedIcon: string;
+  readonly tintedIcon?: string;
   /** Mapped to DestinySocialCommendationNodeDefinition in the manifest. */
   readonly parentCommendationNodeHash: number;
   /**
@@ -28,12 +28,12 @@ export interface DestinySocialCommendationNodeDefinition {
    * commendations node is expected to have child nodes. Mapped to
    * DestinySocialCommendationNodeDefinition in the manifest.
    */
-  readonly childCommendationNodeHashes: number[];
+  readonly childCommendationNodeHashes?: number[];
   /**
    * A list of hashes that map to child commendations. Mapped to
    * DestinySocialCommendationDefinition in the manifest.
    */
-  readonly childCommendationHashes: number[];
+  readonly childCommendationHashes?: number[];
   /**
    * The unique identifier for this entity. Guaranteed to be unique for the type of
    * entity, but not globally.
@@ -49,4 +49,6 @@ export interface DestinySocialCommendationNodeDefinition {
    * but BNet is not yet allowed to show it. Sorry!
    */
   readonly redacted: boolean;
+  /** Not documented in the spec; observed in live Bungie data. */
+  readonly blacklisted?: boolean;
 }

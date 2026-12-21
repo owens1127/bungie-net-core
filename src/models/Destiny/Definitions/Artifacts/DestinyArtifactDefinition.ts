@@ -10,9 +10,9 @@
  */
 //
 
-import { DestinyDisplayPropertiesDefinition } from '../Common/DestinyDisplayPropertiesDefinition';
-import { DestinyItemTranslationBlockDefinition } from '../DestinyItemTranslationBlockDefinition';
-import { DestinyArtifactTierDefinition } from './DestinyArtifactTierDefinition';
+import { DestinyDisplayPropertiesDefinition } from '../Common/DestinyDisplayPropertiesDefinition.js';
+import { DestinyItemTranslationBlockDefinition } from '../DestinyItemTranslationBlockDefinition.js';
+import { DestinyArtifactTierDefinition } from './DestinyArtifactTierDefinition.js';
 
 /**
  * Represents known info about a Destiny Artifact.
@@ -36,7 +36,7 @@ export interface DestinyArtifactDefinition {
    * related inventory item's gearset information, but the source of this data is
    * subject to change.
    */
-  readonly translationBlock: DestinyItemTranslationBlockDefinition;
+  readonly translationBlock?: DestinyItemTranslationBlockDefinition;
   /**
    * Any Tier/Rank data related to this artifact, listed in display order.  Currently
    * sourced from a Vendor, but this source is subject to change.
@@ -57,4 +57,6 @@ export interface DestinyArtifactDefinition {
    * but BNet is not yet allowed to show it. Sorry!
    */
   readonly redacted: boolean;
+  /** Not documented in the spec; observed in live Bungie data. */
+  readonly blacklisted?: boolean;
 }

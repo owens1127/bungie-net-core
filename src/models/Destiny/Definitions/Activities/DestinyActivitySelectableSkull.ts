@@ -10,7 +10,7 @@
  */
 //
 
-import { DestinyActivitySkull } from './DestinyActivitySkull';
+import { DestinyActivitySkull } from './DestinyActivitySkull.js';
 
 /** @see {@link https://bungie-net.github.io/#/components/schemas/Destiny.Definitions.Activities.DestinyActivitySelectableSkull} */
 
@@ -22,4 +22,6 @@ export interface DestinyActivitySelectableSkull {
   /** Mapped to DestinyActivityLoadoutRestrictionDefinition in the manifest. */
   readonly loadoutRestrictionHash?: number;
   readonly activitySkull: DestinyActivitySkull;
+  /** Not documented in the spec; observed in live Bungie data. */
+  readonly debugSelectableSkull?: boolean;
 }

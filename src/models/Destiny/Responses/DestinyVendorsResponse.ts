@@ -10,16 +10,16 @@
  */
 //
 
-import { DestinyComponentType } from '../DestinyComponentType';
-import { SingleComponentResponse } from '../../../interfaces/SingleComponentResponse';
-import { DestinyVendorGroupComponent } from '../Components/Vendors/DestinyVendorGroupComponent';
-import { DictionaryComponentResponse } from '../../../interfaces/DictionaryComponentResponse';
-import { DestinyVendorComponent } from '../Entities/Vendors/DestinyVendorComponent';
-import { DestinyVendorCategoriesComponent } from '../Entities/Vendors/DestinyVendorCategoriesComponent';
-import { PersonalDestinyVendorSaleItemSetComponent } from './PersonalDestinyVendorSaleItemSetComponent';
-import { DestinyVendorItemComponentSet } from '../../../interfaces/DestinyVendorItemComponentSet';
-import { DestinyCurrenciesComponent } from '../Components/Inventory/DestinyCurrenciesComponent';
-import { DestinyStringVariablesComponent } from '../Components/StringVariables/DestinyStringVariablesComponent';
+import { DestinyComponentType } from '../DestinyComponentType.js';
+import { SingleComponentResponse } from '../../../interfaces/SingleComponentResponse.js';
+import { DestinyVendorGroupComponent } from '../Components/Vendors/DestinyVendorGroupComponent.js';
+import { DictionaryComponentResponse } from '../../../interfaces/DictionaryComponentResponse.js';
+import { DestinyVendorComponent } from '../Entities/Vendors/DestinyVendorComponent.js';
+import { DestinyVendorCategoriesComponent } from '../Entities/Vendors/DestinyVendorCategoriesComponent.js';
+import { PersonalDestinyVendorSaleItemSetComponent } from './PersonalDestinyVendorSaleItemSetComponent.js';
+import { DestinyVendorItemComponentSet } from '../../../interfaces/DestinyVendorItemComponentSet.js';
+import { DestinyCurrenciesComponent } from '../Components/Inventory/DestinyCurrenciesComponent.js';
+import { DestinyStringVariablesComponent } from '../Components/StringVariables/DestinyStringVariablesComponent.js';
 
 /**
  * A response containing all of the components for all requested vendors.

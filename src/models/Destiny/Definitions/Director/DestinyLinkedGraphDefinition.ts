@@ -10,8 +10,7 @@
  */
 //
 
-import { DestinyUnlockExpressionDefinition } from '../DestinyUnlockExpressionDefinition';
-import { DestinyLinkedGraphEntryDefinition } from './DestinyLinkedGraphEntryDefinition';
+import { DestinyLinkedGraphEntryDefinition } from './DestinyLinkedGraphEntryDefinition.js';
 
 /**
  * This describes links between the current graph and others, as well as when that
@@ -22,7 +21,6 @@ import { DestinyLinkedGraphEntryDefinition } from './DestinyLinkedGraphEntryDefi
 export interface DestinyLinkedGraphDefinition {
   readonly description: string;
   readonly name: string;
-  readonly unlockExpression: DestinyUnlockExpressionDefinition;
   readonly linkedGraphId: number;
   readonly linkedGraphs: DestinyLinkedGraphEntryDefinition[];
   readonly overview: string;

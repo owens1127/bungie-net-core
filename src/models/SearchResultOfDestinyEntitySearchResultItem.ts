@@ -10,8 +10,8 @@
  */
 //
 
-import { DestinyEntitySearchResultItem } from './Destiny/Definitions/DestinyEntitySearchResultItem';
-import { PagedQuery } from './Queries/PagedQuery';
+import { DestinyEntitySearchResultItem } from './Destiny/Definitions/DestinyEntitySearchResultItem.js';
+import { PagedQuery } from './Queries/PagedQuery.js';
 
 /** @see {@link https://bungie-net.github.io/#/components/schemas/SearchResultOfDestinyEntitySearchResultItem} */
 

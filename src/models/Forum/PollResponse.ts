@@ -10,7 +10,7 @@
  */
 //
 
-import { PollResult } from './PollResult';
+import { PollResult } from './PollResult.js';
 
 /** @see {@link https://bungie-net.github.io/#/components/schemas/Forum.PollResponse} */
 

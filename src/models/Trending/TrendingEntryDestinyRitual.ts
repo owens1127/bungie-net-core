@@ -10,8 +10,8 @@
  */
 //
 
-import { DestinyPublicMilestone } from '../Destiny/Milestones/DestinyPublicMilestone';
-import { DestinyMilestoneContent } from '../Destiny/Milestones/DestinyMilestoneContent';
+import { DestinyPublicMilestone } from '../Destiny/Milestones/DestinyPublicMilestone.js';
+import { DestinyMilestoneContent } from '../Destiny/Milestones/DestinyMilestoneContent.js';
 
 /** @see {@link https://bungie-net.github.io/#/components/schemas/Trending.TrendingEntryDestinyRitual} */
 

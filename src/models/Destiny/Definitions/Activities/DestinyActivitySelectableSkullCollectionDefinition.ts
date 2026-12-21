@@ -10,9 +10,9 @@
  */
 //
 
-import { DestinyDisplayPropertiesDefinition } from '../Common/DestinyDisplayPropertiesDefinition';
-import { DestinyActivitySelectableSkullCollectionSelectionType } from './DestinyActivitySelectableSkullCollectionSelectionType';
-import { DestinyActivitySelectableSkull } from './DestinyActivitySelectableSkull';
+import { DestinyDisplayPropertiesDefinition } from '../Common/DestinyDisplayPropertiesDefinition.js';
+import { DestinyActivitySelectableSkullCollectionSelectionType } from './DestinyActivitySelectableSkullCollectionSelectionType.js';
+import { DestinyActivitySelectableSkull } from './DestinyActivitySelectableSkull.js';
 
 /** @see {@link https://bungie-net.github.io/#/components/schemas/Destiny.Definitions.Activities.DestinyActivitySelectableSkullCollectionDefinition} */
 
@@ -20,7 +20,7 @@ export interface DestinyActivitySelectableSkullCollectionDefinition {
   readonly displayProperties: DestinyDisplayPropertiesDefinition;
   /** Mapped to DestinyActivitySkullSubcategoryDefinition in the manifest. */
   readonly skullSubcategoryHashes: number[];
-  readonly selectionType: DestinyActivitySelectableSkullCollectionSelectionType;
+  readonly selectionType?: DestinyActivitySelectableSkullCollectionSelectionType;
   readonly selectableActivitySkulls: DestinyActivitySelectableSkull[];
   /**
    * The unique identifier for this entity. Guaranteed to be unique for the type of
@@ -37,4 +37,6 @@ export interface DestinyActivitySelectableSkullCollectionDefinition {
    * but BNet is not yet allowed to show it. Sorry!
    */
   readonly redacted: boolean;
+  /** Not documented in the spec; observed in live Bungie data. */
+  readonly blacklisted?: boolean;
 }

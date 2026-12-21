@@ -10,7 +10,7 @@
  */
 //
 
-import { UserSearchResponseDetail } from './UserSearchResponseDetail';
+import { UserSearchResponseDetail } from './UserSearchResponseDetail.js';
 
 /** @see {@link https://bungie-net.github.io/#/components/schemas/User.UserSearchResponse} */
 

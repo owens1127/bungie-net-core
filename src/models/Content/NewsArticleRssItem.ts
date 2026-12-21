@@ -18,7 +18,7 @@ export interface NewsArticleRssItem {
   readonly PubDate: string;
   readonly UniqueIdentifier: string;
   readonly Description: string;
-  readonly HtmlContent: string;
+  readonly HtmlContent?: string;
   readonly ImagePath: string;
   readonly OptionalMobileImagePath: string;
 }

@@ -10,34 +10,34 @@
  */
 //
 
-import { DestinyComponentType } from '../DestinyComponentType';
-import { SingleComponentResponse } from '../../../interfaces/SingleComponentResponse';
-import { DestinyVendorReceiptsComponent } from '../Entities/Profiles/DestinyVendorReceiptsComponent';
-import { DestinyInventoryComponent } from '../Entities/Inventory/DestinyInventoryComponent';
-import { DestinyProfileComponent } from '../Entities/Profiles/DestinyProfileComponent';
-import { DestinyPlatformSilverComponent } from '../Components/Inventory/DestinyPlatformSilverComponent';
-import { DestinyKiosksComponent } from '../Components/Kiosks/DestinyKiosksComponent';
-import { DestinyPlugSetsComponent } from '../Components/PlugSets/DestinyPlugSetsComponent';
-import { DestinyProfileProgressionComponent } from '../Components/Profiles/DestinyProfileProgressionComponent';
-import { DestinyPresentationNodesComponent } from '../Components/Presentation/DestinyPresentationNodesComponent';
-import { DestinyProfileRecordsComponent } from '../Components/Records/DestinyProfileRecordsComponent';
-import { DestinyProfileCollectiblesComponent } from '../Components/Collectibles/DestinyProfileCollectiblesComponent';
-import { DestinyProfileTransitoryComponent } from '../Components/Profiles/DestinyProfileTransitoryComponent';
-import { DestinyMetricsComponent } from '../Components/Metrics/DestinyMetricsComponent';
-import { DestinyStringVariablesComponent } from '../Components/StringVariables/DestinyStringVariablesComponent';
-import { DestinySocialCommendationsComponent } from '../Components/Social/DestinySocialCommendationsComponent';
-import { DictionaryComponentResponse } from '../../../interfaces/DictionaryComponentResponse';
-import { DestinyCharacterComponent } from '../Entities/Characters/DestinyCharacterComponent';
-import { DestinyLoadoutsComponent } from '../Components/Loadouts/DestinyLoadoutsComponent';
-import { DestinyCharacterProgressionComponent } from '../Entities/Characters/DestinyCharacterProgressionComponent';
-import { DestinyCharacterRenderComponent } from '../Entities/Characters/DestinyCharacterRenderComponent';
-import { DestinyCharacterActivitiesComponent } from '../Entities/Characters/DestinyCharacterActivitiesComponent';
-import { DestinyBaseItemComponentSet } from '../../../interfaces/DestinyBaseItemComponentSet';
-import { DestinyCharacterRecordsComponent } from '../Components/Records/DestinyCharacterRecordsComponent';
-import { DestinyCollectiblesComponent } from '../Components/Collectibles/DestinyCollectiblesComponent';
-import { DestinyCraftablesComponent } from '../Components/Craftables/DestinyCraftablesComponent';
-import { DestinyItemComponentSet } from '../../../interfaces/DestinyItemComponentSet';
-import { DestinyCurrenciesComponent } from '../Components/Inventory/DestinyCurrenciesComponent';
+import { DestinyComponentType } from '../DestinyComponentType.js';
+import { SingleComponentResponse } from '../../../interfaces/SingleComponentResponse.js';
+import { DestinyVendorReceiptsComponent } from '../Entities/Profiles/DestinyVendorReceiptsComponent.js';
+import { DestinyInventoryComponent } from '../Entities/Inventory/DestinyInventoryComponent.js';
+import { DestinyProfileComponent } from '../Entities/Profiles/DestinyProfileComponent.js';
+import { DestinyPlatformSilverComponent } from '../Components/Inventory/DestinyPlatformSilverComponent.js';
+import { DestinyKiosksComponent } from '../Components/Kiosks/DestinyKiosksComponent.js';
+import { DestinyPlugSetsComponent } from '../Components/PlugSets/DestinyPlugSetsComponent.js';
+import { DestinyProfileProgressionComponent } from '../Components/Profiles/DestinyProfileProgressionComponent.js';
+import { DestinyPresentationNodesComponent } from '../Components/Presentation/DestinyPresentationNodesComponent.js';
+import { DestinyProfileRecordsComponent } from '../Components/Records/DestinyProfileRecordsComponent.js';
+import { DestinyProfileCollectiblesComponent } from '../Components/Collectibles/DestinyProfileCollectiblesComponent.js';
+import { DestinyProfileTransitoryComponent } from '../Components/Profiles/DestinyProfileTransitoryComponent.js';
+import { DestinyMetricsComponent } from '../Components/Metrics/DestinyMetricsComponent.js';
+import { DestinyStringVariablesComponent } from '../Components/StringVariables/DestinyStringVariablesComponent.js';
+import { DestinySocialCommendationsComponent } from '../Components/Social/DestinySocialCommendationsComponent.js';
+import { DictionaryComponentResponse } from '../../../interfaces/DictionaryComponentResponse.js';
+import { DestinyCharacterComponent } from '../Entities/Characters/DestinyCharacterComponent.js';
+import { DestinyLoadoutsComponent } from '../Components/Loadouts/DestinyLoadoutsComponent.js';
+import { DestinyCharacterProgressionComponent } from '../Entities/Characters/DestinyCharacterProgressionComponent.js';
+import { DestinyCharacterRenderComponent } from '../Entities/Characters/DestinyCharacterRenderComponent.js';
+import { DestinyCharacterActivitiesComponent } from '../Entities/Characters/DestinyCharacterActivitiesComponent.js';
+import { DestinyBaseItemComponentSet } from '../../../interfaces/DestinyBaseItemComponentSet.js';
+import { DestinyCharacterRecordsComponent } from '../Components/Records/DestinyCharacterRecordsComponent.js';
+import { DestinyCollectiblesComponent } from '../Components/Collectibles/DestinyCollectiblesComponent.js';
+import { DestinyCraftablesComponent } from '../Components/Craftables/DestinyCraftablesComponent.js';
+import { DestinyItemComponentSet } from '../../../interfaces/DestinyItemComponentSet.js';
+import { DestinyCurrenciesComponent } from '../Components/Inventory/DestinyCurrenciesComponent.js';
 
 /**
  * The response for GetDestinyProfile, with components for character and item-level
@@ -260,7 +260,7 @@ export interface DestinyProfileResponse<T extends readonly DestinyComponentType[
    * I'm not crying, you're crying Okay we're both crying but it's going to be okay I
    * promise Actually I shouldn't promise that, I don't know if it's going to be okay
    */
-  readonly characterUninstancedItemComponents: { [key: string]: DestinyBaseItemComponentSet<T> };
+  readonly characterUninstancedItemComponents?: { [key: string]: DestinyBaseItemComponentSet<T> };
   /** COMPONENT TYPE: PresentationNodes */
   readonly characterPresentationNodes: DictionaryComponentResponse<
     string,
@@ -288,7 +288,7 @@ export interface DestinyProfileResponse<T extends readonly DestinyComponentType[
    * COMPONENT TYPE: [See inside the DestinyItemComponentSet contract for component
    * types.]
    */
-  readonly itemComponents: DestinyItemComponentSet<string, T>;
+  readonly itemComponents?: DestinyItemComponentSet<string, T>;
   /**
    * A "lookup" convenience component that can be used to quickly check if the
    * character has access to items that can be used for purchasing.

@@ -27,6 +27,16 @@ export interface DestinyItemSackBlockDefinition {
   /** The localized name of the action being performed when you open the sack. */
   readonly openAction: string;
   readonly selectItemCount: number;
-  readonly vendorSackType: string;
+  readonly vendorSackType?: string;
   readonly openOnAcquire: boolean;
+  /** Not documented in the spec; observed in live Bungie data. */
+  readonly resolvedBitVectorUnlockValueHash?: number;
+  /** Not documented in the spec; observed in live Bungie data. */
+  readonly resolvedItemCountUnlockValueHash?: number;
+  /** Not documented in the spec; observed in live Bungie data. */
+  readonly rewardItemListHash?: number;
+  /** Not documented in the spec; observed in live Bungie data. */
+  readonly rollStateUnlockValueHash?: number;
+  /** Not documented in the spec; observed in live Bungie data. */
+  readonly seedUnlockValueHash?: number;
 }

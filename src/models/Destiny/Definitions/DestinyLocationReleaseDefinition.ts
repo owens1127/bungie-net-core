@@ -10,8 +10,8 @@
  */
 //
 
-import { DestinyDisplayPropertiesDefinition } from './Common/DestinyDisplayPropertiesDefinition';
-import { DestinyActivityNavPointType } from '../DestinyActivityNavPointType';
+import { DestinyDisplayPropertiesDefinition } from './Common/DestinyDisplayPropertiesDefinition.js';
+import { DestinyActivityNavPointType } from '../DestinyActivityNavPointType.js';
 
 /**
  * A specific "spot" referred to by a location. Only one of these can be active at
@@ -22,9 +22,9 @@ import { DestinyActivityNavPointType } from '../DestinyActivityNavPointType';
 export interface DestinyLocationReleaseDefinition {
   /** Sadly, these don't appear to be populated anymore (ever?) */
   readonly displayProperties: DestinyDisplayPropertiesDefinition;
-  readonly smallTransparentIcon: string;
-  readonly mapIcon: string;
-  readonly largeTransparentIcon: string;
+  readonly smallTransparentIcon?: string;
+  readonly mapIcon?: string;
+  readonly largeTransparentIcon?: string;
   /**
    * If we had map information, this spawnPoint would be interesting. But sadly, we
    * don't have that info.

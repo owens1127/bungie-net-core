@@ -10,7 +10,7 @@
  */
 //
 
-import { NewsArticleRssItem } from './NewsArticleRssItem';
+import { NewsArticleRssItem } from './NewsArticleRssItem.js';
 
 /** @see {@link https://bungie-net.github.io/#/components/schemas/Content.NewsArticleRssResponse} */
 
@@ -19,6 +19,6 @@ export interface NewsArticleRssResponse {
   readonly NextPaginationToken?: number;
   readonly ResultCountThisPage: number;
   readonly NewsArticles: NewsArticleRssItem[];
-  readonly CategoryFilter: string;
+  readonly CategoryFilter?: string;
   readonly PagerAction: string;
 }

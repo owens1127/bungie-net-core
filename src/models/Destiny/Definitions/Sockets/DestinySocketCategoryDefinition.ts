@@ -10,8 +10,8 @@
  */
 //
 
-import { DestinyDisplayPropertiesDefinition } from '../Common/DestinyDisplayPropertiesDefinition';
-import { DestinySocketCategoryStyle } from '../../DestinySocketCategoryStyle';
+import { DestinyDisplayPropertiesDefinition } from '../Common/DestinyDisplayPropertiesDefinition.js';
+import { DestinySocketCategoryStyle } from '../../DestinySocketCategoryStyle.js';
 
 /**
  * Sockets on an item are organized into Categories visually.
@@ -64,4 +64,6 @@ export interface DestinySocketCategoryDefinition {
    * but BNet is not yet allowed to show it. Sorry!
    */
   readonly redacted: boolean;
+  /** Not documented in the spec; observed in live Bungie data. */
+  readonly blacklisted?: boolean;
 }

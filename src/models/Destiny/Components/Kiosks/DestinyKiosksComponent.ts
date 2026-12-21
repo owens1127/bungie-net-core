@@ -10,7 +10,7 @@
  */
 //
 
-import { DestinyKioskItem } from './DestinyKioskItem';
+import { DestinyKioskItem } from './DestinyKioskItem.js';
 
 /**
  * A Kiosk is a Vendor (DestinyVendorDefinition) that sells items based on whether

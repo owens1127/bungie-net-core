@@ -10,8 +10,8 @@
  */
 //
 
-import { DestinyActivityModeType } from './Definitions/DestinyActivityModeType';
-import { DestinyHistoricalStatsValue } from './DestinyHistoricalStatsValue';
+import { DestinyActivityModeType } from './Definitions/DestinyActivityModeType.js';
+import { DestinyHistoricalStatsValue } from './DestinyHistoricalStatsValue.js';
 
 /** @see {@link https://bungie-net.github.io/#/components/schemas/Destiny.HistoricalStats.DestinyClanAggregateStat} */
 

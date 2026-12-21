@@ -10,8 +10,8 @@
  */
 //
 
-import { DestinyDisplayPropertiesDefinition } from './Common/DestinyDisplayPropertiesDefinition';
-import { VendorDisplayCategorySortOrder } from '../VendorDisplayCategorySortOrder';
+import { DestinyDisplayPropertiesDefinition } from './Common/DestinyDisplayPropertiesDefinition.js';
+import { VendorDisplayCategorySortOrder } from '../VendorDisplayCategorySortOrder.js';
 
 /**
  * Display Categories are different from "categories" in that these are
@@ -54,5 +54,5 @@ export interface DestinyDisplayCategoryDefinition {
    * do something cool or interesting in response to this, or just to treat it as a
    * normal category.
    */
-  readonly displayStyleIdentifier: string;
+  readonly displayStyleIdentifier?: string;
 }

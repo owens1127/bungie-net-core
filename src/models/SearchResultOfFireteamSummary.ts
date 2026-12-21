@@ -10,8 +10,8 @@
  */
 //
 
-import { FireteamSummary } from './Fireteam/FireteamSummary';
-import { PagedQuery } from './Queries/PagedQuery';
+import { FireteamSummary } from './Fireteam/FireteamSummary.js';
+import { PagedQuery } from './Queries/PagedQuery.js';
 
 /** @see {@link https://bungie-net.github.io/#/components/schemas/SearchResultOfFireteamSummary} */
 

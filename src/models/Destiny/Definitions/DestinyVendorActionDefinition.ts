@@ -21,7 +21,7 @@
 export interface DestinyVendorActionDefinition {
   readonly description: string;
   readonly executeSeconds: number;
-  readonly icon: string;
+  readonly icon?: string;
   readonly name: string;
   readonly verb: string;
   readonly isPositive: boolean;

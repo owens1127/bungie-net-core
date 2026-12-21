@@ -10,9 +10,9 @@
  */
 //
 
-import { DestinyQuestStatus } from '../Quests/DestinyQuestStatus';
-import { DestinyMilestoneActivity } from './DestinyMilestoneActivity';
-import { DestinyChallengeStatus } from '../Challenges/DestinyChallengeStatus';
+import { DestinyQuestStatus } from '../Quests/DestinyQuestStatus.js';
+import { DestinyMilestoneActivity } from './DestinyMilestoneActivity.js';
+import { DestinyChallengeStatus } from '../Challenges/DestinyChallengeStatus.js';
 
 /**
  * If a Milestone has one or more Quests, this will contain the live information
@@ -40,7 +40,7 @@ export interface DestinyMilestoneQuest {
    * activity, including what specific quest it is related to if you have multiple
    * quests to choose from.
    */
-  readonly activity: DestinyMilestoneActivity;
+  readonly activity?: DestinyMilestoneActivity;
   /**
    * The activities referred to by this quest can have many associated challenges.
    * They are all contained here, with activityHashes so that you can associate them
@@ -51,5 +51,5 @@ export interface DestinyMilestoneQuest {
    * but it probably should have been in both places. That may come as a later
    * revision.
    */
-  readonly challenges: DestinyChallengeStatus[];
+  readonly challenges?: DestinyChallengeStatus[];
 }

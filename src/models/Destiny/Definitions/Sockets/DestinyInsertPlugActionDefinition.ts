@@ -10,7 +10,7 @@
  */
 //
 
-import { SocketTypeActionType } from '../../SocketTypeActionType';
+import { SocketTypeActionType } from '../../SocketTypeActionType.js';
 
 /**
  * Data related to what happens while a plug is being inserted, mostly for UI
@@ -31,4 +31,8 @@ export interface DestinyInsertPlugActionDefinition {
    * allows for items to be consumed to upgrade the item)
    */
   readonly actionType: SocketTypeActionType;
+  /** Not documented in the spec; observed in live Bungie data. */
+  readonly actionSoundHash?: number;
+  /** Not documented in the spec; observed in live Bungie data. */
+  readonly isPositiveAction?: boolean;
 }

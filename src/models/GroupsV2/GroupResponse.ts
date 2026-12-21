@@ -10,11 +10,11 @@
  */
 //
 
-import { GroupV2 } from './GroupV2';
-import { GroupMember } from './GroupMember';
-import { GroupAllianceStatus } from './GroupAllianceStatus';
-import { BungieMembershipType } from '../BungieMembershipType';
-import { GroupPotentialMember } from './GroupPotentialMember';
+import { GroupV2 } from './GroupV2.js';
+import { GroupMember } from './GroupMember.js';
+import { GroupAllianceStatus } from './GroupAllianceStatus.js';
+import { BungieMembershipType } from '../BungieMembershipType.js';
+import { GroupPotentialMember } from './GroupPotentialMember.js';
 
 /** @see {@link https://bungie-net.github.io/#/components/schemas/GroupsV2.GroupResponse} */
 
@@ -22,7 +22,7 @@ export interface GroupResponse {
   readonly detail: GroupV2;
   readonly founder: GroupMember;
   readonly alliedIds: string[];
-  readonly parentGroup: GroupV2;
+  readonly parentGroup?: GroupV2;
   readonly allianceStatus: GroupAllianceStatus;
   readonly groupJoinInviteCount: number;
   /**

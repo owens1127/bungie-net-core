@@ -29,7 +29,7 @@ export interface DestinyItemPlugBase {
    *
    * This list will be empty if the plug can be inserted.
    */
-  readonly insertFailIndexes: number[];
+  readonly insertFailIndexes?: number[];
   /**
    * If a plug is not enabled, this will be populated with indexes into the plug item
    * definition's plug.enabledRules property, so that you can show the reasons why it
@@ -37,7 +37,7 @@ export interface DestinyItemPlugBase {
    *
    * This list will be empty if the plug is enabled.
    */
-  readonly enableFailIndexes: number[];
+  readonly enableFailIndexes?: number[];
   /** If available, this is the stack size to display for the socket plug item. */
   readonly stackSize?: number;
   /** If available, this is the maximum stack size to display for the socket plug item. */

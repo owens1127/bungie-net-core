@@ -10,8 +10,8 @@
  */
 //
 
-import { DestinyDisplayPropertiesDefinition } from '../Common/DestinyDisplayPropertiesDefinition';
-import { FireteamFinderLabelFieldType } from '../../FireteamFinderLabelFieldType';
+import { DestinyDisplayPropertiesDefinition } from '../Common/DestinyDisplayPropertiesDefinition.js';
+import { FireteamFinderLabelFieldType } from '../../FireteamFinderLabelFieldType.js';
 
 /** @see {@link https://bungie-net.github.io/#/components/schemas/Destiny.Definitions.FireteamFinder.DestinyFireteamFinderLabelDefinition} */
 
@@ -36,4 +36,6 @@ export interface DestinyFireteamFinderLabelDefinition {
    * but BNet is not yet allowed to show it. Sorry!
    */
   readonly redacted: boolean;
+  /** Not documented in the spec; observed in live Bungie data. */
+  readonly blacklisted?: boolean;
 }

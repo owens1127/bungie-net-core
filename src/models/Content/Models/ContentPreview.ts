@@ -16,7 +16,7 @@ export interface ContentPreview {
   readonly name: string;
   readonly path: string;
   readonly itemInSet: boolean;
-  readonly setTag: string;
+  readonly setTag?: string;
   readonly setNesting: number;
   readonly useSetId: number;
 }

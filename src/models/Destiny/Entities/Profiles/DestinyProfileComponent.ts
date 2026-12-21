@@ -10,8 +10,8 @@
  */
 //
 
-import { UserInfoCard } from '../../../User/UserInfoCard';
-import { DestinyGameVersions } from '../../DestinyGameVersions';
+import { UserInfoCard } from '../../../User/UserInfoCard.js';
+import { DestinyGameVersions } from '../../DestinyGameVersions.js';
 
 /**
  * The most essential summary information about a Profile (in Destiny 1, we called
@@ -57,6 +57,12 @@ export interface DestinyProfileComponent {
    */
   readonly seasonHashes: number[];
   /**
+   * A list of season passes aka reward passes that this profile owns. Unlike
+   * versionsOwned, these stay with the profile across Platforms, and thus will be
+   * valid. Mapped to DestinySeasonPassDefinition in the manifest.
+   */
+  readonly seasonPassHashes: number[];
+  /**
    * A list of hashes for event cards that a profile owns. Unlike most values in
    * versionsOwned, these stay with the profile across all platforms. Mapped to
    * DestinyEventCardDefinition in the manifest.
@@ -67,6 +73,11 @@ export interface DestinyProfileComponent {
    * to DestinySeasonDefinition in the manifest.
    */
   readonly currentSeasonHash?: number;
+  /**
+   * If populated, this is a reference to the season pass that is currently active.
+   * Mapped to DestinySeasonPassDefinition in the manifest.
+   */
+  readonly currentSeasonPassHash?: number;
   /** If populated, this is the reward power cap for the current season. */
   readonly currentSeasonRewardPowerCap?: number;
   /**

@@ -10,7 +10,7 @@
  */
 //
 
-import { DestinyArtifactTier } from './DestinyArtifactTier';
+import { DestinyArtifactTier } from './DestinyArtifactTier.js';
 
 /** @see {@link https://bungie-net.github.io/#/components/schemas/Destiny.Artifacts.DestinyArtifactCharacterScoped} */
 

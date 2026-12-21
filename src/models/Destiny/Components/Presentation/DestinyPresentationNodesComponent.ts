@@ -10,7 +10,7 @@
  */
 //
 
-import { DestinyPresentationNodeComponent } from './DestinyPresentationNodeComponent';
+import { DestinyPresentationNodeComponent } from './DestinyPresentationNodeComponent.js';
 
 /** @see {@link https://bungie-net.github.io/#/components/schemas/Destiny.Components.Presentation.DestinyPresentationNodesComponent} */
 

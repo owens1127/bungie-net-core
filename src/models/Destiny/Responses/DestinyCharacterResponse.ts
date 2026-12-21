@@ -10,22 +10,22 @@
  */
 //
 
-import { DestinyComponentType } from '../DestinyComponentType';
-import { SingleComponentResponse } from '../../../interfaces/SingleComponentResponse';
-import { DestinyInventoryComponent } from '../Entities/Inventory/DestinyInventoryComponent';
-import { DestinyCharacterComponent } from '../Entities/Characters/DestinyCharacterComponent';
-import { DestinyCharacterProgressionComponent } from '../Entities/Characters/DestinyCharacterProgressionComponent';
-import { DestinyCharacterRenderComponent } from '../Entities/Characters/DestinyCharacterRenderComponent';
-import { DestinyCharacterActivitiesComponent } from '../Entities/Characters/DestinyCharacterActivitiesComponent';
-import { DestinyLoadoutsComponent } from '../Components/Loadouts/DestinyLoadoutsComponent';
-import { DestinyKiosksComponent } from '../Components/Kiosks/DestinyKiosksComponent';
-import { DestinyPlugSetsComponent } from '../Components/PlugSets/DestinyPlugSetsComponent';
-import { DestinyPresentationNodesComponent } from '../Components/Presentation/DestinyPresentationNodesComponent';
-import { DestinyCharacterRecordsComponent } from '../Components/Records/DestinyCharacterRecordsComponent';
-import { DestinyCollectiblesComponent } from '../Components/Collectibles/DestinyCollectiblesComponent';
-import { DestinyItemComponentSet } from '../../../interfaces/DestinyItemComponentSet';
-import { DestinyBaseItemComponentSet } from '../../../interfaces/DestinyBaseItemComponentSet';
-import { DestinyCurrenciesComponent } from '../Components/Inventory/DestinyCurrenciesComponent';
+import { DestinyComponentType } from '../DestinyComponentType.js';
+import { SingleComponentResponse } from '../../../interfaces/SingleComponentResponse.js';
+import { DestinyInventoryComponent } from '../Entities/Inventory/DestinyInventoryComponent.js';
+import { DestinyCharacterComponent } from '../Entities/Characters/DestinyCharacterComponent.js';
+import { DestinyCharacterProgressionComponent } from '../Entities/Characters/DestinyCharacterProgressionComponent.js';
+import { DestinyCharacterRenderComponent } from '../Entities/Characters/DestinyCharacterRenderComponent.js';
+import { DestinyCharacterActivitiesComponent } from '../Entities/Characters/DestinyCharacterActivitiesComponent.js';
+import { DestinyLoadoutsComponent } from '../Components/Loadouts/DestinyLoadoutsComponent.js';
+import { DestinyKiosksComponent } from '../Components/Kiosks/DestinyKiosksComponent.js';
+import { DestinyPlugSetsComponent } from '../Components/PlugSets/DestinyPlugSetsComponent.js';
+import { DestinyPresentationNodesComponent } from '../Components/Presentation/DestinyPresentationNodesComponent.js';
+import { DestinyCharacterRecordsComponent } from '../Components/Records/DestinyCharacterRecordsComponent.js';
+import { DestinyCollectiblesComponent } from '../Components/Collectibles/DestinyCollectiblesComponent.js';
+import { DestinyItemComponentSet } from '../../../interfaces/DestinyItemComponentSet.js';
+import { DestinyBaseItemComponentSet } from '../../../interfaces/DestinyBaseItemComponentSet.js';
+import { DestinyCurrenciesComponent } from '../Components/Inventory/DestinyCurrenciesComponent.js';
 
 /**
  * The response contract for GetDestinyCharacter, with components that can be
@@ -106,7 +106,7 @@ export interface DestinyCharacterResponse<T extends readonly DestinyComponentTyp
    * COMPONENT TYPE: [See inside the DestinyItemComponentSet contract for component
    * types.]
    */
-  readonly itemComponents: DestinyItemComponentSet<string, T>;
+  readonly itemComponents?: DestinyItemComponentSet<string, T>;
   /**
    * The set of components belonging to the player's UNinstanced items. Because
    * apparently now those too can have information relevant to the character's state.

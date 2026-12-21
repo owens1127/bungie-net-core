@@ -10,7 +10,7 @@
  */
 //
 
-import { DestinyMilestoneRewardEntry } from './DestinyMilestoneRewardEntry';
+import { DestinyMilestoneRewardEntry } from './DestinyMilestoneRewardEntry.js';
 
 /**
  * Represents a category of "summary" rewards that can be earned for the Milestone

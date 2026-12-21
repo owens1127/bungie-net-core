@@ -10,12 +10,12 @@
  */
 //
 
-import { DestinyPlugItemCraftingRequirements } from './DestinyPlugItemCraftingRequirements';
+import { DestinyPlugItemCraftingRequirements } from './DestinyPlugItemCraftingRequirements.js';
 
 /** @see {@link https://bungie-net.github.io/#/components/schemas/Destiny.Definitions.DestinyItemSocketEntryPlugItemRandomizedDefinition} */
 
 export interface DestinyItemSocketEntryPlugItemRandomizedDefinition {
-  readonly craftingRequirements: DestinyPlugItemCraftingRequirements;
+  readonly craftingRequirements?: DestinyPlugItemCraftingRequirements;
   /**
    * Indicates if the plug can be rolled on the current version of the item. For
    * example, older versions of weapons may have plug rolls that are no longer
@@ -27,4 +27,8 @@ export interface DestinyItemSocketEntryPlugItemRandomizedDefinition {
    * that can be inserted. Mapped to DestinyInventoryItemDefinition in the manifest.
    */
   readonly plugItemHash: number;
+  /** Not documented in the spec; observed in live Bungie data. */
+  readonly alternateWeight?: number;
+  /** Not documented in the spec; observed in live Bungie data. */
+  readonly weight?: number;
 }

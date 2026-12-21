@@ -10,7 +10,7 @@
  */
 //
 
-import { BungieMembershipType } from '../BungieMembershipType';
+import { BungieMembershipType } from '../BungieMembershipType.js';
 
 /**
  * This contract supplies basic information commonly used to display a minimal
@@ -27,9 +27,9 @@ export interface UserInfoCard {
    * A platform specific additional display name - ex: psn Real Name, bnet Unique
    * Name, etc.
    */
-  readonly supplementalDisplayName: string;
+  readonly supplementalDisplayName?: string;
   /** URL the Icon if available. */
-  readonly iconPath: string;
+  readonly iconPath?: string;
   /**
    * If there is a cross save override in effect, this value will tell you the type
    * that is overridding this one.
@@ -43,7 +43,7 @@ export interface UserInfoCard {
    * membership types it is overridding, and its original membership type Cross Save
    * Overridden = Empty list
    */
-  readonly applicableMembershipTypes: BungieMembershipType[];
+  readonly applicableMembershipTypes?: BungieMembershipType[];
   /** If True, this is a public user membership. */
   readonly isPublic: boolean;
   /** Type of the membership. Not necessarily the native type. */
@@ -54,9 +54,9 @@ export interface UserInfoCard {
    * Display Name the player has chosen for themselves. The display name is optional
    * when the data type is used as input to a platform API.
    */
-  readonly displayName: string;
+  readonly displayName?: string;
   /** The bungie global display name, if set. */
-  readonly bungieGlobalDisplayName: string;
+  readonly bungieGlobalDisplayName?: string;
   /** The bungie global display name code, if set. */
   readonly bungieGlobalDisplayNameCode?: number;
 }

@@ -15,8 +15,8 @@
 export interface CoreSetting {
   readonly identifier: string;
   readonly isDefault: boolean;
-  readonly displayName: string;
-  readonly summary: string;
-  readonly imagePath: string;
-  readonly childSettings: CoreSetting[];
+  readonly displayName?: string;
+  readonly summary?: string;
+  readonly imagePath?: string;
+  readonly childSettings?: CoreSetting[];
 }

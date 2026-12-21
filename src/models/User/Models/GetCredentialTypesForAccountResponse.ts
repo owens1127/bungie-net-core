@@ -10,7 +10,7 @@
  */
 //
 
-import { BungieCredentialType } from '../../BungieCredentialType';
+import { BungieCredentialType } from '../../BungieCredentialType.js';
 
 /** @see {@link https://bungie-net.github.io/#/components/schemas/User.Models.GetCredentialTypesForAccountResponse} */
 
@@ -18,5 +18,5 @@ export interface GetCredentialTypesForAccountResponse {
   readonly credentialType: BungieCredentialType;
   readonly credentialDisplayName: string;
   readonly isPublic: boolean;
-  readonly credentialAsString: string;
+  readonly credentialAsString?: string;
 }

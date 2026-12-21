@@ -10,9 +10,9 @@
  */
 //
 
-import { DestinyDisplayPropertiesDefinition } from '../Common/DestinyDisplayPropertiesDefinition';
-import { DestinyMilestoneQuestRewardsDefinition } from './DestinyMilestoneQuestRewardsDefinition';
-import { DestinyMilestoneActivityDefinition } from './DestinyMilestoneActivityDefinition';
+import { DestinyDisplayPropertiesDefinition } from '../Common/DestinyDisplayPropertiesDefinition.js';
+import { DestinyMilestoneQuestRewardsDefinition } from './DestinyMilestoneQuestRewardsDefinition.js';
+import { DestinyMilestoneActivityDefinition } from './DestinyMilestoneActivityDefinition.js';
 
 /**
  * Any data we need to figure out whether this Quest Item is the currently active
@@ -39,13 +39,13 @@ export interface DestinyMilestoneQuestDefinition {
    * when this quest is live, or it can be used to show a background image for the
    * quest itself that differs from that of the Activity or the Milestone.
    */
-  readonly overrideImage: string;
+  readonly overrideImage?: string;
   /**
    * The rewards you will get for completing this quest, as best as we could extract
    * them from our data. Sometimes, it'll be a decent amount of data. Sometimes, it's
    * going to be sucky. Sorry.
    */
-  readonly questRewards: DestinyMilestoneQuestRewardsDefinition;
+  readonly questRewards?: DestinyMilestoneQuestRewardsDefinition;
   /**
    * The full set of all possible "conceptual activities" that are related to this
    * Milestone. Tiers or alternative modes of play within these conceptual activities
@@ -53,7 +53,7 @@ export interface DestinyMilestoneQuestDefinition {
    * key to look up DestinyActivityDefinition. Mapped to DestinyActivityDefinition in
    * the manifest.
    */
-  readonly activities: { [key: number]: DestinyMilestoneActivityDefinition };
+  readonly activities?: { [key: number]: DestinyMilestoneActivityDefinition };
   /**
    * Sometimes, a Milestone's quest is related to an entire Destination rather than a
    * specific activity. In that situation, this will be the hash of that Destination.
@@ -62,4 +62,6 @@ export interface DestinyMilestoneQuestDefinition {
    * Mapped to DestinyDestinationDefinition in the manifest.
    */
   readonly destinationHash?: number;
+  /** Not documented in the spec; observed in live Bungie data. */
+  readonly trackingUnlockValueHash?: number;
 }

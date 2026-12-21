@@ -1,8 +1,5 @@
 import { EndpointTestSuite } from '../endpoints.test';
 import {
-  awaGetActionToken,
-  awaInitializeRequest,
-  awaProvideAuthorizationResult,
   clearLoadout,
   equipItem,
   equipItems,
@@ -32,10 +29,8 @@ import {
   getUniqueWeaponHistory,
   getVendor,
   getVendors,
-  insertSocketPlug,
   insertSocketPlugFree,
   pullFromPostmaster,
-  reportOffensivePostGameCarnageReportPlayer,
   searchDestinyEntities,
   searchDestinyPlayerByBungieName,
   setItemLockState,
@@ -50,18 +45,6 @@ import { DestinyComponentType } from '../../src/enums/Destiny/DestinyComponentTy
 import { BungieMembershipType } from '../../src/enums/BungieMembershipType';
 import { PlatformErrorCodes } from '../../src/enums/Exceptions/PlatformErrorCodes';
 
-export const awaGetActionTokenTests: EndpointTestSuite<typeof awaGetActionToken> = {
-  endpoint: awaGetActionToken,
-  cases: []
-};
-export const awaInitializeRequestTests: EndpointTestSuite<typeof awaInitializeRequest> = {
-  endpoint: awaInitializeRequest,
-  cases: []
-};
-export const awaProvideAuthorizationResultTests: EndpointTestSuite<typeof awaProvideAuthorizationResult> = {
-  endpoint: awaProvideAuthorizationResult,
-  cases: []
-};
 export const clearLoadoutTests: EndpointTestSuite<typeof clearLoadout> = {
   endpoint: clearLoadout,
   cases: []
@@ -254,22 +237,12 @@ export const getVendorsTests: EndpointTestSuite<typeof getVendors> = {
   endpoint: getVendors,
   cases: []
 };
-export const insertSocketPlugTests: EndpointTestSuite<typeof insertSocketPlug> = {
-  endpoint: insertSocketPlug,
-  cases: []
-};
 export const insertSocketPlugFreeTests: EndpointTestSuite<typeof insertSocketPlugFree> = {
   endpoint: insertSocketPlugFree,
   cases: []
 };
 export const pullFromPostmasterTests: EndpointTestSuite<typeof pullFromPostmaster> = {
   endpoint: pullFromPostmaster,
-  cases: []
-};
-export const reportOffensivePostGameCarnageReportPlayerTests: EndpointTestSuite<
-  typeof reportOffensivePostGameCarnageReportPlayer
-> = {
-  endpoint: reportOffensivePostGameCarnageReportPlayer,
   cases: []
 };
 export const searchDestinyEntitiesTests: EndpointTestSuite<typeof searchDestinyEntities> = {

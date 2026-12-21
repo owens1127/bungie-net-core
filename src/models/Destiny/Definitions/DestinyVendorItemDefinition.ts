@@ -10,13 +10,13 @@
  */
 //
 
-import { DestinyVendorItemQuantity } from './DestinyVendorItemQuantity';
-import { DestinyVendorItemRefundPolicy } from '../DestinyVendorItemRefundPolicy';
-import { DestinyItemCreationEntryLevelDefinition } from './DestinyItemCreationEntryLevelDefinition';
-import { DestinyVendorSaleItemActionBlockDefinition } from './DestinyVendorSaleItemActionBlockDefinition';
-import { DestinyGatingScope } from '../DestinyGatingScope';
-import { BungieMembershipType } from '../../BungieMembershipType';
-import { DestinyVendorItemSocketOverride } from './DestinyVendorItemSocketOverride';
+import { DestinyVendorItemQuantity } from './DestinyVendorItemQuantity.js';
+import { DestinyVendorItemRefundPolicy } from '../DestinyVendorItemRefundPolicy.js';
+import { DestinyItemCreationEntryLevelDefinition } from './DestinyItemCreationEntryLevelDefinition.js';
+import { DestinyVendorSaleItemActionBlockDefinition } from './DestinyVendorSaleItemActionBlockDefinition.js';
+import { DestinyGatingScope } from '../DestinyGatingScope.js';
+import { BungieMembershipType } from '../../BungieMembershipType.js';
+import { DestinyVendorItemSocketOverride } from './DestinyVendorItemSocketOverride.js';
 
 /**
  * This represents an item being sold by the vendor.
@@ -155,4 +155,14 @@ export interface DestinyVendorItemDefinition {
    * for this sale item over the static definition if this is unset.
    */
   readonly unpurchasable?: boolean;
+  /** Not documented in the spec; observed in live Bungie data. */
+  readonly licenseUnlockHash?: number;
+  /** Not documented in the spec; observed in live Bungie data. */
+  readonly priceOverrideEnabled?: boolean;
+  /** Not documented in the spec; observed in live Bungie data. */
+  readonly rewardAdjustorPointerHash?: number;
+  /** Not documented in the spec; observed in live Bungie data. */
+  readonly seedOverride?: number;
+  /** Not documented in the spec; observed in live Bungie data. */
+  readonly weight?: number;
 }

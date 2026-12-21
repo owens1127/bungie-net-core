@@ -10,7 +10,7 @@
  */
 //
 
-import { DestinyDisplayPropertiesDefinition } from '../Common/DestinyDisplayPropertiesDefinition';
+import { DestinyDisplayPropertiesDefinition } from '../Common/DestinyDisplayPropertiesDefinition.js';
 
 /** @see {@link https://bungie-net.github.io/#/components/schemas/Destiny.Definitions.GuardianRanks.DestinyGuardianRankDefinition} */
 
@@ -20,8 +20,8 @@ export interface DestinyGuardianRankDefinition {
   /** Mapped to DestinyPresentationNodeDefinition in the manifest. */
   readonly presentationNodeHash: number;
   readonly foregroundImagePath: string;
-  readonly overlayImagePath: string;
-  readonly overlayMaskImagePath: string;
+  readonly overlayImagePath?: string;
+  readonly overlayMaskImagePath?: string;
   /**
    * The unique identifier for this entity. Guaranteed to be unique for the type of
    * entity, but not globally.
@@ -37,4 +37,6 @@ export interface DestinyGuardianRankDefinition {
    * but BNet is not yet allowed to show it. Sorry!
    */
   readonly redacted: boolean;
+  /** Not documented in the spec; observed in live Bungie data. */
+  readonly blacklisted?: boolean;
 }

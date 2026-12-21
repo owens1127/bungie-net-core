@@ -10,12 +10,12 @@
  */
 //
 
-import { BungieHttpProtocol } from './..';
-import { BungieNetResponse } from '../interfaces/BungieNetResponse';
-import { ContentTypeDescription } from '../models/Content/Models/ContentTypeDescription';
-import { ContentItemPublicContract } from '../models/Content/ContentItemPublicContract';
-import { SearchResultOfContentItemPublicContract } from '../models/SearchResultOfContentItemPublicContract';
-import { NewsArticleRssResponse } from '../models/Content/NewsArticleRssResponse';
+import { BungieHttpProtocol } from '../index.js';
+import { BungieNetResponse } from '../interfaces/BungieNetResponse.js';
+import { ContentTypeDescription } from '../models/Content/Models/ContentTypeDescription.js';
+import { ContentItemPublicContract } from '../models/Content/ContentItemPublicContract.js';
+import { SearchResultOfContentItemPublicContract } from '../models/SearchResultOfContentItemPublicContract.js';
+import { NewsArticleRssResponse } from '../models/Content/NewsArticleRssResponse.js';
 
 /**
  * Gets an object describing a particular variant of content.
@@ -166,10 +166,15 @@ export async function searchHelpArticles(
     searchtext: string;
     size: string;
   }
-): Promise<BungieNetResponse<object>> {
+): Promise<BungieNetResponse<ContentItemPublicContract[]>> {
   const baseUrl = `https://www.bungie.net/Platform/Content/SearchHelpArticles/${params.searchtext}/${params.size}/`;
   const searchParams = undefined;
-  return await http<BungieNetResponse<object>>({ method: 'GET', baseUrl, searchParams, body: undefined });
+  return await http<BungieNetResponse<ContentItemPublicContract[]>>({
+    method: 'GET',
+    baseUrl,
+    searchParams,
+    body: undefined
+  });
 }
 
 /**

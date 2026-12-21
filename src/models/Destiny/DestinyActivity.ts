@@ -10,8 +10,9 @@
  */
 //
 
-import { DestinyActivityDifficultyTier } from './DestinyActivityDifficultyTier';
-import { DestinyChallengeStatus } from './Challenges/DestinyChallengeStatus';
+import { DestinyActivityDifficultyTier } from './DestinyActivityDifficultyTier.js';
+import { DestinyChallengeStatus } from './Challenges/DestinyChallengeStatus.js';
+import { DestinyActivityRewardMapping } from './Definitions/DestinyActivityRewardMapping.js';
 
 /**
  * Represents the "Live" data that we can obtain about a Character's status with a
@@ -54,19 +55,19 @@ export interface DestinyActivity {
    * activity.
    */
   readonly difficultyTier: DestinyActivityDifficultyTier;
-  readonly challenges: DestinyChallengeStatus[];
+  readonly challenges?: DestinyChallengeStatus[];
   /**
    * If the activity has modifiers, this will be the list of modifiers that all
    * variants have in common. Perform lookups against
    * DestinyActivityModifierDefinition which defines the modifier being applied to
    * get at the modifier data.
    *
-   * Note that, in the DestiyActivityDefinition, you will see many more modifiers
+   * Note that, in the DestinyActivityDefinition, you will see many more modifiers
    * than this being referred to: those are all *possible* modifiers for the activity,
    * not the active ones. Use only the active ones to match what's really live.
    * Mapped to DestinyActivityModifierDefinition in the manifest.
    */
-  readonly modifierHashes: number[];
+  readonly modifierHashes?: number[];
   /**
    * The set of activity options for this activity, keyed by an identifier that's
    * unique for this activity (not guaranteed to be unique between or across all
@@ -78,7 +79,7 @@ export interface DestinyActivity {
    * As a concrete example of this data, the hashes you get for Raids will correspond
    * to the currently active "Challenge Mode".
    *
-   * We don't have any human readable information for these, but saavy 3rd party app
+   * We don't have any human readable information for these, but savvy 3rd party app
    * users could manually associate the key (a hash identifier for the "option" that
    * is enabled/disabled) and the value (whether it's enabled or disabled presently)
    *
@@ -86,10 +87,21 @@ export interface DestinyActivity {
    * designers know, but we don't), and we have no human readable data for them. In
    * order to use them, you will have to do some experimentation.
    */
-  readonly booleanActivityOptions: { [key: number]: boolean };
+  readonly booleanActivityOptions?: { [key: number]: boolean };
   /**
    * If returned, this is the index into the DestinyActivityDefinition's "loadouts"
    * property, indicating the currently active loadout requirements.
    */
   readonly loadoutRequirementIndex?: number;
+  /** A filtered list of reward mappings with only the currently visible reward items. */
+  readonly visibleRewards: DestinyActivityRewardMapping[];
+  /**
+   * Whether or not this activity is currently in the "featured" carousel of the
+   * Portal
+   */
+  readonly isFocusedActivity: boolean;
+  /** Indexes of failure if this activity is inaccessible as a fireteam leader */
+  readonly leaderRequirementFailureIndices: number[];
+  /** Indexes of failure if this activity is inaccessible as a fireteam member */
+  readonly fireteamRequirementFailureIndices: number[];
 }

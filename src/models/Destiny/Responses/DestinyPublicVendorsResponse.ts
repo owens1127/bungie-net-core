@@ -10,14 +10,14 @@
  */
 //
 
-import { DestinyComponentType } from '../DestinyComponentType';
-import { SingleComponentResponse } from '../../../interfaces/SingleComponentResponse';
-import { DestinyVendorGroupComponent } from '../Components/Vendors/DestinyVendorGroupComponent';
-import { DictionaryComponentResponse } from '../../../interfaces/DictionaryComponentResponse';
-import { DestinyPublicVendorComponent } from '../Components/Vendors/DestinyPublicVendorComponent';
-import { DestinyVendorCategoriesComponent } from '../Entities/Vendors/DestinyVendorCategoriesComponent';
-import { PublicDestinyVendorSaleItemSetComponent } from './PublicDestinyVendorSaleItemSetComponent';
-import { DestinyStringVariablesComponent } from '../Components/StringVariables/DestinyStringVariablesComponent';
+import { DestinyComponentType } from '../DestinyComponentType.js';
+import { SingleComponentResponse } from '../../../interfaces/SingleComponentResponse.js';
+import { DestinyVendorGroupComponent } from '../Components/Vendors/DestinyVendorGroupComponent.js';
+import { DictionaryComponentResponse } from '../../../interfaces/DictionaryComponentResponse.js';
+import { DestinyPublicVendorComponent } from '../Components/Vendors/DestinyPublicVendorComponent.js';
+import { DestinyVendorCategoriesComponent } from '../Entities/Vendors/DestinyVendorCategoriesComponent.js';
+import { PublicDestinyVendorSaleItemSetComponent } from './PublicDestinyVendorSaleItemSetComponent.js';
+import { DestinyStringVariablesComponent } from '../Components/StringVariables/DestinyStringVariablesComponent.js';
 
 /**
  * A response containing all valid components for the public Vendors endpoint.

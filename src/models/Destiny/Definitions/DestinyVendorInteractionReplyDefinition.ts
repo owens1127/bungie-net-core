@@ -10,8 +10,8 @@
  */
 //
 
-import { DestinyVendorInteractionRewardSelection } from '../DestinyVendorInteractionRewardSelection';
-import { DestinyVendorReplyType } from '../DestinyVendorReplyType';
+import { DestinyVendorInteractionRewardSelection } from '../DestinyVendorInteractionRewardSelection.js';
+import { DestinyVendorReplyType } from '../DestinyVendorReplyType.js';
 
 /**
  * When the interaction is replied to, Reward sites will fire and items potentially
@@ -29,4 +29,6 @@ export interface DestinyVendorInteractionReplyDefinition {
   readonly reply: string;
   /** An enum indicating the type of reply being made. */
   readonly replyType: DestinyVendorReplyType;
+  /** Not documented in the spec; observed in live Bungie data. */
+  readonly rewardSiteHash?: number;
 }

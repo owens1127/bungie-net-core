@@ -51,5 +51,5 @@ export interface DestinyItemSocketState {
    * the plug item definition's plug.enabledRules property, so that you can show the
    * reasons why it is not enabled.
    */
-  readonly enableFailIndexes: number[];
+  readonly enableFailIndexes?: number[];
 }

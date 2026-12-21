@@ -10,7 +10,7 @@
  */
 //
 
-import { InterpolationPointFloat } from '../../../Interpolation/InterpolationPointFloat';
+import { InterpolationPointFloat } from '../../../Interpolation/InterpolationPointFloat.js';
 
 /**
  * These are pre-constructed collections of data that can be used to determine the
@@ -59,4 +59,6 @@ export interface DestinyProgressionLevelRequirementDefinition {
    * but BNet is not yet allowed to show it. Sorry!
    */
   readonly redacted: boolean;
+  /** Not documented in the spec; observed in live Bungie data. */
+  readonly blacklisted?: boolean;
 }

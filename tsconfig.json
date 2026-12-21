@@ -1,20 +1,13 @@
 {
   "include": ["src"],
-
   "compilerOptions": {
-    "outDir": "./lib",
-
-    "target": "es6",
-    "module": "esnext",
-    "moduleResolution": "node",
+    "target": "ES2022",
+    "module": "ESNext",
+    "moduleResolution": "Bundler",
     "esModuleInterop": true,
+    "strict": true,
+    "skipLibCheck": true,
     "stripInternal": true,
-
-    "declaration": true,
-    "emitDeclarationOnly": true,
-    "sourceMap": true,
-
-    "strictNullChecks": true,
-    "strict": true
+    "noEmit": true
   }
 }

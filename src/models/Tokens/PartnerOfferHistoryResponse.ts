@@ -10,12 +10,14 @@
  */
 //
 
+import { BungieMembershipType } from '../BungieMembershipType.js';
+
 /** @see {@link https://bungie-net.github.io/#/components/schemas/Tokens.PartnerOfferHistoryResponse} */
 
 export interface PartnerOfferHistoryResponse {
   readonly PartnerOfferKey: string;
   readonly MembershipId?: string;
-  readonly MembershipType?: number;
+  readonly MembershipType?: BungieMembershipType;
   readonly LocalizedName: string;
   readonly LocalizedDescription: string;
   readonly IsConsumable: boolean;

@@ -10,7 +10,7 @@
  */
 //
 
-import { PlatformErrorCodes } from '../Exceptions/PlatformErrorCodes';
+import { PlatformErrorCodes } from '../Exceptions/PlatformErrorCodes.js';
 
 /** @see {@link https://bungie-net.github.io/#/components/schemas/Entities.EntityActionResult} */
 

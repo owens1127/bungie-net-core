@@ -10,13 +10,13 @@
  */
 //
 
-import { DestinyDisplayPropertiesDefinition } from '../Common/DestinyDisplayPropertiesDefinition';
-import { FireteamFinderCodeOptionType } from '../../FireteamFinderCodeOptionType';
-import { FireteamFinderOptionAvailability } from '../../FireteamFinderOptionAvailability';
-import { FireteamFinderOptionVisibility } from '../../FireteamFinderOptionVisibility';
-import { DestinyFireteamFinderOptionCreatorSettings } from './DestinyFireteamFinderOptionCreatorSettings';
-import { DestinyFireteamFinderOptionSearcherSettings } from './DestinyFireteamFinderOptionSearcherSettings';
-import { DestinyFireteamFinderOptionValues } from './DestinyFireteamFinderOptionValues';
+import { DestinyDisplayPropertiesDefinition } from '../Common/DestinyDisplayPropertiesDefinition.js';
+import { FireteamFinderCodeOptionType } from '../../FireteamFinderCodeOptionType.js';
+import { FireteamFinderOptionAvailability } from '../../FireteamFinderOptionAvailability.js';
+import { FireteamFinderOptionVisibility } from '../../FireteamFinderOptionVisibility.js';
+import { DestinyFireteamFinderOptionCreatorSettings } from './DestinyFireteamFinderOptionCreatorSettings.js';
+import { DestinyFireteamFinderOptionSearcherSettings } from './DestinyFireteamFinderOptionSearcherSettings.js';
+import { DestinyFireteamFinderOptionValues } from './DestinyFireteamFinderOptionValues.js';
 
 /** @see {@link https://bungie-net.github.io/#/components/schemas/Destiny.Definitions.FireteamFinder.DestinyFireteamFinderOptionDefinition} */
 
@@ -33,7 +33,7 @@ export interface DestinyFireteamFinderOptionDefinition {
   readonly availability: FireteamFinderOptionAvailability;
   readonly visibility: FireteamFinderOptionVisibility;
   readonly uiDisplayStyle: string;
-  readonly creatorSettings: DestinyFireteamFinderOptionCreatorSettings;
+  readonly creatorSettings?: DestinyFireteamFinderOptionCreatorSettings;
   readonly searcherSettings: DestinyFireteamFinderOptionSearcherSettings;
   readonly values: DestinyFireteamFinderOptionValues;
   /**
@@ -51,4 +51,6 @@ export interface DestinyFireteamFinderOptionDefinition {
    * but BNet is not yet allowed to show it. Sorry!
    */
   readonly redacted: boolean;
+  /** Not documented in the spec; observed in live Bungie data. */
+  readonly blacklisted?: boolean;
 }

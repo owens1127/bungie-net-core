@@ -10,9 +10,9 @@
  */
 //
 
-import { DestinyHistoricalStatsActivity } from './DestinyHistoricalStatsActivity';
-import { DestinyPostGameCarnageReportEntry } from './DestinyPostGameCarnageReportEntry';
-import { DestinyPostGameCarnageReportTeamEntry } from './DestinyPostGameCarnageReportTeamEntry';
+import { DestinyHistoricalStatsActivity } from './DestinyHistoricalStatsActivity.js';
+import { DestinyPostGameCarnageReportEntry } from './DestinyPostGameCarnageReportEntry.js';
+import { DestinyPostGameCarnageReportTeamEntry } from './DestinyPostGameCarnageReportTeamEntry.js';
 
 /** @see {@link https://bungie-net.github.io/#/components/schemas/Destiny.HistoricalStats.DestinyPostGameCarnageReportData} */
 
@@ -33,7 +33,7 @@ export interface DestinyPostGameCarnageReportData {
   /** Difficulty tier index value for the activity. */
   readonly activityDifficultyTier?: number;
   /** Collection of player-selected skull hashes active for the activity. */
-  readonly selectedSkullHashes: number[];
+  readonly selectedSkullHashes?: number[];
   /** Details about the activity. */
   readonly activityDetails: DestinyHistoricalStatsActivity;
   /** Collection of players and their data for this activity. */

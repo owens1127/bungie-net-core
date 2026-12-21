@@ -10,13 +10,13 @@
  */
 //
 
-import { PostResponse } from './PostResponse';
-import { GeneralUser } from '../User/GeneralUser';
-import { GroupResponse } from '../GroupsV2/GroupResponse';
-import { TagResponse } from '../Tags/Models/Contracts/TagResponse';
-import { PollResponse } from './PollResponse';
-import { ForumRecruitmentDetail } from './ForumRecruitmentDetail';
-import { PagedQuery } from '../Queries/PagedQuery';
+import { PostResponse } from './PostResponse.js';
+import { GeneralUser } from '../User/GeneralUser.js';
+import { GroupResponse } from '../GroupsV2/GroupResponse.js';
+import { TagResponse } from '../Tags/Models/Contracts/TagResponse.js';
+import { PollResponse } from './PollResponse.js';
+import { ForumRecruitmentDetail } from './ForumRecruitmentDetail.js';
+import { PagedQuery } from '../Queries/PagedQuery.js';
 
 /** @see {@link https://bungie-net.github.io/#/components/schemas/Forum.PostSearchResponse} */
 
@@ -32,7 +32,7 @@ export interface PostSearchResponse {
   readonly totalResults: number;
   readonly hasMore: boolean;
   readonly query: PagedQuery;
-  readonly replacementContinuationToken: string;
+  readonly replacementContinuationToken?: string;
   /**
    * If useTotalResults is true, then totalResults represents an accurate count.
    *

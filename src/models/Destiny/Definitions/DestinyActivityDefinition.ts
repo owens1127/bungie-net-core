@@ -10,20 +10,23 @@
  */
 //
 
-import { DestinyDisplayPropertiesDefinition } from './Common/DestinyDisplayPropertiesDefinition';
-import { DestinyActivityRewardDefinition } from './DestinyActivityRewardDefinition';
-import { DestinyActivityModifierReferenceDefinition } from './DestinyActivityModifierReferenceDefinition';
-import { DestinyActivityChallengeDefinition } from './DestinyActivityChallengeDefinition';
-import { DestinyActivityUnlockStringDefinition } from './DestinyActivityUnlockStringDefinition';
-import { DestinyActivityRequirementsBlock } from './DestinyActivityRequirementsBlock';
-import { DestinyActivityPlaylistItemDefinition } from './DestinyActivityPlaylistItemDefinition';
-import { DestinyActivityGraphListEntryDefinition } from './DestinyActivityGraphListEntryDefinition';
-import { DestinyActivityMatchmakingBlockDefinition } from './DestinyActivityMatchmakingBlockDefinition';
-import { DestinyActivityGuidedBlockDefinition } from './DestinyActivityGuidedBlockDefinition';
-import { DestinyActivityLoadoutRequirementSet } from './DestinyActivityLoadoutRequirementSet';
-import { DestinyActivityModeType } from '../HistoricalStats/Definitions/DestinyActivityModeType';
-import { DestinyActivityInsertionPointDefinition } from './DestinyActivityInsertionPointDefinition';
-import { DestinyEnvironmentLocationMapping } from '../Constants/DestinyEnvironmentLocationMapping';
+import { DestinyDisplayPropertiesDefinition } from './Common/DestinyDisplayPropertiesDefinition.js';
+import { DestinyActivityRewardDefinition } from './DestinyActivityRewardDefinition.js';
+import { DestinyActivityModifierReferenceDefinition } from './DestinyActivityModifierReferenceDefinition.js';
+import { DestinyActivityChallengeDefinition } from './DestinyActivityChallengeDefinition.js';
+import { DestinyActivityUnlockStringDefinition } from './DestinyActivityUnlockStringDefinition.js';
+import { DestinyActivityRequirementsBlock } from './DestinyActivityRequirementsBlock.js';
+import { DestinyActivitySelectableSkullCollections } from './DestinyActivitySelectableSkullCollections.js';
+import { DestinyActivityPlaylistItemDefinition } from './DestinyActivityPlaylistItemDefinition.js';
+import { DestinyActivityGraphListEntryDefinition } from './DestinyActivityGraphListEntryDefinition.js';
+import { DestinyActivityMatchmakingBlockDefinition } from './DestinyActivityMatchmakingBlockDefinition.js';
+import { DestinyActivityGuidedBlockDefinition } from './DestinyActivityGuidedBlockDefinition.js';
+import { DestinyActivityModeType } from '../HistoricalStats/Definitions/DestinyActivityModeType.js';
+import { DestinyActivityLoadoutRequirementSet } from './DestinyActivityLoadoutRequirementSet.js';
+import { DestinyActivityInsertionPointDefinition } from './DestinyActivityInsertionPointDefinition.js';
+import { DestinyEnvironmentLocationMapping } from '../Constants/DestinyEnvironmentLocationMapping.js';
+import { DestinyActivityCuratorBlockDefinition } from './DestinyActivityCuratorBlockDefinition.js';
+import { DestinyActivityDurationEstimate } from './DestinyActivityDurationEstimate.js';
 
 /**
  * The static data about Activities in Destiny 2.
@@ -69,12 +72,12 @@ export interface DestinyActivityDefinition {
    * data, if there is any for this activity. There won't be data in this field if
    * the activity is never shown in a selection/options screen.
    */
-  readonly selectionScreenDisplayProperties: DestinyDisplayPropertiesDefinition;
+  readonly selectionScreenDisplayProperties?: DestinyDisplayPropertiesDefinition;
   /**
    * If the activity has an icon associated with a specific release (such as a DLC),
    * this is the path to that release's icon.
    */
-  readonly releaseIcon: string;
+  readonly releaseIcon?: string;
   /**
    * If the activity will not be visible until a specific and known time, this will
    * be the seconds since the Epoch when it will become visible.
@@ -116,7 +119,7 @@ export interface DestinyActivityDefinition {
    * which team won, etc...) We use this image as the background when displaying PGCR
    * information, and often use it when we refer to the Activity in general.
    */
-  readonly pgcrImage: string;
+  readonly pgcrImage?: string;
   /**
    * The expected possible rewards for the activity. These rewards may or may not be
    * accessible for an individual player based on their character state, the account
@@ -128,14 +131,14 @@ export interface DestinyActivityDefinition {
    * game doesn't even know what you'll earn specifically until you roll for it at
    * the end)
    */
-  readonly rewards: DestinyActivityRewardDefinition[];
+  readonly rewards?: DestinyActivityRewardDefinition[];
   /**
    * Activities can have Modifiers, as defined in DestinyActivityModifierDefinition.
    * These are references to the modifiers that *can* be applied to that activity,
    * along with data that we use to determine if that modifier is actually active at
    * any given point in time.
    */
-  readonly modifiers: DestinyActivityModifierReferenceDefinition[];
+  readonly modifiers?: DestinyActivityModifierReferenceDefinition[];
   /**
    * If True, this Activity is actually a Playlist that refers to multiple possible
    * specific Activities and Activity Modes. For instance, a Crucible Playlist may
@@ -154,45 +157,47 @@ export interface DestinyActivityDefinition {
    * the Destiny 2 ecosystem. I have it in mind to centralize these in a future
    * revision of the API, but we are out of time.
    */
-  readonly challenges: DestinyActivityChallengeDefinition[];
+  readonly challenges?: DestinyActivityChallengeDefinition[];
   /**
    * If there are status strings related to the activity and based on internal state
    * of the game, account, or character, then this will be the definition of those
    * strings and the states needed in order for the strings to be shown.
    */
-  readonly optionalUnlockStrings: DestinyActivityUnlockStringDefinition[];
+  readonly optionalUnlockStrings?: DestinyActivityUnlockStringDefinition[];
   /** Mapped to DestinyActivityFamilyDefinition in the manifest. */
-  readonly activityFamilyHashes: number[];
+  readonly activityFamilyHashes?: number[];
   /** Mapped to DestinyTraitDefinition in the manifest. */
-  readonly traitHashes: number[];
-  readonly requirements: DestinyActivityRequirementsBlock;
+  readonly traitHashes?: number[];
+  readonly requirements?: DestinyActivityRequirementsBlock;
   /** Mapped to DestinyActivityDifficultyTierCollectionDefinition in the manifest. */
   readonly difficultyTierCollectionHash?: number;
   /** Mapped to DestinyActivitySelectableSkullCollectionDefinition in the manifest. */
-  readonly selectableSkullCollectionHashes: number[];
+  readonly selectableSkullCollectionHashes?: number[];
+  /** Mapped to DestinyActivityDifficultyTierCollectionDefinition in the manifest. */
+  readonly selectableSkullCollections?: DestinyActivitySelectableSkullCollections[];
   /**
    * Represents all of the possible activities that could be played in the Playlist,
    * along with information that we can use to determine if they are active at the
    * present time.
    */
-  readonly playlistItems: DestinyActivityPlaylistItemDefinition[];
+  readonly playlistItems?: DestinyActivityPlaylistItemDefinition[];
   /**
    * Unfortunately, in practice this is almost never populated. In theory, this is
    * supposed to tell which Activity Graph to show if you bring up the director while
    * in this activity.
    */
-  readonly activityGraphList: DestinyActivityGraphListEntryDefinition[];
+  readonly activityGraphList?: DestinyActivityGraphListEntryDefinition[];
   /**
    * This block of data provides information about the Activity's matchmaking
    * attributes: how many people can join and such.
    */
-  readonly matchmaking: DestinyActivityMatchmakingBlockDefinition;
+  readonly matchmaking?: DestinyActivityMatchmakingBlockDefinition;
   /**
    * This block of data, if it exists, provides information about the guided game
    * experience and restrictions for this activity. If it doesn't exist, the game is
    * not able to be played as a guided game.
    */
-  readonly guidedGame: DestinyActivityGuidedBlockDefinition;
+  readonly guidedGame?: DestinyActivityGuidedBlockDefinition;
   /**
    * If this activity had an activity mode directly defined on it, this will be the
    * hash of that mode. Mapped to DestinyActivityModeDefinition in the manifest.
@@ -202,38 +207,42 @@ export interface DestinyActivityDefinition {
    * If the activity had an activity mode directly defined on it, this will be the
    * enum value of that mode.
    */
-  readonly directActivityModeType?: number;
+  readonly directActivityModeType?: DestinyActivityModeType;
   /**
    * The set of all possible loadout requirements that could be active for this
    * activity. Only one will be active at any given time, and you can discover which
    * one through activity-associated data such as Milestones that have activity info
    * on them.
    */
-  readonly loadouts: DestinyActivityLoadoutRequirementSet[];
+  readonly loadouts?: DestinyActivityLoadoutRequirementSet[];
   /**
    * The hash identifiers for Activity Modes relevant to this activity.  Note that if
    * this is a playlist, the specific playlist entry chosen will determine the actual
    * activity modes that end up being relevant. Mapped to
    * DestinyActivityModeDefinition in the manifest.
    */
-  readonly activityModeHashes: number[];
+  readonly activityModeHashes?: number[];
   /**
    * The activity modes - if any - in enum form. Because we can't seem to escape the
    * enums.
    */
-  readonly activityModeTypes: DestinyActivityModeType[];
+  readonly activityModeTypes?: DestinyActivityModeType[];
   /** If true, this activity is a PVP activity or playlist. */
   readonly isPvP: boolean;
   /**
    * The list of phases or points of entry into an activity, along with information
    * we can use to determine their gating and availability.
    */
-  readonly insertionPoints: DestinyActivityInsertionPointDefinition[];
+  readonly insertionPoints?: DestinyActivityInsertionPointDefinition[];
   /**
    * A list of location mappings that are affected by this activity. Pulled out of
    * DestinyLocationDefinitions for our/your lookup convenience.
    */
-  readonly activityLocationMappings: DestinyEnvironmentLocationMapping[];
+  readonly activityLocationMappings?: DestinyEnvironmentLocationMapping[];
+  /** Additional data used for display in the in-game Portal screen */
+  readonly curatorBlockDefinition?: DestinyActivityCuratorBlockDefinition;
+  /** Optional estimated duration, shown on the Portal tiles */
+  readonly durationEstimate?: DestinyActivityDurationEstimate;
   /**
    * The unique identifier for this entity. Guaranteed to be unique for the type of
    * entity, but not globally.
@@ -249,4 +258,12 @@ export interface DestinyActivityDefinition {
    * but BNet is not yet allowed to show it. Sorry!
    */
   readonly redacted: boolean;
+  /** Not documented in the spec; observed in live Bungie data. */
+  readonly blacklisted?: boolean;
+  /** Not documented in the spec; observed in live Bungie data. */
+  readonly completionUnlockHash?: number;
+  /** Not documented in the spec; observed in live Bungie data. */
+  readonly inheritFromFreeRoam?: boolean;
+  /** Not documented in the spec; observed in live Bungie data. */
+  readonly suppressOtherRewards?: boolean;
 }

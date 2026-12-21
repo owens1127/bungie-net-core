@@ -1,6 +1,6 @@
-import { AllDestinyManifestComponents, DestinyManifestDefinition, DestinyManifestLanguage } from '.';
-import { BungieHttpProtocol } from '..';
-import { DestinyManifest } from '../models/Destiny/Config/DestinyManifest';
+import { AllDestinyManifestComponents, DestinyManifestDefinition, DestinyManifestLanguage } from './index.js';
+import { BungieHttpProtocol } from '../index.js';
+import { DestinyManifest } from '../models/Destiny/Config/DestinyManifest.js';
 
 export async function getManifestComponentJSON<T extends keyof AllDestinyManifestComponents>(
   http: BungieHttpProtocol,

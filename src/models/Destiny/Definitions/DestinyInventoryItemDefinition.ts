@@ -10,38 +10,38 @@
  */
 //
 
-import { DestinyDisplayPropertiesDefinition } from './Common/DestinyDisplayPropertiesDefinition';
-import { DestinyItemTooltipNotification } from './DestinyItemTooltipNotification';
-import { DestinyColor } from '../Misc/DestinyColor';
-import { DestinyItemActionBlockDefinition } from './DestinyItemActionBlockDefinition';
-import { DestinyItemCraftingBlockDefinition } from './DestinyItemCraftingBlockDefinition';
-import { DestinyItemInventoryBlockDefinition } from './DestinyItemInventoryBlockDefinition';
-import { DestinyItemSetBlockDefinition } from './DestinyItemSetBlockDefinition';
-import { DestinyItemStatBlockDefinition } from './DestinyItemStatBlockDefinition';
-import { DestinyEquippingBlockDefinition } from './DestinyEquippingBlockDefinition';
-import { DestinyItemTranslationBlockDefinition } from './DestinyItemTranslationBlockDefinition';
-import { DestinyItemPreviewBlockDefinition } from './DestinyItemPreviewBlockDefinition';
-import { DestinyItemQualityBlockDefinition } from './DestinyItemQualityBlockDefinition';
-import { DestinyItemValueBlockDefinition } from './DestinyItemValueBlockDefinition';
-import { DestinyItemSourceBlockDefinition } from './DestinyItemSourceBlockDefinition';
-import { DestinyItemObjectiveBlockDefinition } from './DestinyItemObjectiveBlockDefinition';
-import { DestinyItemMetricBlockDefinition } from './DestinyItemMetricBlockDefinition';
-import { DestinyItemPlugDefinition } from './Items/DestinyItemPlugDefinition';
-import { DestinyItemGearsetBlockDefinition } from './DestinyItemGearsetBlockDefinition';
-import { DestinyItemSackBlockDefinition } from './DestinyItemSackBlockDefinition';
-import { DestinyItemSocketBlockDefinition } from './DestinyItemSocketBlockDefinition';
-import { DestinyItemSummaryBlockDefinition } from './DestinyItemSummaryBlockDefinition';
-import { DestinyItemTalentGridBlockDefinition } from './DestinyItemTalentGridBlockDefinition';
-import { DestinyItemInvestmentStatDefinition } from './DestinyItemInvestmentStatDefinition';
-import { DestinyItemPerkEntryDefinition } from './DestinyItemPerkEntryDefinition';
-import { DestinyAnimationReference } from './Animations/DestinyAnimationReference';
-import { HyperlinkReference } from '../../Links/HyperlinkReference';
-import { SpecialItemType } from '../SpecialItemType';
-import { DestinyItemType } from '../DestinyItemType';
-import { DestinyItemSubType } from '../DestinyItemSubType';
-import { DestinyClass } from '../DestinyClass';
-import { DestinyBreakerType } from '../DestinyBreakerType';
-import { DamageType } from '../DamageType';
+import { DestinyDisplayPropertiesDefinition } from './Common/DestinyDisplayPropertiesDefinition.js';
+import { DestinyItemTooltipNotification } from './DestinyItemTooltipNotification.js';
+import { DestinyColor } from '../Misc/DestinyColor.js';
+import { DestinyItemActionBlockDefinition } from './DestinyItemActionBlockDefinition.js';
+import { DestinyItemCraftingBlockDefinition } from './DestinyItemCraftingBlockDefinition.js';
+import { DestinyItemInventoryBlockDefinition } from './DestinyItemInventoryBlockDefinition.js';
+import { DestinyItemSetBlockDefinition } from './DestinyItemSetBlockDefinition.js';
+import { DestinyItemStatBlockDefinition } from './DestinyItemStatBlockDefinition.js';
+import { DestinyEquippingBlockDefinition } from './DestinyEquippingBlockDefinition.js';
+import { DestinyItemTranslationBlockDefinition } from './DestinyItemTranslationBlockDefinition.js';
+import { DestinyItemPreviewBlockDefinition } from './DestinyItemPreviewBlockDefinition.js';
+import { DestinyItemQualityBlockDefinition } from './DestinyItemQualityBlockDefinition.js';
+import { DestinyItemValueBlockDefinition } from './DestinyItemValueBlockDefinition.js';
+import { DestinyItemSourceBlockDefinition } from './DestinyItemSourceBlockDefinition.js';
+import { DestinyItemObjectiveBlockDefinition } from './DestinyItemObjectiveBlockDefinition.js';
+import { DestinyItemMetricBlockDefinition } from './DestinyItemMetricBlockDefinition.js';
+import { DestinyItemPlugDefinition } from './Items/DestinyItemPlugDefinition.js';
+import { DestinyItemGearsetBlockDefinition } from './DestinyItemGearsetBlockDefinition.js';
+import { DestinyItemSackBlockDefinition } from './DestinyItemSackBlockDefinition.js';
+import { DestinyItemSocketBlockDefinition } from './DestinyItemSocketBlockDefinition.js';
+import { DestinyItemSummaryBlockDefinition } from './DestinyItemSummaryBlockDefinition.js';
+import { DestinyItemTalentGridBlockDefinition } from './DestinyItemTalentGridBlockDefinition.js';
+import { DestinyItemInvestmentStatDefinition } from './DestinyItemInvestmentStatDefinition.js';
+import { DestinyItemPerkEntryDefinition } from './DestinyItemPerkEntryDefinition.js';
+import { DestinyAnimationReference } from './Animations/DestinyAnimationReference.js';
+import { HyperlinkReference } from '../../Links/HyperlinkReference.js';
+import { SpecialItemType } from '../SpecialItemType.js';
+import { DestinyItemType } from '../DestinyItemType.js';
+import { DestinyItemSubType } from '../DestinyItemSubType.js';
+import { DestinyClass } from '../DestinyClass.js';
+import { DestinyBreakerType } from '../DestinyBreakerType.js';
+import { DamageType } from '../DamageType.js';
 
 /**
  * So much of what you see in Destiny is actually an Item used in a new and
@@ -63,7 +63,7 @@ export interface DestinyInventoryItemDefinition {
    * DestinyItemComponent.tooltipNotificationIndexes property for which of these
    * should be shown at runtime.
    */
-  readonly tooltipNotifications: DestinyItemTooltipNotification[];
+  readonly tooltipNotifications?: DestinyItemTooltipNotification[];
   /**
    * If this item has a collectible related to it, this is the hash identifier of
    * that collectible entry. Mapped to DestinyCollectibleDefinition in the manifest.
@@ -77,24 +77,24 @@ export interface DestinyInventoryItemDefinition {
    * current season power cap, this can be overridden by the iconWatermarkShelved
    * property.
    */
-  readonly iconWatermark: string;
+  readonly iconWatermark?: string;
   /**
    * If available, this is the 'shelved' release watermark overlay for the icon. If
    * the item version has a power cap below the current season power cap, it can be
    * treated as 'shelved', and should be shown with this 'shelved' watermark overlay.
    */
-  readonly iconWatermarkShelved: string;
+  readonly iconWatermarkShelved?: string;
   /**
    * This is the active watermark for the item if it is currently Featured in-game.
    * Clients should use the isFeaturedItem boolean to decide whether or not to show
    * this as opposed to iconWatermark.
    */
-  readonly iconWatermarkFeatured: string;
+  readonly iconWatermarkFeatured?: string;
   /**
    * A secondary icon associated with the item. Currently this is used in very
    * context specific applications, such as Emblem Nameplates.
    */
-  readonly secondaryIcon: string;
+  readonly secondaryIcon?: string;
   /**
    * Pulled from the secondary icon, this is the "secondary background" of the
    * secondary icon. Confusing? Sure, that's why I call it "overlay" here: because as
@@ -102,13 +102,13 @@ export interface DestinyInventoryItemDefinition {
    * see if that holds up, but at least for now it explains what this image is a bit
    * better.
    */
-  readonly secondaryOverlay: string;
+  readonly secondaryOverlay?: string;
   /**
    * Pulled from the Secondary Icon, this is the "special" background for the item.
    * For Emblems, this is the background image used on the Details view: but it need
    * not be limited to that for other types of items.
    */
-  readonly secondarySpecial: string;
+  readonly secondarySpecial?: string;
   /**
    * Sometimes, an item will have a background color. Most notably this occurs with
    * Emblems, who use the Background Color for small character nameplates such as the
@@ -116,24 +116,31 @@ export interface DestinyInventoryItemDefinition {
    * background color as well, though I have not bothered to investigate what items
    * have it nor what purposes they serve: use it as you will.
    */
-  readonly backgroundColor: DestinyColor;
+  readonly backgroundColor?: DestinyColor;
   /**
    * Whether or not this item is currently featured in the game, giving it a special
    * watermark
    */
   readonly isFeaturedItem: boolean;
   /**
+   * Whether or not this item is holofoil, which has special icon treatment and in-
+   * game appearance.
+   */
+  readonly isHolofoil: boolean;
+  /** Whether or not this item is adept, which has increased stats and/or perks. */
+  readonly isAdept: boolean;
+  /**
    * If we were able to acquire an in-game screenshot for the item, the path to that
    * screenshot will be returned here. Note that not all items have screenshots:
    * particularly not any non-equippable items.
    */
-  readonly screenshot: string;
+  readonly screenshot?: string;
   /**
    * The localized title/name of the item's type. This can be whatever the designers
    * want, and has no guarantee of consistency between items.
    */
-  readonly itemTypeDisplayName: string;
-  readonly flavorText: string;
+  readonly itemTypeDisplayName?: string;
+  readonly flavorText?: string;
   /**
    * A string identifier that the game's UI uses to determine how the item should be
    * rendered in inventory screens and the like. This could really be anything - at
@@ -142,13 +149,13 @@ export interface DestinyInventoryItemDefinition {
    * But if you want to use it to dictate your own UI, or look for items with a
    * certain display style, go for it!
    */
-  readonly uiItemDisplayStyle: string;
+  readonly uiItemDisplayStyle?: string;
   /**
    * It became a common enough pattern in our UI to show Item Type and Tier combined
    * into a single localized string that I'm just going to go ahead and start pre-
    * creating these for items.
    */
-  readonly itemTypeAndTierDisplayName: string;
+  readonly itemTypeAndTierDisplayName?: string;
   /**
    * In theory, it is a localized string telling you about how you can find the item.
    * I really wish this was more consistent. Many times, it has nothing. Sometimes,
@@ -156,14 +163,14 @@ export interface DestinyInventoryItemDefinition {
    * and I wish all properties had that data, but it should really be its own
    * property.
    */
-  readonly displaySource: string;
+  readonly displaySource?: string;
   /**
    * An identifier that the game UI uses to determine what type of tooltip to show
    * for the item. These have no corresponding definitions that BNet can link to: so
    * it'll be up to you to interpret and display your UI differently according to
    * these styles (or ignore it).
    */
-  readonly tooltipStyle: string;
+  readonly tooltipStyle?: string;
   /**
    * If the item can be "used", this block will be non-null, and will have data
    * related to the action performed when using the item. (Guess what? 99% of the
@@ -171,7 +178,7 @@ export interface DestinyInventoryItemDefinition {
    */
   readonly action?: DestinyItemActionBlockDefinition;
   /** Recipe items will have relevant crafting information available here. */
-  readonly crafting: DestinyItemCraftingBlockDefinition;
+  readonly crafting?: DestinyItemCraftingBlockDefinition;
   /**
    * If this item can exist in an inventory, this block will be non-null. In practice,
    * every item that currently exists has one of these blocks. But note that it is
@@ -228,7 +235,7 @@ export interface DestinyInventoryItemDefinition {
    * The conceptual "Value" of an item, if any was defined. See the
    * DestinyItemValueBlockDefinition for more details.
    */
-  readonly value: DestinyItemValueBlockDefinition;
+  readonly value?: DestinyItemValueBlockDefinition;
   /**
    * If this item has a known source, this block will be non-null and populated with
    * source information. Unfortunately, at this time we are not generating sources:
@@ -269,7 +276,7 @@ export interface DestinyInventoryItemDefinition {
    */
   readonly sockets?: DestinyItemSocketBlockDefinition;
   /** Summary data about the item. */
-  readonly summary: DestinyItemSummaryBlockDefinition;
+  readonly summary?: DestinyItemSummaryBlockDefinition;
   /**
    * If the item has a Talent Grid, this will be non-null and the properties of the
    * grid defined herein. Note that, while many items still have talent grids, the
@@ -283,12 +290,12 @@ export interface DestinyInventoryItemDefinition {
    * transformations. I have retained them for debugging purposes, but I do not know
    * how useful people will find them.
    */
-  readonly investmentStats: DestinyItemInvestmentStatDefinition[];
+  readonly investmentStats?: DestinyItemInvestmentStatDefinition[];
   /**
    * If the item has any *intrinsic* Perks (Perks that it will provide regardless of
    * Sockets, Talent Grid, and other transitory state), they will be defined here.
    */
-  readonly perks: DestinyItemPerkEntryDefinition[];
+  readonly perks?: DestinyItemPerkEntryDefinition[];
   /**
    * If the item has any related Lore (DestinyLoreDefinition), this will be the hash
    * identifier you can use to look up the lore definition. Mapped to
@@ -309,7 +316,7 @@ export interface DestinyInventoryItemDefinition {
    * If any animations were extracted from game content for this item, these will be
    * the definitions of those animations.
    */
-  readonly animations: DestinyAnimationReference[];
+  readonly animations?: DestinyAnimationReference[];
   /**
    * BNet may forbid the execution of actions on this item via the API. If that is
    * occurring, allowActions will be set to false.
@@ -319,7 +326,7 @@ export interface DestinyInventoryItemDefinition {
    * If we added any help or informational URLs about this item, these will be those
    * links.
    */
-  readonly links: HyperlinkReference[];
+  readonly links?: HyperlinkReference[];
   /**
    * The boolean will indicate to us (and you!) whether something *could* happen when
    * you transfer this item from the Postmaster that might be considered a "
@@ -417,7 +424,7 @@ export interface DestinyInventoryItemDefinition {
    * possible damage types that are available to the weapon by default. Mapped to
    * DestinyDamageTypeDefinition in the manifest.
    */
-  readonly damageTypeHashes: number[];
+  readonly damageTypeHashes?: number[];
   /**
    * This is the list of all damage types that we know ahead of time the item can
    * take on. Unfortunately, this does not preclude the possibility of something
@@ -434,7 +441,7 @@ export interface DestinyInventoryItemDefinition {
    *
    * - Known, reusable plugs for sockets
    */
-  readonly damageTypes: DamageType[];
+  readonly damageTypes?: DamageType[];
   /**
    * If the item has a damage type that could be considered to be default, it will be
    * populated here.
@@ -468,9 +475,9 @@ export interface DestinyInventoryItemDefinition {
    * type, foundry, faction, etc. These IDs come from the game and don't map to any
    * content, but should still be useful.
    */
-  readonly traitIds: string[];
+  readonly traitIds?: string[];
   /** These are the corresponding trait definition hashes for the entries in traitIds. */
-  readonly traitHashes: number[];
+  readonly traitHashes?: number[];
   /**
    * The unique identifier for this entity. Guaranteed to be unique for the type of
    * entity, but not globally.
@@ -486,4 +493,10 @@ export interface DestinyInventoryItemDefinition {
    * but BNet is not yet allowed to show it. Sorry!
    */
   readonly redacted: boolean;
+  /** Not documented in the spec; observed in live Bungie data. */
+  readonly acquireRewardSiteHash?: number;
+  /** Not documented in the spec; observed in live Bungie data. */
+  readonly acquireUnlockHash?: number;
+  /** Not documented in the spec; observed in live Bungie data. */
+  readonly blacklisted?: boolean;
 }

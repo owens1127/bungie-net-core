@@ -10,7 +10,7 @@
  */
 //
 
-import { TrendingEntryType } from './TrendingEntryType';
+import { TrendingEntryType } from './TrendingEntryType.js';
 
 /**
  * The list entry view for trending items. Returns just enough to show the item on
@@ -53,24 +53,24 @@ export interface TrendingEntry {
    * certain I am going to regret putting this directly on TrendingEntry, but it will
    * work so yolo
    */
-  readonly webmVideo: string;
+  readonly webmVideo?: string;
   /**
    * If this is populated, the entry has a related MP4 video to show. I am 100%
    * certain I am going to regret putting this directly on TrendingEntry, but it will
    * work so yolo
    */
-  readonly mp4Video: string;
+  readonly mp4Video?: string;
   /**
    * If isFeatured, this image will be populated with whatever the featured image is.
    * Note that this will likely be a very large image, so don't use it all the time.
    */
-  readonly featureImage: string;
+  readonly featureImage?: string;
   /**
    * If the item is of entityType TrendingEntryType.Container, it may have items -
    * also Trending Entries - contained within it. This is the ordered list of those
    * to display under the Container's header.
    */
-  readonly items: TrendingEntry[];
+  readonly items?: TrendingEntry[];
   /** If the entry has a date at which it was created, this is that date. */
   readonly creationDate?: string;
 }

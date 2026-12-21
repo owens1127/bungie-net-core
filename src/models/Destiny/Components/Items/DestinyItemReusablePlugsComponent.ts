@@ -10,7 +10,7 @@
  */
 //
 
-import { DestinyItemPlugBase } from '../../Sockets/DestinyItemPlugBase';
+import { DestinyItemPlugBase } from '../../Sockets/DestinyItemPlugBase.js';
 
 /** @see {@link https://bungie-net.github.io/#/components/schemas/Destiny.Components.Items.DestinyItemReusablePlugsComponent} */
 

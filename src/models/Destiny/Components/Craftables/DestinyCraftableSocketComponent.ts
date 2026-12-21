@@ -10,7 +10,7 @@
  */
 //
 
-import { DestinyCraftableSocketPlugComponent } from './DestinyCraftableSocketPlugComponent';
+import { DestinyCraftableSocketPlugComponent } from './DestinyCraftableSocketPlugComponent.js';
 
 /** @see {@link https://bungie-net.github.io/#/components/schemas/Destiny.Components.Craftables.DestinyCraftableSocketComponent} */
 
@@ -18,5 +18,5 @@ export interface DestinyCraftableSocketComponent {
   /** Mapped to DestinyPlugSetDefinition in the manifest. */
   readonly plugSetHash: number;
   /** Unlock state for plugs in the socket plug set definition */
-  readonly plugs: DestinyCraftableSocketPlugComponent[];
+  readonly plugs?: DestinyCraftableSocketPlugComponent[];
 }

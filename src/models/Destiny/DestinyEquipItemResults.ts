@@ -10,7 +10,7 @@
  */
 //
 
-import { DestinyEquipItemResult } from './DestinyEquipItemResult';
+import { DestinyEquipItemResult } from './DestinyEquipItemResult.js';
 
 /**
  * The results of a bulk Equipping operation performed through the Destiny API.

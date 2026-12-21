@@ -10,7 +10,7 @@
  */
 //
 
-import { BungieFriend } from './BungieFriend';
+import { BungieFriend } from './BungieFriend.js';
 
 /** @see {@link https://bungie-net.github.io/#/components/schemas/Social.Friends.BungieFriendListResponse} */
 

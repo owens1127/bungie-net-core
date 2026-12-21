@@ -10,8 +10,8 @@
  */
 //
 
-import { DestinyItemSocketEntryPlugItemDefinition } from './DestinyItemSocketEntryPlugItemDefinition';
-import { SocketPlugSources } from '../SocketPlugSources';
+import { DestinyItemSocketEntryPlugItemDefinition } from './DestinyItemSocketEntryPlugItemDefinition.js';
+import { SocketPlugSources } from '../SocketPlugSources.js';
 
 /**
  * The definition information for a specific socket on an item. This will determine
@@ -96,4 +96,8 @@ export interface DestinyItemSocketEntryDefinition {
    * users to see.
    */
   readonly defaultVisible: boolean;
+  /** Not documented in the spec; observed in live Bungie data. */
+  readonly overridesUiAppearance?: boolean;
+  /** Not documented in the spec; observed in live Bungie data. */
+  readonly preventInitializationWhenVersioning?: boolean;
 }

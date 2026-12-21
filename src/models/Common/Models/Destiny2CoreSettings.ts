@@ -39,6 +39,8 @@ export interface Destiny2CoreSettings {
   readonly loreRootNodeHash: number;
   /** Mapped to DestinyPresentationNodeDefinition in the manifest. */
   readonly craftingRootNodeHash: number;
+  /** Mapped to DestinyGlobalConstantsDefinition in the manifest. */
+  readonly globalConstantsHash: number;
   /** Mapped to DestinyLoadoutConstantsDefinition in the manifest. */
   readonly loadoutConstantsHash: number;
   /** Mapped to DestinyGuardianRankConstantsDefinition in the manifest. */
@@ -71,6 +73,8 @@ export interface Destiny2CoreSettings {
   readonly currentSeasonalArtifactHash: number;
   /** Mapped to DestinySeasonDefinition in the manifest. */
   readonly currentSeasonHash?: number;
+  /** Mapped to DestinySeasonPassDefinition in the manifest. */
+  readonly currentSeasonPassHash?: number;
   /** Mapped to DestinyPresentationNodeDefinition in the manifest. */
   readonly seasonalChallengesPresentationNodeHash?: number;
   /** Mapped to DestinySeasonDefinition in the manifest. */

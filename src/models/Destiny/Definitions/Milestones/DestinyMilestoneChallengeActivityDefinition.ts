@@ -10,9 +10,9 @@
  */
 //
 
-import { DestinyMilestoneChallengeDefinition } from './DestinyMilestoneChallengeDefinition';
-import { DestinyMilestoneChallengeActivityGraphNodeEntry } from './DestinyMilestoneChallengeActivityGraphNodeEntry';
-import { DestinyMilestoneChallengeActivityPhase } from './DestinyMilestoneChallengeActivityPhase';
+import { DestinyMilestoneChallengeDefinition } from './DestinyMilestoneChallengeDefinition.js';
+import { DestinyMilestoneChallengeActivityGraphNodeEntry } from './DestinyMilestoneChallengeActivityGraphNodeEntry.js';
+import { DestinyMilestoneChallengeActivityPhase } from './DestinyMilestoneChallengeActivityPhase.js';
 
 /** @see {@link https://bungie-net.github.io/#/components/schemas/Destiny.Definitions.Milestones.DestinyMilestoneChallengeActivityDefinition} */
 
@@ -34,5 +34,5 @@ export interface DestinyMilestoneChallengeActivityDefinition {
    * These will be listed in the order in which they will appear in the actual
    * activity.
    */
-  readonly phases: DestinyMilestoneChallengeActivityPhase[];
+  readonly phases?: DestinyMilestoneChallengeActivityPhase[];
 }

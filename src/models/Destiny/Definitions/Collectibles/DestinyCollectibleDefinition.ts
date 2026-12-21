@@ -10,12 +10,12 @@
  */
 //
 
-import { DestinyDisplayPropertiesDefinition } from '../Common/DestinyDisplayPropertiesDefinition';
-import { DestinyScope } from '../../DestinyScope';
-import { DestinyCollectibleAcquisitionBlock } from './DestinyCollectibleAcquisitionBlock';
-import { DestinyCollectibleStateBlock } from './DestinyCollectibleStateBlock';
-import { DestinyPresentationChildBlock } from '../Presentation/DestinyPresentationChildBlock';
-import { DestinyPresentationNodeType } from '../../DestinyPresentationNodeType';
+import { DestinyDisplayPropertiesDefinition } from '../Common/DestinyDisplayPropertiesDefinition.js';
+import { DestinyScope } from '../../DestinyScope.js';
+import { DestinyCollectibleAcquisitionBlock } from './DestinyCollectibleAcquisitionBlock.js';
+import { DestinyCollectibleStateBlock } from './DestinyCollectibleStateBlock.js';
+import { DestinyPresentationChildBlock } from '../Presentation/DestinyPresentationChildBlock.js';
+import { DestinyPresentationNodeType } from '../../DestinyPresentationNodeType.js';
 
 /**
  * Defines a
@@ -47,7 +47,7 @@ export interface DestinyCollectibleDefinition {
   readonly itemHash: number;
   readonly acquisitionInfo: DestinyCollectibleAcquisitionBlock;
   readonly stateInfo: DestinyCollectibleStateBlock;
-  readonly presentationInfo: DestinyPresentationChildBlock;
+  readonly presentationInfo?: DestinyPresentationChildBlock;
   readonly presentationNodeType: DestinyPresentationNodeType;
   readonly traitIds: string[];
   /** Mapped to DestinyTraitDefinition in the manifest. */
@@ -73,4 +73,6 @@ export interface DestinyCollectibleDefinition {
    * but BNet is not yet allowed to show it. Sorry!
    */
   readonly redacted: boolean;
+  /** Not documented in the spec; observed in live Bungie data. */
+  readonly blacklisted?: boolean;
 }

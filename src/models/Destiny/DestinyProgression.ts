@@ -10,9 +10,9 @@
  */
 //
 
-import { DestinyProgressionResetEntry } from './DestinyProgressionResetEntry';
-import { DestinyProgressionRewardItemState } from './DestinyProgressionRewardItemState';
-import { DestinyProgressionRewardItemSocketOverrideState } from './DestinyProgressionRewardItemSocketOverrideState';
+import { DestinyProgressionResetEntry } from './DestinyProgressionResetEntry.js';
+import { DestinyProgressionRewardItemState } from './DestinyProgressionRewardItemState.js';
+import { DestinyProgressionRewardItemSocketOverrideState } from './DestinyProgressionRewardItemSocketOverrideState.js';
 
 /**
  * Information about a current character's status with a Progression. A progression
@@ -77,15 +77,15 @@ export interface DestinyProgression {
    * Information about historical resets of this progression, if there is any data
    * for it.
    */
-  readonly seasonResets: DestinyProgressionResetEntry[];
+  readonly seasonResets?: DestinyProgressionResetEntry[];
   /**
    * Information about historical rewards for this progression, if there is any data
    * for it.
    */
-  readonly rewardItemStates: DestinyProgressionRewardItemState[];
+  readonly rewardItemStates?: DestinyProgressionRewardItemState[];
   /**
    * Information about items stats and states that have socket overrides, if there is
    * any data for it.
    */
-  readonly rewardItemSocketOverrideStates: { [key: number]: DestinyProgressionRewardItemSocketOverrideState };
+  readonly rewardItemSocketOverrideStates?: { [key: number]: DestinyProgressionRewardItemSocketOverrideState };
 }

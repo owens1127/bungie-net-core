@@ -10,9 +10,10 @@
  */
 //
 
-import { GroupType } from './GroupType';
-import { GroupDateRange } from './GroupDateRange';
-import { GroupSortBy } from './GroupSortBy';
+import { GroupType } from './GroupType.js';
+import { GroupDateRange } from './GroupDateRange.js';
+import { GroupSortBy } from './GroupSortBy.js';
+import { GroupMemberCountFilter } from './GroupMemberCountFilter.js';
 
 /**
  * NOTE: GroupQuery, as of Destiny 2, has essentially two totally different and
@@ -31,14 +32,14 @@ import { GroupSortBy } from './GroupSortBy';
  */
 
 export interface GroupQuery {
-  readonly name: string;
-  readonly groupType: GroupType;
-  readonly creationDate: GroupDateRange;
-  readonly sortBy: GroupSortBy;
-  readonly groupMemberCountFilter?: number;
-  readonly localeFilter: string;
-  readonly tagText: string;
-  readonly itemsPerPage: number;
-  readonly currentPage: number;
-  readonly requestContinuationToken: string;
+  readonly name?: string;
+  readonly groupType?: GroupType;
+  readonly creationDate?: GroupDateRange;
+  readonly sortBy?: GroupSortBy;
+  readonly groupMemberCountFilter?: GroupMemberCountFilter;
+  readonly localeFilter?: string;
+  readonly tagText?: string;
+  readonly itemsPerPage?: number;
+  readonly currentPage?: number;
+  readonly requestContinuationToken?: string;
 }

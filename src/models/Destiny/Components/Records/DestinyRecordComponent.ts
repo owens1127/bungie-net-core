@@ -10,8 +10,8 @@
  */
 //
 
-import { DestinyRecordState } from '../../DestinyRecordState';
-import { DestinyObjectiveProgress } from '../../Quests/DestinyObjectiveProgress';
+import { DestinyRecordState } from '../../DestinyRecordState.js';
+import { DestinyObjectiveProgress } from '../../Quests/DestinyObjectiveProgress.js';
 
 /** @see {@link https://bungie-net.github.io/#/components/schemas/Destiny.Components.Records.DestinyRecordComponent} */
 
@@ -21,8 +21,8 @@ export interface DestinyRecordComponent {
    * these match your value.
    */
   readonly state: DestinyRecordState;
-  readonly objectives: DestinyObjectiveProgress[];
-  readonly intervalObjectives: DestinyObjectiveProgress[];
+  readonly objectives?: DestinyObjectiveProgress[];
+  readonly intervalObjectives?: DestinyObjectiveProgress[];
   readonly intervalsRedeemedCount: number;
   /**
    * If available, this is the number of times this record has been completed. For
@@ -34,5 +34,5 @@ export interface DestinyRecordComponent {
    * or hidden (false). This property is for regular record rewards, and not for
    * interval objective rewards.
    */
-  readonly rewardVisibilty: boolean[];
+  readonly rewardVisibilty?: boolean[];
 }

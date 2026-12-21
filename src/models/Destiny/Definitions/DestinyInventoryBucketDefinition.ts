@@ -10,10 +10,10 @@
  */
 //
 
-import { DestinyDisplayPropertiesDefinition } from './Common/DestinyDisplayPropertiesDefinition';
-import { BucketScope } from '../BucketScope';
-import { BucketCategory } from '../BucketCategory';
-import { ItemLocation } from '../ItemLocation';
+import { DestinyDisplayPropertiesDefinition } from './Common/DestinyDisplayPropertiesDefinition.js';
+import { BucketScope } from '../BucketScope.js';
+import { BucketCategory } from '../BucketCategory.js';
+import { ItemLocation } from '../ItemLocation.js';
 
 /**
  * An Inventory (be it Character or Profile level) is comprised of many Buckets. An
@@ -105,4 +105,6 @@ export interface DestinyInventoryBucketDefinition {
    * but BNet is not yet allowed to show it. Sorry!
    */
   readonly redacted: boolean;
+  /** Not documented in the spec; observed in live Bungie data. */
+  readonly blacklisted?: boolean;
 }

@@ -105,5 +105,8 @@ export declare enum DestinyActivityModeType {
   ZoneControl = 89,
   IronBannerRift = 90,
   IronBannerZoneControl = 91,
-  Relic = 92
+  Relic = 92,
+  LawlessFrontier = 93,
+  /** Not documented in the spec; observed in live Bungie data. */
+  Undocumented94 = 94
 }

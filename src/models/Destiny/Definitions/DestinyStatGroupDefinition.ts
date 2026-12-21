@@ -10,8 +10,8 @@
  */
 //
 
-import { DestinyStatDisplayDefinition } from './DestinyStatDisplayDefinition';
-import { DestinyStatOverrideDefinition } from './DestinyStatOverrideDefinition';
+import { DestinyStatDisplayDefinition } from './DestinyStatDisplayDefinition.js';
+import { DestinyStatOverrideDefinition } from './DestinyStatOverrideDefinition.js';
 
 /**
  * When an inventory item (DestinyInventoryItemDefinition) has Stats (such as
@@ -79,4 +79,6 @@ export interface DestinyStatGroupDefinition {
    * but BNet is not yet allowed to show it. Sorry!
    */
   readonly redacted: boolean;
+  /** Not documented in the spec; observed in live Bungie data. */
+  readonly blacklisted?: boolean;
 }

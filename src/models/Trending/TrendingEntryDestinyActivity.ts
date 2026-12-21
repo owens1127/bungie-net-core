@@ -10,7 +10,7 @@
  */
 //
 
-import { DestinyPublicActivityStatus } from '../Destiny/Activities/DestinyPublicActivityStatus';
+import { DestinyPublicActivityStatus } from '../Destiny/Activities/DestinyPublicActivityStatus.js';
 
 /** @see {@link https://bungie-net.github.io/#/components/schemas/Trending.TrendingEntryDestinyActivity} */
 

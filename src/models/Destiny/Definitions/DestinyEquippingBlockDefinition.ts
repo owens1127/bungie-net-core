@@ -10,8 +10,8 @@
  */
 //
 
-import { EquippingItemBlockAttributes } from '../EquippingItemBlockAttributes';
-import { DestinyAmmunitionType } from '../DestinyAmmunitionType';
+import { EquippingItemBlockAttributes } from '../EquippingItemBlockAttributes.js';
+import { DestinyAmmunitionType } from '../DestinyAmmunitionType.js';
 
 /**
  * Items that can be equipped define this block. It contains information we need to
@@ -34,7 +34,7 @@ export interface DestinyEquippingBlockDefinition {
    * to-be-equipped item's uniqueLabel vs. all other already equipped items (other
    * than the item in the slot that's about to be occupied).
    */
-  readonly uniqueLabel: string;
+  readonly uniqueLabel?: string;
   /** The hash of that unique label. Does not point to a specific definition. */
   readonly uniqueLabelHash: number;
   /**
@@ -68,4 +68,8 @@ export interface DestinyEquippingBlockDefinition {
    * set. Mapped to DestinyEquipableItemSetDefinition in the manifest.
    */
   readonly equipableItemSetHash?: number;
+  /** Not documented in the spec; observed in live Bungie data. */
+  readonly equippingSoundHash?: number;
+  /** Not documented in the spec; observed in live Bungie data. */
+  readonly hornSoundHash?: number;
 }

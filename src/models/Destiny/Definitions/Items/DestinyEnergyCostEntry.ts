@@ -10,7 +10,7 @@
  */
 //
 
-import { DestinyEnergyType } from '../../DestinyEnergyType';
+import { DestinyEnergyType } from '../../DestinyEnergyType.js';
 
 /**
  * Some plugs cost Energy, which is a stat on the item that can be increased by

@@ -10,8 +10,8 @@
  */
 //
 
-import { DestinyItemInvestmentStatDefinition } from './DestinyItemInvestmentStatDefinition';
-import { DestinyObjectiveGrantStyle } from '../DestinyObjectiveGrantStyle';
+import { DestinyItemInvestmentStatDefinition } from './DestinyItemInvestmentStatDefinition.js';
+import { DestinyObjectiveGrantStyle } from '../DestinyObjectiveGrantStyle.js';
 
 /**
  * Defines the conditions under which stat modifications will be applied to a
@@ -21,7 +21,7 @@ import { DestinyObjectiveGrantStyle } from '../DestinyObjectiveGrantStyle';
 
 export interface DestinyObjectiveStatEntryDefinition {
   /** The stat being modified, and the value used. */
-  readonly stat: DestinyItemInvestmentStatDefinition;
+  readonly stat?: DestinyItemInvestmentStatDefinition;
   /**
    * Whether it will be applied as long as the objective is active, when it's
    * completed, or until it's completed.

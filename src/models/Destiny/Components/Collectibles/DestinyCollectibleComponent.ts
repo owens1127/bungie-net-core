@@ -10,7 +10,7 @@
  */
 //
 
-import { DestinyCollectibleState } from '../../DestinyCollectibleState';
+import { DestinyCollectibleState } from '../../DestinyCollectibleState.js';
 
 /** @see {@link https://bungie-net.github.io/#/components/schemas/Destiny.Components.Collectibles.DestinyCollectibleComponent} */
 

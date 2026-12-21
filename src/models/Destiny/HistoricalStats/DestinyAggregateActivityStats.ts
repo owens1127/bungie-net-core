@@ -10,7 +10,7 @@
  */
 //
 
-import { DestinyHistoricalStatsValue } from './DestinyHistoricalStatsValue';
+import { DestinyHistoricalStatsValue } from './DestinyHistoricalStatsValue.js';
 
 /** @see {@link https://bungie-net.github.io/#/components/schemas/Destiny.HistoricalStats.DestinyAggregateActivityStats} */
 

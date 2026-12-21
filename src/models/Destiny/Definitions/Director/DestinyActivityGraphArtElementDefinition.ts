@@ -10,7 +10,7 @@
  */
 //
 
-import { DestinyPositionDefinition } from '../Common/DestinyPositionDefinition';
+import { DestinyPositionDefinition } from '../Common/DestinyPositionDefinition.js';
 
 /**
  * These Art Elements are meant to represent one-off visual effects overlaid on the

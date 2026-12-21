@@ -10,7 +10,7 @@
  */
 //
 
-import { DestinyItemPeerView } from './DestinyItemPeerView';
+import { DestinyItemPeerView } from './DestinyItemPeerView.js';
 
 /**
  * A minimal view of a character's equipped items, for the purpose of rendering a

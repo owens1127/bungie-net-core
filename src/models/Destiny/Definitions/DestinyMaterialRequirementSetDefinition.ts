@@ -10,7 +10,7 @@
  */
 //
 
-import { DestinyMaterialRequirement } from './DestinyMaterialRequirement';
+import { DestinyMaterialRequirement } from './DestinyMaterialRequirement.js';
 
 /**
  * Represent a set of material requirements: Items that either need to be owned or
@@ -39,4 +39,6 @@ export interface DestinyMaterialRequirementSetDefinition {
    * but BNet is not yet allowed to show it. Sorry!
    */
   readonly redacted: boolean;
+  /** Not documented in the spec; observed in live Bungie data. */
+  readonly blacklisted?: boolean;
 }

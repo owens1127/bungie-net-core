@@ -10,11 +10,11 @@
  */
 //
 
-import { DestinyDisplayPropertiesDefinition } from '../Common/DestinyDisplayPropertiesDefinition';
-import { DestinyActivitySkullOption } from './DestinyActivitySkullOption';
-import { DestinyActivitySkullDynamicUse } from '../../DestinyActivitySkullDynamicUse';
-import { DestinyActivityModifierDisplayCategory } from '../../DestinyActivityModifierDisplayCategory';
-import { DestinyActivityModifierConnotation } from '../../DestinyActivityModifierConnotation';
+import { DestinyDisplayPropertiesDefinition } from '../Common/DestinyDisplayPropertiesDefinition.js';
+import { DestinyActivitySkullOption } from './DestinyActivitySkullOption.js';
+import { DestinyActivitySkullDynamicUse } from '../../DestinyActivitySkullDynamicUse.js';
+import { DestinyActivityModifierDisplayCategory } from '../../DestinyActivityModifierDisplayCategory.js';
+import { DestinyActivityModifierConnotation } from '../../DestinyActivityModifierConnotation.js';
 
 /** @see {@link https://bungie-net.github.io/#/components/schemas/Destiny.Definitions.Activities.DestinyActivitySkull} */
 

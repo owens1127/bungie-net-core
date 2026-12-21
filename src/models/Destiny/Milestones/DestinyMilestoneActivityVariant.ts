@@ -10,7 +10,8 @@
  */
 //
 
-import { DestinyMilestoneActivityCompletionStatus } from './DestinyMilestoneActivityCompletionStatus';
+import { DestinyMilestoneActivityCompletionStatus } from './DestinyMilestoneActivityCompletionStatus.js';
+import { DestinyActivityModeType } from '../HistoricalStats/Definitions/DestinyActivityModeType.js';
 
 /**
  * Represents custom data that we know about an individual variant of an activity.
@@ -42,5 +43,5 @@ export interface DestinyMilestoneActivityVariant {
    * The enumeration equivalent of the most specific Activity Mode under which this
    * activity is played.
    */
-  readonly activityModeType?: number;
+  readonly activityModeType?: DestinyActivityModeType;
 }

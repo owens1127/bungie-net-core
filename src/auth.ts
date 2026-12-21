@@ -1,4 +1,4 @@
-import { BungieHttpProtocol } from '.';
+import { BungieHttpProtocol } from './index.js';
 
 /**
  * Creates an authentication URL for users to click

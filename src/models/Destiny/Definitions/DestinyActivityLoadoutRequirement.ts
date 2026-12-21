@@ -10,7 +10,7 @@
  */
 //
 
-import { DestinyItemSubType } from '../DestinyItemSubType';
+import { DestinyItemSubType } from '../DestinyItemSubType.js';
 
 /** @see {@link https://bungie-net.github.io/#/components/schemas/Destiny.Definitions.DestinyActivityLoadoutRequirement} */
 

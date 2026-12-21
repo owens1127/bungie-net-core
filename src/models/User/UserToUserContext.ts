@@ -10,7 +10,7 @@
  */
 //
 
-import { IgnoreResponse } from '../Ignores/IgnoreResponse';
+import { IgnoreResponse } from '../Ignores/IgnoreResponse.js';
 
 /** @see {@link https://bungie-net.github.io/#/components/schemas/User.UserToUserContext} */
 

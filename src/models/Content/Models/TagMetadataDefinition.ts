@@ -10,7 +10,7 @@
  */
 //
 
-import { TagMetadataItem } from './TagMetadataItem';
+import { TagMetadataItem } from './TagMetadataItem.js';
 
 /** @see {@link https://bungie-net.github.io/#/components/schemas/Content.Models.TagMetadataDefinition} */
 

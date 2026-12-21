@@ -10,7 +10,7 @@
  */
 //
 
-import { IgnoreLength } from '../Ignores/IgnoreLength';
+import { IgnoreLength } from '../Ignores/IgnoreLength.js';
 
 /** @see {@link https://bungie-net.github.io/#/components/schemas/GroupsV2.GroupBanRequest} */
 

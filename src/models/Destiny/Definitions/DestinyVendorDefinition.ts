@@ -10,19 +10,19 @@
  */
 //
 
-import { DestinyVendorDisplayPropertiesDefinition } from './DestinyVendorDisplayPropertiesDefinition';
-import { DestinyVendorProgressionType } from '../DestinyVendorProgressionType';
-import { DateRange } from '../../Dates/DateRange';
-import { DestinyVendorActionDefinition } from './DestinyVendorActionDefinition';
-import { DestinyVendorCategoryEntryDefinition } from './DestinyVendorCategoryEntryDefinition';
-import { DestinyDisplayCategoryDefinition } from './DestinyDisplayCategoryDefinition';
-import { DestinyVendorInteractionDefinition } from './DestinyVendorInteractionDefinition';
-import { DestinyVendorInventoryFlyoutDefinition } from './DestinyVendorInventoryFlyoutDefinition';
-import { DestinyVendorItemDefinition } from './DestinyVendorItemDefinition';
-import { DestinyVendorServiceDefinition } from './DestinyVendorServiceDefinition';
-import { DestinyVendorAcceptedItemDefinition } from './DestinyVendorAcceptedItemDefinition';
-import { DestinyVendorLocationDefinition } from './Vendors/DestinyVendorLocationDefinition';
-import { DestinyVendorGroupReference } from './DestinyVendorGroupReference';
+import { DestinyVendorDisplayPropertiesDefinition } from './DestinyVendorDisplayPropertiesDefinition.js';
+import { DestinyVendorProgressionType } from '../DestinyVendorProgressionType.js';
+import { DateRange } from '../../Dates/DateRange.js';
+import { DestinyVendorActionDefinition } from './DestinyVendorActionDefinition.js';
+import { DestinyVendorCategoryEntryDefinition } from './DestinyVendorCategoryEntryDefinition.js';
+import { DestinyDisplayCategoryDefinition } from './DestinyDisplayCategoryDefinition.js';
+import { DestinyVendorInteractionDefinition } from './DestinyVendorInteractionDefinition.js';
+import { DestinyVendorInventoryFlyoutDefinition } from './DestinyVendorInventoryFlyoutDefinition.js';
+import { DestinyVendorItemDefinition } from './DestinyVendorItemDefinition.js';
+import { DestinyVendorServiceDefinition } from './DestinyVendorServiceDefinition.js';
+import { DestinyVendorAcceptedItemDefinition } from './DestinyVendorAcceptedItemDefinition.js';
+import { DestinyVendorLocationDefinition } from './Vendors/DestinyVendorLocationDefinition.js';
+import { DestinyVendorGroupReference } from './DestinyVendorGroupReference.js';
 
 /**
  * These are the definitions for Vendors.
@@ -78,12 +78,12 @@ export interface DestinyVendorDefinition {
    * If the vendor has a custom localized string describing the "buy" action, that is
    * returned here.
    */
-  readonly buyString: string;
+  readonly buyString?: string;
   /**
    * Ditto for selling. Not that you can sell items to a vendor anymore. Will it come
    * back? Who knows. The string's still there.
    */
-  readonly sellString: string;
+  readonly sellString?: string;
   /**
    * If the vendor has an item that should be displayed as the "featured" item, this
    * is the hash identifier for that DestinyVendorItemDefinition.
@@ -139,11 +139,11 @@ export interface DestinyVendorDefinition {
    * The internal identifier for the Vendor. A holdover from the old days of Vendors,
    * but we don't have time to refactor it away.
    */
-  readonly vendorIdentifier: string;
+  readonly vendorIdentifier?: string;
   /** A portrait of the Vendor's smiling mug. Or frothing tentacles. */
-  readonly vendorPortrait: string;
+  readonly vendorPortrait?: string;
   /** If the vendor has a custom banner image, that can be found here. */
-  readonly vendorBanner: string;
+  readonly vendorBanner?: string;
   /**
    * If a vendor is not enabled, we won't even save the vendor's definition, and we
    * won't return any items or info about them. It's as if they don't exist.
@@ -155,7 +155,7 @@ export interface DestinyVendorDefinition {
    */
   readonly visible: boolean;
   /** The identifier of the VendorCategoryDefinition for this vendor's subcategory. */
-  readonly vendorSubcategoryIdentifier: string;
+  readonly vendorSubcategoryIdentifier?: string;
   /**
    * If TRUE, consolidate categories that only differ by trivial properties (such as
    * having minor differences in name)
@@ -242,13 +242,13 @@ export interface DestinyVendorDefinition {
    * account state. This is the list of possible locations for the vendor, along with
    * conditions we use to determine which one is currently active.
    */
-  readonly locations: DestinyVendorLocationDefinition[];
+  readonly locations?: DestinyVendorLocationDefinition[];
   /**
    * A vendor can be a part of 0 or 1 "groups" at a time: a group being a collection
    * of Vendors related by either location or function/purpose. It's used for our our
    * Companion Vendor UI. Only one of these can be active for a Vendor at a time.
    */
-  readonly groups: DestinyVendorGroupReference[];
+  readonly groups?: DestinyVendorGroupReference[];
   /**
    * Some items don't make sense to return in the API, for example because they
    * represent an action to be performed rather than an item being sold. I'd rather
@@ -270,4 +270,8 @@ export interface DestinyVendorDefinition {
    * but BNet is not yet allowed to show it. Sorry!
    */
   readonly redacted: boolean;
+  /** Not documented in the spec; observed in live Bungie data. */
+  readonly blacklisted?: boolean;
+  /** Not documented in the spec; observed in live Bungie data. */
+  readonly unlockValueHash?: number;
 }

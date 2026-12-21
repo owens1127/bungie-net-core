@@ -10,8 +10,8 @@
  */
 //
 
-import { DestinyDisplayPropertiesDefinition } from './Common/DestinyDisplayPropertiesDefinition';
-import { DestinyFactionVendorDefinition } from './DestinyFactionVendorDefinition';
+import { DestinyDisplayPropertiesDefinition } from './Common/DestinyDisplayPropertiesDefinition.js';
+import { DestinyFactionVendorDefinition } from './DestinyFactionVendorDefinition.js';
 
 /**
  * These definitions represent Factions in the game. Factions have ended up
@@ -35,7 +35,7 @@ export interface DestinyFactionDefinition {
    */
   readonly progressionHash: number;
   /** The faction token item hashes, and their respective progression values. */
-  readonly tokenValues: { [key: number]: number };
+  readonly tokenValues?: { [key: number]: number };
   /**
    * The faction reward item hash, usually an engram. Mapped to
    * DestinyInventoryItemDefinition in the manifest.
@@ -50,7 +50,7 @@ export interface DestinyFactionDefinition {
    * List of vendors that are associated with this faction. The last vendor that
    * passes the unlock flag checks is the one that should be shown.
    */
-  readonly vendors: DestinyFactionVendorDefinition[];
+  readonly vendors?: DestinyFactionVendorDefinition[];
   /**
    * The unique identifier for this entity. Guaranteed to be unique for the type of
    * entity, but not globally.
@@ -66,4 +66,6 @@ export interface DestinyFactionDefinition {
    * but BNet is not yet allowed to show it. Sorry!
    */
   readonly redacted: boolean;
+  /** Not documented in the spec; observed in live Bungie data. */
+  readonly blacklisted?: boolean;
 }

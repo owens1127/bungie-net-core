@@ -15,6 +15,51 @@
 export interface DestinyInventoryItemConstantsDefinition {
   /** Gear tier overlay images */
   readonly gearTierOverlayImagePaths: string[];
+  /** Watermark drop shadow */
+  readonly watermarkDropShadowPath: string;
+  /** Reverse drop shadow for crafted icon identifier */
+  readonly craftedBackgroundPath: string;
+  /** Teal flag for featured item watermarks */
+  readonly featuredItemFlagPath: string;
+  /** Gold masterwork glow for non-Exotic items */
+  readonly masterworkOverlayPath: string;
+  /** Gold masterwork glow for Exotic items */
+  readonly masterworkExoticOverlayPath: string;
+  /** Gold masterwork glow for non-Exotic Items, with a gold border */
+  readonly masterworkBorderedOverlayPath: string;
+  /** Gold masterwork glow for Exotic items, with a gold border */
+  readonly masterworkExoticBorderedOverlayPath: string;
+  /** Crafted weapon overlay path */
+  readonly craftedOverlayPath: string;
+  /** Enhanced item overlay */
+  readonly enhancedItemOverlayPath: string;
+  /**
+   * Layer between item and color background to denote holofoil status, introduced in
+   * v736
+   */
+  readonly holofoilBackgroundOverlayPath: string;
+  /**
+   * Layer between item and color background to denote holofoil status, introduced in
+   * v900
+   */
+  readonly holofoil900BackgroundOverlayPath: string;
+  /**
+   * Layer between item and color background to denote holofoil status, introduced in
+   * v900, animated
+   */
+  readonly holofoil900AnimatedBackgroundOverlayPath: string;
+  /** Layer between item and color background to denote universal ornament status */
+  readonly universalOrnamentBackgroundOverlayPath: string;
+  /**
+   * Layer between a legendary item and its color background to denote universal
+   * ornament status
+   */
+  readonly universalOrnamentLegendaryBackgroundOverlayPath: string;
+  /**
+   * Layer between an exotic item and its color background to denote universal
+   * ornament status
+   */
+  readonly universalOrnamentExoticBackgroundOverlayPath: string;
   /**
    * The unique identifier for this entity. Guaranteed to be unique for the type of
    * entity, but not globally.
@@ -30,4 +75,6 @@ export interface DestinyInventoryItemConstantsDefinition {
    * but BNet is not yet allowed to show it. Sorry!
    */
   readonly redacted: boolean;
+  /** Not documented in the spec; observed in live Bungie data. */
+  readonly blacklisted?: boolean;
 }

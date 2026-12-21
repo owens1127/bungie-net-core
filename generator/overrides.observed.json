@@ -1,0 +1,4003 @@
+[
+  {
+    "kind": "optional",
+    "component": "Common.Models.CoreSetting",
+    "property": "childSettings",
+    "evidence": "observed in live data (capture endpoint)"
+  },
+  {
+    "kind": "optional",
+    "component": "Common.Models.CoreSetting",
+    "property": "displayName",
+    "evidence": "observed in live data (capture endpoint)"
+  },
+  {
+    "kind": "optional",
+    "component": "Common.Models.CoreSetting",
+    "property": "imagePath",
+    "evidence": "observed in live data (capture endpoint)"
+  },
+  {
+    "kind": "optional",
+    "component": "Common.Models.CoreSetting",
+    "property": "summary",
+    "evidence": "observed in live data (capture endpoint)"
+  },
+  {
+    "kind": "optional",
+    "component": "Content.ContentItemPublicContract",
+    "property": "commentSummary",
+    "evidence": "observed in live data (capture endpoint)"
+  },
+  {
+    "kind": "optional",
+    "component": "Content.Models.ContentPreview",
+    "property": "setTag",
+    "evidence": "observed in live data (capture endpoint)"
+  },
+  {
+    "kind": "optional",
+    "component": "Content.Models.ContentTypeProperty",
+    "property": "childProperties",
+    "evidence": "observed in live data (capture endpoint)"
+  },
+  {
+    "kind": "optional",
+    "component": "Content.Models.ContentTypeProperty",
+    "property": "isImage",
+    "evidence": "observed in live data (capture endpoint)"
+  },
+  {
+    "kind": "optional",
+    "component": "Content.Models.ContentTypeProperty",
+    "property": "isVideo",
+    "evidence": "observed in live data (capture endpoint)"
+  },
+  {
+    "kind": "optional",
+    "component": "Content.Models.ContentTypeProperty",
+    "property": "maxHeight",
+    "evidence": "observed in live data (capture endpoint)"
+  },
+  {
+    "kind": "optional",
+    "component": "Content.Models.ContentTypeProperty",
+    "property": "maxWidth",
+    "evidence": "observed in live data (capture endpoint)"
+  },
+  {
+    "kind": "optional",
+    "component": "Content.Models.ContentTypeProperty",
+    "property": "minHeight",
+    "evidence": "observed in live data (capture endpoint)"
+  },
+  {
+    "kind": "optional",
+    "component": "Content.Models.ContentTypeProperty",
+    "property": "minWidth",
+    "evidence": "observed in live data (capture endpoint)"
+  },
+  {
+    "kind": "optional",
+    "component": "Content.Models.ContentTypeProperty",
+    "property": "propertySection",
+    "evidence": "observed in live data (capture endpoint)"
+  },
+  {
+    "kind": "optional",
+    "component": "Content.Models.ContentTypeProperty",
+    "property": "value",
+    "evidence": "observed in live data (capture endpoint)"
+  },
+  {
+    "kind": "optional",
+    "component": "Content.NewsArticleRssItem",
+    "property": "HtmlContent",
+    "evidence": "observed in live data (capture endpoint)"
+  },
+  {
+    "kind": "optional",
+    "component": "Content.NewsArticleRssResponse",
+    "property": "CategoryFilter",
+    "evidence": "observed in live data (capture endpoint)"
+  },
+  {
+    "kind": "optional",
+    "component": "Destiny.Artifacts.DestinyArtifactProfileScoped",
+    "property": "powerBonusProgression",
+    "evidence": "observed in live data (capture endpoint)"
+  },
+  {
+    "kind": "optional",
+    "component": "Destiny.Components.Collectibles.DestinyProfileCollectiblesComponent",
+    "property": "newnessFlaggedCollectibleHashes",
+    "evidence": "observed in live data (capture endpoint)"
+  },
+  {
+    "kind": "optional",
+    "component": "Destiny.Components.Craftables.DestinyCraftableSocketComponent",
+    "property": "plugs",
+    "evidence": "observed in live data (capture endpoint)"
+  },
+  {
+    "kind": "optional",
+    "component": "Destiny.Components.Items.DestinyItemPlugComponent",
+    "property": "enableFailIndexes",
+    "evidence": "observed in live data (capture endpoint)"
+  },
+  {
+    "kind": "optional",
+    "component": "Destiny.Components.Items.DestinyItemPlugComponent",
+    "property": "insertFailIndexes",
+    "evidence": "observed in live data (capture endpoint)"
+  },
+  {
+    "kind": "optional",
+    "component": "Destiny.Components.Items.DestinyItemPlugComponent",
+    "property": "plugObjectives",
+    "evidence": "observed in live data (capture endpoint)"
+  },
+  {
+    "kind": "optional",
+    "component": "Destiny.Components.Presentation.DestinyPresentationNodeComponent",
+    "property": "objective",
+    "evidence": "observed in live data (capture endpoint)"
+  },
+  {
+    "kind": "optional",
+    "component": "Destiny.Components.Records.DestinyRecordComponent",
+    "property": "intervalObjectives",
+    "evidence": "observed in live data (capture endpoint)"
+  },
+  {
+    "kind": "optional",
+    "component": "Destiny.Components.Records.DestinyRecordComponent",
+    "property": "objectives",
+    "evidence": "observed in live data (capture endpoint)"
+  },
+  {
+    "kind": "optional",
+    "component": "Destiny.Components.Records.DestinyRecordComponent",
+    "property": "rewardVisibilty",
+    "evidence": "observed in live data (capture endpoint)"
+  },
+  {
+    "kind": "extra",
+    "component": "Destiny.Definitions.Activities.DestinyActivityDifficultyTierCollectionDefinition",
+    "property": "blacklisted",
+    "valueType": "boolean",
+    "evidence": "observed in live data (manifest 245114.26.10.13.2000-1-bnet.66137)"
+  },
+  {
+    "kind": "extra",
+    "component": "Destiny.Definitions.Activities.DestinyActivityFamilyDefinition",
+    "property": "blacklisted",
+    "valueType": "boolean",
+    "evidence": "observed in live data (manifest 245114.26.10.13.2000-1-bnet.66137)"
+  },
+  {
+    "kind": "extra",
+    "component": "Destiny.Definitions.Activities.DestinyActivityInteractableDefinition",
+    "property": "blacklisted",
+    "valueType": "boolean",
+    "evidence": "observed in live data (manifest 245114.26.10.13.2000-1-bnet.66137)"
+  },
+  {
+    "kind": "optional",
+    "component": "Destiny.Definitions.Activities.DestinyActivityInteractableDefinition",
+    "property": "entries",
+    "evidence": "observed in live data (manifest 245114.26.10.13.2000-1-bnet.66137)"
+  },
+  {
+    "kind": "extra",
+    "component": "Destiny.Definitions.Activities.DestinyActivityLoadoutRestrictionDefinition",
+    "property": "blacklisted",
+    "valueType": "boolean",
+    "evidence": "observed in live data (manifest 245114.26.10.13.2000-1-bnet.66137)"
+  },
+  {
+    "kind": "extra",
+    "component": "Destiny.Definitions.Activities.DestinyActivitySelectableSkull",
+    "property": "debugSelectableSkull",
+    "valueType": "boolean",
+    "evidence": "observed in live data (manifest 245114.26.10.13.2000-1-bnet.66137)"
+  },
+  {
+    "kind": "extra",
+    "component": "Destiny.Definitions.Activities.DestinyActivitySelectableSkullCollectionDefinition",
+    "property": "blacklisted",
+    "valueType": "boolean",
+    "evidence": "observed in live data (manifest 245114.26.10.13.2000-1-bnet.66137)"
+  },
+  {
+    "kind": "optional",
+    "component": "Destiny.Definitions.Activities.DestinyActivitySelectableSkullCollectionDefinition",
+    "property": "selectionType",
+    "evidence": "observed in live data (manifest 245114.26.10.13.2000-1-bnet.66137)"
+  },
+  {
+    "kind": "extra",
+    "component": "Destiny.Definitions.Activities.DestinyActivitySelectableSkullExclusionGroupDefinition",
+    "property": "blacklisted",
+    "valueType": "boolean",
+    "evidence": "observed in live data (manifest 245114.26.10.13.2000-1-bnet.66137)"
+  },
+  {
+    "kind": "extra",
+    "component": "Destiny.Definitions.Activities.DestinyActivitySkullCategoryDefinition",
+    "property": "blacklisted",
+    "valueType": "boolean",
+    "evidence": "observed in live data (manifest 245114.26.10.13.2000-1-bnet.66137)"
+  },
+  {
+    "kind": "optional",
+    "component": "Destiny.Definitions.Activities.DestinyActivitySkullOption",
+    "property": "stringValue",
+    "evidence": "observed in live data (manifest 245114.26.10.13.2000-1-bnet.66137)"
+  },
+  {
+    "kind": "extra",
+    "component": "Destiny.Definitions.Activities.DestinyActivitySkullSubcategoryDefinition",
+    "property": "blacklisted",
+    "valueType": "boolean",
+    "evidence": "observed in live data (manifest 245114.26.10.13.2000-1-bnet.66137)"
+  },
+  {
+    "kind": "optional",
+    "component": "Destiny.Definitions.Activities.DestinyActivitySkullSubcategoryDefinition",
+    "property": "defaultSkullHashes",
+    "evidence": "observed in live data (manifest 245114.26.10.13.2000-1-bnet.66137)"
+  },
+  {
+    "kind": "extra",
+    "component": "Destiny.Definitions.ActivityModifiers.DestinyActivityModifierDefinition",
+    "property": "blacklisted",
+    "valueType": "boolean",
+    "evidence": "observed in live data (manifest 245114.26.10.13.2000-1-bnet.66137)"
+  },
+  {
+    "kind": "extra",
+    "component": "Destiny.Definitions.Artifacts.DestinyArtifactDefinition",
+    "property": "blacklisted",
+    "valueType": "boolean",
+    "evidence": "observed in live data (manifest 245114.26.10.13.2000-1-bnet.66137)"
+  },
+  {
+    "kind": "optional",
+    "component": "Destiny.Definitions.Artifacts.DestinyArtifactDefinition",
+    "property": "translationBlock",
+    "evidence": "observed in live data (manifest 245114.26.10.13.2000-1-bnet.66137)"
+  },
+  {
+    "kind": "optional",
+    "component": "Destiny.Definitions.Artifacts.DestinyArtifactTierDefinition",
+    "property": "progressRequirementMessage",
+    "evidence": "observed in live data (manifest 245114.26.10.13.2000-1-bnet.66137)"
+  },
+  {
+    "kind": "extra",
+    "component": "Destiny.Definitions.BreakerTypes.DestinyBreakerTypeDefinition",
+    "property": "blacklisted",
+    "valueType": "boolean",
+    "evidence": "observed in live data (manifest 245114.26.10.13.2000-1-bnet.66137)"
+  },
+  {
+    "kind": "extra",
+    "component": "Destiny.Definitions.BreakerTypes.DestinyBreakerTypeDefinition",
+    "property": "unlockHash",
+    "valueType": "number",
+    "evidence": "observed in live data (manifest 245114.26.10.13.2000-1-bnet.66137)"
+  },
+  {
+    "kind": "extra",
+    "component": "Destiny.Definitions.Checklists.DestinyChecklistDefinition",
+    "property": "blacklisted",
+    "valueType": "boolean",
+    "evidence": "observed in live data (manifest 245114.26.10.13.2000-1-bnet.66137)"
+  },
+  {
+    "kind": "extra",
+    "component": "Destiny.Definitions.Collectibles.DestinyCollectibleAcquisitionBlock",
+    "property": "runOnlyAcquisitionRewardSite",
+    "valueType": "boolean",
+    "evidence": "observed in live data (manifest 245114.26.10.13.2000-1-bnet.66137)"
+  },
+  {
+    "kind": "extra",
+    "component": "Destiny.Definitions.Collectibles.DestinyCollectibleDefinition",
+    "property": "blacklisted",
+    "valueType": "boolean",
+    "evidence": "observed in live data (manifest 245114.26.10.13.2000-1-bnet.66137)"
+  },
+  {
+    "kind": "optional",
+    "component": "Destiny.Definitions.Collectibles.DestinyCollectibleDefinition",
+    "property": "presentationInfo",
+    "evidence": "observed in live data (manifest 245114.26.10.13.2000-1-bnet.66137)"
+  },
+  {
+    "kind": "optional",
+    "component": "Destiny.Definitions.Common.DestinyDisplayPropertiesDefinition",
+    "property": "description",
+    "evidence": "observed in live data (manifest 245114.26.10.13.2000-1-bnet.66137)"
+  },
+  {
+    "kind": "optional",
+    "component": "Destiny.Definitions.Common.DestinyDisplayPropertiesDefinition",
+    "property": "highResIcon",
+    "evidence": "observed in live data (capture endpoint)"
+  },
+  {
+    "kind": "optional",
+    "component": "Destiny.Definitions.Common.DestinyDisplayPropertiesDefinition",
+    "property": "icon",
+    "evidence": "observed in live data (manifest 245114.26.10.13.2000-1-bnet.66137)"
+  },
+  {
+    "kind": "optional",
+    "component": "Destiny.Definitions.Common.DestinyDisplayPropertiesDefinition",
+    "property": "iconSequences",
+    "evidence": "observed in live data (capture endpoint)"
+  },
+  {
+    "kind": "optional",
+    "component": "Destiny.Definitions.Common.DestinyDisplayPropertiesDefinition",
+    "property": "name",
+    "evidence": "observed in live data (manifest 245114.26.10.13.2000-1-bnet.66137)"
+  },
+  {
+    "kind": "extra",
+    "component": "Destiny.Definitions.Common.DestinyGlobalConstantsDefinition",
+    "property": "blacklisted",
+    "valueType": "boolean",
+    "evidence": "observed in live data (manifest 245114.26.10.13.2000-1-bnet.66137)"
+  },
+  {
+    "kind": "extra",
+    "component": "Destiny.Definitions.Common.DestinyGlobalConstantsDefinition",
+    "property": "currentReleaseTraitHash",
+    "valueType": "number",
+    "evidence": "observed in live data (manifest 245114.26.10.13.2000-1-bnet.66137)"
+  },
+  {
+    "kind": "extra",
+    "component": "Destiny.Definitions.Common.DestinyGlobalConstantsDefinition",
+    "property": "vanguardAlertsFireteamFinderActivityGraphRootNodeHash",
+    "valueType": "number",
+    "evidence": "observed in live data (manifest 245114.26.10.13.2000-1-bnet.66137)"
+  },
+  {
+    "kind": "extra",
+    "component": "Destiny.Definitions.Common.DestinyPathfinderConstantsDefinition",
+    "property": "blacklisted",
+    "valueType": "boolean",
+    "evidence": "observed in live data (manifest 245114.26.10.13.2000-1-bnet.66137)"
+  },
+  {
+    "kind": "extra",
+    "component": "Destiny.Definitions.DestinyActivityChallengeDefinition",
+    "property": "displayRewards",
+    "valueType": "array:object",
+    "evidence": "observed in live data (manifest 245114.26.10.13.2000-1-bnet.66137)"
+  },
+  {
+    "kind": "extra",
+    "component": "Destiny.Definitions.DestinyActivityChallengeDefinition",
+    "property": "inhibitRewardsUnlockHash",
+    "valueType": "number",
+    "evidence": "observed in live data (manifest 245114.26.10.13.2000-1-bnet.66137)"
+  },
+  {
+    "kind": "extra",
+    "component": "Destiny.Definitions.DestinyActivityChallengeDefinition",
+    "property": "rewardSiteHash",
+    "valueType": "number",
+    "evidence": "observed in live data (manifest 245114.26.10.13.2000-1-bnet.66137)"
+  },
+  {
+    "kind": "optional",
+    "component": "Destiny.Definitions.DestinyActivityDefinition",
+    "property": "activityFamilyHashes",
+    "evidence": "observed in live data (manifest 245114.26.10.13.2000-1-bnet.66137)"
+  },
+  {
+    "kind": "optional",
+    "component": "Destiny.Definitions.DestinyActivityDefinition",
+    "property": "activityGraphList",
+    "evidence": "observed in live data (manifest 245114.26.10.13.2000-1-bnet.66137)"
+  },
+  {
+    "kind": "optional",
+    "component": "Destiny.Definitions.DestinyActivityDefinition",
+    "property": "activityLocationMappings",
+    "evidence": "observed in live data (manifest 245114.26.10.13.2000-1-bnet.66137)"
+  },
+  {
+    "kind": "optional",
+    "component": "Destiny.Definitions.DestinyActivityDefinition",
+    "property": "activityModeHashes",
+    "evidence": "observed in live data (manifest 245114.26.10.13.2000-1-bnet.66137)"
+  },
+  {
+    "kind": "optional",
+    "component": "Destiny.Definitions.DestinyActivityDefinition",
+    "property": "activityModeTypes",
+    "evidence": "observed in live data (manifest 245114.26.10.13.2000-1-bnet.66137)"
+  },
+  {
+    "kind": "extra",
+    "component": "Destiny.Definitions.DestinyActivityDefinition",
+    "property": "blacklisted",
+    "valueType": "boolean",
+    "evidence": "observed in live data (manifest 245114.26.10.13.2000-1-bnet.66137)"
+  },
+  {
+    "kind": "optional",
+    "component": "Destiny.Definitions.DestinyActivityDefinition",
+    "property": "challenges",
+    "evidence": "observed in live data (manifest 245114.26.10.13.2000-1-bnet.66137)"
+  },
+  {
+    "kind": "extra",
+    "component": "Destiny.Definitions.DestinyActivityDefinition",
+    "property": "completionUnlockHash",
+    "valueType": "number",
+    "evidence": "observed in live data (manifest 245114.26.10.13.2000-1-bnet.66137)"
+  },
+  {
+    "kind": "optional",
+    "component": "Destiny.Definitions.DestinyActivityDefinition",
+    "property": "curatorBlockDefinition",
+    "evidence": "observed in live data (manifest 245114.26.10.13.2000-1-bnet.66137)"
+  },
+  {
+    "kind": "optional",
+    "component": "Destiny.Definitions.DestinyActivityDefinition",
+    "property": "durationEstimate",
+    "evidence": "observed in live data (manifest 245114.26.10.13.2000-1-bnet.66137)"
+  },
+  {
+    "kind": "optional",
+    "component": "Destiny.Definitions.DestinyActivityDefinition",
+    "property": "guidedGame",
+    "evidence": "observed in live data (manifest 245114.26.10.13.2000-1-bnet.66137)"
+  },
+  {
+    "kind": "extra",
+    "component": "Destiny.Definitions.DestinyActivityDefinition",
+    "property": "inheritFromFreeRoam",
+    "valueType": "boolean",
+    "evidence": "observed in live data (manifest 245114.26.10.13.2000-1-bnet.66137)"
+  },
+  {
+    "kind": "optional",
+    "component": "Destiny.Definitions.DestinyActivityDefinition",
+    "property": "insertionPoints",
+    "evidence": "observed in live data (manifest 245114.26.10.13.2000-1-bnet.66137)"
+  },
+  {
+    "kind": "optional",
+    "component": "Destiny.Definitions.DestinyActivityDefinition",
+    "property": "loadouts",
+    "evidence": "observed in live data (manifest 245114.26.10.13.2000-1-bnet.66137)"
+  },
+  {
+    "kind": "optional",
+    "component": "Destiny.Definitions.DestinyActivityDefinition",
+    "property": "matchmaking",
+    "evidence": "observed in live data (manifest 245114.26.10.13.2000-1-bnet.66137)"
+  },
+  {
+    "kind": "optional",
+    "component": "Destiny.Definitions.DestinyActivityDefinition",
+    "property": "modifiers",
+    "evidence": "observed in live data (manifest 245114.26.10.13.2000-1-bnet.66137)"
+  },
+  {
+    "kind": "optional",
+    "component": "Destiny.Definitions.DestinyActivityDefinition",
+    "property": "optionalUnlockStrings",
+    "evidence": "observed in live data (manifest 245114.26.10.13.2000-1-bnet.66137)"
+  },
+  {
+    "kind": "optional",
+    "component": "Destiny.Definitions.DestinyActivityDefinition",
+    "property": "pgcrImage",
+    "evidence": "observed in live data (manifest 245114.26.10.13.2000-1-bnet.66137)"
+  },
+  {
+    "kind": "optional",
+    "component": "Destiny.Definitions.DestinyActivityDefinition",
+    "property": "playlistItems",
+    "evidence": "observed in live data (manifest 245114.26.10.13.2000-1-bnet.66137)"
+  },
+  {
+    "kind": "optional",
+    "component": "Destiny.Definitions.DestinyActivityDefinition",
+    "property": "releaseIcon",
+    "evidence": "observed in live data (manifest 245114.26.10.13.2000-1-bnet.66137)"
+  },
+  {
+    "kind": "optional",
+    "component": "Destiny.Definitions.DestinyActivityDefinition",
+    "property": "requirements",
+    "evidence": "observed in live data (manifest 245114.26.10.13.2000-1-bnet.66137)"
+  },
+  {
+    "kind": "optional",
+    "component": "Destiny.Definitions.DestinyActivityDefinition",
+    "property": "rewards",
+    "evidence": "observed in live data (manifest 245114.26.10.13.2000-1-bnet.66137)"
+  },
+  {
+    "kind": "optional",
+    "component": "Destiny.Definitions.DestinyActivityDefinition",
+    "property": "selectableSkullCollectionHashes",
+    "evidence": "observed in live data (manifest 245114.26.10.13.2000-1-bnet.66137)"
+  },
+  {
+    "kind": "optional",
+    "component": "Destiny.Definitions.DestinyActivityDefinition",
+    "property": "selectableSkullCollections",
+    "evidence": "observed in live data (manifest 245114.26.10.13.2000-1-bnet.66137)"
+  },
+  {
+    "kind": "optional",
+    "component": "Destiny.Definitions.DestinyActivityDefinition",
+    "property": "selectionScreenDisplayProperties",
+    "evidence": "observed in live data (manifest 245114.26.10.13.2000-1-bnet.66137)"
+  },
+  {
+    "kind": "extra",
+    "component": "Destiny.Definitions.DestinyActivityDefinition",
+    "property": "suppressOtherRewards",
+    "valueType": "boolean",
+    "evidence": "observed in live data (manifest 245114.26.10.13.2000-1-bnet.66137)"
+  },
+  {
+    "kind": "optional",
+    "component": "Destiny.Definitions.DestinyActivityDefinition",
+    "property": "traitHashes",
+    "evidence": "observed in live data (manifest 245114.26.10.13.2000-1-bnet.66137)"
+  },
+  {
+    "kind": "extra",
+    "component": "Destiny.Definitions.DestinyActivityInsertionPointDefinition",
+    "property": "unlockHash",
+    "valueType": "number",
+    "evidence": "observed in live data (manifest 245114.26.10.13.2000-1-bnet.66137)"
+  },
+  {
+    "kind": "optional",
+    "component": "Destiny.Definitions.DestinyActivityModeDefinition",
+    "property": "activityModeMappings",
+    "evidence": "observed in live data (manifest 245114.26.10.13.2000-1-bnet.66137)"
+  },
+  {
+    "kind": "extra",
+    "component": "Destiny.Definitions.DestinyActivityModeDefinition",
+    "property": "blacklisted",
+    "valueType": "boolean",
+    "evidence": "observed in live data (manifest 245114.26.10.13.2000-1-bnet.66137)"
+  },
+  {
+    "kind": "optional",
+    "component": "Destiny.Definitions.DestinyActivityModeDefinition",
+    "property": "parentHashes",
+    "evidence": "observed in live data (manifest 245114.26.10.13.2000-1-bnet.66137)"
+  },
+  {
+    "kind": "extra",
+    "component": "Destiny.Definitions.DestinyActivityModeDefinition",
+    "property": "supportsFeedFiltering",
+    "valueType": "boolean",
+    "evidence": "observed in live data (manifest 245114.26.10.13.2000-1-bnet.66137)"
+  },
+  {
+    "kind": "extra",
+    "component": "Destiny.Definitions.DestinyActivityModeDefinition",
+    "property": "tier",
+    "valueType": "number",
+    "evidence": "observed in live data (manifest 245114.26.10.13.2000-1-bnet.66137)"
+  },
+  {
+    "kind": "extra",
+    "component": "Destiny.Definitions.DestinyActivityPlaylistItemDefinition",
+    "property": "weight",
+    "valueType": "number",
+    "evidence": "observed in live data (manifest 245114.26.10.13.2000-1-bnet.66137)"
+  },
+  {
+    "kind": "optional",
+    "component": "Destiny.Definitions.DestinyActivityRewardDefinition",
+    "property": "rewardText",
+    "evidence": "observed in live data (manifest 245114.26.10.13.2000-1-bnet.66137)"
+  },
+  {
+    "kind": "extra",
+    "component": "Destiny.Definitions.DestinyActivityRewardItem",
+    "property": "visibilityUnlockExpression",
+    "valueType": "object",
+    "evidence": "observed in live data (capture endpoint)"
+  },
+  {
+    "kind": "extra",
+    "component": "Destiny.Definitions.DestinyActivityTypeDefinition",
+    "property": "blacklisted",
+    "valueType": "boolean",
+    "evidence": "observed in live data (manifest 245114.26.10.13.2000-1-bnet.66137)"
+  },
+  {
+    "kind": "extra",
+    "component": "Destiny.Definitions.DestinyClassDefinition",
+    "property": "blacklisted",
+    "valueType": "boolean",
+    "evidence": "observed in live data (manifest 245114.26.10.13.2000-1-bnet.66137)"
+  },
+  {
+    "kind": "extra",
+    "component": "Destiny.Definitions.DestinyDamageTypeDefinition",
+    "property": "blacklisted",
+    "valueType": "boolean",
+    "evidence": "observed in live data (manifest 245114.26.10.13.2000-1-bnet.66137)"
+  },
+  {
+    "kind": "optional",
+    "component": "Destiny.Definitions.DestinyDamageTypeDefinition",
+    "property": "color",
+    "evidence": "observed in live data (manifest 245114.26.10.13.2000-1-bnet.66137)"
+  },
+  {
+    "kind": "optional",
+    "component": "Destiny.Definitions.DestinyDamageTypeDefinition",
+    "property": "transparentIconPath",
+    "evidence": "observed in live data (manifest 245114.26.10.13.2000-1-bnet.66137)"
+  },
+  {
+    "kind": "extra",
+    "component": "Destiny.Definitions.DestinyDestinationDefinition",
+    "property": "blacklisted",
+    "valueType": "boolean",
+    "evidence": "observed in live data (manifest 245114.26.10.13.2000-1-bnet.66137)"
+  },
+  {
+    "kind": "optional",
+    "component": "Destiny.Definitions.DestinyDisplayCategoryDefinition",
+    "property": "displayStyleIdentifier",
+    "evidence": "observed in live data (manifest 245114.26.10.13.2000-1-bnet.66137)"
+  },
+  {
+    "kind": "extra",
+    "component": "Destiny.Definitions.DestinyEquipmentSlotDefinition",
+    "property": "blacklisted",
+    "valueType": "boolean",
+    "evidence": "observed in live data (manifest 245114.26.10.13.2000-1-bnet.66137)"
+  },
+  {
+    "kind": "extra",
+    "component": "Destiny.Definitions.DestinyEquippingBlockDefinition",
+    "property": "equippingSoundHash",
+    "valueType": "number",
+    "evidence": "observed in live data (capture endpoint)"
+  },
+  {
+    "kind": "extra",
+    "component": "Destiny.Definitions.DestinyEquippingBlockDefinition",
+    "property": "hornSoundHash",
+    "valueType": "number",
+    "evidence": "observed in live data (capture endpoint)"
+  },
+  {
+    "kind": "optional",
+    "component": "Destiny.Definitions.DestinyEquippingBlockDefinition",
+    "property": "uniqueLabel",
+    "evidence": "observed in live data (manifest 245114.26.10.13.2000-1-bnet.66137)"
+  },
+  {
+    "kind": "extra",
+    "component": "Destiny.Definitions.DestinyFactionDefinition",
+    "property": "blacklisted",
+    "valueType": "boolean",
+    "evidence": "observed in live data (manifest 245114.26.10.13.2000-1-bnet.66137)"
+  },
+  {
+    "kind": "optional",
+    "component": "Destiny.Definitions.DestinyFactionDefinition",
+    "property": "tokenValues",
+    "evidence": "observed in live data (manifest 245114.26.10.13.2000-1-bnet.66137)"
+  },
+  {
+    "kind": "optional",
+    "component": "Destiny.Definitions.DestinyFactionDefinition",
+    "property": "vendors",
+    "evidence": "observed in live data (manifest 245114.26.10.13.2000-1-bnet.66137)"
+  },
+  {
+    "kind": "optional",
+    "component": "Destiny.Definitions.DestinyFactionVendorDefinition",
+    "property": "backgroundImagePath",
+    "evidence": "observed in live data (manifest 245114.26.10.13.2000-1-bnet.66137)"
+  },
+  {
+    "kind": "extra",
+    "component": "Destiny.Definitions.DestinyGenderDefinition",
+    "property": "blacklisted",
+    "valueType": "boolean",
+    "evidence": "observed in live data (manifest 245114.26.10.13.2000-1-bnet.66137)"
+  },
+  {
+    "kind": "extra",
+    "component": "Destiny.Definitions.DestinyInventoryBucketDefinition",
+    "property": "blacklisted",
+    "valueType": "boolean",
+    "evidence": "observed in live data (manifest 245114.26.10.13.2000-1-bnet.66137)"
+  },
+  {
+    "kind": "extra",
+    "component": "Destiny.Definitions.DestinyInventoryItemDefinition",
+    "property": "acquireRewardSiteHash",
+    "valueType": "number",
+    "evidence": "observed in live data (capture endpoint)"
+  },
+  {
+    "kind": "extra",
+    "component": "Destiny.Definitions.DestinyInventoryItemDefinition",
+    "property": "acquireUnlockHash",
+    "valueType": "number",
+    "evidence": "observed in live data (capture endpoint)"
+  },
+  {
+    "kind": "optional",
+    "component": "Destiny.Definitions.DestinyInventoryItemDefinition",
+    "property": "animations",
+    "evidence": "observed in live data (capture endpoint)"
+  },
+  {
+    "kind": "optional",
+    "component": "Destiny.Definitions.DestinyInventoryItemDefinition",
+    "property": "backgroundColor",
+    "evidence": "observed in live data (manifest 245114.26.10.13.2000-1-bnet.66137)"
+  },
+  {
+    "kind": "extra",
+    "component": "Destiny.Definitions.DestinyInventoryItemDefinition",
+    "property": "blacklisted",
+    "valueType": "boolean",
+    "evidence": "observed in live data (capture endpoint)"
+  },
+  {
+    "kind": "optional",
+    "component": "Destiny.Definitions.DestinyInventoryItemDefinition",
+    "property": "crafting",
+    "evidence": "observed in live data (capture endpoint)"
+  },
+  {
+    "kind": "optional",
+    "component": "Destiny.Definitions.DestinyInventoryItemDefinition",
+    "property": "damageTypeHashes",
+    "evidence": "observed in live data (manifest 245114.26.10.13.2000-1-bnet.66137)"
+  },
+  {
+    "kind": "optional",
+    "component": "Destiny.Definitions.DestinyInventoryItemDefinition",
+    "property": "damageTypes",
+    "evidence": "observed in live data (manifest 245114.26.10.13.2000-1-bnet.66137)"
+  },
+  {
+    "kind": "optional",
+    "component": "Destiny.Definitions.DestinyInventoryItemDefinition",
+    "property": "displaySource",
+    "evidence": "observed in live data (manifest 245114.26.10.13.2000-1-bnet.66137)"
+  },
+  {
+    "kind": "optional",
+    "component": "Destiny.Definitions.DestinyInventoryItemDefinition",
+    "property": "flavorText",
+    "evidence": "observed in live data (manifest 245114.26.10.13.2000-1-bnet.66137)"
+  },
+  {
+    "kind": "optional",
+    "component": "Destiny.Definitions.DestinyInventoryItemDefinition",
+    "property": "iconWatermark",
+    "evidence": "observed in live data (manifest 245114.26.10.13.2000-1-bnet.66137)"
+  },
+  {
+    "kind": "optional",
+    "component": "Destiny.Definitions.DestinyInventoryItemDefinition",
+    "property": "iconWatermarkFeatured",
+    "evidence": "observed in live data (manifest 245114.26.10.13.2000-1-bnet.66137)"
+  },
+  {
+    "kind": "optional",
+    "component": "Destiny.Definitions.DestinyInventoryItemDefinition",
+    "property": "iconWatermarkShelved",
+    "evidence": "observed in live data (manifest 245114.26.10.13.2000-1-bnet.66137)"
+  },
+  {
+    "kind": "optional",
+    "component": "Destiny.Definitions.DestinyInventoryItemDefinition",
+    "property": "investmentStats",
+    "evidence": "observed in live data (manifest 245114.26.10.13.2000-1-bnet.66137)"
+  },
+  {
+    "kind": "optional",
+    "component": "Destiny.Definitions.DestinyInventoryItemDefinition",
+    "property": "itemTypeAndTierDisplayName",
+    "evidence": "observed in live data (manifest 245114.26.10.13.2000-1-bnet.66137)"
+  },
+  {
+    "kind": "optional",
+    "component": "Destiny.Definitions.DestinyInventoryItemDefinition",
+    "property": "itemTypeDisplayName",
+    "evidence": "observed in live data (manifest 245114.26.10.13.2000-1-bnet.66137)"
+  },
+  {
+    "kind": "optional",
+    "component": "Destiny.Definitions.DestinyInventoryItemDefinition",
+    "property": "links",
+    "evidence": "observed in live data (capture endpoint)"
+  },
+  {
+    "kind": "optional",
+    "component": "Destiny.Definitions.DestinyInventoryItemDefinition",
+    "property": "perks",
+    "evidence": "observed in live data (manifest 245114.26.10.13.2000-1-bnet.66137)"
+  },
+  {
+    "kind": "optional",
+    "component": "Destiny.Definitions.DestinyInventoryItemDefinition",
+    "property": "screenshot",
+    "evidence": "observed in live data (manifest 245114.26.10.13.2000-1-bnet.66137)"
+  },
+  {
+    "kind": "optional",
+    "component": "Destiny.Definitions.DestinyInventoryItemDefinition",
+    "property": "secondaryIcon",
+    "evidence": "observed in live data (capture endpoint)"
+  },
+  {
+    "kind": "optional",
+    "component": "Destiny.Definitions.DestinyInventoryItemDefinition",
+    "property": "secondaryOverlay",
+    "evidence": "observed in live data (capture endpoint)"
+  },
+  {
+    "kind": "optional",
+    "component": "Destiny.Definitions.DestinyInventoryItemDefinition",
+    "property": "secondarySpecial",
+    "evidence": "observed in live data (capture endpoint)"
+  },
+  {
+    "kind": "optional",
+    "component": "Destiny.Definitions.DestinyInventoryItemDefinition",
+    "property": "summary",
+    "evidence": "observed in live data (capture endpoint)"
+  },
+  {
+    "kind": "optional",
+    "component": "Destiny.Definitions.DestinyInventoryItemDefinition",
+    "property": "tooltipNotifications",
+    "evidence": "observed in live data (manifest 245114.26.10.13.2000-1-bnet.66137)"
+  },
+  {
+    "kind": "optional",
+    "component": "Destiny.Definitions.DestinyInventoryItemDefinition",
+    "property": "tooltipStyle",
+    "evidence": "observed in live data (capture endpoint)"
+  },
+  {
+    "kind": "optional",
+    "component": "Destiny.Definitions.DestinyInventoryItemDefinition",
+    "property": "traitHashes",
+    "evidence": "observed in live data (manifest 245114.26.10.13.2000-1-bnet.66137)"
+  },
+  {
+    "kind": "optional",
+    "component": "Destiny.Definitions.DestinyInventoryItemDefinition",
+    "property": "traitIds",
+    "evidence": "observed in live data (manifest 245114.26.10.13.2000-1-bnet.66137)"
+  },
+  {
+    "kind": "optional",
+    "component": "Destiny.Definitions.DestinyInventoryItemDefinition",
+    "property": "uiItemDisplayStyle",
+    "evidence": "observed in live data (manifest 245114.26.10.13.2000-1-bnet.66137)"
+  },
+  {
+    "kind": "optional",
+    "component": "Destiny.Definitions.DestinyInventoryItemDefinition",
+    "property": "value",
+    "evidence": "observed in live data (capture endpoint)"
+  },
+  {
+    "kind": "optional",
+    "component": "Destiny.Definitions.DestinyItemActionBlockDefinition",
+    "property": "actionTypeLabel",
+    "evidence": "observed in live data (manifest 245114.26.10.13.2000-1-bnet.66137)"
+  },
+  {
+    "kind": "optional",
+    "component": "Destiny.Definitions.DestinyItemActionBlockDefinition",
+    "property": "overlayIcon",
+    "evidence": "observed in live data (capture endpoint)"
+  },
+  {
+    "kind": "optional",
+    "component": "Destiny.Definitions.DestinyItemActionBlockDefinition",
+    "property": "overlayScreenName",
+    "evidence": "observed in live data (capture endpoint)"
+  },
+  {
+    "kind": "optional",
+    "component": "Destiny.Definitions.DestinyItemActionBlockDefinition",
+    "property": "requiredLocation",
+    "evidence": "observed in live data (capture endpoint)"
+  },
+  {
+    "kind": "extra",
+    "component": "Destiny.Definitions.DestinyItemActionBlockDefinition",
+    "property": "rewardItemHash",
+    "valueType": "number",
+    "evidence": "observed in live data (capture endpoint)"
+  },
+  {
+    "kind": "extra",
+    "component": "Destiny.Definitions.DestinyItemActionBlockDefinition",
+    "property": "rewardSheetHash",
+    "valueType": "number",
+    "evidence": "observed in live data (capture endpoint)"
+  },
+  {
+    "kind": "extra",
+    "component": "Destiny.Definitions.DestinyItemActionBlockDefinition",
+    "property": "rewardSiteHash",
+    "valueType": "number",
+    "evidence": "observed in live data (capture endpoint)"
+  },
+  {
+    "kind": "extra",
+    "component": "Destiny.Definitions.DestinyItemCategoryDefinition",
+    "property": "blacklisted",
+    "valueType": "boolean",
+    "evidence": "observed in live data (manifest 245114.26.10.13.2000-1-bnet.66137)"
+  },
+  {
+    "kind": "extra",
+    "component": "Destiny.Definitions.DestinyItemCategoryDefinition",
+    "property": "isPlug",
+    "valueType": "boolean",
+    "evidence": "observed in live data (manifest 245114.26.10.13.2000-1-bnet.66137)"
+  },
+  {
+    "kind": "optional",
+    "component": "Destiny.Definitions.DestinyItemCategoryDefinition",
+    "property": "itemTypeRegex",
+    "evidence": "observed in live data (manifest 245114.26.10.13.2000-1-bnet.66137)"
+  },
+  {
+    "kind": "optional",
+    "component": "Destiny.Definitions.DestinyItemCategoryDefinition",
+    "property": "itemTypeRegexNot",
+    "evidence": "observed in live data (manifest 245114.26.10.13.2000-1-bnet.66137)"
+  },
+  {
+    "kind": "optional",
+    "component": "Destiny.Definitions.DestinyItemCategoryDefinition",
+    "property": "originBucketIdentifier",
+    "evidence": "observed in live data (manifest 245114.26.10.13.2000-1-bnet.66137)"
+  },
+  {
+    "kind": "optional",
+    "component": "Destiny.Definitions.DestinyItemCategoryDefinition",
+    "property": "plugCategoryIdentifier",
+    "evidence": "observed in live data (manifest 245114.26.10.13.2000-1-bnet.66137)"
+  },
+  {
+    "kind": "optional",
+    "component": "Destiny.Definitions.DestinyItemCategoryDefinition",
+    "property": "traitId",
+    "evidence": "observed in live data (manifest 245114.26.10.13.2000-1-bnet.66137)"
+  },
+  {
+    "kind": "optional",
+    "component": "Destiny.Definitions.DestinyItemInventoryBlockDefinition",
+    "property": "expirationTooltip",
+    "evidence": "observed in live data (manifest 245114.26.10.13.2000-1-bnet.66137)"
+  },
+  {
+    "kind": "optional",
+    "component": "Destiny.Definitions.DestinyItemInventoryBlockDefinition",
+    "property": "expiredInActivityMessage",
+    "evidence": "observed in live data (manifest 245114.26.10.13.2000-1-bnet.66137)"
+  },
+  {
+    "kind": "optional",
+    "component": "Destiny.Definitions.DestinyItemInventoryBlockDefinition",
+    "property": "expiredInOrbitMessage",
+    "evidence": "observed in live data (manifest 245114.26.10.13.2000-1-bnet.66137)"
+  },
+  {
+    "kind": "extra",
+    "component": "Destiny.Definitions.DestinyItemInventoryBlockDefinition",
+    "property": "nonTransferrableOriginal",
+    "valueType": "boolean",
+    "evidence": "observed in live data (capture endpoint)"
+  },
+  {
+    "kind": "optional",
+    "component": "Destiny.Definitions.DestinyItemInventoryBlockDefinition",
+    "property": "stackUniqueLabel",
+    "evidence": "observed in live data (capture endpoint)"
+  },
+  {
+    "kind": "optional",
+    "component": "Destiny.Definitions.DestinyItemInventoryBlockDefinition",
+    "property": "tierTypeName",
+    "evidence": "observed in live data (manifest 245114.26.10.13.2000-1-bnet.66137)"
+  },
+  {
+    "kind": "extra",
+    "component": "Destiny.Definitions.DestinyItemObjectiveBlockDefinition",
+    "property": "completionRewardSiteHash",
+    "valueType": "number",
+    "evidence": "observed in live data (manifest 245114.26.10.13.2000-1-bnet.66137)"
+  },
+  {
+    "kind": "extra",
+    "component": "Destiny.Definitions.DestinyItemObjectiveBlockDefinition",
+    "property": "inhibitCompletionUnlockValueHash",
+    "valueType": "number",
+    "evidence": "observed in live data (manifest 245114.26.10.13.2000-1-bnet.66137)"
+  },
+  {
+    "kind": "extra",
+    "component": "Destiny.Definitions.DestinyItemObjectiveBlockDefinition",
+    "property": "isGlobalObjectiveItem",
+    "valueType": "boolean",
+    "evidence": "observed in live data (manifest 245114.26.10.13.2000-1-bnet.66137)"
+  },
+  {
+    "kind": "extra",
+    "component": "Destiny.Definitions.DestinyItemObjectiveBlockDefinition",
+    "property": "nextQuestStepRewardSiteHash",
+    "valueType": "number",
+    "evidence": "observed in live data (manifest 245114.26.10.13.2000-1-bnet.66137)"
+  },
+  {
+    "kind": "extra",
+    "component": "Destiny.Definitions.DestinyItemObjectiveBlockDefinition",
+    "property": "timestampUnlockValueHash",
+    "valueType": "number",
+    "evidence": "observed in live data (manifest 245114.26.10.13.2000-1-bnet.66137)"
+  },
+  {
+    "kind": "extra",
+    "component": "Destiny.Definitions.DestinyItemObjectiveBlockDefinition",
+    "property": "useOnObjectiveCompletion",
+    "valueType": "boolean",
+    "evidence": "observed in live data (manifest 245114.26.10.13.2000-1-bnet.66137)"
+  },
+  {
+    "kind": "optional",
+    "component": "Destiny.Definitions.DestinyItemPreviewBlockDefinition",
+    "property": "derivedItemCategories",
+    "evidence": "observed in live data (capture endpoint)"
+  },
+  {
+    "kind": "extra",
+    "component": "Destiny.Definitions.DestinyItemSackBlockDefinition",
+    "property": "resolvedBitVectorUnlockValueHash",
+    "valueType": "number",
+    "evidence": "observed in live data (manifest 245114.26.10.13.2000-1-bnet.66137)"
+  },
+  {
+    "kind": "extra",
+    "component": "Destiny.Definitions.DestinyItemSackBlockDefinition",
+    "property": "resolvedItemCountUnlockValueHash",
+    "valueType": "number",
+    "evidence": "observed in live data (manifest 245114.26.10.13.2000-1-bnet.66137)"
+  },
+  {
+    "kind": "extra",
+    "component": "Destiny.Definitions.DestinyItemSackBlockDefinition",
+    "property": "rewardItemListHash",
+    "valueType": "number",
+    "evidence": "observed in live data (manifest 245114.26.10.13.2000-1-bnet.66137)"
+  },
+  {
+    "kind": "extra",
+    "component": "Destiny.Definitions.DestinyItemSackBlockDefinition",
+    "property": "rollStateUnlockValueHash",
+    "valueType": "number",
+    "evidence": "observed in live data (manifest 245114.26.10.13.2000-1-bnet.66137)"
+  },
+  {
+    "kind": "extra",
+    "component": "Destiny.Definitions.DestinyItemSackBlockDefinition",
+    "property": "seedUnlockValueHash",
+    "valueType": "number",
+    "evidence": "observed in live data (manifest 245114.26.10.13.2000-1-bnet.66137)"
+  },
+  {
+    "kind": "optional",
+    "component": "Destiny.Definitions.DestinyItemSackBlockDefinition",
+    "property": "vendorSackType",
+    "evidence": "observed in live data (manifest 245114.26.10.13.2000-1-bnet.66137)"
+  },
+  {
+    "kind": "extra",
+    "component": "Destiny.Definitions.DestinyItemSetBlockDefinition",
+    "property": "abandonmentUnlockHash",
+    "valueType": "number",
+    "evidence": "observed in live data (manifest 245114.26.10.13.2000-1-bnet.66137)"
+  },
+  {
+    "kind": "extra",
+    "component": "Destiny.Definitions.DestinyItemSetBlockDefinition",
+    "property": "trackingUnlockValueHash",
+    "valueType": "number",
+    "evidence": "observed in live data (manifest 245114.26.10.13.2000-1-bnet.66137)"
+  },
+  {
+    "kind": "extra",
+    "component": "Destiny.Definitions.DestinyItemSocketEntryDefinition",
+    "property": "overridesUiAppearance",
+    "valueType": "boolean",
+    "evidence": "observed in live data (capture endpoint)"
+  },
+  {
+    "kind": "extra",
+    "component": "Destiny.Definitions.DestinyItemSocketEntryDefinition",
+    "property": "preventInitializationWhenVersioning",
+    "valueType": "boolean",
+    "evidence": "observed in live data (capture endpoint)"
+  },
+  {
+    "kind": "extra",
+    "component": "Destiny.Definitions.DestinyItemSocketEntryPlugItemRandomizedDefinition",
+    "property": "alternateWeight",
+    "valueType": "number",
+    "evidence": "observed in live data (manifest 245114.26.10.13.2000-1-bnet.66137)"
+  },
+  {
+    "kind": "optional",
+    "component": "Destiny.Definitions.DestinyItemSocketEntryPlugItemRandomizedDefinition",
+    "property": "craftingRequirements",
+    "evidence": "observed in live data (manifest 245114.26.10.13.2000-1-bnet.66137)"
+  },
+  {
+    "kind": "extra",
+    "component": "Destiny.Definitions.DestinyItemSocketEntryPlugItemRandomizedDefinition",
+    "property": "weight",
+    "valueType": "number",
+    "evidence": "observed in live data (manifest 245114.26.10.13.2000-1-bnet.66137)"
+  },
+  {
+    "kind": "optional",
+    "component": "Destiny.Definitions.DestinyItemTalentGridBlockDefinition",
+    "property": "buildName",
+    "evidence": "observed in live data (manifest 245114.26.10.13.2000-1-bnet.66137)"
+  },
+  {
+    "kind": "optional",
+    "component": "Destiny.Definitions.DestinyItemTalentGridBlockDefinition",
+    "property": "hudIcon",
+    "evidence": "observed in live data (manifest 245114.26.10.13.2000-1-bnet.66137)"
+  },
+  {
+    "kind": "optional",
+    "component": "Destiny.Definitions.DestinyItemTalentGridBlockDefinition",
+    "property": "itemDetailString",
+    "evidence": "observed in live data (manifest 245114.26.10.13.2000-1-bnet.66137)"
+  },
+  {
+    "kind": "optional",
+    "component": "Destiny.Definitions.DestinyItemTranslationBlockDefinition",
+    "property": "weaponPatternIdentifier",
+    "evidence": "observed in live data (capture endpoint)"
+  },
+  {
+    "kind": "extra",
+    "component": "Destiny.Definitions.DestinyLocationDefinition",
+    "property": "blacklisted",
+    "valueType": "boolean",
+    "evidence": "observed in live data (manifest 245114.26.10.13.2000-1-bnet.66137)"
+  },
+  {
+    "kind": "optional",
+    "component": "Destiny.Definitions.DestinyLocationDefinition",
+    "property": "locationReleases",
+    "evidence": "observed in live data (manifest 245114.26.10.13.2000-1-bnet.66137)"
+  },
+  {
+    "kind": "optional",
+    "component": "Destiny.Definitions.DestinyLocationReleaseDefinition",
+    "property": "largeTransparentIcon",
+    "evidence": "observed in live data (manifest 245114.26.10.13.2000-1-bnet.66137)"
+  },
+  {
+    "kind": "optional",
+    "component": "Destiny.Definitions.DestinyLocationReleaseDefinition",
+    "property": "mapIcon",
+    "evidence": "observed in live data (manifest 245114.26.10.13.2000-1-bnet.66137)"
+  },
+  {
+    "kind": "optional",
+    "component": "Destiny.Definitions.DestinyLocationReleaseDefinition",
+    "property": "smallTransparentIcon",
+    "evidence": "observed in live data (manifest 245114.26.10.13.2000-1-bnet.66137)"
+  },
+  {
+    "kind": "extra",
+    "component": "Destiny.Definitions.DestinyMaterialRequirementSetDefinition",
+    "property": "blacklisted",
+    "valueType": "boolean",
+    "evidence": "observed in live data (manifest 245114.26.10.13.2000-1-bnet.66137)"
+  },
+  {
+    "kind": "extra",
+    "component": "Destiny.Definitions.DestinyMedalTierDefinition",
+    "property": "blacklisted",
+    "valueType": "boolean",
+    "evidence": "observed in live data (manifest 245114.26.10.13.2000-1-bnet.66137)"
+  },
+  {
+    "kind": "extra",
+    "component": "Destiny.Definitions.DestinyObjectiveDefinition",
+    "property": "blacklisted",
+    "valueType": "boolean",
+    "evidence": "observed in live data (manifest 245114.26.10.13.2000-1-bnet.66137)"
+  },
+  {
+    "kind": "extra",
+    "component": "Destiny.Definitions.DestinyObjectiveDefinition",
+    "property": "isDisplayOnlyObjective",
+    "valueType": "boolean",
+    "evidence": "observed in live data (manifest 245114.26.10.13.2000-1-bnet.66137)"
+  },
+  {
+    "kind": "extra",
+    "component": "Destiny.Definitions.DestinyObjectiveDefinition",
+    "property": "unlockValueHash",
+    "valueType": "number",
+    "evidence": "observed in live data (manifest 245114.26.10.13.2000-1-bnet.66137)"
+  },
+  {
+    "kind": "optional",
+    "component": "Destiny.Definitions.DestinyObjectiveStatEntryDefinition",
+    "property": "stat",
+    "evidence": "observed in live data (manifest 245114.26.10.13.2000-1-bnet.66137)"
+  },
+  {
+    "kind": "extra",
+    "component": "Destiny.Definitions.DestinyPlaceDefinition",
+    "property": "blacklisted",
+    "valueType": "boolean",
+    "evidence": "observed in live data (manifest 245114.26.10.13.2000-1-bnet.66137)"
+  },
+  {
+    "kind": "extra",
+    "component": "Destiny.Definitions.DestinyProgressionDefinition",
+    "property": "blacklisted",
+    "valueType": "boolean",
+    "evidence": "observed in live data (manifest 245114.26.10.13.2000-1-bnet.66137)"
+  },
+  {
+    "kind": "optional",
+    "component": "Destiny.Definitions.DestinyProgressionDefinition",
+    "property": "color",
+    "evidence": "observed in live data (manifest 245114.26.10.13.2000-1-bnet.66137)"
+  },
+  {
+    "kind": "extra",
+    "component": "Destiny.Definitions.DestinyProgressionDefinition",
+    "property": "currentResetCountUnlockValueHash",
+    "valueType": "number",
+    "evidence": "observed in live data (manifest 245114.26.10.13.2000-1-bnet.66137)"
+  },
+  {
+    "kind": "extra",
+    "component": "Destiny.Definitions.DestinyProgressionDefinition",
+    "property": "progressToNextStepScaling",
+    "valueType": "number",
+    "evidence": "observed in live data (manifest 245114.26.10.13.2000-1-bnet.66137)"
+  },
+  {
+    "kind": "optional",
+    "component": "Destiny.Definitions.DestinyProgressionDefinition",
+    "property": "rankIcon",
+    "evidence": "observed in live data (manifest 245114.26.10.13.2000-1-bnet.66137)"
+  },
+  {
+    "kind": "optional",
+    "component": "Destiny.Definitions.DestinyProgressionDefinition",
+    "property": "rewardItems",
+    "evidence": "observed in live data (manifest 245114.26.10.13.2000-1-bnet.66137)"
+  },
+  {
+    "kind": "optional",
+    "component": "Destiny.Definitions.DestinyProgressionDefinition",
+    "property": "source",
+    "evidence": "observed in live data (manifest 245114.26.10.13.2000-1-bnet.66137)"
+  },
+  {
+    "kind": "optional",
+    "component": "Destiny.Definitions.DestinyProgressionDefinition",
+    "property": "steps",
+    "evidence": "observed in live data (manifest 245114.26.10.13.2000-1-bnet.66137)"
+  },
+  {
+    "kind": "extra",
+    "component": "Destiny.Definitions.DestinyProgressionDefinition",
+    "property": "storageMappingIndex",
+    "valueType": "number",
+    "evidence": "observed in live data (manifest 245114.26.10.13.2000-1-bnet.66137)"
+  },
+  {
+    "kind": "optional",
+    "component": "Destiny.Definitions.DestinyProgressionDisplayPropertiesDefinition",
+    "property": "displayUnitsName",
+    "evidence": "observed in live data (manifest 245114.26.10.13.2000-1-bnet.66137)"
+  },
+  {
+    "kind": "optional",
+    "component": "Destiny.Definitions.DestinyProgressionDisplayPropertiesDefinition",
+    "property": "highResIcon",
+    "evidence": "observed in live data (manifest 245114.26.10.13.2000-1-bnet.66137)"
+  },
+  {
+    "kind": "optional",
+    "component": "Destiny.Definitions.DestinyProgressionDisplayPropertiesDefinition",
+    "property": "icon",
+    "evidence": "observed in live data (manifest 245114.26.10.13.2000-1-bnet.66137)"
+  },
+  {
+    "kind": "optional",
+    "component": "Destiny.Definitions.DestinyProgressionDisplayPropertiesDefinition",
+    "property": "iconSequences",
+    "evidence": "observed in live data (manifest 245114.26.10.13.2000-1-bnet.66137)"
+  },
+  {
+    "kind": "extra",
+    "component": "Destiny.Definitions.DestinyProgressionRewardItemQuantity",
+    "property": "itemClaimedUnlockHash",
+    "valueType": "number",
+    "evidence": "observed in live data (manifest 245114.26.10.13.2000-1-bnet.66137)"
+  },
+  {
+    "kind": "optional",
+    "component": "Destiny.Definitions.DestinyProgressionStepDefinition",
+    "property": "icon",
+    "evidence": "observed in live data (manifest 245114.26.10.13.2000-1-bnet.66137)"
+  },
+  {
+    "kind": "optional",
+    "component": "Destiny.Definitions.DestinyProgressionStepDefinition",
+    "property": "rewardItems",
+    "evidence": "observed in live data (manifest 245114.26.10.13.2000-1-bnet.66137)"
+  },
+  {
+    "kind": "extra",
+    "component": "Destiny.Definitions.DestinyRaceDefinition",
+    "property": "blacklisted",
+    "valueType": "boolean",
+    "evidence": "observed in live data (manifest 245114.26.10.13.2000-1-bnet.66137)"
+  },
+  {
+    "kind": "extra",
+    "component": "Destiny.Definitions.DestinySandboxPatternDefinition",
+    "property": "blacklisted",
+    "valueType": "boolean",
+    "evidence": "observed in live data (manifest 245114.26.10.13.2000-1-bnet.66137)"
+  },
+  {
+    "kind": "extra",
+    "component": "Destiny.Definitions.DestinySandboxPerkDefinition",
+    "property": "blacklisted",
+    "valueType": "boolean",
+    "evidence": "observed in live data (manifest 245114.26.10.13.2000-1-bnet.66137)"
+  },
+  {
+    "kind": "optional",
+    "component": "Destiny.Definitions.DestinySandboxPerkDefinition",
+    "property": "perkIdentifier",
+    "evidence": "observed in live data (manifest 245114.26.10.13.2000-1-bnet.66137)"
+  },
+  {
+    "kind": "extra",
+    "component": "Destiny.Definitions.DestinyStatDefinition",
+    "property": "blacklisted",
+    "valueType": "boolean",
+    "evidence": "observed in live data (manifest 245114.26.10.13.2000-1-bnet.66137)"
+  },
+  {
+    "kind": "extra",
+    "component": "Destiny.Definitions.DestinyStatDefinition",
+    "property": "interpolate",
+    "valueType": "boolean",
+    "evidence": "observed in live data (manifest 245114.26.10.13.2000-1-bnet.66137)"
+  },
+  {
+    "kind": "extra",
+    "component": "Destiny.Definitions.DestinyStatGroupDefinition",
+    "property": "blacklisted",
+    "valueType": "boolean",
+    "evidence": "observed in live data (manifest 245114.26.10.13.2000-1-bnet.66137)"
+  },
+  {
+    "kind": "extra",
+    "component": "Destiny.Definitions.DestinyUnlockDefinition",
+    "property": "blacklisted",
+    "valueType": "boolean",
+    "evidence": "observed in live data (manifest 245114.26.10.13.2000-1-bnet.66137)"
+  },
+  {
+    "kind": "extra",
+    "component": "Destiny.Definitions.DestinyUnlockDefinition",
+    "property": "scope",
+    "valueType": "number",
+    "evidence": "observed in live data (manifest 245114.26.10.13.2000-1-bnet.66137)"
+  },
+  {
+    "kind": "extra",
+    "component": "Destiny.Definitions.DestinyUnlockDefinition",
+    "property": "unlockType",
+    "valueType": "number",
+    "evidence": "observed in live data (manifest 245114.26.10.13.2000-1-bnet.66137)"
+  },
+  {
+    "kind": "optional",
+    "component": "Destiny.Definitions.DestinyVendorActionDefinition",
+    "property": "icon",
+    "evidence": "observed in live data (manifest 245114.26.10.13.2000-1-bnet.66137)"
+  },
+  {
+    "kind": "optional",
+    "component": "Destiny.Definitions.DestinyVendorCategoryEntryDefinition",
+    "property": "displayTitle",
+    "evidence": "observed in live data (manifest 245114.26.10.13.2000-1-bnet.66137)"
+  },
+  {
+    "kind": "optional",
+    "component": "Destiny.Definitions.DestinyVendorCategoryEntryDefinition",
+    "property": "overlay",
+    "evidence": "observed in live data (manifest 245114.26.10.13.2000-1-bnet.66137)"
+  },
+  {
+    "kind": "extra",
+    "component": "Destiny.Definitions.DestinyVendorDefinition",
+    "property": "blacklisted",
+    "valueType": "boolean",
+    "evidence": "observed in live data (manifest 245114.26.10.13.2000-1-bnet.66137)"
+  },
+  {
+    "kind": "optional",
+    "component": "Destiny.Definitions.DestinyVendorDefinition",
+    "property": "buyString",
+    "evidence": "observed in live data (manifest 245114.26.10.13.2000-1-bnet.66137)"
+  },
+  {
+    "kind": "optional",
+    "component": "Destiny.Definitions.DestinyVendorDefinition",
+    "property": "groups",
+    "evidence": "observed in live data (manifest 245114.26.10.13.2000-1-bnet.66137)"
+  },
+  {
+    "kind": "optional",
+    "component": "Destiny.Definitions.DestinyVendorDefinition",
+    "property": "locations",
+    "evidence": "observed in live data (manifest 245114.26.10.13.2000-1-bnet.66137)"
+  },
+  {
+    "kind": "optional",
+    "component": "Destiny.Definitions.DestinyVendorDefinition",
+    "property": "sellString",
+    "evidence": "observed in live data (manifest 245114.26.10.13.2000-1-bnet.66137)"
+  },
+  {
+    "kind": "extra",
+    "component": "Destiny.Definitions.DestinyVendorDefinition",
+    "property": "unlockValueHash",
+    "valueType": "number",
+    "evidence": "observed in live data (manifest 245114.26.10.13.2000-1-bnet.66137)"
+  },
+  {
+    "kind": "optional",
+    "component": "Destiny.Definitions.DestinyVendorDefinition",
+    "property": "vendorBanner",
+    "evidence": "observed in live data (manifest 245114.26.10.13.2000-1-bnet.66137)"
+  },
+  {
+    "kind": "optional",
+    "component": "Destiny.Definitions.DestinyVendorDefinition",
+    "property": "vendorIdentifier",
+    "evidence": "observed in live data (manifest 245114.26.10.13.2000-1-bnet.66137)"
+  },
+  {
+    "kind": "optional",
+    "component": "Destiny.Definitions.DestinyVendorDefinition",
+    "property": "vendorPortrait",
+    "evidence": "observed in live data (manifest 245114.26.10.13.2000-1-bnet.66137)"
+  },
+  {
+    "kind": "optional",
+    "component": "Destiny.Definitions.DestinyVendorDefinition",
+    "property": "vendorSubcategoryIdentifier",
+    "evidence": "observed in live data (manifest 245114.26.10.13.2000-1-bnet.66137)"
+  },
+  {
+    "kind": "optional",
+    "component": "Destiny.Definitions.DestinyVendorDisplayPropertiesDefinition",
+    "property": "highResIcon",
+    "evidence": "observed in live data (manifest 245114.26.10.13.2000-1-bnet.66137)"
+  },
+  {
+    "kind": "optional",
+    "component": "Destiny.Definitions.DestinyVendorDisplayPropertiesDefinition",
+    "property": "icon",
+    "evidence": "observed in live data (manifest 245114.26.10.13.2000-1-bnet.66137)"
+  },
+  {
+    "kind": "optional",
+    "component": "Destiny.Definitions.DestinyVendorDisplayPropertiesDefinition",
+    "property": "iconSequences",
+    "evidence": "observed in live data (manifest 245114.26.10.13.2000-1-bnet.66137)"
+  },
+  {
+    "kind": "optional",
+    "component": "Destiny.Definitions.DestinyVendorDisplayPropertiesDefinition",
+    "property": "largeIcon",
+    "evidence": "observed in live data (manifest 245114.26.10.13.2000-1-bnet.66137)"
+  },
+  {
+    "kind": "optional",
+    "component": "Destiny.Definitions.DestinyVendorDisplayPropertiesDefinition",
+    "property": "largeTransparentIcon",
+    "evidence": "observed in live data (manifest 245114.26.10.13.2000-1-bnet.66137)"
+  },
+  {
+    "kind": "optional",
+    "component": "Destiny.Definitions.DestinyVendorDisplayPropertiesDefinition",
+    "property": "mapIcon",
+    "evidence": "observed in live data (manifest 245114.26.10.13.2000-1-bnet.66137)"
+  },
+  {
+    "kind": "optional",
+    "component": "Destiny.Definitions.DestinyVendorDisplayPropertiesDefinition",
+    "property": "originalIcon",
+    "evidence": "observed in live data (manifest 245114.26.10.13.2000-1-bnet.66137)"
+  },
+  {
+    "kind": "optional",
+    "component": "Destiny.Definitions.DestinyVendorDisplayPropertiesDefinition",
+    "property": "smallTransparentIcon",
+    "evidence": "observed in live data (manifest 245114.26.10.13.2000-1-bnet.66137)"
+  },
+  {
+    "kind": "extra",
+    "component": "Destiny.Definitions.DestinyVendorGroupDefinition",
+    "property": "blacklisted",
+    "valueType": "boolean",
+    "evidence": "observed in live data (manifest 245114.26.10.13.2000-1-bnet.66137)"
+  },
+  {
+    "kind": "extra",
+    "component": "Destiny.Definitions.DestinyVendorInteractionReplyDefinition",
+    "property": "rewardSiteHash",
+    "valueType": "number",
+    "evidence": "observed in live data (manifest 245114.26.10.13.2000-1-bnet.66137)"
+  },
+  {
+    "kind": "extra",
+    "component": "Destiny.Definitions.DestinyVendorItemDefinition",
+    "property": "licenseUnlockHash",
+    "valueType": "number",
+    "evidence": "observed in live data (manifest 245114.26.10.13.2000-1-bnet.66137)"
+  },
+  {
+    "kind": "extra",
+    "component": "Destiny.Definitions.DestinyVendorItemDefinition",
+    "property": "priceOverrideEnabled",
+    "valueType": "boolean",
+    "evidence": "observed in live data (manifest 245114.26.10.13.2000-1-bnet.66137)"
+  },
+  {
+    "kind": "extra",
+    "component": "Destiny.Definitions.DestinyVendorItemDefinition",
+    "property": "rewardAdjustorPointerHash",
+    "valueType": "number",
+    "evidence": "observed in live data (manifest 245114.26.10.13.2000-1-bnet.66137)"
+  },
+  {
+    "kind": "extra",
+    "component": "Destiny.Definitions.DestinyVendorItemDefinition",
+    "property": "seedOverride",
+    "valueType": "number",
+    "evidence": "observed in live data (manifest 245114.26.10.13.2000-1-bnet.66137)"
+  },
+  {
+    "kind": "extra",
+    "component": "Destiny.Definitions.DestinyVendorItemDefinition",
+    "property": "weight",
+    "valueType": "number",
+    "evidence": "observed in live data (manifest 245114.26.10.13.2000-1-bnet.66137)"
+  },
+  {
+    "kind": "extra",
+    "component": "Destiny.Definitions.DestinyVendorItemQuantity",
+    "property": "scalarDenominator",
+    "valueType": "number",
+    "evidence": "observed in live data (manifest 245114.26.10.13.2000-1-bnet.66137)"
+  },
+  {
+    "kind": "optional",
+    "component": "Destiny.Definitions.DestinyVendorRequirementDisplayEntryDefinition",
+    "property": "icon",
+    "evidence": "observed in live data (manifest 245114.26.10.13.2000-1-bnet.66137)"
+  },
+  {
+    "kind": "extra",
+    "component": "Destiny.Definitions.Director.DestinyActivityGraphDefinition",
+    "property": "blacklisted",
+    "valueType": "boolean",
+    "evidence": "observed in live data (manifest 245114.26.10.13.2000-1-bnet.66137)"
+  },
+  {
+    "kind": "extra",
+    "component": "Destiny.Definitions.Director.DestinyActivityGraphDefinition",
+    "property": "ignoreForMilestones",
+    "valueType": "boolean",
+    "evidence": "observed in live data (manifest 245114.26.10.13.2000-1-bnet.66137)"
+  },
+  {
+    "kind": "extra",
+    "component": "Destiny.Definitions.Director.DestinyActivityGraphDefinition",
+    "property": "uiScreen",
+    "valueType": "number",
+    "evidence": "observed in live data (manifest 245114.26.10.13.2000-1-bnet.66137)"
+  },
+  {
+    "kind": "extra",
+    "component": "Destiny.Definitions.Director.DestinyActivityGraphNodeDefinition",
+    "property": "uiActivityTypeOverrideHash",
+    "valueType": "number",
+    "evidence": "observed in live data (manifest 245114.26.10.13.2000-1-bnet.66137)"
+  },
+  {
+    "kind": "extra",
+    "component": "Destiny.Definitions.Director.DestinyActivityGraphNodeDefinition",
+    "property": "uiStyleHash",
+    "valueType": "number",
+    "evidence": "observed in live data (manifest 245114.26.10.13.2000-1-bnet.66137)"
+  },
+  {
+    "kind": "extra",
+    "component": "Destiny.Definitions.EnergyTypes.DestinyEnergyTypeDefinition",
+    "property": "blacklisted",
+    "valueType": "boolean",
+    "evidence": "observed in live data (manifest 245114.26.10.13.2000-1-bnet.66137)"
+  },
+  {
+    "kind": "optional",
+    "component": "Destiny.Definitions.EnergyTypes.DestinyEnergyTypeDefinition",
+    "property": "transparentIconPath",
+    "evidence": "observed in live data (manifest 245114.26.10.13.2000-1-bnet.66137)"
+  },
+  {
+    "kind": "extra",
+    "component": "Destiny.Definitions.FireteamFinder.DestinyFireteamFinderActivityGraphDefinition",
+    "property": "blacklisted",
+    "valueType": "boolean",
+    "evidence": "observed in live data (manifest 245114.26.10.13.2000-1-bnet.66137)"
+  },
+  {
+    "kind": "optional",
+    "component": "Destiny.Definitions.FireteamFinder.DestinyFireteamFinderActivityGraphDefinition",
+    "property": "color",
+    "evidence": "observed in live data (manifest 245114.26.10.13.2000-1-bnet.66137)"
+  },
+  {
+    "kind": "optional",
+    "component": "Destiny.Definitions.FireteamFinder.DestinyFireteamFinderActivityGraphDefinition",
+    "property": "relatedActivityHashes",
+    "evidence": "observed in live data (manifest 245114.26.10.13.2000-1-bnet.66137)"
+  },
+  {
+    "kind": "extra",
+    "component": "Destiny.Definitions.FireteamFinder.DestinyFireteamFinderActivitySetDefinition",
+    "property": "blacklisted",
+    "valueType": "boolean",
+    "evidence": "observed in live data (manifest 245114.26.10.13.2000-1-bnet.66137)"
+  },
+  {
+    "kind": "extra",
+    "component": "Destiny.Definitions.FireteamFinder.DestinyFireteamFinderConstantsDefinition",
+    "property": "blacklisted",
+    "valueType": "boolean",
+    "evidence": "observed in live data (manifest 245114.26.10.13.2000-1-bnet.66137)"
+  },
+  {
+    "kind": "extra",
+    "component": "Destiny.Definitions.FireteamFinder.DestinyFireteamFinderConstantsDefinition",
+    "property": "guardianOathConfirmedUnlockFlagHash",
+    "valueType": "number",
+    "evidence": "observed in live data (manifest 245114.26.10.13.2000-1-bnet.66137)"
+  },
+  {
+    "kind": "extra",
+    "component": "Destiny.Definitions.FireteamFinder.DestinyFireteamFinderLabelDefinition",
+    "property": "blacklisted",
+    "valueType": "boolean",
+    "evidence": "observed in live data (manifest 245114.26.10.13.2000-1-bnet.66137)"
+  },
+  {
+    "kind": "extra",
+    "component": "Destiny.Definitions.FireteamFinder.DestinyFireteamFinderLabelGroupDefinition",
+    "property": "blacklisted",
+    "valueType": "boolean",
+    "evidence": "observed in live data (manifest 245114.26.10.13.2000-1-bnet.66137)"
+  },
+  {
+    "kind": "extra",
+    "component": "Destiny.Definitions.FireteamFinder.DestinyFireteamFinderOptionDefinition",
+    "property": "blacklisted",
+    "valueType": "boolean",
+    "evidence": "observed in live data (manifest 245114.26.10.13.2000-1-bnet.66137)"
+  },
+  {
+    "kind": "optional",
+    "component": "Destiny.Definitions.FireteamFinder.DestinyFireteamFinderOptionDefinition",
+    "property": "creatorSettings",
+    "evidence": "observed in live data (manifest 245114.26.10.13.2000-1-bnet.66137)"
+  },
+  {
+    "kind": "extra",
+    "component": "Destiny.Definitions.FireteamFinder.DestinyFireteamFinderOptionGroupDefinition",
+    "property": "blacklisted",
+    "valueType": "boolean",
+    "evidence": "observed in live data (manifest 245114.26.10.13.2000-1-bnet.66137)"
+  },
+  {
+    "kind": "optional",
+    "component": "Destiny.Definitions.FireteamFinder.DestinyFireteamFinderOptionSearcherSettings",
+    "property": "control",
+    "evidence": "observed in live data (manifest 245114.26.10.13.2000-1-bnet.66137)"
+  },
+  {
+    "kind": "extra",
+    "component": "Destiny.Definitions.GuardianRanks.DestinyGuardianRankConstantsDefinition",
+    "property": "blacklisted",
+    "valueType": "boolean",
+    "evidence": "observed in live data (manifest 245114.26.10.13.2000-1-bnet.66137)"
+  },
+  {
+    "kind": "extra",
+    "component": "Destiny.Definitions.GuardianRanks.DestinyGuardianRankDefinition",
+    "property": "blacklisted",
+    "valueType": "boolean",
+    "evidence": "observed in live data (manifest 245114.26.10.13.2000-1-bnet.66137)"
+  },
+  {
+    "kind": "optional",
+    "component": "Destiny.Definitions.GuardianRanks.DestinyGuardianRankDefinition",
+    "property": "overlayImagePath",
+    "evidence": "observed in live data (manifest 245114.26.10.13.2000-1-bnet.66137)"
+  },
+  {
+    "kind": "optional",
+    "component": "Destiny.Definitions.GuardianRanks.DestinyGuardianRankDefinition",
+    "property": "overlayMaskImagePath",
+    "evidence": "observed in live data (manifest 245114.26.10.13.2000-1-bnet.66137)"
+  },
+  {
+    "kind": "optional",
+    "component": "Destiny.Definitions.Inventory.DestinyIconDefinition",
+    "property": "background",
+    "evidence": "observed in live data (manifest 245114.26.10.13.2000-1-bnet.66137)"
+  },
+  {
+    "kind": "extra",
+    "component": "Destiny.Definitions.Inventory.DestinyIconDefinition",
+    "property": "blacklisted",
+    "valueType": "boolean",
+    "evidence": "observed in live data (manifest 245114.26.10.13.2000-1-bnet.66137)"
+  },
+  {
+    "kind": "optional",
+    "component": "Destiny.Definitions.Inventory.DestinyIconDefinition",
+    "property": "foreground",
+    "evidence": "observed in live data (manifest 245114.26.10.13.2000-1-bnet.66137)"
+  },
+  {
+    "kind": "optional",
+    "component": "Destiny.Definitions.Inventory.DestinyIconDefinition",
+    "property": "highResForeground",
+    "evidence": "observed in live data (manifest 245114.26.10.13.2000-1-bnet.66137)"
+  },
+  {
+    "kind": "optional",
+    "component": "Destiny.Definitions.Inventory.DestinyIconDefinition",
+    "property": "secondaryBackground",
+    "evidence": "observed in live data (manifest 245114.26.10.13.2000-1-bnet.66137)"
+  },
+  {
+    "kind": "optional",
+    "component": "Destiny.Definitions.Inventory.DestinyIconDefinition",
+    "property": "specialBackground",
+    "evidence": "observed in live data (manifest 245114.26.10.13.2000-1-bnet.66137)"
+  },
+  {
+    "kind": "extra",
+    "component": "Destiny.Definitions.Inventory.DestinyItemFilterDefinition",
+    "property": "blacklisted",
+    "valueType": "boolean",
+    "evidence": "observed in live data (manifest 245114.26.10.13.2000-1-bnet.66137)"
+  },
+  {
+    "kind": "extra",
+    "component": "Destiny.Definitions.Items.DestinyDerivedItemCategoryDefinition",
+    "property": "categoryIndex",
+    "valueType": "number",
+    "evidence": "observed in live data (manifest 245114.26.10.13.2000-1-bnet.66137)"
+  },
+  {
+    "kind": "optional",
+    "component": "Destiny.Definitions.Items.DestinyDerivedItemDefinition",
+    "property": "iconPath",
+    "evidence": "observed in live data (manifest 245114.26.10.13.2000-1-bnet.66137)"
+  },
+  {
+    "kind": "optional",
+    "component": "Destiny.Definitions.Items.DestinyDerivedItemDefinition",
+    "property": "itemDescription",
+    "evidence": "observed in live data (manifest 245114.26.10.13.2000-1-bnet.66137)"
+  },
+  {
+    "kind": "optional",
+    "component": "Destiny.Definitions.Items.DestinyDerivedItemDefinition",
+    "property": "itemDetail",
+    "evidence": "observed in live data (manifest 245114.26.10.13.2000-1-bnet.66137)"
+  },
+  {
+    "kind": "optional",
+    "component": "Destiny.Definitions.Items.DestinyDerivedItemDefinition",
+    "property": "itemName",
+    "evidence": "observed in live data (manifest 245114.26.10.13.2000-1-bnet.66137)"
+  },
+  {
+    "kind": "extra",
+    "component": "Destiny.Definitions.Items.DestinyEquipableItemSetDefinition",
+    "property": "blacklisted",
+    "valueType": "boolean",
+    "evidence": "observed in live data (manifest 245114.26.10.13.2000-1-bnet.66137)"
+  },
+  {
+    "kind": "extra",
+    "component": "Destiny.Definitions.Items.DestinyInventoryItemConstantsDefinition",
+    "property": "blacklisted",
+    "valueType": "boolean",
+    "evidence": "observed in live data (manifest 245114.26.10.13.2000-1-bnet.66137)"
+  },
+  {
+    "kind": "extra",
+    "component": "Destiny.Definitions.Items.DestinyItemPlugDefinition",
+    "property": "actionRewardItemOverrideHash",
+    "valueType": "number",
+    "evidence": "observed in live data (manifest 245114.26.10.13.2000-1-bnet.66137)"
+  },
+  {
+    "kind": "extra",
+    "component": "Destiny.Definitions.Items.DestinyItemPlugDefinition",
+    "property": "actionRewardSiteHash",
+    "valueType": "number",
+    "evidence": "observed in live data (manifest 245114.26.10.13.2000-1-bnet.66137)"
+  },
+  {
+    "kind": "extra",
+    "component": "Destiny.Definitions.Items.DestinyItemPlugDefinition",
+    "property": "applyStatsToSocketOwnerItem",
+    "valueType": "boolean",
+    "evidence": "observed in live data (manifest 245114.26.10.13.2000-1-bnet.66137)"
+  },
+  {
+    "kind": "extra",
+    "component": "Destiny.Definitions.Items.DestinyItemTierTypeDefinition",
+    "property": "blacklisted",
+    "valueType": "boolean",
+    "evidence": "observed in live data (manifest 245114.26.10.13.2000-1-bnet.66137)"
+  },
+  {
+    "kind": "optional",
+    "component": "Destiny.Definitions.Items.DestinyParentItemOverride",
+    "property": "pipIcon",
+    "evidence": "observed in live data (manifest 245114.26.10.13.2000-1-bnet.66137)"
+  },
+  {
+    "kind": "extra",
+    "component": "Destiny.Definitions.Loadouts.DestinyLoadoutColorDefinition",
+    "property": "blacklisted",
+    "valueType": "boolean",
+    "evidence": "observed in live data (manifest 245114.26.10.13.2000-1-bnet.66137)"
+  },
+  {
+    "kind": "extra",
+    "component": "Destiny.Definitions.Loadouts.DestinyLoadoutConstantsDefinition",
+    "property": "blacklisted",
+    "valueType": "boolean",
+    "evidence": "observed in live data (manifest 245114.26.10.13.2000-1-bnet.66137)"
+  },
+  {
+    "kind": "extra",
+    "component": "Destiny.Definitions.Loadouts.DestinyLoadoutIconDefinition",
+    "property": "blacklisted",
+    "valueType": "boolean",
+    "evidence": "observed in live data (manifest 245114.26.10.13.2000-1-bnet.66137)"
+  },
+  {
+    "kind": "extra",
+    "component": "Destiny.Definitions.Loadouts.DestinyLoadoutNameDefinition",
+    "property": "blacklisted",
+    "valueType": "boolean",
+    "evidence": "observed in live data (manifest 245114.26.10.13.2000-1-bnet.66137)"
+  },
+  {
+    "kind": "extra",
+    "component": "Destiny.Definitions.Lore.DestinyLoreDefinition",
+    "property": "blacklisted",
+    "valueType": "boolean",
+    "evidence": "observed in live data (manifest 245114.26.10.13.2000-1-bnet.66137)"
+  },
+  {
+    "kind": "optional",
+    "component": "Destiny.Definitions.Lore.DestinyLoreDefinition",
+    "property": "subtitle",
+    "evidence": "observed in live data (manifest 245114.26.10.13.2000-1-bnet.66137)"
+  },
+  {
+    "kind": "extra",
+    "component": "Destiny.Definitions.Metrics.DestinyMetricDefinition",
+    "property": "blacklisted",
+    "valueType": "boolean",
+    "evidence": "observed in live data (manifest 245114.26.10.13.2000-1-bnet.66137)"
+  },
+  {
+    "kind": "optional",
+    "component": "Destiny.Definitions.Milestones.DestinyMilestoneChallengeActivityDefinition",
+    "property": "phases",
+    "evidence": "observed in live data (manifest 245114.26.10.13.2000-1-bnet.66137)"
+  },
+  {
+    "kind": "extra",
+    "component": "Destiny.Definitions.Milestones.DestinyMilestoneChallengeActivityPhase",
+    "property": "phaseCompleteUnlockHash",
+    "valueType": "number",
+    "evidence": "observed in live data (manifest 245114.26.10.13.2000-1-bnet.66137)"
+  },
+  {
+    "kind": "extra",
+    "component": "Destiny.Definitions.Milestones.DestinyMilestoneChallengeDefinition",
+    "property": "completeUnlockHash",
+    "valueType": "number",
+    "evidence": "observed in live data (manifest 245114.26.10.13.2000-1-bnet.66137)"
+  },
+  {
+    "kind": "optional",
+    "component": "Destiny.Definitions.Milestones.DestinyMilestoneDefinition",
+    "property": "activities",
+    "evidence": "observed in live data (manifest 245114.26.10.13.2000-1-bnet.66137)"
+  },
+  {
+    "kind": "extra",
+    "component": "Destiny.Definitions.Milestones.DestinyMilestoneDefinition",
+    "property": "blacklisted",
+    "valueType": "boolean",
+    "evidence": "observed in live data (manifest 245114.26.10.13.2000-1-bnet.66137)"
+  },
+  {
+    "kind": "optional",
+    "component": "Destiny.Definitions.Milestones.DestinyMilestoneDefinition",
+    "property": "displayPreference",
+    "evidence": "observed in live data (manifest 245114.26.10.13.2000-1-bnet.66137)"
+  },
+  {
+    "kind": "optional",
+    "component": "Destiny.Definitions.Milestones.DestinyMilestoneDefinition",
+    "property": "friendlyName",
+    "evidence": "observed in live data (manifest 245114.26.10.13.2000-1-bnet.66137)"
+  },
+  {
+    "kind": "optional",
+    "component": "Destiny.Definitions.Milestones.DestinyMilestoneDefinition",
+    "property": "image",
+    "evidence": "observed in live data (manifest 245114.26.10.13.2000-1-bnet.66137)"
+  },
+  {
+    "kind": "optional",
+    "component": "Destiny.Definitions.Milestones.DestinyMilestoneDefinition",
+    "property": "quests",
+    "evidence": "observed in live data (manifest 245114.26.10.13.2000-1-bnet.66137)"
+  },
+  {
+    "kind": "optional",
+    "component": "Destiny.Definitions.Milestones.DestinyMilestoneDefinition",
+    "property": "rewards",
+    "evidence": "observed in live data (manifest 245114.26.10.13.2000-1-bnet.66137)"
+  },
+  {
+    "kind": "optional",
+    "component": "Destiny.Definitions.Milestones.DestinyMilestoneDefinition",
+    "property": "values",
+    "evidence": "observed in live data (manifest 245114.26.10.13.2000-1-bnet.66137)"
+  },
+  {
+    "kind": "optional",
+    "component": "Destiny.Definitions.Milestones.DestinyMilestoneDefinition",
+    "property": "vendors",
+    "evidence": "observed in live data (manifest 245114.26.10.13.2000-1-bnet.66137)"
+  },
+  {
+    "kind": "optional",
+    "component": "Destiny.Definitions.Milestones.DestinyMilestoneDefinition",
+    "property": "vendorsDisplayTitle",
+    "evidence": "observed in live data (manifest 245114.26.10.13.2000-1-bnet.66137)"
+  },
+  {
+    "kind": "optional",
+    "component": "Destiny.Definitions.Milestones.DestinyMilestoneQuestDefinition",
+    "property": "activities",
+    "evidence": "observed in live data (manifest 245114.26.10.13.2000-1-bnet.66137)"
+  },
+  {
+    "kind": "optional",
+    "component": "Destiny.Definitions.Milestones.DestinyMilestoneQuestDefinition",
+    "property": "overrideImage",
+    "evidence": "observed in live data (manifest 245114.26.10.13.2000-1-bnet.66137)"
+  },
+  {
+    "kind": "optional",
+    "component": "Destiny.Definitions.Milestones.DestinyMilestoneQuestDefinition",
+    "property": "questRewards",
+    "evidence": "observed in live data (manifest 245114.26.10.13.2000-1-bnet.66137)"
+  },
+  {
+    "kind": "extra",
+    "component": "Destiny.Definitions.Milestones.DestinyMilestoneQuestDefinition",
+    "property": "trackingUnlockValueHash",
+    "valueType": "number",
+    "evidence": "observed in live data (manifest 245114.26.10.13.2000-1-bnet.66137)"
+  },
+  {
+    "kind": "extra",
+    "component": "Destiny.Definitions.Milestones.DestinyMilestoneRewardEntryDefinition",
+    "property": "earnedUnlockHash",
+    "valueType": "number",
+    "evidence": "observed in live data (manifest 245114.26.10.13.2000-1-bnet.66137)"
+  },
+  {
+    "kind": "extra",
+    "component": "Destiny.Definitions.Milestones.DestinyMilestoneRewardEntryDefinition",
+    "property": "redeemedUnlockHash",
+    "valueType": "number",
+    "evidence": "observed in live data (manifest 245114.26.10.13.2000-1-bnet.66137)"
+  },
+  {
+    "kind": "extra",
+    "component": "Destiny.Definitions.PowerCaps.DestinyPowerCapDefinition",
+    "property": "blacklisted",
+    "valueType": "boolean",
+    "evidence": "observed in live data (manifest 245114.26.10.13.2000-1-bnet.66137)"
+  },
+  {
+    "kind": "extra",
+    "component": "Destiny.Definitions.Presentation.DestinyPresentationNodeDefinition",
+    "property": "blacklisted",
+    "valueType": "boolean",
+    "evidence": "observed in live data (manifest 245114.26.10.13.2000-1-bnet.66137)"
+  },
+  {
+    "kind": "extra",
+    "component": "Destiny.Definitions.Presentation.DestinyPresentationNodeDefinition",
+    "property": "categoryScoreUnlockValueHash",
+    "valueType": "number",
+    "evidence": "observed in live data (manifest 245114.26.10.13.2000-1-bnet.66137)"
+  },
+  {
+    "kind": "optional",
+    "component": "Destiny.Definitions.Presentation.DestinyPresentationNodeDefinition",
+    "property": "originalIcon",
+    "evidence": "observed in live data (manifest 245114.26.10.13.2000-1-bnet.66137)"
+  },
+  {
+    "kind": "optional",
+    "component": "Destiny.Definitions.Presentation.DestinyPresentationNodeDefinition",
+    "property": "rootViewIcon",
+    "evidence": "observed in live data (manifest 245114.26.10.13.2000-1-bnet.66137)"
+  },
+  {
+    "kind": "extra",
+    "component": "Destiny.Definitions.Progression.DestinyProgressionLevelRequirementDefinition",
+    "property": "blacklisted",
+    "valueType": "boolean",
+    "evidence": "observed in live data (manifest 245114.26.10.13.2000-1-bnet.66137)"
+  },
+  {
+    "kind": "extra",
+    "component": "Destiny.Definitions.Records.DestinyRecordDefinition",
+    "property": "anyRewardHasConditionalVisibility",
+    "valueType": "boolean",
+    "evidence": "observed in live data (manifest 245114.26.10.13.2000-1-bnet.66137)"
+  },
+  {
+    "kind": "extra",
+    "component": "Destiny.Definitions.Records.DestinyRecordDefinition",
+    "property": "blacklisted",
+    "valueType": "boolean",
+    "evidence": "observed in live data (manifest 245114.26.10.13.2000-1-bnet.66137)"
+  },
+  {
+    "kind": "optional",
+    "component": "Destiny.Definitions.Records.DestinyRecordDefinition",
+    "property": "presentationInfo",
+    "evidence": "observed in live data (manifest 245114.26.10.13.2000-1-bnet.66137)"
+  },
+  {
+    "kind": "optional",
+    "component": "Destiny.Definitions.Records.DestinyRecordExpirationBlock",
+    "property": "icon",
+    "evidence": "observed in live data (manifest 245114.26.10.13.2000-1-bnet.66137)"
+  },
+  {
+    "kind": "extra",
+    "component": "Destiny.Definitions.Records.DestinyRecordIntervalBlock",
+    "property": "isIntervalVersionedFromNormalRecord",
+    "valueType": "boolean",
+    "evidence": "observed in live data (manifest 245114.26.10.13.2000-1-bnet.66137)"
+  },
+  {
+    "kind": "optional",
+    "component": "Destiny.Definitions.Records.DestinyRecordTitleBlock",
+    "property": "titlesByGender",
+    "evidence": "observed in live data (manifest 245114.26.10.13.2000-1-bnet.66137)"
+  },
+  {
+    "kind": "optional",
+    "component": "Destiny.Definitions.Records.DestinyRecordTitleBlock",
+    "property": "titlesByGenderHash",
+    "evidence": "observed in live data (manifest 245114.26.10.13.2000-1-bnet.66137)"
+  },
+  {
+    "kind": "extra",
+    "component": "Destiny.Definitions.Records.SchemaRecordStateBlock",
+    "property": "claimedUnlockHash",
+    "valueType": "number",
+    "evidence": "observed in live data (manifest 245114.26.10.13.2000-1-bnet.66137)"
+  },
+  {
+    "kind": "extra",
+    "component": "Destiny.Definitions.Records.SchemaRecordStateBlock",
+    "property": "completedCounterUnlockValueHash",
+    "valueType": "number",
+    "evidence": "observed in live data (manifest 245114.26.10.13.2000-1-bnet.66137)"
+  },
+  {
+    "kind": "extra",
+    "component": "Destiny.Definitions.Records.SchemaRecordStateBlock",
+    "property": "completeUnlockHash",
+    "valueType": "number",
+    "evidence": "observed in live data (manifest 245114.26.10.13.2000-1-bnet.66137)"
+  },
+  {
+    "kind": "extra",
+    "component": "Destiny.Definitions.Reporting.DestinyReportReasonCategoryDefinition",
+    "property": "blacklisted",
+    "valueType": "boolean",
+    "evidence": "observed in live data (manifest 245114.26.10.13.2000-1-bnet.66137)"
+  },
+  {
+    "kind": "extra",
+    "component": "Destiny.Definitions.Seasons.DestinyEventCardDefinition",
+    "property": "blacklisted",
+    "valueType": "boolean",
+    "evidence": "observed in live data (manifest 245114.26.10.13.2000-1-bnet.66137)"
+  },
+  {
+    "kind": "optional",
+    "component": "Destiny.Definitions.Seasons.DestinyEventCardDefinition",
+    "property": "color",
+    "evidence": "observed in live data (manifest 245114.26.10.13.2000-1-bnet.66137)"
+  },
+  {
+    "kind": "extra",
+    "component": "Destiny.Definitions.Seasons.DestinyEventCardDefinition",
+    "property": "endTimeOverrideUnlockValueHash",
+    "valueType": "number",
+    "evidence": "observed in live data (manifest 245114.26.10.13.2000-1-bnet.66137)"
+  },
+  {
+    "kind": "optional",
+    "component": "Destiny.Definitions.Seasons.DestinyEventCardDefinition",
+    "property": "images",
+    "evidence": "observed in live data (manifest 245114.26.10.13.2000-1-bnet.66137)"
+  },
+  {
+    "kind": "optional",
+    "component": "Destiny.Definitions.Seasons.DestinyEventCardDefinition",
+    "property": "linkRedirectPath",
+    "evidence": "observed in live data (manifest 245114.26.10.13.2000-1-bnet.66137)"
+  },
+  {
+    "kind": "extra",
+    "component": "Destiny.Definitions.Seasons.DestinyEventCardDefinition",
+    "property": "ownershipUnlockFlagHash",
+    "valueType": "number",
+    "evidence": "observed in live data (manifest 245114.26.10.13.2000-1-bnet.66137)"
+  },
+  {
+    "kind": "extra",
+    "component": "Destiny.Definitions.Seasons.DestinyEventCardDefinition",
+    "property": "uiThemeHash",
+    "valueType": "number",
+    "evidence": "observed in live data (manifest 245114.26.10.13.2000-1-bnet.66137)"
+  },
+  {
+    "kind": "optional",
+    "component": "Destiny.Definitions.Seasons.DestinyEventCardImages",
+    "property": "cardCompleteImagePath",
+    "evidence": "observed in live data (manifest 245114.26.10.13.2000-1-bnet.66137)"
+  },
+  {
+    "kind": "optional",
+    "component": "Destiny.Definitions.Seasons.DestinyEventCardImages",
+    "property": "cardCompleteWrapImagePath",
+    "evidence": "observed in live data (manifest 245114.26.10.13.2000-1-bnet.66137)"
+  },
+  {
+    "kind": "optional",
+    "component": "Destiny.Definitions.Seasons.DestinyEventCardImages",
+    "property": "cardIncompleteImagePath",
+    "evidence": "observed in live data (manifest 245114.26.10.13.2000-1-bnet.66137)"
+  },
+  {
+    "kind": "optional",
+    "component": "Destiny.Definitions.Seasons.DestinyEventCardImages",
+    "property": "progressIconImagePath",
+    "evidence": "observed in live data (manifest 245114.26.10.13.2000-1-bnet.66137)"
+  },
+  {
+    "kind": "optional",
+    "component": "Destiny.Definitions.Seasons.DestinyEventCardImages",
+    "property": "unownedCardSleeveImagePath",
+    "evidence": "observed in live data (manifest 245114.26.10.13.2000-1-bnet.66137)"
+  },
+  {
+    "kind": "optional",
+    "component": "Destiny.Definitions.Seasons.DestinyEventCardImages",
+    "property": "unownedCardSleeveWrapImagePath",
+    "evidence": "observed in live data (manifest 245114.26.10.13.2000-1-bnet.66137)"
+  },
+  {
+    "kind": "optional",
+    "component": "Destiny.Definitions.Seasons.DestinySeasonDefinition",
+    "property": "acts",
+    "evidence": "observed in live data (manifest 245114.26.10.13.2000-1-bnet.66137)"
+  },
+  {
+    "kind": "optional",
+    "component": "Destiny.Definitions.Seasons.DestinySeasonDefinition",
+    "property": "backgroundImagePath",
+    "evidence": "observed in live data (manifest 245114.26.10.13.2000-1-bnet.66137)"
+  },
+  {
+    "kind": "extra",
+    "component": "Destiny.Definitions.Seasons.DestinySeasonDefinition",
+    "property": "blacklisted",
+    "valueType": "boolean",
+    "evidence": "observed in live data (manifest 245114.26.10.13.2000-1-bnet.66137)"
+  },
+  {
+    "kind": "optional",
+    "component": "Destiny.Definitions.Seasons.DestinySeasonDefinition",
+    "property": "preview",
+    "evidence": "observed in live data (manifest 245114.26.10.13.2000-1-bnet.66137)"
+  },
+  {
+    "kind": "extra",
+    "component": "Destiny.Definitions.Seasons.DestinySeasonDefinition",
+    "property": "seasonPassUnlockHash",
+    "valueType": "number",
+    "evidence": "observed in live data (manifest 245114.26.10.13.2000-1-bnet.66137)"
+  },
+  {
+    "kind": "extra",
+    "component": "Destiny.Definitions.Seasons.DestinySeasonDefinition",
+    "property": "startTimeInSeconds",
+    "valueType": "string",
+    "evidence": "observed in live data (manifest 245114.26.10.13.2000-1-bnet.66137)"
+  },
+  {
+    "kind": "extra",
+    "component": "Destiny.Definitions.Seasons.DestinySeasonPassDefinition",
+    "property": "blacklisted",
+    "valueType": "boolean",
+    "evidence": "observed in live data (manifest 245114.26.10.13.2000-1-bnet.66137)"
+  },
+  {
+    "kind": "optional",
+    "component": "Destiny.Definitions.Seasons.DestinySeasonPassDefinition",
+    "property": "color",
+    "evidence": "observed in live data (manifest 245114.26.10.13.2000-1-bnet.66137)"
+  },
+  {
+    "kind": "optional",
+    "component": "Destiny.Definitions.Seasons.DestinySeasonPassDefinition",
+    "property": "images",
+    "evidence": "observed in live data (manifest 245114.26.10.13.2000-1-bnet.66137)"
+  },
+  {
+    "kind": "optional",
+    "component": "Destiny.Definitions.Seasons.DestinySeasonPassDefinition",
+    "property": "linkRedirectPath",
+    "evidence": "observed in live data (manifest 245114.26.10.13.2000-1-bnet.66137)"
+  },
+  {
+    "kind": "extra",
+    "component": "Destiny.Definitions.Seasons.DestinySeasonPassReference",
+    "property": "ownershipUnlockFlagHash",
+    "valueType": "number",
+    "evidence": "observed in live data (manifest 245114.26.10.13.2000-1-bnet.66137)"
+  },
+  {
+    "kind": "extra",
+    "component": "Destiny.Definitions.Seasons.DestinySeasonPassReference",
+    "property": "seasonPassStartTime",
+    "valueType": "string",
+    "evidence": "observed in live data (manifest 245114.26.10.13.2000-1-bnet.66137)"
+  },
+  {
+    "kind": "optional",
+    "component": "Destiny.Definitions.Seasons.DestinySeasonPreviewDefinition",
+    "property": "videoLink",
+    "evidence": "observed in live data (manifest 245114.26.10.13.2000-1-bnet.66137)"
+  },
+  {
+    "kind": "extra",
+    "component": "Destiny.Definitions.Social.DestinySocialCommendationDefinition",
+    "property": "blacklisted",
+    "valueType": "boolean",
+    "evidence": "observed in live data (manifest 245114.26.10.13.2000-1-bnet.66137)"
+  },
+  {
+    "kind": "optional",
+    "component": "Destiny.Definitions.Social.DestinySocialCommendationDefinition",
+    "property": "cardImagePath",
+    "evidence": "observed in live data (manifest 245114.26.10.13.2000-1-bnet.66137)"
+  },
+  {
+    "kind": "optional",
+    "component": "Destiny.Definitions.Social.DestinySocialCommendationDefinition",
+    "property": "color",
+    "evidence": "observed in live data (manifest 245114.26.10.13.2000-1-bnet.66137)"
+  },
+  {
+    "kind": "extra",
+    "component": "Destiny.Definitions.Social.DestinySocialCommendationNodeDefinition",
+    "property": "blacklisted",
+    "valueType": "boolean",
+    "evidence": "observed in live data (manifest 245114.26.10.13.2000-1-bnet.66137)"
+  },
+  {
+    "kind": "optional",
+    "component": "Destiny.Definitions.Social.DestinySocialCommendationNodeDefinition",
+    "property": "childCommendationHashes",
+    "evidence": "observed in live data (manifest 245114.26.10.13.2000-1-bnet.66137)"
+  },
+  {
+    "kind": "optional",
+    "component": "Destiny.Definitions.Social.DestinySocialCommendationNodeDefinition",
+    "property": "childCommendationNodeHashes",
+    "evidence": "observed in live data (manifest 245114.26.10.13.2000-1-bnet.66137)"
+  },
+  {
+    "kind": "optional",
+    "component": "Destiny.Definitions.Social.DestinySocialCommendationNodeDefinition",
+    "property": "color",
+    "evidence": "observed in live data (manifest 245114.26.10.13.2000-1-bnet.66137)"
+  },
+  {
+    "kind": "optional",
+    "component": "Destiny.Definitions.Social.DestinySocialCommendationNodeDefinition",
+    "property": "displayProperties",
+    "evidence": "observed in live data (manifest 245114.26.10.13.2000-1-bnet.66137)"
+  },
+  {
+    "kind": "optional",
+    "component": "Destiny.Definitions.Social.DestinySocialCommendationNodeDefinition",
+    "property": "tintedIcon",
+    "evidence": "observed in live data (manifest 245114.26.10.13.2000-1-bnet.66137)"
+  },
+  {
+    "kind": "extra",
+    "component": "Destiny.Definitions.Sockets.DestinyInsertPlugActionDefinition",
+    "property": "actionSoundHash",
+    "valueType": "number",
+    "evidence": "observed in live data (manifest 245114.26.10.13.2000-1-bnet.66137)"
+  },
+  {
+    "kind": "extra",
+    "component": "Destiny.Definitions.Sockets.DestinyInsertPlugActionDefinition",
+    "property": "isPositiveAction",
+    "valueType": "boolean",
+    "evidence": "observed in live data (manifest 245114.26.10.13.2000-1-bnet.66137)"
+  },
+  {
+    "kind": "extra",
+    "component": "Destiny.Definitions.Sockets.DestinyPlugSetDefinition",
+    "property": "blacklisted",
+    "valueType": "boolean",
+    "evidence": "observed in live data (manifest 245114.26.10.13.2000-1-bnet.66137)"
+  },
+  {
+    "kind": "optional",
+    "component": "Destiny.Definitions.Sockets.DestinyPlugSetDefinition",
+    "property": "displayProperties",
+    "evidence": "observed in live data (manifest 245114.26.10.13.2000-1-bnet.66137)"
+  },
+  {
+    "kind": "optional",
+    "component": "Destiny.Definitions.Sockets.DestinyPlugWhitelistEntryDefinition",
+    "property": "reinitializationPossiblePlugHashes",
+    "evidence": "observed in live data (manifest 245114.26.10.13.2000-1-bnet.66137)"
+  },
+  {
+    "kind": "extra",
+    "component": "Destiny.Definitions.Sockets.DestinySocketCategoryDefinition",
+    "property": "blacklisted",
+    "valueType": "boolean",
+    "evidence": "observed in live data (manifest 245114.26.10.13.2000-1-bnet.66137)"
+  },
+  {
+    "kind": "extra",
+    "component": "Destiny.Definitions.Sockets.DestinySocketTypeDefinition",
+    "property": "blacklisted",
+    "valueType": "boolean",
+    "evidence": "observed in live data (manifest 245114.26.10.13.2000-1-bnet.66137)"
+  },
+  {
+    "kind": "extra",
+    "component": "Destiny.Definitions.Traits.DestinyTraitDefinition",
+    "property": "blacklisted",
+    "valueType": "boolean",
+    "evidence": "observed in live data (manifest 245114.26.10.13.2000-1-bnet.66137)"
+  },
+  {
+    "kind": "optional",
+    "component": "Destiny.Definitions.Vendors.DestinyVendorLocationDefinition",
+    "property": "backgroundImagePath",
+    "evidence": "observed in live data (manifest 245114.26.10.13.2000-1-bnet.66137)"
+  },
+  {
+    "kind": "optional",
+    "component": "Destiny.DestinyActivity",
+    "property": "booleanActivityOptions",
+    "evidence": "observed in live data (capture endpoint)"
+  },
+  {
+    "kind": "optional",
+    "component": "Destiny.DestinyActivity",
+    "property": "challenges",
+    "evidence": "observed in live data (capture endpoint)"
+  },
+  {
+    "kind": "optional",
+    "component": "Destiny.DestinyActivity",
+    "property": "modifierHashes",
+    "evidence": "observed in live data (capture endpoint)"
+  },
+  {
+    "kind": "extra",
+    "component": "Destiny.DestinyActivityDifficultyTierComponent",
+    "property": "isEnabled",
+    "valueType": "boolean",
+    "evidence": "observed in live data (capture endpoint)"
+  },
+  {
+    "kind": "enumValue",
+    "component": "Destiny.DestinyActivityTreeChildSortMode",
+    "value": 3,
+    "evidence": "observed in live data (manifest 245114.26.10.13.2000-1-bnet.66137)"
+  },
+  {
+    "kind": "enumValue",
+    "component": "Destiny.DestinyActivityTreeType",
+    "value": 5,
+    "evidence": "observed in live data (manifest 245114.26.10.13.2000-1-bnet.66137)"
+  },
+  {
+    "kind": "enumValue",
+    "component": "Destiny.DestinyActivityTreeType",
+    "value": 6,
+    "evidence": "observed in live data (manifest 245114.26.10.13.2000-1-bnet.66137)"
+  },
+  {
+    "kind": "optional",
+    "component": "Destiny.DestinyProgression",
+    "property": "rewardItemSocketOverrideStates",
+    "evidence": "observed in live data (capture endpoint)"
+  },
+  {
+    "kind": "optional",
+    "component": "Destiny.DestinyProgression",
+    "property": "rewardItemStates",
+    "evidence": "observed in live data (capture endpoint)"
+  },
+  {
+    "kind": "optional",
+    "component": "Destiny.DestinyProgression",
+    "property": "seasonResets",
+    "evidence": "observed in live data (capture endpoint)"
+  },
+  {
+    "kind": "optional",
+    "component": "Destiny.Entities.Characters.DestinyCharacterActivitiesComponent",
+    "property": "currentActivityModeHashes",
+    "evidence": "observed in live data (capture endpoint)"
+  },
+  {
+    "kind": "optional",
+    "component": "Destiny.Entities.Characters.DestinyCharacterActivitiesComponent",
+    "property": "currentActivityModeTypes",
+    "evidence": "observed in live data (capture endpoint)"
+  },
+  {
+    "kind": "extra",
+    "component": "Destiny.Entities.Items.DestinyItemComponent",
+    "property": "dismantlePermission",
+    "valueType": "number",
+    "evidence": "observed in live data (capture endpoint)"
+  },
+  {
+    "kind": "optional",
+    "component": "Destiny.Entities.Items.DestinyItemComponent",
+    "property": "itemValueVisibility",
+    "evidence": "observed in live data (capture endpoint)"
+  },
+  {
+    "kind": "optional",
+    "component": "Destiny.Entities.Items.DestinyItemComponent",
+    "property": "metricObjective",
+    "evidence": "observed in live data (capture endpoint)"
+  },
+  {
+    "kind": "optional",
+    "component": "Destiny.Entities.Items.DestinyItemComponent",
+    "property": "tooltipNotificationIndexes",
+    "evidence": "observed in live data (capture authenticated)"
+  },
+  {
+    "kind": "optional",
+    "component": "Destiny.Entities.Items.DestinyItemInstanceComponent",
+    "property": "energy",
+    "evidence": "observed in live data (capture endpoint)"
+  },
+  {
+    "kind": "optional",
+    "component": "Destiny.Entities.Items.DestinyItemInstanceComponent",
+    "property": "primaryStat",
+    "evidence": "observed in live data (capture endpoint)"
+  },
+  {
+    "kind": "optional",
+    "component": "Destiny.Entities.Items.DestinyItemObjectivesComponent",
+    "property": "flavorObjective",
+    "evidence": "observed in live data (capture endpoint)"
+  },
+  {
+    "kind": "optional",
+    "component": "Destiny.Entities.Items.DestinyItemSocketState",
+    "property": "enableFailIndexes",
+    "evidence": "observed in live data (capture endpoint)"
+  },
+  {
+    "kind": "enumValue",
+    "component": "Destiny.HistoricalStats.Definitions.DestinyActivityModeType",
+    "value": 94,
+    "evidence": "observed in live data (capture endpoint)"
+  },
+  {
+    "kind": "extra",
+    "component": "Destiny.HistoricalStats.Definitions.DestinyHistoricalStatsDefinition",
+    "property": "bestActivityIdPropertyName",
+    "valueType": "string",
+    "evidence": "observed in live data (capture endpoint)"
+  },
+  {
+    "kind": "extra",
+    "component": "Destiny.HistoricalStats.Definitions.DestinyHistoricalStatsDefinition",
+    "property": "contentIconOverrideId",
+    "valueType": "string",
+    "evidence": "observed in live data (capture endpoint)"
+  },
+  {
+    "kind": "extra",
+    "component": "Destiny.HistoricalStats.Definitions.DestinyHistoricalStatsDefinition",
+    "property": "hash",
+    "valueType": "number",
+    "evidence": "observed in live data (capture endpoint)"
+  },
+  {
+    "kind": "extra",
+    "component": "Destiny.HistoricalStats.Definitions.DestinyHistoricalStatsDefinition",
+    "property": "hashSigned",
+    "valueType": "number",
+    "evidence": "observed in live data (capture endpoint)"
+  },
+  {
+    "kind": "optional",
+    "component": "Destiny.HistoricalStats.Definitions.DestinyHistoricalStatsDefinition",
+    "property": "iconImage",
+    "evidence": "observed in live data (capture endpoint)"
+  },
+  {
+    "kind": "extra",
+    "component": "Destiny.HistoricalStats.Definitions.DestinyHistoricalStatsDefinition",
+    "property": "medalTierIdentifier",
+    "valueType": "string",
+    "evidence": "observed in live data (capture endpoint)"
+  },
+  {
+    "kind": "optional",
+    "component": "Destiny.HistoricalStats.Definitions.DestinyHistoricalStatsDefinition",
+    "property": "statDescription",
+    "evidence": "observed in live data (capture endpoint)"
+  },
+  {
+    "kind": "optional",
+    "component": "Destiny.HistoricalStats.Definitions.DestinyHistoricalStatsDefinition",
+    "property": "statNameAbbr",
+    "evidence": "observed in live data (capture endpoint)"
+  },
+  {
+    "kind": "optional",
+    "component": "Destiny.HistoricalStats.DestinyActivityHistoryResults",
+    "property": "activities",
+    "evidence": "observed in live data (capture endpoint)"
+  },
+  {
+    "kind": "optional",
+    "component": "Destiny.HistoricalStats.DestinyAggregateActivityResults",
+    "property": "activities",
+    "evidence": "observed in live data (capture endpoint)"
+  },
+  {
+    "kind": "optional",
+    "component": "Destiny.HistoricalStats.DestinyHistoricalStatsByPeriod",
+    "property": "allTime",
+    "evidence": "observed in live data (capture endpoint)"
+  },
+  {
+    "kind": "optional",
+    "component": "Destiny.HistoricalStats.DestinyHistoricalStatsByPeriod",
+    "property": "allTimeTier1",
+    "evidence": "observed in live data (capture endpoint)"
+  },
+  {
+    "kind": "optional",
+    "component": "Destiny.HistoricalStats.DestinyHistoricalStatsByPeriod",
+    "property": "allTimeTier2",
+    "evidence": "observed in live data (capture endpoint)"
+  },
+  {
+    "kind": "optional",
+    "component": "Destiny.HistoricalStats.DestinyHistoricalStatsByPeriod",
+    "property": "allTimeTier3",
+    "evidence": "observed in live data (capture endpoint)"
+  },
+  {
+    "kind": "optional",
+    "component": "Destiny.HistoricalStats.DestinyHistoricalStatsByPeriod",
+    "property": "daily",
+    "evidence": "observed in live data (capture endpoint)"
+  },
+  {
+    "kind": "optional",
+    "component": "Destiny.HistoricalStats.DestinyHistoricalStatsByPeriod",
+    "property": "monthly",
+    "evidence": "observed in live data (capture endpoint)"
+  },
+  {
+    "kind": "optional",
+    "component": "Destiny.HistoricalStats.DestinyHistoricalStatsValue",
+    "property": "pga",
+    "evidence": "observed in live data (capture endpoint)"
+  },
+  {
+    "kind": "optional",
+    "component": "Destiny.HistoricalStats.DestinyHistoricalStatsValue",
+    "property": "statId",
+    "evidence": "observed in live data (capture endpoint)"
+  },
+  {
+    "kind": "optional",
+    "component": "Destiny.HistoricalStats.DestinyHistoricalStatsValue",
+    "property": "weighted",
+    "evidence": "observed in live data (capture endpoint)"
+  },
+  {
+    "kind": "optional",
+    "component": "Destiny.HistoricalStats.DestinyHistoricalWeaponStatsData",
+    "property": "weapons",
+    "evidence": "observed in live data (capture endpoint)"
+  },
+  {
+    "kind": "optional",
+    "component": "Destiny.HistoricalStats.DestinyPlayer",
+    "property": "bungieNetUserInfo",
+    "evidence": "observed in live data (capture endpoint)"
+  },
+  {
+    "kind": "optional",
+    "component": "Destiny.HistoricalStats.DestinyPostGameCarnageReportData",
+    "property": "selectedSkullHashes",
+    "evidence": "observed in live data (capture endpoint)"
+  },
+  {
+    "kind": "optional",
+    "component": "Destiny.HistoricalStats.DestinyPostGameCarnageReportExtendedData",
+    "property": "weapons",
+    "evidence": "observed in live data (capture endpoint)"
+  },
+  {
+    "kind": "optional",
+    "component": "Destiny.Milestones.DestinyMilestone",
+    "property": "activities",
+    "evidence": "observed in live data (capture endpoint)"
+  },
+  {
+    "kind": "optional",
+    "component": "Destiny.Milestones.DestinyMilestone",
+    "property": "availableQuests",
+    "evidence": "observed in live data (capture endpoint)"
+  },
+  {
+    "kind": "optional",
+    "component": "Destiny.Milestones.DestinyMilestone",
+    "property": "rewards",
+    "evidence": "observed in live data (capture endpoint)"
+  },
+  {
+    "kind": "optional",
+    "component": "Destiny.Milestones.DestinyMilestone",
+    "property": "values",
+    "evidence": "observed in live data (capture endpoint)"
+  },
+  {
+    "kind": "optional",
+    "component": "Destiny.Milestones.DestinyMilestone",
+    "property": "vendorHashes",
+    "evidence": "observed in live data (capture endpoint)"
+  },
+  {
+    "kind": "optional",
+    "component": "Destiny.Milestones.DestinyMilestone",
+    "property": "vendors",
+    "evidence": "observed in live data (capture endpoint)"
+  },
+  {
+    "kind": "optional",
+    "component": "Destiny.Milestones.DestinyMilestoneChallengeActivity",
+    "property": "booleanActivityOptions",
+    "evidence": "observed in live data (capture endpoint)"
+  },
+  {
+    "kind": "optional",
+    "component": "Destiny.Milestones.DestinyMilestoneQuest",
+    "property": "activity",
+    "evidence": "observed in live data (capture endpoint)"
+  },
+  {
+    "kind": "optional",
+    "component": "Destiny.Milestones.DestinyMilestoneQuest",
+    "property": "challenges",
+    "evidence": "observed in live data (capture endpoint)"
+  },
+  {
+    "kind": "optional",
+    "component": "Destiny.Milestones.DestinyPublicMilestone",
+    "property": "activities",
+    "evidence": "observed in live data (capture endpoint)"
+  },
+  {
+    "kind": "optional",
+    "component": "Destiny.Milestones.DestinyPublicMilestone",
+    "property": "availableQuests",
+    "evidence": "observed in live data (capture endpoint)"
+  },
+  {
+    "kind": "optional",
+    "component": "Destiny.Milestones.DestinyPublicMilestone",
+    "property": "vendorHashes",
+    "evidence": "observed in live data (capture endpoint)"
+  },
+  {
+    "kind": "optional",
+    "component": "Destiny.Milestones.DestinyPublicMilestone",
+    "property": "vendors",
+    "evidence": "observed in live data (capture endpoint)"
+  },
+  {
+    "kind": "optional",
+    "component": "Destiny.Milestones.DestinyPublicMilestoneChallengeActivity",
+    "property": "booleanActivityOptions",
+    "evidence": "observed in live data (capture endpoint)"
+  },
+  {
+    "kind": "optional",
+    "component": "Destiny.Milestones.DestinyPublicMilestoneQuest",
+    "property": "activity",
+    "evidence": "observed in live data (capture endpoint)"
+  },
+  {
+    "kind": "optional",
+    "component": "Destiny.Milestones.DestinyPublicMilestoneQuest",
+    "property": "challenges",
+    "evidence": "observed in live data (capture endpoint)"
+  },
+  {
+    "kind": "extra",
+    "component": "Destiny.Misc.DestinyColor",
+    "property": "colorHash",
+    "valueType": "number",
+    "evidence": "observed in live data (manifest 245114.26.10.13.2000-1-bnet.66137)"
+  },
+  {
+    "kind": "optional",
+    "component": "Destiny.Progression.DestinyFactionProgression",
+    "property": "rewardItemSocketOverrideStates",
+    "evidence": "observed in live data (capture endpoint)"
+  },
+  {
+    "kind": "optional",
+    "component": "Destiny.Progression.DestinyFactionProgression",
+    "property": "rewardItemStates",
+    "evidence": "observed in live data (capture endpoint)"
+  },
+  {
+    "kind": "optional",
+    "component": "Destiny.Progression.DestinyFactionProgression",
+    "property": "seasonResets",
+    "evidence": "observed in live data (capture endpoint)"
+  },
+  {
+    "kind": "optional",
+    "component": "Destiny.Responses.DestinyCharacterResponse",
+    "property": "itemComponents",
+    "evidence": "observed in live data (capture endpoint)"
+  },
+  {
+    "kind": "optional",
+    "component": "Destiny.Responses.DestinyLinkedProfilesResponse",
+    "property": "bnetMembership",
+    "evidence": "observed in live data (capture endpoint)"
+  },
+  {
+    "kind": "optional",
+    "component": "Destiny.Responses.DestinyProfileResponse",
+    "property": "characterUninstancedItemComponents",
+    "evidence": "observed in live data (capture endpoint)"
+  },
+  {
+    "kind": "optional",
+    "component": "Destiny.Responses.DestinyProfileResponse",
+    "property": "itemComponents",
+    "evidence": "observed in live data (capture endpoint)"
+  },
+  {
+    "kind": "optional",
+    "component": "Destiny.Responses.DestinyProfileUserInfoCard",
+    "property": "displayName",
+    "evidence": "observed in live data (capture endpoint)"
+  },
+  {
+    "kind": "optional",
+    "component": "Destiny.Responses.DestinyProfileUserInfoCard",
+    "property": "iconPath",
+    "evidence": "observed in live data (capture endpoint)"
+  },
+  {
+    "kind": "optional",
+    "component": "Destiny.Responses.DestinyProfileUserInfoCard",
+    "property": "platformSilver",
+    "evidence": "observed in live data (capture endpoint)"
+  },
+  {
+    "kind": "optional",
+    "component": "Destiny.Responses.DestinyProfileUserInfoCard",
+    "property": "supplementalDisplayName",
+    "evidence": "observed in live data (capture endpoint)"
+  },
+  {
+    "kind": "optional",
+    "component": "Destiny.Sockets.DestinyItemPlug",
+    "property": "enableFailIndexes",
+    "evidence": "observed in live data (capture endpoint)"
+  },
+  {
+    "kind": "optional",
+    "component": "Destiny.Sockets.DestinyItemPlug",
+    "property": "insertFailIndexes",
+    "evidence": "observed in live data (capture endpoint)"
+  },
+  {
+    "kind": "optional",
+    "component": "Destiny.Sockets.DestinyItemPlug",
+    "property": "plugObjectives",
+    "evidence": "observed in live data (capture endpoint)"
+  },
+  {
+    "kind": "optional",
+    "component": "Destiny.Sockets.DestinyItemPlugBase",
+    "property": "enableFailIndexes",
+    "evidence": "observed in live data (capture endpoint)"
+  },
+  {
+    "kind": "optional",
+    "component": "Destiny.Sockets.DestinyItemPlugBase",
+    "property": "insertFailIndexes",
+    "evidence": "observed in live data (capture endpoint)"
+  },
+  {
+    "kind": "subsetTable",
+    "component": "DestinyInventoryItemLiteDefinition",
+    "of": "DestinyInventoryItemDefinition",
+    "required": [
+      "acquireRewardSiteHash",
+      "acquireUnlockHash",
+      "allowActions",
+      "breakerType",
+      "classType",
+      "defaultDamageType",
+      "displayProperties",
+      "doesPostmasterPullHaveSideEffects",
+      "equippable",
+      "inventory",
+      "isWrapper",
+      "itemSubType",
+      "itemType",
+      "nonTransferrable",
+      "specialItemType"
+    ],
+    "optional": [
+      "backgroundColor",
+      "breakerTypeHash",
+      "collectibleHash",
+      "damageTypeHashes",
+      "damageTypes",
+      "defaultDamageTypeHash",
+      "displaySource",
+      "equippingBlock",
+      "iconWatermark",
+      "itemCategoryHashes",
+      "itemTypeAndTierDisplayName",
+      "itemTypeDisplayName",
+      "loreHash",
+      "perks",
+      "quality",
+      "seasonHash",
+      "secondaryIcon",
+      "secondaryOverlay",
+      "secondarySpecial",
+      "setData",
+      "talentGrid",
+      "tooltipNotifications",
+      "uiItemDisplayStyle",
+      "value"
+    ],
+    "evidence": "observed in live data (manifest rows carry no hash, index, or redacted, and every key exists on DestinyInventoryItemDefinition)"
+  },
+  {
+    "kind": "optional",
+    "component": "DictionaryComponentResponseOfint64AndDestinyCurrenciesComponent",
+    "property": "data",
+    "evidence": "observed in live data (capture endpoint)"
+  },
+  {
+    "kind": "extra",
+    "component": "Forum.PostResponse",
+    "property": "actualParentPostId",
+    "valueType": "string",
+    "evidence": "observed in live data (capture endpoint)"
+  },
+  {
+    "kind": "extra",
+    "component": "Forum.PostResponse",
+    "property": "archivedLastReplyDate",
+    "valueType": "string",
+    "evidence": "observed in live data (capture endpoint)"
+  },
+  {
+    "kind": "extra",
+    "component": "Forum.PostResponse",
+    "property": "authorMembershipId",
+    "valueType": "string",
+    "evidence": "observed in live data (capture endpoint)"
+  },
+  {
+    "kind": "extra",
+    "component": "Forum.PostResponse",
+    "property": "awaitingApproval",
+    "valueType": "boolean",
+    "evidence": "observed in live data (capture endpoint)"
+  },
+  {
+    "kind": "extra",
+    "component": "Forum.PostResponse",
+    "property": "body",
+    "valueType": "string",
+    "evidence": "observed in live data (capture endpoint)"
+  },
+  {
+    "kind": "extra",
+    "component": "Forum.PostResponse",
+    "property": "category",
+    "valueType": "number",
+    "evidence": "observed in live data (capture endpoint)"
+  },
+  {
+    "kind": "extra",
+    "component": "Forum.PostResponse",
+    "property": "creationDate",
+    "valueType": "string",
+    "evidence": "observed in live data (capture endpoint)"
+  },
+  {
+    "kind": "extra",
+    "component": "Forum.PostResponse",
+    "property": "downvotes",
+    "valueType": "number",
+    "evidence": "observed in live data (capture endpoint)"
+  },
+  {
+    "kind": "extra",
+    "component": "Forum.PostResponse",
+    "property": "editCount",
+    "valueType": "number",
+    "evidence": "observed in live data (capture endpoint)"
+  },
+  {
+    "kind": "extra",
+    "component": "Forum.PostResponse",
+    "property": "editorMembershipId",
+    "valueType": "string",
+    "evidence": "observed in live data (capture endpoint)"
+  },
+  {
+    "kind": "extra",
+    "component": "Forum.PostResponse",
+    "property": "flags",
+    "valueType": "number",
+    "evidence": "observed in live data (capture endpoint)"
+  },
+  {
+    "kind": "extra",
+    "component": "Forum.PostResponse",
+    "property": "forumId",
+    "valueType": "number",
+    "evidence": "observed in live data (capture endpoint)"
+  },
+  {
+    "kind": "extra",
+    "component": "Forum.PostResponse",
+    "property": "isGroupPrivate",
+    "valueType": "boolean",
+    "evidence": "observed in live data (capture endpoint)"
+  },
+  {
+    "kind": "extra",
+    "component": "Forum.PostResponse",
+    "property": "isTopicBanned",
+    "valueType": "boolean",
+    "evidence": "observed in live data (capture endpoint)"
+  },
+  {
+    "kind": "extra",
+    "component": "Forum.PostResponse",
+    "property": "lastModified",
+    "valueType": "string",
+    "evidence": "observed in live data (capture endpoint)"
+  },
+  {
+    "kind": "extra",
+    "component": "Forum.PostResponse",
+    "property": "lastReplyDate",
+    "valueType": "string",
+    "evidence": "observed in live data (capture endpoint)"
+  },
+  {
+    "kind": "extra",
+    "component": "Forum.PostResponse",
+    "property": "lastReplyId",
+    "valueType": "string",
+    "evidence": "observed in live data (capture endpoint)"
+  },
+  {
+    "kind": "extra",
+    "component": "Forum.PostResponse",
+    "property": "lockedForReplies",
+    "valueType": "boolean",
+    "evidence": "observed in live data (capture endpoint)"
+  },
+  {
+    "kind": "extra",
+    "component": "Forum.PostResponse",
+    "property": "metadata",
+    "valueType": "string",
+    "evidence": "observed in live data (capture endpoint)"
+  },
+  {
+    "kind": "extra",
+    "component": "Forum.PostResponse",
+    "property": "parentAuthorId",
+    "valueType": "string",
+    "evidence": "observed in live data (capture endpoint)"
+  },
+  {
+    "kind": "extra",
+    "component": "Forum.PostResponse",
+    "property": "parentPostId",
+    "valueType": "string",
+    "evidence": "observed in live data (capture endpoint)"
+  },
+  {
+    "kind": "extra",
+    "component": "Forum.PostResponse",
+    "property": "pinned",
+    "valueType": "number",
+    "evidence": "observed in live data (capture endpoint)"
+  },
+  {
+    "kind": "extra",
+    "component": "Forum.PostResponse",
+    "property": "playerSupportFlags",
+    "valueType": "number",
+    "evidence": "observed in live data (capture endpoint)"
+  },
+  {
+    "kind": "extra",
+    "component": "Forum.PostResponse",
+    "property": "postId",
+    "valueType": "string",
+    "evidence": "observed in live data (capture endpoint)"
+  },
+  {
+    "kind": "extra",
+    "component": "Forum.PostResponse",
+    "property": "rating",
+    "valueType": "number",
+    "evidence": "observed in live data (capture endpoint)"
+  },
+  {
+    "kind": "extra",
+    "component": "Forum.PostResponse",
+    "property": "ratingCount",
+    "valueType": "number",
+    "evidence": "observed in live data (capture endpoint)"
+  },
+  {
+    "kind": "extra",
+    "component": "Forum.PostResponse",
+    "property": "ratingScore",
+    "valueType": "number",
+    "evidence": "observed in live data (capture endpoint)"
+  },
+  {
+    "kind": "extra",
+    "component": "Forum.PostResponse",
+    "property": "replyCount",
+    "valueType": "number",
+    "evidence": "observed in live data (capture endpoint)"
+  },
+  {
+    "kind": "extra",
+    "component": "Forum.PostResponse",
+    "property": "subject",
+    "valueType": "string",
+    "evidence": "observed in live data (capture endpoint)"
+  },
+  {
+    "kind": "extra",
+    "component": "Forum.PostResponse",
+    "property": "tags",
+    "valueType": "array:string",
+    "evidence": "observed in live data (capture endpoint)"
+  },
+  {
+    "kind": "extra",
+    "component": "Forum.PostResponse",
+    "property": "threadDepth",
+    "valueType": "number",
+    "evidence": "observed in live data (capture endpoint)"
+  },
+  {
+    "kind": "optional",
+    "component": "Forum.PostResponse",
+    "property": "thumbnail",
+    "evidence": "observed in live data (capture endpoint)"
+  },
+  {
+    "kind": "extra",
+    "component": "Forum.PostResponse",
+    "property": "topicAuthorId",
+    "valueType": "string",
+    "evidence": "observed in live data (capture endpoint)"
+  },
+  {
+    "kind": "extra",
+    "component": "Forum.PostResponse",
+    "property": "topicId",
+    "valueType": "string",
+    "evidence": "observed in live data (capture endpoint)"
+  },
+  {
+    "kind": "extra",
+    "component": "Forum.PostResponse",
+    "property": "topicReplyCount",
+    "valueType": "number",
+    "evidence": "observed in live data (capture endpoint)"
+  },
+  {
+    "kind": "extra",
+    "component": "Forum.PostResponse",
+    "property": "upvotes",
+    "valueType": "number",
+    "evidence": "observed in live data (capture endpoint)"
+  },
+  {
+    "kind": "extra",
+    "component": "Forum.PostResponse",
+    "property": "urlLinkOrImage",
+    "valueType": "string",
+    "evidence": "observed in live data (capture endpoint)"
+  },
+  {
+    "kind": "optional",
+    "component": "Forum.PostSearchResponse",
+    "property": "replacementContinuationToken",
+    "evidence": "observed in live data (capture endpoint)"
+  },
+  {
+    "kind": "optional",
+    "component": "GroupsV2.GetGroupsForMemberResponse",
+    "property": "replacementContinuationToken",
+    "evidence": "observed in live data (capture endpoint)"
+  },
+  {
+    "kind": "optional",
+    "component": "GroupsV2.GroupMember",
+    "property": "bungieNetUserInfo",
+    "evidence": "observed in live data (capture endpoint)"
+  },
+  {
+    "kind": "optional",
+    "component": "GroupsV2.GroupNameSearchRequest",
+    "property": "groupType",
+    "evidence": "observed in live data (payload probe, server accepted the property omitted)"
+  },
+  {
+    "kind": "optional",
+    "component": "GroupsV2.GroupPotentialMembershipSearchResponse",
+    "property": "replacementContinuationToken",
+    "evidence": "observed in live data (capture endpoint)"
+  },
+  {
+    "kind": "optional",
+    "component": "GroupsV2.GroupQuery",
+    "property": "creationDate",
+    "evidence": "observed in live data (payload probe, server accepted the property omitted)"
+  },
+  {
+    "kind": "optional",
+    "component": "GroupsV2.GroupQuery",
+    "property": "currentPage",
+    "evidence": "observed in live data (payload probe, server accepted the property omitted)"
+  },
+  {
+    "kind": "optional",
+    "component": "GroupsV2.GroupQuery",
+    "property": "groupType",
+    "evidence": "observed in live data (payload probe, server accepted the property omitted)"
+  },
+  {
+    "kind": "optional",
+    "component": "GroupsV2.GroupQuery",
+    "property": "itemsPerPage",
+    "evidence": "observed in live data (payload probe, server accepted the property omitted)"
+  },
+  {
+    "kind": "optional",
+    "component": "GroupsV2.GroupQuery",
+    "property": "localeFilter",
+    "evidence": "observed in live data (payload probe, server accepted the property omitted)"
+  },
+  {
+    "kind": "optional",
+    "component": "GroupsV2.GroupQuery",
+    "property": "name",
+    "evidence": "observed in live data (payload probe, server accepted the property omitted)"
+  },
+  {
+    "kind": "optional",
+    "component": "GroupsV2.GroupQuery",
+    "property": "requestContinuationToken",
+    "evidence": "observed in live data (payload probe, server accepted the property omitted)"
+  },
+  {
+    "kind": "optional",
+    "component": "GroupsV2.GroupQuery",
+    "property": "sortBy",
+    "evidence": "observed in live data (payload probe, server accepted the property omitted)"
+  },
+  {
+    "kind": "optional",
+    "component": "GroupsV2.GroupQuery",
+    "property": "tagText",
+    "evidence": "observed in live data (payload probe, server accepted the property omitted)"
+  },
+  {
+    "kind": "optional",
+    "component": "GroupsV2.GroupResponse",
+    "property": "parentGroup",
+    "evidence": "observed in live data (capture endpoint)"
+  },
+  {
+    "kind": "optional",
+    "component": "GroupsV2.GroupSearchResponse",
+    "property": "replacementContinuationToken",
+    "evidence": "observed in live data (capture endpoint)"
+  },
+  {
+    "kind": "optional",
+    "component": "GroupsV2.GroupUserInfoCard",
+    "property": "displayName",
+    "evidence": "observed in live data (capture endpoint)"
+  },
+  {
+    "kind": "optional",
+    "component": "GroupsV2.GroupUserInfoCard",
+    "property": "LastSeenDisplayName",
+    "evidence": "observed in live data (capture endpoint)"
+  },
+  {
+    "kind": "optional",
+    "component": "GroupsV2.GroupUserInfoCard",
+    "property": "supplementalDisplayName",
+    "evidence": "observed in live data (capture endpoint)"
+  },
+  {
+    "kind": "optional",
+    "component": "GroupsV2.GroupV2Card",
+    "property": "clanInfo",
+    "evidence": "observed in live data (capture endpoint)"
+  },
+  {
+    "kind": "optional",
+    "component": "GroupsV2.GroupV2Card",
+    "property": "motto",
+    "evidence": "observed in live data (capture endpoint)"
+  },
+  {
+    "kind": "extra",
+    "component": "Queries.PagedQuery",
+    "property": "contentType",
+    "valueType": "string",
+    "evidence": "observed in live data (capture endpoint)"
+  },
+  {
+    "kind": "extra",
+    "component": "Queries.PagedQuery",
+    "property": "creationDate",
+    "valueType": "number",
+    "evidence": "observed in live data (capture endpoint)"
+  },
+  {
+    "kind": "extra",
+    "component": "Queries.PagedQuery",
+    "property": "groupType",
+    "valueType": "number",
+    "evidence": "observed in live data (capture endpoint)"
+  },
+  {
+    "kind": "extra",
+    "component": "Queries.PagedQuery",
+    "property": "localeFilter",
+    "valueType": "string",
+    "evidence": "observed in live data (capture endpoint)"
+  },
+  {
+    "kind": "extra",
+    "component": "Queries.PagedQuery",
+    "property": "name",
+    "valueType": "string",
+    "evidence": "observed in live data (capture endpoint)"
+  },
+  {
+    "kind": "optional",
+    "component": "Queries.PagedQuery",
+    "property": "requestContinuationToken",
+    "evidence": "observed in live data (capture endpoint)"
+  },
+  {
+    "kind": "extra",
+    "component": "Queries.PagedQuery",
+    "property": "searchText",
+    "valueType": "string",
+    "evidence": "observed in live data (capture endpoint)"
+  },
+  {
+    "kind": "extra",
+    "component": "Queries.PagedQuery",
+    "property": "sortBy",
+    "valueType": "number",
+    "evidence": "observed in live data (capture endpoint)"
+  },
+  {
+    "kind": "extra",
+    "component": "Queries.PagedQuery",
+    "property": "tag",
+    "valueType": "string",
+    "evidence": "observed in live data (capture endpoint)"
+  },
+  {
+    "kind": "extra",
+    "component": "Queries.PagedQuery",
+    "property": "tags",
+    "valueType": "array:string",
+    "evidence": "observed in live data (capture endpoint)"
+  },
+  {
+    "kind": "optional",
+    "component": "responses:boolean",
+    "property": "DetailedErrorTrace",
+    "evidence": "observed in live data (capture authenticated)"
+  },
+  {
+    "kind": "optional",
+    "component": "responses:CEDictionaryOfBungieCredentialTypeAndstring",
+    "property": "DetailedErrorTrace",
+    "evidence": "observed in live data (capture endpoint)"
+  },
+  {
+    "kind": "optional",
+    "component": "responses:CEDictionaryOfstringAndstring",
+    "property": "DetailedErrorTrace",
+    "evidence": "observed in live data (capture endpoint)"
+  },
+  {
+    "kind": "optional",
+    "component": "responses:CEListOfGlobalAlert",
+    "property": "DetailedErrorTrace",
+    "evidence": "observed in live data (capture endpoint)"
+  },
+  {
+    "kind": "optional",
+    "component": "responses:CEListOfGroupOptionalConversation",
+    "property": "DetailedErrorTrace",
+    "evidence": "observed in live data (capture endpoint)"
+  },
+  {
+    "kind": "optional",
+    "component": "responses:Common.Models.CoreSettingsConfiguration",
+    "property": "DetailedErrorTrace",
+    "evidence": "observed in live data (capture endpoint)"
+  },
+  {
+    "kind": "optional",
+    "component": "responses:Config.ClanBanner.ClanBannerSource",
+    "property": "DetailedErrorTrace",
+    "evidence": "observed in live data (capture endpoint)"
+  },
+  {
+    "kind": "optional",
+    "component": "responses:Content.ContentItemPublicContract",
+    "property": "DetailedErrorTrace",
+    "evidence": "observed in live data (capture endpoint)"
+  },
+  {
+    "kind": "optional",
+    "component": "responses:Content.Models.ContentTypeDescription",
+    "property": "DetailedErrorTrace",
+    "evidence": "observed in live data (capture endpoint)"
+  },
+  {
+    "kind": "optional",
+    "component": "responses:Content.Models.ContentTypeDescription",
+    "property": "Response",
+    "evidence": "observed in live data (capture endpoint)"
+  },
+  {
+    "kind": "optional",
+    "component": "responses:Content.NewsArticleRssResponse",
+    "property": "DetailedErrorTrace",
+    "evidence": "observed in live data (capture endpoint)"
+  },
+  {
+    "kind": "optional",
+    "component": "responses:Destiny.Config.DestinyManifest",
+    "property": "DetailedErrorTrace",
+    "evidence": "observed in live data (capture endpoint)"
+  },
+  {
+    "kind": "optional",
+    "component": "responses:Destiny.HistoricalStats.DestinyActivityHistoryResults",
+    "property": "DetailedErrorTrace",
+    "evidence": "observed in live data (capture endpoint)"
+  },
+  {
+    "kind": "optional",
+    "component": "responses:Destiny.HistoricalStats.DestinyAggregateActivityResults",
+    "property": "DetailedErrorTrace",
+    "evidence": "observed in live data (capture endpoint)"
+  },
+  {
+    "kind": "optional",
+    "component": "responses:Destiny.HistoricalStats.DestinyHistoricalStatsAccountResult",
+    "property": "DetailedErrorTrace",
+    "evidence": "observed in live data (capture endpoint)"
+  },
+  {
+    "kind": "optional",
+    "component": "responses:Destiny.HistoricalStats.DestinyHistoricalStatsResults",
+    "property": "DetailedErrorTrace",
+    "evidence": "observed in live data (capture endpoint)"
+  },
+  {
+    "kind": "optional",
+    "component": "responses:Destiny.HistoricalStats.DestinyHistoricalWeaponStatsData",
+    "property": "DetailedErrorTrace",
+    "evidence": "observed in live data (capture endpoint)"
+  },
+  {
+    "kind": "optional",
+    "component": "responses:Destiny.HistoricalStats.DestinyLeaderboardResults",
+    "property": "DetailedErrorTrace",
+    "evidence": "observed in live data (capture endpoint)"
+  },
+  {
+    "kind": "optional",
+    "component": "responses:Destiny.HistoricalStats.DestinyPostGameCarnageReportData",
+    "property": "DetailedErrorTrace",
+    "evidence": "observed in live data (capture endpoint)"
+  },
+  {
+    "kind": "optional",
+    "component": "responses:Destiny.Milestones.DestinyMilestone",
+    "property": "DetailedErrorTrace",
+    "evidence": "observed in live data (capture endpoint)"
+  },
+  {
+    "kind": "optional",
+    "component": "responses:Destiny.Milestones.DestinyMilestoneContent",
+    "property": "DetailedErrorTrace",
+    "evidence": "observed in live data (capture endpoint)"
+  },
+  {
+    "kind": "optional",
+    "component": "responses:Destiny.Milestones.DestinyMilestoneContent",
+    "property": "Response",
+    "evidence": "observed in live data (capture endpoint)"
+  },
+  {
+    "kind": "optional",
+    "component": "responses:Destiny.Responses.DestinyCharacterResponse",
+    "property": "DetailedErrorTrace",
+    "evidence": "observed in live data (capture endpoint)"
+  },
+  {
+    "kind": "optional",
+    "component": "responses:Destiny.Responses.DestinyItemResponse",
+    "property": "DetailedErrorTrace",
+    "evidence": "observed in live data (capture endpoint)"
+  },
+  {
+    "kind": "optional",
+    "component": "responses:Destiny.Responses.DestinyLinkedProfilesResponse",
+    "property": "DetailedErrorTrace",
+    "evidence": "observed in live data (capture endpoint)"
+  },
+  {
+    "kind": "optional",
+    "component": "responses:Destiny.Responses.DestinyProfileResponse",
+    "property": "DetailedErrorTrace",
+    "evidence": "observed in live data (capture endpoint)"
+  },
+  {
+    "kind": "optional",
+    "component": "responses:Destiny.Responses.DestinyPublicVendorsResponse",
+    "property": "DetailedErrorTrace",
+    "evidence": "observed in live data (capture endpoint)"
+  },
+  {
+    "kind": "optional",
+    "component": "responses:DictionaryOfint32Andstring",
+    "property": "DetailedErrorTrace",
+    "evidence": "observed in live data (capture endpoint)"
+  },
+  {
+    "kind": "optional",
+    "component": "responses:DictionaryOfstringAndBungieRewardDisplay",
+    "property": "DetailedErrorTrace",
+    "evidence": "observed in live data (capture endpoint)"
+  },
+  {
+    "kind": "optional",
+    "component": "responses:DictionaryOfstringAndCoreSystem",
+    "property": "DetailedErrorTrace",
+    "evidence": "observed in live data (capture endpoint)"
+  },
+  {
+    "kind": "optional",
+    "component": "responses:DictionaryOfuint32AndDestinyPublicMilestone",
+    "property": "DetailedErrorTrace",
+    "evidence": "observed in live data (capture endpoint)"
+  },
+  {
+    "kind": "optional",
+    "component": "responses:Forum.PostSearchResponse",
+    "property": "DetailedErrorTrace",
+    "evidence": "observed in live data (capture endpoint)"
+  },
+  {
+    "kind": "optional",
+    "component": "responses:GroupsV2.GetGroupsForMemberResponse",
+    "property": "DetailedErrorTrace",
+    "evidence": "observed in live data (capture endpoint)"
+  },
+  {
+    "kind": "optional",
+    "component": "responses:GroupsV2.GroupPotentialMembershipSearchResponse",
+    "property": "DetailedErrorTrace",
+    "evidence": "observed in live data (capture endpoint)"
+  },
+  {
+    "kind": "optional",
+    "component": "responses:GroupsV2.GroupResponse",
+    "property": "DetailedErrorTrace",
+    "evidence": "observed in live data (capture endpoint)"
+  },
+  {
+    "kind": "optional",
+    "component": "responses:GroupsV2.GroupSearchResponse",
+    "property": "DetailedErrorTrace",
+    "evidence": "observed in live data (capture endpoint)"
+  },
+  {
+    "kind": "optional",
+    "component": "responses:IReadOnlyCollectionOfContentItemPublicContract",
+    "property": "DetailedErrorTrace",
+    "evidence": "observed in live data (capture endpoint)"
+  },
+  {
+    "kind": "optional",
+    "component": "responses:ListOfDestinyClanAggregateStat",
+    "property": "DetailedErrorTrace",
+    "evidence": "observed in live data (capture endpoint)"
+  },
+  {
+    "kind": "optional",
+    "component": "responses:ListOfGroupTheme",
+    "property": "DetailedErrorTrace",
+    "evidence": "observed in live data (capture endpoint)"
+  },
+  {
+    "kind": "optional",
+    "component": "responses:ListOfUserTheme",
+    "property": "DetailedErrorTrace",
+    "evidence": "observed in live data (capture endpoint)"
+  },
+  {
+    "kind": "optional",
+    "component": "responses:ReadOnlyDictionaryOfstringAndDestinyHistoricalStatsDefinition",
+    "property": "DetailedErrorTrace",
+    "evidence": "observed in live data (capture endpoint)"
+  },
+  {
+    "kind": "optional",
+    "component": "responses:SearchResultOfContentItemPublicContract",
+    "property": "DetailedErrorTrace",
+    "evidence": "observed in live data (capture endpoint)"
+  },
+  {
+    "kind": "optional",
+    "component": "responses:SearchResultOfGroupMember",
+    "property": "DetailedErrorTrace",
+    "evidence": "observed in live data (capture endpoint)"
+  },
+  {
+    "kind": "optional",
+    "component": "responses:SearchResultOfTrendingEntry",
+    "property": "DetailedErrorTrace",
+    "evidence": "observed in live data (capture endpoint)"
+  },
+  {
+    "kind": "optional",
+    "component": "responses:Social.Friends.BungieFriendListResponse",
+    "property": "DetailedErrorTrace",
+    "evidence": "observed in live data (capture authenticated)"
+  },
+  {
+    "kind": "optional",
+    "component": "responses:Social.Friends.BungieFriendRequestListResponse",
+    "property": "DetailedErrorTrace",
+    "evidence": "observed in live data (capture authenticated)"
+  },
+  {
+    "kind": "optional",
+    "component": "responses:Trending.TrendingCategories",
+    "property": "DetailedErrorTrace",
+    "evidence": "observed in live data (capture endpoint)"
+  },
+  {
+    "kind": "optional",
+    "component": "responses:Trending.TrendingDetail",
+    "property": "DetailedErrorTrace",
+    "evidence": "observed in live data (capture endpoint)"
+  },
+  {
+    "kind": "optional",
+    "component": "responses:User.GeneralUser",
+    "property": "DetailedErrorTrace",
+    "evidence": "observed in live data (capture endpoint)"
+  },
+  {
+    "kind": "optional",
+    "component": "responses:User.UserMembershipData",
+    "property": "DetailedErrorTrace",
+    "evidence": "observed in live data (capture endpoint)"
+  },
+  {
+    "kind": "optional",
+    "component": "responses:User.UserSearchResponse",
+    "property": "DetailedErrorTrace",
+    "evidence": "observed in live data (capture endpoint)"
+  },
+  {
+    "kind": "optional",
+    "component": "SearchResultOfContentItemPublicContract",
+    "property": "replacementContinuationToken",
+    "evidence": "observed in live data (capture endpoint)"
+  },
+  {
+    "kind": "optional",
+    "component": "SearchResultOfGroupMember",
+    "property": "replacementContinuationToken",
+    "evidence": "observed in live data (capture endpoint)"
+  },
+  {
+    "kind": "optional",
+    "component": "SearchResultOfTrendingEntry",
+    "property": "replacementContinuationToken",
+    "evidence": "observed in live data (capture endpoint)"
+  },
+  {
+    "kind": "optional",
+    "component": "SingleComponentResponseOfDestinyInventoryComponent",
+    "property": "data",
+    "evidence": "observed in live data (capture endpoint)"
+  },
+  {
+    "kind": "optional",
+    "component": "SingleComponentResponseOfDestinyPlatformSilverComponent",
+    "property": "data",
+    "evidence": "observed in live data (capture endpoint)"
+  },
+  {
+    "kind": "optional",
+    "component": "SingleComponentResponseOfDestinyProfileTransitoryComponent",
+    "property": "data",
+    "evidence": "observed in live data (capture endpoint)"
+  },
+  {
+    "kind": "optional",
+    "component": "SingleComponentResponseOfDestinyVendorReceiptsComponent",
+    "property": "data",
+    "evidence": "observed in live data (capture endpoint)"
+  },
+  {
+    "kind": "optional",
+    "component": "Tokens.BungieRewardDisplay",
+    "property": "ObjectiveDisplayProperties",
+    "evidence": "observed in live data (capture endpoint)"
+  },
+  {
+    "kind": "optional",
+    "component": "Tokens.RewardAvailabilityModel",
+    "property": "DecryptedToken",
+    "evidence": "observed in live data (capture endpoint)"
+  },
+  {
+    "kind": "optional",
+    "component": "Trending.TrendingDetail",
+    "property": "creation",
+    "evidence": "observed in live data (capture endpoint)"
+  },
+  {
+    "kind": "optional",
+    "component": "Trending.TrendingDetail",
+    "property": "destinyActivity",
+    "evidence": "observed in live data (capture endpoint)"
+  },
+  {
+    "kind": "optional",
+    "component": "Trending.TrendingDetail",
+    "property": "destinyItem",
+    "evidence": "observed in live data (capture endpoint)"
+  },
+  {
+    "kind": "optional",
+    "component": "Trending.TrendingDetail",
+    "property": "destinyRitual",
+    "evidence": "observed in live data (capture endpoint)"
+  },
+  {
+    "kind": "optional",
+    "component": "Trending.TrendingDetail",
+    "property": "support",
+    "evidence": "observed in live data (capture endpoint)"
+  },
+  {
+    "kind": "optional",
+    "component": "Trending.TrendingEntry",
+    "property": "featureImage",
+    "evidence": "observed in live data (capture endpoint)"
+  },
+  {
+    "kind": "optional",
+    "component": "Trending.TrendingEntry",
+    "property": "items",
+    "evidence": "observed in live data (capture endpoint)"
+  },
+  {
+    "kind": "optional",
+    "component": "Trending.TrendingEntry",
+    "property": "mp4Video",
+    "evidence": "observed in live data (capture endpoint)"
+  },
+  {
+    "kind": "optional",
+    "component": "Trending.TrendingEntry",
+    "property": "webmVideo",
+    "evidence": "observed in live data (capture endpoint)"
+  },
+  {
+    "kind": "optional",
+    "component": "User.ExactSearchRequest",
+    "property": "displayNameCode",
+    "evidence": "observed in live data (payload probe, server accepted the property omitted)"
+  },
+  {
+    "kind": "optional",
+    "component": "User.GeneralUser",
+    "property": "blizzardDisplayName",
+    "evidence": "observed in live data (capture authenticated)"
+  },
+  {
+    "kind": "optional",
+    "component": "User.GeneralUser",
+    "property": "cachedBungieGlobalDisplayName",
+    "evidence": "observed in live data (capture endpoint)"
+  },
+  {
+    "kind": "optional",
+    "component": "User.GeneralUser",
+    "property": "context",
+    "evidence": "observed in live data (capture endpoint)"
+  },
+  {
+    "kind": "optional",
+    "component": "User.GeneralUser",
+    "property": "egsDisplayName",
+    "evidence": "observed in live data (capture authenticated)"
+  },
+  {
+    "kind": "optional",
+    "component": "User.GeneralUser",
+    "property": "fbDisplayName",
+    "evidence": "observed in live data (capture endpoint)"
+  },
+  {
+    "kind": "optional",
+    "component": "User.GeneralUser",
+    "property": "normalizedName",
+    "evidence": "observed in live data (capture endpoint)"
+  },
+  {
+    "kind": "optional",
+    "component": "User.GeneralUser",
+    "property": "profilePictureWidePath",
+    "evidence": "observed in live data (capture endpoint)"
+  },
+  {
+    "kind": "optional",
+    "component": "User.GeneralUser",
+    "property": "psnDisplayName",
+    "evidence": "observed in live data (capture endpoint)"
+  },
+  {
+    "kind": "optional",
+    "component": "User.GeneralUser",
+    "property": "stadiaDisplayName",
+    "evidence": "observed in live data (capture authenticated)"
+  },
+  {
+    "kind": "optional",
+    "component": "User.GeneralUser",
+    "property": "steamDisplayName",
+    "evidence": "observed in live data (capture endpoint)"
+  },
+  {
+    "kind": "optional",
+    "component": "User.GeneralUser",
+    "property": "twitchDisplayName",
+    "evidence": "observed in live data (capture authenticated)"
+  },
+  {
+    "kind": "optional",
+    "component": "User.GeneralUser",
+    "property": "xboxDisplayName",
+    "evidence": "observed in live data (capture endpoint)"
+  },
+  {
+    "kind": "optional",
+    "component": "User.UserInfoCard",
+    "property": "applicableMembershipTypes",
+    "evidence": "observed in live data (capture endpoint)"
+  },
+  {
+    "kind": "optional",
+    "component": "User.UserInfoCard",
+    "property": "bungieGlobalDisplayName",
+    "evidence": "observed in live data (capture endpoint)"
+  },
+  {
+    "kind": "optional",
+    "component": "User.UserInfoCard",
+    "property": "displayName",
+    "evidence": "observed in live data (capture endpoint)"
+  },
+  {
+    "kind": "optional",
+    "component": "User.UserInfoCard",
+    "property": "iconPath",
+    "evidence": "observed in live data (capture endpoint)"
+  },
+  {
+    "kind": "optional",
+    "component": "User.UserInfoCard",
+    "property": "supplementalDisplayName",
+    "evidence": "observed in live data (capture endpoint)"
+  },
+  {
+    "kind": "optional",
+    "component": "User.UserMembershipData",
+    "property": "bungieNetUser",
+    "evidence": "observed in live data (capture endpoint)"
+  },
+  {
+    "kind": "optional",
+    "component": "User.UserSearchPrefixRequest",
+    "property": "displayNamePrefix",
+    "evidence": "observed in live data (payload probe, server accepted the property omitted)"
+  },
+  {
+    "kind": "extra",
+    "component": "Queries.PagedQuery",
+    "property": "cTypes",
+    "valueType": "array:string",
+    "evidence": "observed as an empty array in Content.searchContentWithText responses (variants capture); typed string[] because it echoes the content types the caller filters by"
+  },
+  {
+    "kind": "optional",
+    "component": "User.Models.GetCredentialTypesForAccountResponse",
+    "property": "credentialAsString",
+    "evidence": "absent from a live response of an undocumented route that otherwise matches this model (2026-12-21)"
+  }
+]

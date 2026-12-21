@@ -10,7 +10,7 @@
  */
 //
 
-import { DestinyItemQuantity } from '../../DestinyItemQuantity';
+import { DestinyItemQuantity } from '../../DestinyItemQuantity.js';
 
 /** @see {@link https://bungie-net.github.io/#/components/schemas/Destiny.Definitions.Records.DestinyRecordIntervalRewards} */
 

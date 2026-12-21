@@ -10,7 +10,7 @@
  */
 //
 
-import { ClanBanner } from './ClanBanner';
+import { ClanBanner } from './ClanBanner.js';
 
 /**
  * This contract contains clan-specific group information. It does not include any

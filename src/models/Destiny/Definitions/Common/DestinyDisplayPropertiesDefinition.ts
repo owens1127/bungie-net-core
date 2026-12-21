@@ -10,7 +10,7 @@
  */
 //
 
-import { DestinyIconSequenceDefinition } from './DestinyIconSequenceDefinition';
+import { DestinyIconSequenceDefinition } from './DestinyIconSequenceDefinition.js';
 
 /**
  * Many Destiny*Definition contracts - the "first order" entities of Destiny that
@@ -20,8 +20,8 @@ import { DestinyIconSequenceDefinition } from './DestinyIconSequenceDefinition';
  */
 
 export interface DestinyDisplayPropertiesDefinition {
-  readonly description: string;
-  readonly name: string;
+  readonly description?: string;
+  readonly name?: string;
   /**
    * Note that "icon" is sometimes misleading, and should be interpreted in the
    * context of the entity. For instance, in Destiny 1 the
@@ -32,12 +32,14 @@ export interface DestinyDisplayPropertiesDefinition {
    *
    * They are currently represented as 96px x 96px images.
    */
-  readonly icon: string;
-  readonly iconSequences: DestinyIconSequenceDefinition[];
+  readonly icon?: string;
+  /** Mapped to DestinyIconDefinition in the manifest. */
+  readonly iconHash: number;
+  readonly iconSequences?: DestinyIconSequenceDefinition[];
   /**
    * If this item has a high-res icon (at least for now, many things won't), then the
    * path to that icon will be here.
    */
-  readonly highResIcon: string;
+  readonly highResIcon?: string;
   readonly hasIcon: boolean;
 }

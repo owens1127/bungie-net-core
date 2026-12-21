@@ -22,7 +22,7 @@ export interface DestinyPublicMilestoneChallengeActivity {
    * DestinyActivityModifierDefinition which defines the modifier being applied to
    * get at the modifier data.
    *
-   * Note that, in the DestiyActivityDefinition, you will see many more modifiers
+   * Note that, in the DestinyActivityDefinition, you will see many more modifiers
    * than this being referred to: those are all *possible* modifiers for the activity,
    * not the active ones. Use only the active ones to match what's really live.
    * Mapped to DestinyActivityModifierDefinition in the manifest.
@@ -53,5 +53,5 @@ export interface DestinyPublicMilestoneChallengeActivity {
    * We have no human readable information for this data, so it's up to you if you
    * want to associate it with such info to show it.
    */
-  readonly booleanActivityOptions: { [key: number]: boolean };
+  readonly booleanActivityOptions?: { [key: number]: boolean };
 }

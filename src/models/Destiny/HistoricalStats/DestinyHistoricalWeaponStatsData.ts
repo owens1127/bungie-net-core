@@ -10,11 +10,11 @@
  */
 //
 
-import { DestinyHistoricalWeaponStats } from './DestinyHistoricalWeaponStats';
+import { DestinyHistoricalWeaponStats } from './DestinyHistoricalWeaponStats.js';
 
 /** @see {@link https://bungie-net.github.io/#/components/schemas/Destiny.HistoricalStats.DestinyHistoricalWeaponStatsData} */
 
 export interface DestinyHistoricalWeaponStatsData {
   /** List of weapons and their perspective values. */
-  readonly weapons: DestinyHistoricalWeaponStats[];
+  readonly weapons?: DestinyHistoricalWeaponStats[];
 }

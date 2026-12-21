@@ -10,19 +10,19 @@
  */
 //
 
-import { DestinyHistoricalStatsValuePair } from './DestinyHistoricalStatsValuePair';
+import { DestinyHistoricalStatsValuePair } from './DestinyHistoricalStatsValuePair.js';
 
 /** @see {@link https://bungie-net.github.io/#/components/schemas/Destiny.HistoricalStats.DestinyHistoricalStatsValue} */
 
 export interface DestinyHistoricalStatsValue {
   /** Unique ID for this stat */
-  readonly statId: string;
+  readonly statId?: string;
   /** Basic stat value. */
   readonly basic: DestinyHistoricalStatsValuePair;
   /** Per game average for the statistic, if applicable */
-  readonly pga: DestinyHistoricalStatsValuePair;
+  readonly pga?: DestinyHistoricalStatsValuePair;
   /** Weighted value of the stat if a weight greater than 1 has been assigned. */
-  readonly weighted: DestinyHistoricalStatsValuePair;
+  readonly weighted?: DestinyHistoricalStatsValuePair;
   /**
    * When a stat represents the best, most, longest, fastest or some other personal
    * best, the actual activity ID where that personal best was established is

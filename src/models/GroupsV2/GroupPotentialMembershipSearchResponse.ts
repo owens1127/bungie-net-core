@@ -10,8 +10,8 @@
  */
 //
 
-import { GroupPotentialMembership } from './GroupPotentialMembership';
-import { PagedQuery } from '../Queries/PagedQuery';
+import { GroupPotentialMembership } from './GroupPotentialMembership.js';
+import { PagedQuery } from '../Queries/PagedQuery.js';
 
 /** @see {@link https://bungie-net.github.io/#/components/schemas/GroupsV2.GroupPotentialMembershipSearchResponse} */
 
@@ -20,7 +20,7 @@ export interface GroupPotentialMembershipSearchResponse {
   readonly totalResults: number;
   readonly hasMore: boolean;
   readonly query: PagedQuery;
-  readonly replacementContinuationToken: string;
+  readonly replacementContinuationToken?: string;
   /**
    * If useTotalResults is true, then totalResults represents an accurate count.
    *

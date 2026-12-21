@@ -10,8 +10,8 @@
  */
 //
 
-import { DyeReference } from '../DyeReference';
-import { DestinyGearArtArrangementReference } from './DestinyGearArtArrangementReference';
+import { DyeReference } from '../DyeReference.js';
+import { DestinyGearArtArrangementReference } from './DestinyGearArtArrangementReference.js';
 
 /**
  * This Block defines the rendering data associated with the item, if any.
@@ -19,7 +19,7 @@ import { DestinyGearArtArrangementReference } from './DestinyGearArtArrangementR
  */
 
 export interface DestinyItemTranslationBlockDefinition {
-  readonly weaponPatternIdentifier: string;
+  readonly weaponPatternIdentifier?: string;
   /** Mapped to DestinySandboxPatternDefinition in the manifest. */
   readonly weaponPatternHash: number;
   readonly defaultDyes: DyeReference[];

@@ -10,8 +10,8 @@
  */
 //
 
-import { TrendingEntry } from './Trending/TrendingEntry';
-import { PagedQuery } from './Queries/PagedQuery';
+import { TrendingEntry } from './Trending/TrendingEntry.js';
+import { PagedQuery } from './Queries/PagedQuery.js';
 
 /** @see {@link https://bungie-net.github.io/#/components/schemas/SearchResultOfTrendingEntry} */
 
@@ -20,7 +20,7 @@ export interface SearchResultOfTrendingEntry {
   readonly totalResults: number;
   readonly hasMore: boolean;
   readonly query: PagedQuery;
-  readonly replacementContinuationToken: string;
+  readonly replacementContinuationToken?: string;
   /**
    * If useTotalResults is true, then totalResults represents an accurate count.
    *

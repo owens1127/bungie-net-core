@@ -10,7 +10,7 @@
  */
 //
 
-import { ContentItemPublicContract } from '../Content/ContentItemPublicContract';
+import { ContentItemPublicContract } from '../Content/ContentItemPublicContract.js';
 
 /** @see {@link https://bungie-net.github.io/#/components/schemas/Trending.TrendingEntryNews} */
 

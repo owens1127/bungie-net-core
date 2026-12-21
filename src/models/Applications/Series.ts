@@ -10,7 +10,7 @@
  */
 //
 
-import { Datapoint } from './Datapoint';
+import { Datapoint } from './Datapoint.js';
 
 /** @see {@link https://bungie-net.github.io/#/components/schemas/Applications.Series} */
 

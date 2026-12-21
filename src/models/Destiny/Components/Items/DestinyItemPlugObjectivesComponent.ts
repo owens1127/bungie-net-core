@@ -10,7 +10,7 @@
  */
 //
 
-import { DestinyObjectiveProgress } from '../../Quests/DestinyObjectiveProgress';
+import { DestinyObjectiveProgress } from '../../Quests/DestinyObjectiveProgress.js';
 
 /** @see {@link https://bungie-net.github.io/#/components/schemas/Destiny.Components.Items.DestinyItemPlugObjectivesComponent} */
 

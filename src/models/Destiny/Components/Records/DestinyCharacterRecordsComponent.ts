@@ -10,7 +10,7 @@
  */
 //
 
-import { DestinyRecordComponent } from './DestinyRecordComponent';
+import { DestinyRecordComponent } from './DestinyRecordComponent.js';
 
 /** @see {@link https://bungie-net.github.io/#/components/schemas/Destiny.Components.Records.DestinyCharacterRecordsComponent} */
 

@@ -10,7 +10,7 @@
  */
 //
 
-import { DestinyPerkReference } from '../../Perks/DestinyPerkReference';
+import { DestinyPerkReference } from '../../Perks/DestinyPerkReference.js';
 
 /**
  * Instanced items can have perks: benefits that the item bestows.

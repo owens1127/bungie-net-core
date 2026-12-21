@@ -10,7 +10,7 @@
  */
 //
 
-import { SearchResultOfDestinyEntitySearchResultItem } from '../../SearchResultOfDestinyEntitySearchResultItem';
+import { SearchResultOfDestinyEntitySearchResultItem } from '../../SearchResultOfDestinyEntitySearchResultItem.js';
 
 /**
  * The results of a search for Destiny content. This will be improved on over time,

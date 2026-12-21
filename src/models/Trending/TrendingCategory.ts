@@ -10,7 +10,7 @@
  */
 //
 
-import { SearchResultOfTrendingEntry } from '../SearchResultOfTrendingEntry';
+import { SearchResultOfTrendingEntry } from '../SearchResultOfTrendingEntry.js';
 
 /** @see {@link https://bungie-net.github.io/#/components/schemas/Trending.TrendingCategory} */
 

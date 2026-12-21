@@ -10,10 +10,10 @@
  */
 //
 
-import { AwaUserSelection } from './AwaUserSelection';
-import { AwaResponseReason } from './AwaResponseReason';
-import { AwaType } from './AwaType';
-import { BungieMembershipType } from '../../BungieMembershipType';
+import { AwaUserSelection } from './AwaUserSelection.js';
+import { AwaResponseReason } from './AwaResponseReason.js';
+import { AwaType } from './AwaType.js';
+import { BungieMembershipType } from '../../BungieMembershipType.js';
 
 /** @see {@link https://bungie-net.github.io/#/components/schemas/Destiny.Advanced.AwaAuthorizationResult} */
 

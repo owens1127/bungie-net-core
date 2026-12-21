@@ -10,7 +10,7 @@
  */
 //
 
-import { UserInfoCard } from '../../User/UserInfoCard';
+import { UserInfoCard } from '../../User/UserInfoCard.js';
 
 /** @see {@link https://bungie-net.github.io/#/components/schemas/Destiny.HistoricalStats.DestinyPlayer} */
 
@@ -37,7 +37,7 @@ export interface DestinyPlayer {
    * if the player has marked their credential private, or does not have a BungieNet
    * account.
    */
-  readonly bungieNetUserInfo: UserInfoCard;
+  readonly bungieNetUserInfo?: UserInfoCard;
   /**
    * Current clan name for the player. This value may be null or an empty string if
    * the user does not have a clan.

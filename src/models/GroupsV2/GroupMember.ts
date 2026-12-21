@@ -10,9 +10,9 @@
  */
 //
 
-import { RuntimeGroupMemberType } from './RuntimeGroupMemberType';
-import { GroupUserInfoCard } from './GroupUserInfoCard';
-import { UserInfoCard } from '../User/UserInfoCard';
+import { RuntimeGroupMemberType } from './RuntimeGroupMemberType.js';
+import { GroupUserInfoCard } from './GroupUserInfoCard.js';
+import { UserInfoCard } from '../User/UserInfoCard.js';
 
 /** @see {@link https://bungie-net.github.io/#/components/schemas/GroupsV2.GroupMember} */
 
@@ -22,6 +22,6 @@ export interface GroupMember {
   readonly lastOnlineStatusChange: string;
   readonly groupId: string;
   readonly destinyUserInfo: GroupUserInfoCard;
-  readonly bungieNetUserInfo: UserInfoCard;
+  readonly bungieNetUserInfo?: UserInfoCard;
   readonly joinDate: string;
 }

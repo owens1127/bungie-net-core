@@ -10,15 +10,15 @@
  */
 //
 
-import { DestinyDisplayPropertiesDefinition } from '../Common/DestinyDisplayPropertiesDefinition';
-import { DestinyColor } from '../../Misc/DestinyColor';
+import { DestinyDisplayPropertiesDefinition } from '../Common/DestinyDisplayPropertiesDefinition.js';
+import { DestinyColor } from '../../Misc/DestinyColor.js';
 
 /** @see {@link https://bungie-net.github.io/#/components/schemas/Destiny.Definitions.Social.DestinySocialCommendationDefinition} */
 
 export interface DestinySocialCommendationDefinition {
   readonly displayProperties: DestinyDisplayPropertiesDefinition;
-  readonly cardImagePath: string;
-  readonly color: DestinyColor;
+  readonly cardImagePath?: string;
+  readonly color?: DestinyColor;
   readonly displayPriority: number;
   readonly activityGivingLimit: number;
   /** Mapped to DestinySocialCommendationNodeDefinition in the manifest. */
@@ -43,4 +43,6 @@ export interface DestinySocialCommendationDefinition {
    * but BNet is not yet allowed to show it. Sorry!
    */
   readonly redacted: boolean;
+  /** Not documented in the spec; observed in live Bungie data. */
+  readonly blacklisted?: boolean;
 }

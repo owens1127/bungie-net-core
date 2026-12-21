@@ -10,12 +10,12 @@
  */
 //
 
-import { DestinyActivityGraphNodeDefinition } from './DestinyActivityGraphNodeDefinition';
-import { DestinyActivityGraphArtElementDefinition } from './DestinyActivityGraphArtElementDefinition';
-import { DestinyActivityGraphConnectionDefinition } from './DestinyActivityGraphConnectionDefinition';
-import { DestinyActivityGraphDisplayObjectiveDefinition } from './DestinyActivityGraphDisplayObjectiveDefinition';
-import { DestinyActivityGraphDisplayProgressionDefinition } from './DestinyActivityGraphDisplayProgressionDefinition';
-import { DestinyLinkedGraphDefinition } from './DestinyLinkedGraphDefinition';
+import { DestinyActivityGraphNodeDefinition } from './DestinyActivityGraphNodeDefinition.js';
+import { DestinyActivityGraphArtElementDefinition } from './DestinyActivityGraphArtElementDefinition.js';
+import { DestinyActivityGraphConnectionDefinition } from './DestinyActivityGraphConnectionDefinition.js';
+import { DestinyActivityGraphDisplayObjectiveDefinition } from './DestinyActivityGraphDisplayObjectiveDefinition.js';
+import { DestinyActivityGraphDisplayProgressionDefinition } from './DestinyActivityGraphDisplayProgressionDefinition.js';
+import { DestinyLinkedGraphDefinition } from './DestinyLinkedGraphDefinition.js';
 
 /**
  * Represents a Map View in the director: be them overview views, destination views,
@@ -81,4 +81,10 @@ export interface DestinyActivityGraphDefinition {
    * but BNet is not yet allowed to show it. Sorry!
    */
   readonly redacted: boolean;
+  /** Not documented in the spec; observed in live Bungie data. */
+  readonly blacklisted?: boolean;
+  /** Not documented in the spec; observed in live Bungie data. */
+  readonly ignoreForMilestones?: boolean;
+  /** Not documented in the spec; observed in live Bungie data. */
+  readonly uiScreen?: number;
 }

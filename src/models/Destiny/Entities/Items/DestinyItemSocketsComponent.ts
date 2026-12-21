@@ -10,7 +10,7 @@
  */
 //
 
-import { DestinyItemSocketState } from './DestinyItemSocketState';
+import { DestinyItemSocketState } from './DestinyItemSocketState.js';
 
 /**
  * Instanced items can have sockets, which are slots on the item where plugs can be

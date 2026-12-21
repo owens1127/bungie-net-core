@@ -10,7 +10,7 @@
  */
 //
 
-import { DamageType } from '../DamageType';
+import { DamageType } from '../DamageType.js';
 
 /**
  * This defines information that can only come from a talent grid on an item. Items
@@ -34,12 +34,12 @@ export interface DestinyItemTalentGridBlockDefinition {
    * Great. Maybe it'll have more if talent grids ever get used for more than builds
    * and subclasses again.
    */
-  readonly itemDetailString: string;
+  readonly itemDetailString?: string;
   /**
    * A shortcut string identifier for the "build" in question, if this talent grid
    * has an associated build. Doesn't map to anything we can expose at the moment.
    */
-  readonly buildName: string;
+  readonly buildName?: string;
   /**
    * If the talent grid implies a damage type, this is the enum value for that damage
    * type.
@@ -51,5 +51,5 @@ export interface DestinyItemTalentGridBlockDefinition {
    * that icon right now. I'll be looking to replace this with a path to the actual
    * icon itself.
    */
-  readonly hudIcon: string;
+  readonly hudIcon?: string;
 }

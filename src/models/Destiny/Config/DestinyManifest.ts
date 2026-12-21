@@ -10,8 +10,8 @@
  */
 //
 
-import { GearAssetDataBaseDefinition } from './GearAssetDataBaseDefinition';
-import { ImagePyramidEntry } from './ImagePyramidEntry';
+import { GearAssetDataBaseDefinition } from './GearAssetDataBaseDefinition.js';
+import { ImagePyramidEntry } from './ImagePyramidEntry.js';
 
 /**
  * DestinyManifest is the external-facing contract for just the properties needed

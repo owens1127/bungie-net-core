@@ -10,7 +10,7 @@
  */
 //
 
-import { DestinyDerivedItemDefinition } from './DestinyDerivedItemDefinition';
+import { DestinyDerivedItemDefinition } from './DestinyDerivedItemDefinition.js';
 
 /**
  * A shortcut for the fact that some items have a "Preview Vendor" - See
@@ -38,4 +38,6 @@ export interface DestinyDerivedItemCategoryDefinition {
    * we'll know about them.
    */
   readonly items: DestinyDerivedItemDefinition[];
+  /** Not documented in the spec; observed in live Bungie data. */
+  readonly categoryIndex?: number;
 }

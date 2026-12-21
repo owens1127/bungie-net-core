@@ -10,7 +10,7 @@
  */
 //
 
-import { DestinyObjectiveDisplayProperties } from './DestinyObjectiveDisplayProperties';
+import { DestinyObjectiveDisplayProperties } from './DestinyObjectiveDisplayProperties.js';
 
 /**
  * An item can have objectives on it. In practice, these are the exclusive purview
@@ -71,4 +71,16 @@ export interface DestinyItemObjectiveBlockDefinition {
   /** One entry per Objective on the item, it will have related display information. */
   readonly perObjectiveDisplayProperties: DestinyObjectiveDisplayProperties[];
   readonly displayAsStatTracker: boolean;
+  /** Not documented in the spec; observed in live Bungie data. */
+  readonly completionRewardSiteHash?: number;
+  /** Not documented in the spec; observed in live Bungie data. */
+  readonly inhibitCompletionUnlockValueHash?: number;
+  /** Not documented in the spec; observed in live Bungie data. */
+  readonly isGlobalObjectiveItem?: boolean;
+  /** Not documented in the spec; observed in live Bungie data. */
+  readonly nextQuestStepRewardSiteHash?: number;
+  /** Not documented in the spec; observed in live Bungie data. */
+  readonly timestampUnlockValueHash?: number;
+  /** Not documented in the spec; observed in live Bungie data. */
+  readonly useOnObjectiveCompletion?: boolean;
 }

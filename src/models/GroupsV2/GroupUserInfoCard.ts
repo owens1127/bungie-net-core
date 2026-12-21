@@ -10,7 +10,7 @@
  */
 //
 
-import { BungieMembershipType } from '../BungieMembershipType';
+import { BungieMembershipType } from '../BungieMembershipType.js';
 
 /** @see {@link https://bungie-net.github.io/#/components/schemas/GroupsV2.GroupUserInfoCard} */
 
@@ -20,14 +20,14 @@ export interface GroupUserInfoCard {
    * account is an active cross save override, this will be the display name to use.
    * Otherwise, this will match the displayName property.
    */
-  readonly LastSeenDisplayName: string;
+  readonly LastSeenDisplayName?: string;
   /** The platform of the LastSeenDisplayName */
   readonly LastSeenDisplayNameType: BungieMembershipType;
   /**
    * A platform specific additional display name - ex: psn Real Name, bnet Unique
    * Name, etc.
    */
-  readonly supplementalDisplayName: string;
+  readonly supplementalDisplayName?: string;
   /** URL the Icon if available. */
   readonly iconPath: string;
   /**
@@ -54,7 +54,7 @@ export interface GroupUserInfoCard {
    * Display Name the player has chosen for themselves. The display name is optional
    * when the data type is used as input to a platform API.
    */
-  readonly displayName: string;
+  readonly displayName?: string;
   /** The bungie global display name, if set. */
   readonly bungieGlobalDisplayName: string;
   /** The bungie global display name code, if set. */

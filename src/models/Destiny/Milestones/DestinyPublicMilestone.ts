@@ -10,9 +10,9 @@
  */
 //
 
-import { DestinyPublicMilestoneQuest } from './DestinyPublicMilestoneQuest';
-import { DestinyPublicMilestoneChallengeActivity } from './DestinyPublicMilestoneChallengeActivity';
-import { DestinyPublicMilestoneVendor } from './DestinyPublicMilestoneVendor';
+import { DestinyPublicMilestoneQuest } from './DestinyPublicMilestoneQuest.js';
+import { DestinyPublicMilestoneChallengeActivity } from './DestinyPublicMilestoneChallengeActivity.js';
+import { DestinyPublicMilestoneVendor } from './DestinyPublicMilestoneVendor.js';
 
 /**
  * Information about milestones, presented in a character state-agnostic manner.
@@ -33,8 +33,8 @@ export interface DestinyPublicMilestone {
    * A milestone not need have even a single quest, but if there are active quests
    * they will be returned here.
    */
-  readonly availableQuests: DestinyPublicMilestoneQuest[];
-  readonly activities: DestinyPublicMilestoneChallengeActivity[];
+  readonly availableQuests?: DestinyPublicMilestoneQuest[];
+  readonly activities?: DestinyPublicMilestoneChallengeActivity[];
   /**
    * Sometimes milestones - or activities active in milestones - will have relevant
    * vendors. These are the vendors that are currently relevant.
@@ -42,13 +42,13 @@ export interface DestinyPublicMilestone {
    * Deprecated, already, for the sake of the new "vendors" property that has more
    * data. What was I thinking.
    */
-  readonly vendorHashes: number[];
+  readonly vendorHashes?: number[];
   /**
    * This is why we can't have nice things. This is the ordered list of vendors to be
    * shown that relate to this milestone, potentially along with other interesting
    * data.
    */
-  readonly vendors: DestinyPublicMilestoneVendor[];
+  readonly vendors?: DestinyPublicMilestoneVendor[];
   /** If known, this is the date when the Milestone started/became active. */
   readonly startDate?: string;
   /** If known, this is the date when the Milestone will expire/recycle/end. */

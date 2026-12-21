@@ -1,25 +1,14 @@
 node_modules
-
-.gitmodules
-/api-src
-
-/build
 *.tsbuildinfo
-/lib
-/interfaces
-/enums
-/endpoints
-/models
-/manifest
-/node_modules
-auth.*
-index.*
-util.*
 
-test.*
+# build output
+/build
+/dist
+
+# captured Bungie responses and site bundles; recreate with npm run capture and npm run discover
+__fixtures__
 
 *.env
-
 .idea
 .vscode
 .DS_Store

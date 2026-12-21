@@ -10,12 +10,12 @@
  */
 //
 
-import { DestinyDisplayPropertiesDefinition } from './Common/DestinyDisplayPropertiesDefinition';
-import { DestinyGatingScope } from '../DestinyGatingScope';
-import { DestinyUnlockValueUIStyle } from '../DestinyUnlockValueUIStyle';
-import { DestinyObjectivePerkEntryDefinition } from './DestinyObjectivePerkEntryDefinition';
-import { DestinyObjectiveStatEntryDefinition } from './DestinyObjectiveStatEntryDefinition';
-import { DestinyObjectiveUiStyle } from '../DestinyObjectiveUiStyle';
+import { DestinyDisplayPropertiesDefinition } from './Common/DestinyDisplayPropertiesDefinition.js';
+import { DestinyGatingScope } from '../DestinyGatingScope.js';
+import { DestinyUnlockValueUIStyle } from '../DestinyUnlockValueUIStyle.js';
+import { DestinyObjectivePerkEntryDefinition } from './DestinyObjectivePerkEntryDefinition.js';
+import { DestinyObjectiveStatEntryDefinition } from './DestinyObjectiveStatEntryDefinition.js';
+import { DestinyObjectiveUiStyle } from '../DestinyObjectiveUiStyle.js';
 
 /**
  * Defines an "Objective".
@@ -147,4 +147,10 @@ export interface DestinyObjectiveDefinition {
    * but BNet is not yet allowed to show it. Sorry!
    */
   readonly redacted: boolean;
+  /** Not documented in the spec; observed in live Bungie data. */
+  readonly blacklisted?: boolean;
+  /** Not documented in the spec; observed in live Bungie data. */
+  readonly isDisplayOnlyObjective?: boolean;
+  /** Not documented in the spec; observed in live Bungie data. */
+  readonly unlockValueHash?: number;
 }

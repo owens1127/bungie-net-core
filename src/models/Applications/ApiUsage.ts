@@ -10,7 +10,7 @@
  */
 //
 
-import { Series } from './Series';
+import { Series } from './Series.js';
 
 /** @see {@link https://bungie-net.github.io/#/components/schemas/Applications.ApiUsage} */
 

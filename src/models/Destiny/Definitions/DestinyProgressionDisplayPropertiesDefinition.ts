@@ -10,7 +10,7 @@
  */
 //
 
-import { DestinyIconSequenceDefinition } from './Common/DestinyIconSequenceDefinition';
+import { DestinyIconSequenceDefinition } from './Common/DestinyIconSequenceDefinition.js';
 
 /** @see {@link https://bungie-net.github.io/#/components/schemas/Destiny.Definitions.DestinyProgressionDisplayPropertiesDefinition} */
 
@@ -20,7 +20,7 @@ export interface DestinyProgressionDisplayPropertiesDefinition {
    * Experience", "Bad Dudes Snuffed Out", whatever). This is the localized string
    * for that unit of measurement.
    */
-  readonly displayUnitsName: string;
+  readonly displayUnitsName?: string;
   readonly description: string;
   readonly name: string;
   /**
@@ -33,12 +33,14 @@ export interface DestinyProgressionDisplayPropertiesDefinition {
    *
    * They are currently represented as 96px x 96px images.
    */
-  readonly icon: string;
-  readonly iconSequences: DestinyIconSequenceDefinition[];
+  readonly icon?: string;
+  /** Mapped to DestinyIconDefinition in the manifest. */
+  readonly iconHash: number;
+  readonly iconSequences?: DestinyIconSequenceDefinition[];
   /**
    * If this item has a high-res icon (at least for now, many things won't), then the
    * path to that icon will be here.
    */
-  readonly highResIcon: string;
+  readonly highResIcon?: string;
   readonly hasIcon: boolean;
 }

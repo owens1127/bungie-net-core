@@ -10,8 +10,8 @@
  */
 //
 
-import { DestinyVendorRequirementDisplayEntryDefinition } from './DestinyVendorRequirementDisplayEntryDefinition';
-import { DestinyIconSequenceDefinition } from './Common/DestinyIconSequenceDefinition';
+import { DestinyVendorRequirementDisplayEntryDefinition } from './DestinyVendorRequirementDisplayEntryDefinition.js';
+import { DestinyIconSequenceDefinition } from './Common/DestinyIconSequenceDefinition.js';
 
 /** @see {@link https://bungie-net.github.io/#/components/schemas/Destiny.Definitions.DestinyVendorDisplayPropertiesDefinition} */
 
@@ -21,14 +21,14 @@ export interface DestinyVendorDisplayPropertiesDefinition {
    * picture of the vendor's mug on it, trying their best to look cool. Not what one
    * would call an icon.
    */
-  readonly largeIcon: string;
+  readonly largeIcon?: string;
   readonly subtitle: string;
   /**
    * If we replaced the icon with something more glitzy, this is the original icon
    * that the vendor had according to the game's content. It may be more lame and/or
    * have less razzle-dazzle. But who am I to tell you which icon to use.
    */
-  readonly originalIcon: string;
+  readonly originalIcon?: string;
   /**
    * Vendors, in addition to expected display property data, may also show some "
    * common requirements" as statically defined definition data. This might be when a
@@ -38,14 +38,14 @@ export interface DestinyVendorDisplayPropertiesDefinition {
    */
   readonly requirementsDisplay: DestinyVendorRequirementDisplayEntryDefinition[];
   /** This is the icon used in parts of the game UI such as the vendor's waypoint. */
-  readonly smallTransparentIcon: string;
+  readonly smallTransparentIcon?: string;
   /** This is the icon used in the map overview, when the vendor is located on the map. */
-  readonly mapIcon: string;
+  readonly mapIcon?: string;
   /**
    * This is apparently the "Watermark". I am not certain offhand where this is
    * actually used in the Game UI, but some people may find it useful.
    */
-  readonly largeTransparentIcon: string;
+  readonly largeTransparentIcon?: string;
   readonly description: string;
   readonly name: string;
   /**
@@ -58,12 +58,14 @@ export interface DestinyVendorDisplayPropertiesDefinition {
    *
    * They are currently represented as 96px x 96px images.
    */
-  readonly icon: string;
-  readonly iconSequences: DestinyIconSequenceDefinition[];
+  readonly icon?: string;
+  /** Mapped to DestinyIconDefinition in the manifest. */
+  readonly iconHash: number;
+  readonly iconSequences?: DestinyIconSequenceDefinition[];
   /**
    * If this item has a high-res icon (at least for now, many things won't), then the
    * path to that icon will be here.
    */
-  readonly highResIcon: string;
+  readonly highResIcon?: string;
   readonly hasIcon: boolean;
 }

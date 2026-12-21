@@ -10,8 +10,8 @@
  */
 //
 
-import { DestinyPresentationNodeState } from '../../DestinyPresentationNodeState';
-import { DestinyObjectiveProgress } from '../../Quests/DestinyObjectiveProgress';
+import { DestinyPresentationNodeState } from '../../DestinyPresentationNodeState.js';
+import { DestinyObjectiveProgress } from '../../Quests/DestinyObjectiveProgress.js';
 
 /** @see {@link https://bungie-net.github.io/#/components/schemas/Destiny.Components.Presentation.DestinyPresentationNodeComponent} */
 
@@ -27,7 +27,7 @@ export interface DestinyPresentationNodeComponent {
    * completionValue ought to be considered the canonical values for progress on
    * Progression Nodes.
    */
-  readonly objective: DestinyObjectiveProgress;
+  readonly objective?: DestinyObjectiveProgress;
   /**
    * How much of the presentation node is considered to be completed so far by the
    * given character/profile.

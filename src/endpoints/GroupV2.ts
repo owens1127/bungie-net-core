@@ -10,39 +10,37 @@
  */
 //
 
-import { BungieHttpProtocol } from './..';
-import { BungieNetResponse } from '../interfaces/BungieNetResponse';
-import { GroupTheme } from '../models/Config/GroupTheme';
-import { BungieMembershipType } from '../models/BungieMembershipType';
-import { GroupDateRange } from '../models/GroupsV2/GroupDateRange';
-import { GroupType } from '../models/GroupsV2/GroupType';
-import { GroupV2Card } from '../models/GroupsV2/GroupV2Card';
-import { GroupQuery } from '../models/GroupsV2/GroupQuery';
-import { GroupSearchResponse } from '../models/GroupsV2/GroupSearchResponse';
-import { GroupResponse } from '../models/GroupsV2/GroupResponse';
-import { GroupNameSearchRequest } from '../models/GroupsV2/GroupNameSearchRequest';
-import { GroupOptionalConversation } from '../models/GroupsV2/GroupOptionalConversation';
-import { GroupEditAction } from '../models/GroupsV2/GroupEditAction';
-import { ClanBanner } from '../models/GroupsV2/ClanBanner';
-import { GroupOptionsEditAction } from '../models/GroupsV2/GroupOptionsEditAction';
-import { GroupOptionalConversationAddRequest } from '../models/GroupsV2/GroupOptionalConversationAddRequest';
-import { GroupOptionalConversationEditRequest } from '../models/GroupsV2/GroupOptionalConversationEditRequest';
-import { RuntimeGroupMemberType } from '../models/GroupsV2/RuntimeGroupMemberType';
-import { SearchResultOfGroupMember } from '../models/SearchResultOfGroupMember';
-import { GroupMemberLeaveResult } from '../models/GroupsV2/GroupMemberLeaveResult';
-import { GroupBanRequest } from '../models/GroupsV2/GroupBanRequest';
-import { SearchResultOfGroupBan } from '../models/SearchResultOfGroupBan';
-import { SearchResultOfGroupEditHistory } from '../models/SearchResultOfGroupEditHistory';
-import { SearchResultOfGroupMemberApplication } from '../models/SearchResultOfGroupMemberApplication';
-import { GroupApplicationRequest } from '../models/GroupsV2/GroupApplicationRequest';
-import { EntityActionResult } from '../models/Entities/EntityActionResult';
-import { GroupApplicationListRequest } from '../models/GroupsV2/GroupApplicationListRequest';
-import { GroupsForMemberFilter } from '../models/GroupsV2/GroupsForMemberFilter';
-import { GetGroupsForMemberResponse } from '../models/GroupsV2/GetGroupsForMemberResponse';
-import { GroupMembershipSearchResponse } from '../models/GroupsV2/GroupMembershipSearchResponse';
-import { GroupPotentialMemberStatus } from '../models/GroupsV2/GroupPotentialMemberStatus';
-import { GroupPotentialMembershipSearchResponse } from '../models/GroupsV2/GroupPotentialMembershipSearchResponse';
-import { GroupApplicationResponse } from '../models/GroupsV2/GroupApplicationResponse';
+import { BungieHttpProtocol } from '../index.js';
+import { BungieNetResponse } from '../interfaces/BungieNetResponse.js';
+import { GroupTheme } from '../models/Config/GroupTheme.js';
+import { BungieMembershipType } from '../models/BungieMembershipType.js';
+import { GroupQuery } from '../models/GroupsV2/GroupQuery.js';
+import { GroupSearchResponse } from '../models/GroupsV2/GroupSearchResponse.js';
+import { GroupResponse } from '../models/GroupsV2/GroupResponse.js';
+import { GroupType } from '../models/GroupsV2/GroupType.js';
+import { GroupNameSearchRequest } from '../models/GroupsV2/GroupNameSearchRequest.js';
+import { GroupOptionalConversation } from '../models/GroupsV2/GroupOptionalConversation.js';
+import { GroupEditAction } from '../models/GroupsV2/GroupEditAction.js';
+import { ClanBanner } from '../models/GroupsV2/ClanBanner.js';
+import { GroupOptionsEditAction } from '../models/GroupsV2/GroupOptionsEditAction.js';
+import { GroupOptionalConversationAddRequest } from '../models/GroupsV2/GroupOptionalConversationAddRequest.js';
+import { GroupOptionalConversationEditRequest } from '../models/GroupsV2/GroupOptionalConversationEditRequest.js';
+import { RuntimeGroupMemberType } from '../models/GroupsV2/RuntimeGroupMemberType.js';
+import { SearchResultOfGroupMember } from '../models/SearchResultOfGroupMember.js';
+import { GroupMemberLeaveResult } from '../models/GroupsV2/GroupMemberLeaveResult.js';
+import { GroupBanRequest } from '../models/GroupsV2/GroupBanRequest.js';
+import { SearchResultOfGroupBan } from '../models/SearchResultOfGroupBan.js';
+import { SearchResultOfGroupEditHistory } from '../models/SearchResultOfGroupEditHistory.js';
+import { SearchResultOfGroupMemberApplication } from '../models/SearchResultOfGroupMemberApplication.js';
+import { GroupApplicationRequest } from '../models/GroupsV2/GroupApplicationRequest.js';
+import { EntityActionResult } from '../models/Entities/EntityActionResult.js';
+import { GroupApplicationListRequest } from '../models/GroupsV2/GroupApplicationListRequest.js';
+import { GroupsForMemberFilter } from '../models/GroupsV2/GroupsForMemberFilter.js';
+import { GetGroupsForMemberResponse } from '../models/GroupsV2/GetGroupsForMemberResponse.js';
+import { GroupMembershipSearchResponse } from '../models/GroupsV2/GroupMembershipSearchResponse.js';
+import { GroupPotentialMemberStatus } from '../models/GroupsV2/GroupPotentialMemberStatus.js';
+import { GroupPotentialMembershipSearchResponse } from '../models/GroupsV2/GroupPotentialMembershipSearchResponse.js';
+import { GroupApplicationResponse } from '../models/GroupsV2/GroupApplicationResponse.js';
 
 /**
  * Returns a list of all available group avatars for the signed-in user.
@@ -75,6 +73,7 @@ export async function getAvailableThemes(http: BungieHttpProtocol): Promise<Bung
  * Gets the state of the user's clan invite preferences for a particular membership
  * type - true if they wish to be invited to clans, false otherwise.
  * @see {@link https://bungie-net.github.io/#GroupV2.GetUserClanInviteSetting}
+ * @requires OAuth scope: ReadUserData
  */
 export async function getUserClanInviteSetting(
   http: BungieHttpProtocol,
@@ -86,25 +85,6 @@ export async function getUserClanInviteSetting(
   const baseUrl = `https://www.bungie.net/Platform/GroupV2/GetUserClanInviteSetting/${params.mType}/`;
   const searchParams = undefined;
   return await http<BungieNetResponse<boolean>>({ method: 'GET', baseUrl, searchParams, body: undefined });
-}
-
-/**
- * Gets groups recommended for you based on the groups to whom those you follow
- * belong.
- * @see {@link https://bungie-net.github.io/#GroupV2.GetRecommendedGroups}
- */
-export async function getRecommendedGroups(
-  http: BungieHttpProtocol,
-  params: {
-    /** Requested range in which to pull recommended groups */
-    createDateRange: GroupDateRange;
-    /** Type of groups requested */
-    groupType: GroupType;
-  }
-): Promise<BungieNetResponse<GroupV2Card[]>> {
-  const baseUrl = `https://www.bungie.net/Platform/GroupV2/Recommended/${params.groupType}/${params.createDateRange}/`;
-  const searchParams = undefined;
-  return await http<BungieNetResponse<GroupV2Card[]>>({ method: 'POST', baseUrl, searchParams, body: undefined });
 }
 
 /**
@@ -206,6 +186,7 @@ export async function getGroupOptionalConversations(
  * perform this operation. This latest revision will only edit the fields you pass
  * in - pass null for properties you want to leave unaltered.
  * @see {@link https://bungie-net.github.io/#GroupV2.EditGroup}
+ * @requires OAuth scope: AdminGroups
  */
 export async function editGroup(
   http: BungieHttpProtocol,
@@ -230,6 +211,7 @@ export async function editGroup(
  * Edit an existing group's clan banner. You must have suitable permissions in the
  * group to perform this operation. All fields are required.
  * @see {@link https://bungie-net.github.io/#GroupV2.EditClanBanner}
+ * @requires OAuth scope: AdminGroups
  */
 export async function editClanBanner(
   http: BungieHttpProtocol,
@@ -254,6 +236,7 @@ export async function editClanBanner(
  * Edit group options only available to a founder. You must have suitable
  * permissions in the group to perform this operation.
  * @see {@link https://bungie-net.github.io/#GroupV2.EditFounderOptions}
+ * @requires OAuth scope: AdminGroups
  */
 export async function editFounderOptions(
   http: BungieHttpProtocol,
@@ -278,6 +261,7 @@ export async function editFounderOptions(
  * Add a new optional conversation/chat channel. Requires admin permissions to the
  * group.
  * @see {@link https://bungie-net.github.io/#GroupV2.AddOptionalConversation}
+ * @requires OAuth scope: AdminGroups
  */
 export async function addOptionalConversation(
   http: BungieHttpProtocol,
@@ -302,6 +286,7 @@ export async function addOptionalConversation(
  * Edit the settings of an optional conversation/chat channel. Requires admin
  * permissions to the group.
  * @see {@link https://bungie-net.github.io/#GroupV2.EditOptionalConversation}
+ * @requires OAuth scope: AdminGroups
  */
 export async function editOptionalConversation(
   http: BungieHttpProtocol,
@@ -385,6 +370,7 @@ export async function getAdminsAndFounderOfGroup(
  * Edit the membership type of a given member. You must have suitable permissions
  * in the group to perform this operation.
  * @see {@link https://bungie-net.github.io/#GroupV2.EditGroupMembership}
+ * @requires OAuth scope: AdminGroups
  */
 export async function editGroupMembership(
   http: BungieHttpProtocol,
@@ -409,6 +395,7 @@ export async function editGroupMembership(
  * join the group. You must have suitable permissions in the group to perform this
  * operation.
  * @see {@link https://bungie-net.github.io/#GroupV2.KickMember}
+ * @requires OAuth scope: AdminGroups
  */
 export async function kickMember(
   http: BungieHttpProtocol,
@@ -435,6 +422,7 @@ export async function kickMember(
  * Bans the requested member from the requested group for the specified period of
  * time.
  * @see {@link https://bungie-net.github.io/#GroupV2.BanMember}
+ * @requires OAuth scope: AdminGroups
  */
 export async function banMember(
   http: BungieHttpProtocol,
@@ -462,6 +450,7 @@ export async function banMember(
 /**
  * Unbans the requested member, allowing them to re-apply for membership.
  * @see {@link https://bungie-net.github.io/#GroupV2.UnbanMember}
+ * @requires OAuth scope: AdminGroups
  */
 export async function unbanMember(
   http: BungieHttpProtocol,
@@ -482,6 +471,7 @@ export async function unbanMember(
  * Get the list of banned members in a given group. Only accessible to group Admins
  * and above. Not applicable to all groups. Check group features.
  * @see {@link https://bungie-net.github.io/#GroupV2.GetBannedMembersOfGroup}
+ * @requires OAuth scope: AdminGroups
  */
 export async function getBannedMembersOfGroup(
   http: BungieHttpProtocol,
@@ -507,6 +497,7 @@ export async function getBannedMembersOfGroup(
  * Get the list of edits made to a given group. Only accessible to group Admins and
  * above.
  * @see {@link https://bungie-net.github.io/#GroupV2.GetGroupEditHistory}
+ * @requires OAuth scope: AdminGroups
  */
 export async function getGroupEditHistory(
   http: BungieHttpProtocol,
@@ -553,6 +544,7 @@ export async function abdicateFoundership(
  * Get the list of users who are awaiting a decision on their application to join a
  * given group. Modified to include application info.
  * @see {@link https://bungie-net.github.io/#GroupV2.GetPendingMemberships}
+ * @requires OAuth scope: AdminGroups
  */
 export async function getPendingMemberships(
   http: BungieHttpProtocol,
@@ -577,6 +569,7 @@ export async function getPendingMemberships(
 /**
  * Get the list of users who have been invited into the group.
  * @see {@link https://bungie-net.github.io/#GroupV2.GetInvitedIndividuals}
+ * @requires OAuth scope: AdminGroups
  */
 export async function getInvitedIndividuals(
   http: BungieHttpProtocol,
@@ -601,6 +594,7 @@ export async function getInvitedIndividuals(
 /**
  * Approve all of the pending users for the given group.
  * @see {@link https://bungie-net.github.io/#GroupV2.ApproveAllPending}
+ * @requires OAuth scope: AdminGroups
  */
 export async function approveAllPending(
   http: BungieHttpProtocol,
@@ -624,6 +618,7 @@ export async function approveAllPending(
 /**
  * Deny all of the pending users for the given group.
  * @see {@link https://bungie-net.github.io/#GroupV2.DenyAllPending}
+ * @requires OAuth scope: AdminGroups
  */
 export async function denyAllPending(
   http: BungieHttpProtocol,
@@ -647,6 +642,7 @@ export async function denyAllPending(
 /**
  * Approve all of the pending users for the given group.
  * @see {@link https://bungie-net.github.io/#GroupV2.ApprovePendingForList}
+ * @requires OAuth scope: AdminGroups
  */
 export async function approvePendingForList(
   http: BungieHttpProtocol,
@@ -671,6 +667,7 @@ export async function approvePendingForList(
  * Approve the given membershipId to join the group/clan as long as they have
  * applied.
  * @see {@link https://bungie-net.github.io/#GroupV2.ApprovePending}
+ * @requires OAuth scope: AdminGroups
  */
 export async function approvePending(
   http: BungieHttpProtocol,
@@ -698,6 +695,7 @@ export async function approvePending(
 /**
  * Deny all of the pending users for the given group that match the passed-in .
  * @see {@link https://bungie-net.github.io/#GroupV2.DenyPendingForList}
+ * @requires OAuth scope: AdminGroups
  */
 export async function denyPendingForList(
   http: BungieHttpProtocol,
@@ -802,6 +800,7 @@ export async function getPotentialGroupsForMember(
 /**
  * Invite a user to join this group.
  * @see {@link https://bungie-net.github.io/#GroupV2.IndividualGroupInvite}
+ * @requires OAuth scope: AdminGroups
  */
 export async function individualGroupInvite(
   http: BungieHttpProtocol,
@@ -829,6 +828,7 @@ export async function individualGroupInvite(
 /**
  * Cancels a pending invitation to join a group.
  * @see {@link https://bungie-net.github.io/#GroupV2.IndividualGroupInviteCancel}
+ * @requires OAuth scope: AdminGroups
  */
 export async function individualGroupInviteCancel(
   http: BungieHttpProtocol,

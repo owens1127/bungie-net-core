@@ -10,7 +10,7 @@
  */
 //
 
-import { DestinyItemComponent } from '../Items/DestinyItemComponent';
+import { DestinyItemComponent } from '../Items/DestinyItemComponent.js';
 
 /**
  * A list of minimal information for items in an inventory: be it a character's

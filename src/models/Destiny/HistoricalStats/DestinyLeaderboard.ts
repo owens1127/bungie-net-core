@@ -10,7 +10,7 @@
  */
 //
 
-import { DestinyLeaderboardEntry } from './DestinyLeaderboardEntry';
+import { DestinyLeaderboardEntry } from './DestinyLeaderboardEntry.js';
 
 /** @see {@link https://bungie-net.github.io/#/components/schemas/Destiny.HistoricalStats.DestinyLeaderboard} */
 

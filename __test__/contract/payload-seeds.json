@@ -1,0 +1,44 @@
+{
+  "readOnly": [
+    "User.searchByGlobalNamePost",
+    "Destiny2.searchDestinyPlayerByBungieName",
+    "GroupV2.getGroupByNameV2",
+    "GroupV2.groupSearch",
+    "Forum.getRecruitmentThreadSummaries"
+  ],
+  "writes": ["Destiny2.awaProvideAuthorizationResult"],
+  "seeds": {
+    "User.searchByGlobalNamePost": {
+      "params": {
+        "page": 0
+      },
+      "body": {
+        "displayNamePrefix": "Newo"
+      }
+    },
+    "Destiny2.searchDestinyPlayerByBungieName": {
+      "params": {
+        "membershipType": -1
+      },
+      "body": {
+        "displayName": "Newo",
+        "displayNameCode": 1234
+      }
+    },
+    "GroupV2.getGroupByNameV2": {
+      "body": {
+        "groupName": "Elite",
+        "groupType": 1
+      }
+    },
+    "GroupV2.groupSearch": {
+      "body": {
+        "name": "raid",
+        "groupType": 0
+      }
+    },
+    "Forum.getRecruitmentThreadSummaries": {
+      "body": ["1"]
+    }
+  }
+}

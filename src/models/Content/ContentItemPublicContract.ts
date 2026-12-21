@@ -10,9 +10,9 @@
  */
 //
 
-import { GeneralUser } from '../User/GeneralUser';
-import { ContentRepresentation } from './ContentRepresentation';
-import { CommentSummary } from './CommentSummary';
+import { GeneralUser } from '../User/GeneralUser.js';
+import { ContentRepresentation } from './ContentRepresentation.js';
+import { CommentSummary } from './CommentSummary.js';
 
 /** @see {@link https://bungie-net.github.io/#/components/schemas/Content.ContentItemPublicContract} */
 
@@ -39,9 +39,9 @@ export interface ContentItemPublicContract {
    * Content Type of the item (cType) will describe the properties, and thus how they
    * ought to be deserialized.
    */
-  readonly properties: { [key: string]: object };
+  readonly properties: { [key: string]: undefined };
   readonly representations: ContentRepresentation[];
   /** NOTE: Tags will always be lower case. */
   readonly tags: string[];
-  readonly commentSummary: CommentSummary;
+  readonly commentSummary?: CommentSummary;
 }

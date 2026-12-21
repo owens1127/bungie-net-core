@@ -10,18 +10,18 @@
  */
 //
 
-import { DestinyDisplayPropertiesDefinition } from '../Common/DestinyDisplayPropertiesDefinition';
-import { DestinyColor } from '../../Misc/DestinyColor';
-import { DestinyActivityGraphReference } from './DestinyActivityGraphReference';
-import { DestinyActivityInteractableReference } from './DestinyActivityInteractableReference';
-import { DestinyActivityTreeType } from '../../DestinyActivityTreeType';
-import { DestinyActivityTreeChildSortMode } from '../../DestinyActivityTreeChildSortMode';
+import { DestinyDisplayPropertiesDefinition } from '../Common/DestinyDisplayPropertiesDefinition.js';
+import { DestinyColor } from '../../Misc/DestinyColor.js';
+import { DestinyActivityGraphReference } from './DestinyActivityGraphReference.js';
+import { DestinyActivityInteractableReference } from './DestinyActivityInteractableReference.js';
+import { DestinyActivityTreeType } from '../../DestinyActivityTreeType.js';
+import { DestinyActivityTreeChildSortMode } from '../../DestinyActivityTreeChildSortMode.js';
 
 /** @see {@link https://bungie-net.github.io/#/components/schemas/Destiny.Definitions.FireteamFinder.DestinyFireteamFinderActivityGraphDefinition} */
 
 export interface DestinyFireteamFinderActivityGraphDefinition {
   readonly displayProperties: DestinyDisplayPropertiesDefinition;
-  readonly color: DestinyColor;
+  readonly color?: DestinyColor;
   readonly isPlayerElectedDifficultyNode: boolean;
   /** Mapped to DestinyFireteamFinderActivityGraphDefinition in the manifest. */
   readonly parentHash?: number;
@@ -34,7 +34,7 @@ export interface DestinyFireteamFinderActivityGraphDefinition {
   /** Mapped to DestinyFireteamFinderActivitySetDefinition in the manifest. */
   readonly specificActivitySetHash?: number;
   /** Mapped to DestinyActivityDefinition in the manifest. */
-  readonly relatedActivityHashes: number[];
+  readonly relatedActivityHashes?: number[];
   readonly relatedDirectorNodes: DestinyActivityGraphReference[];
   readonly relatedInteractableActivities: DestinyActivityInteractableReference[];
   /** Mapped to DestinyLocationDefinition in the manifest. */
@@ -58,4 +58,6 @@ export interface DestinyFireteamFinderActivityGraphDefinition {
    * but BNet is not yet allowed to show it. Sorry!
    */
   readonly redacted: boolean;
+  /** Not documented in the spec; observed in live Bungie data. */
+  readonly blacklisted?: boolean;
 }

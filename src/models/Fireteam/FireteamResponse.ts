@@ -10,8 +10,8 @@
  */
 //
 
-import { FireteamSummary } from './FireteamSummary';
-import { FireteamMember } from './FireteamMember';
+import { FireteamSummary } from './FireteamSummary.js';
+import { FireteamMember } from './FireteamMember.js';
 
 /** @see {@link https://bungie-net.github.io/#/components/schemas/Fireteam.FireteamResponse} */
 

@@ -17,4 +17,6 @@ export interface DestinyCollectibleAcquisitionBlock {
   readonly acquireMaterialRequirementHash?: number;
   /** Mapped to DestinyUnlockValueDefinition in the manifest. */
   readonly acquireTimestampUnlockValueHash?: number;
+  /** Not documented in the spec; observed in live Bungie data. */
+  readonly runOnlyAcquisitionRewardSite?: boolean;
 }

@@ -10,11 +10,11 @@
  */
 //
 
-import { BungieHttpProtocol } from './..';
-import { BungieNetResponse } from '../interfaces/BungieNetResponse';
-import { CoreSettingsConfiguration } from '../models/Common/Models/CoreSettingsConfiguration';
-import { CoreSystem } from '../models/Common/Models/CoreSystem';
-import { GlobalAlert } from '../models/GlobalAlert';
+import { BungieHttpProtocol } from '../index.js';
+import { BungieNetResponse } from '../interfaces/BungieNetResponse.js';
+import { CoreSettingsConfiguration } from '../models/Common/Models/CoreSettingsConfiguration.js';
+import { CoreSystem } from '../models/Common/Models/CoreSystem.js';
+import { GlobalAlert } from '../models/GlobalAlert.js';
 
 /**
  * List of available localization cultures

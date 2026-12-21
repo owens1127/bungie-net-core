@@ -10,9 +10,9 @@
  */
 //
 
-import { DestinyDisplayPropertiesDefinition } from '../Common/DestinyDisplayPropertiesDefinition';
-import { DestinyColor } from '../../Misc/DestinyColor';
-import { DestinyEventCardImages } from './DestinyEventCardImages';
+import { DestinyDisplayPropertiesDefinition } from '../Common/DestinyDisplayPropertiesDefinition.js';
+import { DestinyColor } from '../../Misc/DestinyColor.js';
+import { DestinyEventCardImages } from './DestinyEventCardImages.js';
 
 /**
  * Defines the properties of an 'Event Card' in Destiny 2, to coincide with a
@@ -23,9 +23,9 @@ import { DestinyEventCardImages } from './DestinyEventCardImages';
 
 export interface DestinyEventCardDefinition {
   readonly displayProperties: DestinyDisplayPropertiesDefinition;
-  readonly linkRedirectPath: string;
-  readonly color: DestinyColor;
-  readonly images: DestinyEventCardImages;
+  readonly linkRedirectPath?: string;
+  readonly color?: DestinyColor;
+  readonly images?: DestinyEventCardImages;
   /** Mapped to DestinyPresentationNodeDefinition in the manifest. */
   readonly triumphsPresentationNodeHash: number;
   /** Mapped to DestinyPresentationNodeDefinition in the manifest. */
@@ -40,6 +40,8 @@ export interface DestinyEventCardDefinition {
   readonly endTime: string;
   /** Mapped to DestinyProgressionDefinition in the manifest. */
   readonly rewardProgressionHash?: number;
+  /** Mapped to DestinyProgressionDefinition in the manifest. */
+  readonly rewardProgressionHashList: number[];
   /** Mapped to DestinyPresentationNodeDefinition in the manifest. */
   readonly weeklyChallengesPresentationNodeHash?: number;
   /**
@@ -57,4 +59,12 @@ export interface DestinyEventCardDefinition {
    * but BNet is not yet allowed to show it. Sorry!
    */
   readonly redacted: boolean;
+  /** Not documented in the spec; observed in live Bungie data. */
+  readonly blacklisted?: boolean;
+  /** Not documented in the spec; observed in live Bungie data. */
+  readonly endTimeOverrideUnlockValueHash?: number;
+  /** Not documented in the spec; observed in live Bungie data. */
+  readonly ownershipUnlockFlagHash?: number;
+  /** Not documented in the spec; observed in live Bungie data. */
+  readonly uiThemeHash?: number;
 }

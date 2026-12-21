@@ -10,7 +10,7 @@
  */
 //
 
-import { DestinyMilestoneActivityPhase } from './DestinyMilestoneActivityPhase';
+import { DestinyMilestoneActivityPhase } from './DestinyMilestoneActivityPhase.js';
 
 /**
  * Represents this player's personal completion status for the Activity under a

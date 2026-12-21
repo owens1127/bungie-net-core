@@ -10,7 +10,7 @@
  */
 //
 
-import { DestinyVendorGroup } from './DestinyVendorGroup';
+import { DestinyVendorGroup } from './DestinyVendorGroup.js';
 
 /**
  * This component returns references to all of the Vendors in the response, grouped

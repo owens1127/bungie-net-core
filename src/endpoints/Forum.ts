@@ -10,15 +10,15 @@
  */
 //
 
-import { ForumTopicsCategoryFiltersEnum } from '../models/Forum/ForumTopicsCategoryFiltersEnum';
-import { ForumTopicsQuickDateEnum } from '../models/Forum/ForumTopicsQuickDateEnum';
-import { ForumTopicsSortEnum } from '../models/Forum/ForumTopicsSortEnum';
-import { BungieHttpProtocol } from './..';
-import { BungieNetResponse } from '../interfaces/BungieNetResponse';
-import { PostSearchResponse } from '../models/Forum/PostSearchResponse';
-import { ForumPostSortEnum } from '../models/Forum/ForumPostSortEnum';
-import { TagResponse } from '../models/Tags/Models/Contracts/TagResponse';
-import { ForumRecruitmentDetail } from '../models/Forum/ForumRecruitmentDetail';
+import { ForumTopicsCategoryFiltersEnum } from '../models/Forum/ForumTopicsCategoryFiltersEnum.js';
+import { ForumTopicsQuickDateEnum } from '../models/Forum/ForumTopicsQuickDateEnum.js';
+import { ForumTopicsSortEnum } from '../models/Forum/ForumTopicsSortEnum.js';
+import { BungieHttpProtocol } from '../index.js';
+import { BungieNetResponse } from '../interfaces/BungieNetResponse.js';
+import { PostSearchResponse } from '../models/Forum/PostSearchResponse.js';
+import { ForumPostSortEnum } from '../models/Forum/ForumPostSortEnum.js';
+import { TagResponse } from '../models/Tags/Models/Contracts/TagResponse.js';
+import { ForumRecruitmentDetail } from '../models/Forum/ForumRecruitmentDetail.js';
 
 /**
  * Get topics from any forum.
@@ -222,6 +222,7 @@ export async function getPoll(
  * Allows the caller to get a list of to 25 recruitment thread summary information
  * objects.
  * @see {@link https://bungie-net.github.io/#Forum.GetRecruitmentThreadSummaries}
+ * @deprecated Bungie answers SystemDisabled; the route is documented but switched off.
  */
 export async function getRecruitmentThreadSummaries(
   http: BungieHttpProtocol,

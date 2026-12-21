@@ -10,7 +10,7 @@
  */
 //
 
-import { DestinyCraftableSocketComponent } from './DestinyCraftableSocketComponent';
+import { DestinyCraftableSocketComponent } from './DestinyCraftableSocketComponent.js';
 
 /** @see {@link https://bungie-net.github.io/#/components/schemas/Destiny.Components.Craftables.DestinyCraftableComponent} */
 

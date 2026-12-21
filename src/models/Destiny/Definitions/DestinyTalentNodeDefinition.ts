@@ -10,8 +10,8 @@
  */
 //
 
-import { DestinyNodeActivationRequirement } from './DestinyNodeActivationRequirement';
-import { DestinyNodeStepDefinition } from './DestinyNodeStepDefinition';
+import { DestinyNodeActivationRequirement } from './DestinyNodeActivationRequirement.js';
+import { DestinyNodeStepDefinition } from './DestinyNodeStepDefinition.js';
 
 /**
  * Talent Grids on items have Nodes. These nodes have positions in the talent grid'

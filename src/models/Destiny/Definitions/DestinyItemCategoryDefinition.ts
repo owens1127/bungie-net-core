@@ -10,11 +10,11 @@
  */
 //
 
-import { DestinyDisplayPropertiesDefinition } from './Common/DestinyDisplayPropertiesDefinition';
-import { DestinyBreakerType } from '../DestinyBreakerType';
-import { DestinyItemType } from '../DestinyItemType';
-import { DestinyItemSubType } from '../DestinyItemSubType';
-import { DestinyClass } from '../DestinyClass';
+import { DestinyDisplayPropertiesDefinition } from './Common/DestinyDisplayPropertiesDefinition.js';
+import { DestinyBreakerType } from '../DestinyBreakerType.js';
+import { DestinyItemType } from '../DestinyItemType.js';
+import { DestinyItemSubType } from '../DestinyItemSubType.js';
+import { DestinyClass } from '../DestinyClass.js';
 
 /**
  * In an attempt to categorize items by type, usage, and other interesting
@@ -58,18 +58,18 @@ export interface DestinyItemCategoryDefinition {
    * The janky regular expression we used against the item type to try and discern
    * whether the item belongs to this category.
    */
-  readonly itemTypeRegex: string;
+  readonly itemTypeRegex?: string;
   /** If the item in question has this category, it also should have this breaker type. */
   readonly grantDestinyBreakerType: DestinyBreakerType;
   /**
    * If the item is a plug, this is the identifier we expect to find associated with
    * it if it is in this category.
    */
-  readonly plugCategoryIdentifier: string;
+  readonly plugCategoryIdentifier?: string;
   /** If the item type matches this janky regex, it does *not* belong to this category. */
-  readonly itemTypeRegexNot: string;
+  readonly itemTypeRegexNot?: string;
   /** If the item belongs to this bucket, it does belong to this category. */
-  readonly originBucketIdentifier: string;
+  readonly originBucketIdentifier?: string;
   /**
    * If an item belongs to this category, it will also receive this item type. This
    * is now how DestinyItemType is populated for items: it used to be an even jankier
@@ -97,7 +97,7 @@ export interface DestinyItemCategoryDefinition {
    */
   readonly grantDestinyClass: DestinyClass;
   /** The traitId that can be found on items that belong to this category. */
-  readonly traitId: string;
+  readonly traitId?: string;
   /**
    * If this category is a "parent" category of other categories, those children will
    * have their hashes listed in rendering order here, and can be looked up using
@@ -137,4 +137,8 @@ export interface DestinyItemCategoryDefinition {
    * but BNet is not yet allowed to show it. Sorry!
    */
   readonly redacted: boolean;
+  /** Not documented in the spec; observed in live Bungie data. */
+  readonly blacklisted?: boolean;
+  /** Not documented in the spec; observed in live Bungie data. */
+  readonly isPlug?: boolean;
 }

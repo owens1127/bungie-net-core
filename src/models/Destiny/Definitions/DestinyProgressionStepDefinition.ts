@@ -10,8 +10,8 @@
  */
 //
 
-import { DestinyProgressionStepDisplayEffect } from '../DestinyProgressionStepDisplayEffect';
-import { DestinyItemQuantity } from '../DestinyItemQuantity';
+import { DestinyProgressionStepDisplayEffect } from '../DestinyProgressionStepDisplayEffect.js';
+import { DestinyItemQuantity } from '../DestinyItemQuantity.js';
 
 /**
  * This defines a single Step in a progression (which roughly equates to a level.
@@ -40,10 +40,10 @@ export interface DestinyProgressionStepDefinition {
    */
   readonly progressTotal: number;
   /** A listing of items rewarded as a result of reaching this level. */
-  readonly rewardItems: DestinyItemQuantity[];
+  readonly rewardItems?: DestinyItemQuantity[];
   /**
    * If this progression step has a specific icon related to it, this is the icon to
    * show.
    */
-  readonly icon: string;
+  readonly icon?: string;
 }

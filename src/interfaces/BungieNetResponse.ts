@@ -1,4 +1,4 @@
-import { PlatformErrorCodes } from '../models/Exceptions/PlatformErrorCodes';
+import { PlatformErrorCodes } from '../models/Exceptions/PlatformErrorCodes.js';
 
 /**
  * A general interface for a Bungie API response
@@ -10,5 +10,5 @@ export interface BungieNetResponse<R> {
   readonly ErrorStatus: string;
   readonly Message: string;
   readonly MessageData: { [key: string]: string };
-  readonly DetailedErrorTrace: string;
+  readonly DetailedErrorTrace?: string;
 }

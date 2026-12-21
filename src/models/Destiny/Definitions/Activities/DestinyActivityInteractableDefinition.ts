@@ -10,7 +10,7 @@
  */
 //
 
-import { DestinyActivityInteractableEntryDefinition } from './DestinyActivityInteractableEntryDefinition';
+import { DestinyActivityInteractableEntryDefinition } from './DestinyActivityInteractableEntryDefinition.js';
 
 /**
  * There are times in every Activity's life when interacting with an object in the
@@ -28,7 +28,7 @@ import { DestinyActivityInteractableEntryDefinition } from './DestinyActivityInt
 
 export interface DestinyActivityInteractableDefinition {
   /** The possible interactables in this activity interactable definition. */
-  readonly entries: DestinyActivityInteractableEntryDefinition[];
+  readonly entries?: DestinyActivityInteractableEntryDefinition[];
   /**
    * The unique identifier for this entity. Guaranteed to be unique for the type of
    * entity, but not globally.
@@ -44,4 +44,6 @@ export interface DestinyActivityInteractableDefinition {
    * but BNet is not yet allowed to show it. Sorry!
    */
   readonly redacted: boolean;
+  /** Not documented in the spec; observed in live Bungie data. */
+  readonly blacklisted?: boolean;
 }

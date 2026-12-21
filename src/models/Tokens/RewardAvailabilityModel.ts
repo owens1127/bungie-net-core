@@ -10,8 +10,8 @@
  */
 //
 
-import { DestinyRecordDefinition } from '../Destiny/Definitions/Records/DestinyRecordDefinition';
-import { CollectibleDefinitions } from './CollectibleDefinitions';
+import { DestinyRecordDefinition } from '../Destiny/Definitions/Records/DestinyRecordDefinition.js';
+import { CollectibleDefinitions } from './CollectibleDefinitions.js';
 
 /** @see {@link https://bungie-net.github.io/#/components/schemas/Tokens.RewardAvailabilityModel} */
 
@@ -22,7 +22,7 @@ export interface RewardAvailabilityModel {
   readonly IsOffer: boolean;
   readonly HasOffer: boolean;
   readonly OfferApplied: boolean;
-  readonly DecryptedToken: string;
+  readonly DecryptedToken?: string;
   readonly IsLoyaltyReward: boolean;
   readonly ShopifyEndDate?: string;
   readonly GameEarnByDate: string;

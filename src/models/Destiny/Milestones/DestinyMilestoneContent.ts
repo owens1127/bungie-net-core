@@ -10,7 +10,7 @@
  */
 //
 
-import { DestinyMilestoneContentItemCategory } from './DestinyMilestoneContentItemCategory';
+import { DestinyMilestoneContentItemCategory } from './DestinyMilestoneContentItemCategory.js';
 
 /**
  * Represents localized, extended content related to Milestones. This is

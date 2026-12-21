@@ -10,9 +10,9 @@
  */
 //
 
-import { DestinyDisplayPropertiesDefinition } from './Common/DestinyDisplayPropertiesDefinition';
-import { DestinyRace } from '../DestinyRace';
-import { DestinyGender } from '../DestinyGender';
+import { DestinyDisplayPropertiesDefinition } from './Common/DestinyDisplayPropertiesDefinition.js';
+import { DestinyRace } from '../DestinyRace.js';
+import { DestinyGender } from '../DestinyGender.js';
 
 /**
  * In Destiny, "Races" are really more like "Species". Sort of. I mean, are the
@@ -51,4 +51,6 @@ export interface DestinyRaceDefinition {
    * but BNet is not yet allowed to show it. Sorry!
    */
   readonly redacted: boolean;
+  /** Not documented in the spec; observed in live Bungie data. */
+  readonly blacklisted?: boolean;
 }

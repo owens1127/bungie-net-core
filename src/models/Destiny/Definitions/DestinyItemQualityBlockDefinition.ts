@@ -10,7 +10,7 @@
  */
 //
 
-import { DestinyItemVersionDefinition } from './DestinyItemVersionDefinition';
+import { DestinyItemVersionDefinition } from './DestinyItemVersionDefinition.js';
 
 /**
  * An item's "Quality" determines its calculated stats. The Level at which the item
