@@ -10,9 +10,9 @@
  */
 //
 
-import { DestinyDisplayPropertiesDefinition } from './Common/DestinyDisplayPropertiesDefinition';
-import { DestinyStatAggregationType } from '../DestinyStatAggregationType';
-import { DestinyStatCategory } from '../DestinyStatCategory';
+import { DestinyDisplayPropertiesDefinition } from './Common/DestinyDisplayPropertiesDefinition.js';
+import { DestinyStatAggregationType } from '../DestinyStatAggregationType.js';
+import { DestinyStatCategory } from '../DestinyStatCategory.js';
 
 /**
  * This represents a stat that's applied to a character or an item (such as a
@@ -101,4 +101,8 @@ export interface DestinyStatDefinition {
    * but BNet is not yet allowed to show it. Sorry!
    */
   readonly redacted: boolean;
+  /** Not documented in the spec; observed in live Bungie data. */
+  readonly blacklisted?: boolean;
+  /** Not documented in the spec; observed in live Bungie data. */
+  readonly interpolate?: boolean;
 }

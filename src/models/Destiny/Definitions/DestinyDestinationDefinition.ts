@@ -10,10 +10,10 @@
  */
 //
 
-import { DestinyDisplayPropertiesDefinition } from './Common/DestinyDisplayPropertiesDefinition';
-import { DestinyActivityGraphListEntryDefinition } from './DestinyActivityGraphListEntryDefinition';
-import { DestinyDestinationBubbleSettingDefinition } from './DestinyDestinationBubbleSettingDefinition';
-import { DestinyBubbleDefinition } from './DestinyBubbleDefinition';
+import { DestinyDisplayPropertiesDefinition } from './Common/DestinyDisplayPropertiesDefinition.js';
+import { DestinyActivityGraphListEntryDefinition } from './DestinyActivityGraphListEntryDefinition.js';
+import { DestinyDestinationBubbleSettingDefinition } from './DestinyDestinationBubbleSettingDefinition.js';
+import { DestinyBubbleDefinition } from './DestinyBubbleDefinition.js';
 
 /**
  * On to one of the more confusing subjects of the API. What is a Destination, and
@@ -82,4 +82,6 @@ export interface DestinyDestinationDefinition {
    * but BNet is not yet allowed to show it. Sorry!
    */
   readonly redacted: boolean;
+  /** Not documented in the spec; observed in live Bungie data. */
+  readonly blacklisted?: boolean;
 }

@@ -10,8 +10,8 @@
  */
 //
 
-import { UserRewardAvailabilityModel } from './UserRewardAvailabilityModel';
-import { RewardDisplayProperties } from './RewardDisplayProperties';
+import { UserRewardAvailabilityModel } from './UserRewardAvailabilityModel.js';
+import { RewardDisplayProperties } from './RewardDisplayProperties.js';
 
 /** @see {@link https://bungie-net.github.io/#/components/schemas/Tokens.BungieRewardDisplay} */
 

@@ -10,120 +10,15 @@
  */
 //
 
-import { BungieHttpProtocol } from './..';
-import { BungieNetResponse } from '../interfaces/BungieNetResponse';
-import { PartnerOfferClaimRequest } from '../models/Tokens/PartnerOfferClaimRequest';
-import { PartnerOfferSkuHistoryResponse } from '../models/Tokens/PartnerOfferSkuHistoryResponse';
-import { PartnerRewardHistoryResponse } from '../models/Tokens/PartnerRewardHistoryResponse';
-import { BungieRewardDisplay } from '../models/Tokens/BungieRewardDisplay';
-import { BungieMembershipType } from '../models/BungieMembershipType';
-
-/**
- * Twitch Drops self-repair function - scans twitch for drops not marked as
- * fulfilled and resyncs them.
- * @see {@link https://bungie-net.github.io/#Tokens.ForceDropsRepair}
- */
-export async function forceDropsRepair(http: BungieHttpProtocol): Promise<BungieNetResponse<boolean>> {
-  const baseUrl = `https://www.bungie.net/Platform/Tokens/Partner/ForceDropsRepair/`;
-  const searchParams = undefined;
-  return await http<BungieNetResponse<boolean>>({ method: 'POST', baseUrl, searchParams, body: undefined });
-}
-
-/**
- * Claim a partner offer as the authenticated user.
- * @see {@link https://bungie-net.github.io/#Tokens.ClaimPartnerOffer}
- */
-export async function claimPartnerOffer(
-  http: BungieHttpProtocol,
-  body: PartnerOfferClaimRequest
-): Promise<BungieNetResponse<boolean>> {
-  const baseUrl = `https://www.bungie.net/Platform/Tokens/Partner/ClaimOffer/`;
-  const searchParams = undefined;
-  return await http<BungieNetResponse<boolean>, PartnerOfferClaimRequest>({
-    method: 'POST',
-    baseUrl,
-    searchParams,
-    body,
-    contentType: 'application/json'
-  });
-}
-
-/**
- * Apply a partner offer to the targeted user. This endpoint does not claim a new
- * offer, but any already claimed offers will be applied to the game if not already.
- * @see {@link https://bungie-net.github.io/#Tokens.ApplyMissingPartnerOffersWithoutClaim}
- */
-export async function applyMissingPartnerOffersWithoutClaim(
-  http: BungieHttpProtocol,
-  params: {
-    /** The partner application identifier. */
-    partnerApplicationId: number;
-    /**
-     * The bungie.net user to apply missing offers to. If not self, elevated
-     * permissions are required.
-     */
-    targetBnetMembershipId: string;
-  }
-): Promise<BungieNetResponse<boolean>> {
-  const baseUrl = `https://www.bungie.net/Platform/Tokens/Partner/ApplyMissingOffers/${params.partnerApplicationId}/${params.targetBnetMembershipId}/`;
-  const searchParams = undefined;
-  return await http<BungieNetResponse<boolean>>({ method: 'POST', baseUrl, searchParams, body: undefined });
-}
-
-/**
- * Returns the partner sku and offer history of the targeted user. Elevated
- * permissions are required to see users that are not yourself.
- * @see {@link https://bungie-net.github.io/#Tokens.GetPartnerOfferSkuHistory}
- */
-export async function getPartnerOfferSkuHistory(
-  http: BungieHttpProtocol,
-  params: {
-    /** The partner application identifier. */
-    partnerApplicationId: number;
-    /**
-     * The bungie.net user to apply missing offers to. If not self, elevated
-     * permissions are required.
-     */
-    targetBnetMembershipId: string;
-  }
-): Promise<BungieNetResponse<PartnerOfferSkuHistoryResponse[]>> {
-  const baseUrl = `https://www.bungie.net/Platform/Tokens/Partner/History/${params.partnerApplicationId}/${params.targetBnetMembershipId}/`;
-  const searchParams = undefined;
-  return await http<BungieNetResponse<PartnerOfferSkuHistoryResponse[]>>({
-    method: 'GET',
-    baseUrl,
-    searchParams,
-    body: undefined
-  });
-}
-
-/**
- * Returns the partner rewards history of the targeted user, both partner offers
- * and Twitch drops.
- * @see {@link https://bungie-net.github.io/#Tokens.GetPartnerRewardHistory}
- */
-export async function getPartnerRewardHistory(
-  http: BungieHttpProtocol,
-  params: {
-    /** The partner application identifier. */
-    partnerApplicationId: number;
-    /** The bungie.net user to return reward history for. */
-    targetBnetMembershipId: string;
-  }
-): Promise<BungieNetResponse<PartnerRewardHistoryResponse>> {
-  const baseUrl = `https://www.bungie.net/Platform/Tokens/Partner/History/${params.targetBnetMembershipId}/Application/${params.partnerApplicationId}/`;
-  const searchParams = undefined;
-  return await http<BungieNetResponse<PartnerRewardHistoryResponse>>({
-    method: 'GET',
-    baseUrl,
-    searchParams,
-    body: undefined
-  });
-}
+import { BungieHttpProtocol } from '../index.js';
+import { BungieNetResponse } from '../interfaces/BungieNetResponse.js';
+import { BungieRewardDisplay } from '../models/Tokens/BungieRewardDisplay.js';
+import { BungieMembershipType } from '../models/BungieMembershipType.js';
 
 /**
  * Returns the bungie rewards for the targeted user.
  * @see {@link https://bungie-net.github.io/#Tokens.GetBungieRewardsForUser}
+ * @requires OAuth scope: ReadAndApplyTokens
  */
 export async function getBungieRewardsForUser(
   http: BungieHttpProtocol,
@@ -149,6 +44,7 @@ export async function getBungieRewardsForUser(
  * Returns the bungie rewards for the targeted user when a platform membership Id
  * and Type are used.
  * @see {@link https://bungie-net.github.io/#Tokens.GetBungieRewardsForPlatformUser}
+ * @requires OAuth scope: ReadAndApplyTokens
  */
 export async function getBungieRewardsForPlatformUser(
   http: BungieHttpProtocol,

@@ -10,8 +10,8 @@
  */
 //
 
-import { DestinyPresentationNodeType } from '../../DestinyPresentationNodeType';
-import { DestinyPresentationDisplayStyle } from '../../DestinyPresentationDisplayStyle';
+import { DestinyPresentationNodeType } from '../../DestinyPresentationNodeType.js';
+import { DestinyPresentationDisplayStyle } from '../../DestinyPresentationDisplayStyle.js';
 
 /** @see {@link https://bungie-net.github.io/#/components/schemas/Destiny.Definitions.Presentation.DestinyPresentationChildBlock} */
 

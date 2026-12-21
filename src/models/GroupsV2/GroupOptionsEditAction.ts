@@ -10,6 +10,9 @@
  */
 //
 
+import { HostGuidedGamesPermissionLevel } from './HostGuidedGamesPermissionLevel.js';
+import { RuntimeGroupMemberType } from './RuntimeGroupMemberType.js';
+
 /** @see {@link https://bungie-net.github.io/#/components/schemas/GroupsV2.GroupOptionsEditAction} */
 
 export interface GroupOptionsEditAction {
@@ -43,7 +46,7 @@ export interface GroupOptionsEditAction {
    * Default is Member for clans, None for groups, although this means nothing for
    * groups.
    */
-  readonly HostGuidedGamePermissionOverride?: number;
+  readonly HostGuidedGamePermissionOverride?: HostGuidedGamesPermissionLevel;
   /**
    * Minimum Member Level allowed to update banner
    *
@@ -60,5 +63,5 @@ export interface GroupOptionsEditAction {
    *
    * Default is Beginner.
    */
-  readonly JoinLevel?: number;
+  readonly JoinLevel?: RuntimeGroupMemberType;
 }

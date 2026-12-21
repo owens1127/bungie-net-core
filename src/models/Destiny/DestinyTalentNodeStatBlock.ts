@@ -10,7 +10,7 @@
  */
 //
 
-import { DestinyStat } from './DestinyStat';
+import { DestinyStat } from './DestinyStat.js';
 
 /**
  * This property has some history. A talent grid can provide stats on both the item

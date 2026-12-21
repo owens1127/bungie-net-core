@@ -10,8 +10,8 @@
  */
 //
 
-import { ContentPropertyDataTypeEnum } from './ContentPropertyDataTypeEnum';
-import { ContentTypeDefaultValue } from './ContentTypeDefaultValue';
+import { ContentPropertyDataTypeEnum } from './ContentPropertyDataTypeEnum.js';
+import { ContentTypeDefaultValue } from './ContentTypeDefaultValue.js';
 
 /** @see {@link https://bungie-net.github.io/#/components/schemas/Content.Models.ContentTypeProperty} */
 
@@ -19,7 +19,7 @@ export interface ContentTypeProperty {
   readonly name: string;
   readonly rootPropertyName: string;
   readonly readableName: string;
-  readonly value: string;
+  readonly value?: string;
   readonly propertyDescription: string;
   readonly localizable: boolean;
   readonly fallback: boolean;
@@ -38,24 +38,24 @@ export interface ContentTypeProperty {
   readonly visibleOn: string;
   readonly datatype: ContentPropertyDataTypeEnum;
   readonly attributes: { [key: string]: string };
-  readonly childProperties: ContentTypeProperty[];
+  readonly childProperties?: ContentTypeProperty[];
   readonly contentTypeAllowed: string;
   readonly bindToProperty: string;
   readonly boundRegex: string;
   readonly representationSelection: { [key: string]: string };
   readonly defaultValues: ContentTypeDefaultValue[];
   readonly isExternalAllowed: boolean;
-  readonly propertySection: string;
+  readonly propertySection?: string;
   readonly weight: number;
   readonly entitytype: string;
   readonly isCombo: boolean;
   readonly suppressProperty: boolean;
   readonly legalContentTypes: string[];
   readonly representationValidationString: string;
-  readonly minWidth: number;
-  readonly maxWidth: number;
-  readonly minHeight: number;
-  readonly maxHeight: number;
-  readonly isVideo: boolean;
-  readonly isImage: boolean;
+  readonly minWidth?: number;
+  readonly maxWidth?: number;
+  readonly minHeight?: number;
+  readonly maxHeight?: number;
+  readonly isVideo?: boolean;
+  readonly isImage?: boolean;
 }

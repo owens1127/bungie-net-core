@@ -10,7 +10,7 @@
  */
 //
 
-import { DestinyProgression } from '../../DestinyProgression';
+import { DestinyProgression } from '../../DestinyProgression.js';
 
 /**
  * This component contains essential/summary information about the vendor.

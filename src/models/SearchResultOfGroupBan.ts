@@ -10,8 +10,8 @@
  */
 //
 
-import { GroupBan } from './GroupsV2/GroupBan';
-import { PagedQuery } from './Queries/PagedQuery';
+import { GroupBan } from './GroupsV2/GroupBan.js';
+import { PagedQuery } from './Queries/PagedQuery.js';
 
 /** @see {@link https://bungie-net.github.io/#/components/schemas/SearchResultOfGroupBan} */
 

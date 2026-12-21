@@ -10,7 +10,7 @@
  */
 //
 
-import { DestinyMaterialRequirementSetState } from './DestinyMaterialRequirementSetState';
+import { DestinyMaterialRequirementSetState } from './DestinyMaterialRequirementSetState.js';
 
 /**
  * This component provides a quick lookup of every item the requested character has

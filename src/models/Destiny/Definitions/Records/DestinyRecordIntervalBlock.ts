@@ -10,8 +10,8 @@
  */
 //
 
-import { DestinyRecordIntervalObjective } from './DestinyRecordIntervalObjective';
-import { DestinyRecordIntervalRewards } from './DestinyRecordIntervalRewards';
+import { DestinyRecordIntervalObjective } from './DestinyRecordIntervalObjective.js';
+import { DestinyRecordIntervalRewards } from './DestinyRecordIntervalRewards.js';
 
 /** @see {@link https://bungie-net.github.io/#/components/schemas/Destiny.Definitions.Records.DestinyRecordIntervalBlock} */
 
@@ -19,4 +19,6 @@ export interface DestinyRecordIntervalBlock {
   readonly intervalObjectives: DestinyRecordIntervalObjective[];
   readonly intervalRewards: DestinyRecordIntervalRewards[];
   readonly originalObjectiveArrayInsertionIndex: number;
+  /** Not documented in the spec; observed in live Bungie data. */
+  readonly isIntervalVersionedFromNormalRecord?: boolean;
 }

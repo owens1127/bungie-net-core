@@ -10,8 +10,8 @@
  */
 //
 
-import { PartnerOfferSkuHistoryResponse } from './PartnerOfferSkuHistoryResponse';
-import { TwitchDropHistoryResponse } from './TwitchDropHistoryResponse';
+import { PartnerOfferSkuHistoryResponse } from './PartnerOfferSkuHistoryResponse.js';
+import { TwitchDropHistoryResponse } from './TwitchDropHistoryResponse.js';
 
 /** @see {@link https://bungie-net.github.io/#/components/schemas/Tokens.PartnerRewardHistoryResponse} */
 

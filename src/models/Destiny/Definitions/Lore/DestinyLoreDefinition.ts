@@ -10,7 +10,7 @@
  */
 //
 
-import { DestinyDisplayPropertiesDefinition } from '../Common/DestinyDisplayPropertiesDefinition';
+import { DestinyDisplayPropertiesDefinition } from '../Common/DestinyDisplayPropertiesDefinition.js';
 
 /**
  * These are definitions for in-game "Lore," meant to be narrative enhancements of
@@ -24,7 +24,7 @@ import { DestinyDisplayPropertiesDefinition } from '../Common/DestinyDisplayProp
 
 export interface DestinyLoreDefinition {
   readonly displayProperties: DestinyDisplayPropertiesDefinition;
-  readonly subtitle: string;
+  readonly subtitle?: string;
   /**
    * The unique identifier for this entity. Guaranteed to be unique for the type of
    * entity, but not globally.
@@ -40,4 +40,6 @@ export interface DestinyLoreDefinition {
    * but BNet is not yet allowed to show it. Sorry!
    */
   readonly redacted: boolean;
+  /** Not documented in the spec; observed in live Bungie data. */
+  readonly blacklisted?: boolean;
 }

@@ -27,5 +27,5 @@ export interface DestinyVendorLocationDefinition {
    * The relative path to the background image representing this Vendor at this
    * location, for use in a banner.
    */
-  readonly backgroundImagePath: string;
+  readonly backgroundImagePath?: string;
 }

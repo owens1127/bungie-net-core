@@ -10,6 +10,11 @@
  */
 //
 
+import { MembershipOption } from './MembershipOption.js';
+import { ChatSecuritySetting } from './ChatSecuritySetting.js';
+import { GroupHomepage } from './GroupHomepage.js';
+import { GroupPostPublicity } from './GroupPostPublicity.js';
+
 /** @see {@link https://bungie-net.github.io/#/components/schemas/GroupsV2.GroupEditAction} */
 
 export interface GroupEditAction {
@@ -20,13 +25,13 @@ export interface GroupEditAction {
   readonly avatarImageIndex?: number;
   readonly tags: string;
   readonly isPublic?: boolean;
-  readonly membershipOption?: number;
+  readonly membershipOption?: MembershipOption;
   readonly isPublicTopicAdminOnly?: boolean;
   readonly allowChat?: boolean;
-  readonly chatSecurity?: number;
+  readonly chatSecurity?: ChatSecuritySetting;
   readonly callsign: string;
   readonly locale: string;
-  readonly homepage?: number;
+  readonly homepage?: GroupHomepage;
   readonly enableInvitationMessagingForAdmins?: boolean;
-  readonly defaultPublicity?: number;
+  readonly defaultPublicity?: GroupPostPublicity;
 }

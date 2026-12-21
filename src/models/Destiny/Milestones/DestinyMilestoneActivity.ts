@@ -10,7 +10,8 @@
  */
 //
 
-import { DestinyMilestoneActivityVariant } from './DestinyMilestoneActivityVariant';
+import { DestinyActivityModeType } from '../HistoricalStats/Definitions/DestinyActivityModeType.js';
+import { DestinyMilestoneActivityVariant } from './DestinyMilestoneActivityVariant.js';
 
 /**
  * Sometimes, we know the specific activity that the Milestone wants you to play.
@@ -41,12 +42,12 @@ export interface DestinyMilestoneActivity {
    * The enumeration equivalent of the most specific Activity Mode under which this
    * activity is played.
    */
-  readonly activityModeType?: number;
+  readonly activityModeType?: DestinyActivityModeType;
   /**
    * If the activity has modifiers, this will be the list of modifiers that all
    * variants have in common. Perform lookups against
    * DestinyActivityModifierDefinition which defines the modifier being applied to
-   * get at the modifier data. Note that, in the DestiyActivityDefinition, you will
+   * get at the modifier data. Note that, in the DestinyActivityDefinition, you will
    * see many more modifiers than this being referred to: those are all *possible*
    * modifiers for the activity, not the active ones. Use only the active ones to
    * match what's really live. Mapped to DestinyActivityModifierDefinition in the

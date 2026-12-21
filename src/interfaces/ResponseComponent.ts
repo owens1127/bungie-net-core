@@ -1,6 +1,6 @@
-import { ComponentPrivacySetting } from '../models/Components/ComponentPrivacySetting';
-import { DestinyComponentType } from '../models/Destiny/DestinyComponentType';
-import type { DestinyComponentType as DestinyComponentTypeEnum } from '../enums/Destiny/DestinyComponentType';
+import { ComponentPrivacySetting } from '../models/Components/ComponentPrivacySetting.js';
+import { DestinyComponentType } from '../models/Destiny/DestinyComponentType.js';
+import type { DestinyComponentType as DestinyComponentTypeEnum } from '../enums/Destiny/DestinyComponentType.js';
 
 /**
  * Given a set of user provided components K...

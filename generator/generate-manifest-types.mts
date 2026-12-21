@@ -1,38 +1,55 @@
 import { OpenAPIObject } from 'openapi3-ts';
 import { DefinitionObject } from './types.mjs';
+import { ObservedCorrection } from './overrides.mjs';
 import _ from 'underscore';
 import { generateHeader, generateImports, writeOutFile } from './writing-utils.mjs';
+import fs from 'fs';
 import path from 'path';
 
 const typesFile = './manifest/types';
 
-export async function generateManifestTypes(defs: DefinitionObject<'normal'>[], doc: OpenAPIObject) {
-  let attempt = 0;
-  const manifest = await getManifest();
+/** Which manifest tables exist is read from a checked-in snapshot, so generation is offline and deterministic. */
+export function generateManifestTypes(
+  defs: DefinitionObject<'normal'>[],
+  doc: OpenAPIObject,
+  corrections: ObservedCorrection[]
+) {
+  const manifest: { tables: string[]; languages: string[] } = JSON.parse(
+    fs.readFileSync('./generator/manifest-tables.json', 'utf8')
+  );
 
-  const jsonKeys = Object.keys(manifest.jsonWorldComponentContentPaths.en);
+  const jsonKeys = manifest.tables;
   // exclude some tables from the definitionmanifest table because we don't have the format for them
   const defsToInclude = defs.filter(def => jsonKeys.includes(def.module.importName));
 
-  const languageList = Object.keys(manifest.jsonWorldComponentContentPaths).sort();
+  const languageList = manifest.languages;
 
   const imports = _.compact(
     defsToInclude.map(def => generateImports(typesFile, def.module.fileName, [def.module.importName]))
   );
 
-  imports.push(`import { DestinyDefinition } from '../interfaces';`);
+  imports.push(`import { DestinyDefinition } from '../interfaces/index.js';`);
 
   // defs we have documentation for. some stuff in manifest doesn't have type definitions. idk why.
   const extraJsonKeys = jsonKeys.filter(key => !defsToInclude.map(d => d.module.importName).includes(key));
 
-  // fun!
-  extraJsonKeys.splice(extraJsonKeys.indexOf('DestinyInventoryItemLiteDefinition'), 1);
+  const subsetTables = corrections.flatMap(correction => (correction.kind === 'subsetTable' ? [correction] : []));
+  const subsetNames = subsetTables.map(subset => subset.component);
+  const subsetType = (subset: (typeof subsetTables)[number]) => {
+    const keys = (names: string[]) => names.map(name => `'${name}'`).join(' | ');
+    return `'${subset.component}': Pick<${subset.of}, ${keys(subset.required)}> & Partial<Pick<${subset.of}, ${keys(
+      subset.optional
+    )}>>;`;
+  };
 
   const allManifestComponentsType = [
     `export type AllManifestComponents = {`,
     defsToInclude.map(d => `'${d.module.importName}': ${d.module.importName};`).join('\n'),
-    extraJsonKeys.map(k => `'${k}': DestinyDefinition<unknown>;`).join('\n'),
-    "'DestinyInventoryItemLiteDefinition': DestinyDefinition<DestinyInventoryItemDefinition> & { hash: never } ;",
+    extraJsonKeys
+      .filter(k => !subsetNames.includes(k))
+      .map(k => `'${k}': DestinyDefinition<unknown>;`)
+      .join('\n'),
+    subsetTables.map(subsetType).join('\n'),
     '}'
   ].join('\n');
 
@@ -43,23 +60,4 @@ export async function generateManifestTypes(defs: DefinitionObject<'normal'>[], 
     '.ts',
     [generateHeader(doc), imports.join('\n'), allManifestComponentsType, languageType].join('\n\n')
   );
-
-  async function getManifest(retry: number = 0): Promise<any> {
-    try {
-      // @ts-ignore
-      const data = await fetch('https://www.bungie.net/Platform/Destiny2/Manifest/').then(res => res.json());
-      if (!data?.Response) {
-        if (retry > 3) {
-          console.error(new Error('Failed to download Manifest'));
-          process.exit(1);
-        }
-        // try again
-        return await getManifest(++attempt);
-      }
-      return data.Response;
-    } catch (e) {
-      console.error(e);
-      process.exit(1);
-    }
-  }
 }

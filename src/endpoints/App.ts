@@ -10,10 +10,9 @@
  */
 //
 
-import { BungieHttpProtocol } from './..';
-import { BungieNetResponse } from '../interfaces/BungieNetResponse';
-import { ApiUsage } from '../models/Applications/ApiUsage';
-import { Application } from '../models/Applications/Application';
+import { BungieHttpProtocol } from '../index.js';
+import { BungieNetResponse } from '../interfaces/BungieNetResponse.js';
+import { ApiUsage } from '../models/Applications/ApiUsage.js';
 
 /**
  * Get API usage by application for time frame specified. You can go as far back as
@@ -21,6 +20,7 @@ import { Application } from '../models/Applications/Application';
  * You must be authenticated with at least the ReadUserData permission to access
  * this endpoint.
  * @see {@link https://bungie-net.github.io/#App.GetApplicationApiUsage}
+ * @requires OAuth scope: ReadUserData
  */
 export async function getApplicationApiUsage(
   http: BungieHttpProtocol,
@@ -38,14 +38,4 @@ export async function getApplicationApiUsage(
   if (params.end !== undefined) searchParams.append('end', params.end.toString());
   if (params.start !== undefined) searchParams.append('start', params.start.toString());
   return await http<BungieNetResponse<ApiUsage>>({ method: 'GET', baseUrl, searchParams, body: undefined });
-}
-
-/**
- * Get list of applications created by Bungie.
- * @see {@link https://bungie-net.github.io/#App.GetBungieApplications}
- */
-export async function getBungieApplications(http: BungieHttpProtocol): Promise<BungieNetResponse<Application[]>> {
-  const baseUrl = `https://www.bungie.net/Platform/App/FirstParty/`;
-  const searchParams = undefined;
-  return await http<BungieNetResponse<Application[]>>({ method: 'GET', baseUrl, searchParams, body: undefined });
 }

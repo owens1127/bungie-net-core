@@ -10,7 +10,7 @@
  */
 //
 
-import { DestinyItemCraftingBlockBonusPlugDefinition } from './DestinyItemCraftingBlockBonusPlugDefinition';
+import { DestinyItemCraftingBlockBonusPlugDefinition } from './DestinyItemCraftingBlockBonusPlugDefinition.js';
 
 /**
  * If an item can have an action performed on it (like "Dismantle"), it will be

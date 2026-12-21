@@ -10,14 +10,14 @@
  */
 //
 
-import { UserToUserContext } from './UserToUserContext';
+import { UserToUserContext } from './UserToUserContext.js';
 
 /** @see {@link https://bungie-net.github.io/#/components/schemas/User.GeneralUser} */
 
 export interface GeneralUser {
   readonly membershipId: string;
   readonly uniqueName: string;
-  readonly normalizedName: string;
+  readonly normalizedName?: string;
   readonly displayName: string;
   readonly profilePicture: number;
   readonly profileTheme: number;
@@ -28,17 +28,17 @@ export interface GeneralUser {
   readonly firstAccess?: string;
   readonly lastUpdate?: string;
   readonly legacyPortalUID?: string;
-  readonly context: UserToUserContext;
-  readonly psnDisplayName: string;
-  readonly xboxDisplayName: string;
-  readonly fbDisplayName: string;
+  readonly context?: UserToUserContext;
+  readonly psnDisplayName?: string;
+  readonly xboxDisplayName?: string;
+  readonly fbDisplayName?: string;
   readonly showActivity?: boolean;
   readonly locale: string;
   readonly localeInheritDefault: boolean;
   readonly lastBanReportId?: string;
   readonly showGroupMessaging: boolean;
   readonly profilePicturePath: string;
-  readonly profilePictureWidePath: string;
+  readonly profilePictureWidePath?: string;
   readonly profileThemeName: string;
   readonly userTitleDisplay: string;
   readonly statusText: string;

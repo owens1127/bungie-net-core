@@ -10,7 +10,7 @@
  */
 //
 
-import { DestinyItemQuantity } from '../DestinyItemQuantity';
+import { DestinyItemQuantity } from '../DestinyItemQuantity.js';
 
 /**
  * This defines an item's "Value". Unfortunately, this appears to be used in

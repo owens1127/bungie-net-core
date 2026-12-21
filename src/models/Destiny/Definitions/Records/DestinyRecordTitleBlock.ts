@@ -10,18 +10,18 @@
  */
 //
 
-import { DestinyGender } from '../../DestinyGender';
+import { DestinyGender } from '../../DestinyGender.js';
 
 /** @see {@link https://bungie-net.github.io/#/components/schemas/Destiny.Definitions.Records.DestinyRecordTitleBlock} */
 
 export interface DestinyRecordTitleBlock {
   readonly hasTitle: boolean;
-  readonly titlesByGender: { [key in DestinyGender]: string };
+  readonly titlesByGender?: { [key in DestinyGender]: string };
   /**
    * For those who prefer to use the definitions. Mapped to DestinyGenderDefinition
    * in the manifest.
    */
-  readonly titlesByGenderHash: { [key: number]: string };
+  readonly titlesByGenderHash?: { [key: number]: string };
   /** Mapped to DestinyRecordDefinition in the manifest. */
   readonly gildingTrackingRecordHash?: number;
 }

@@ -41,4 +41,6 @@ export interface DestinyVendorItemQuantity {
    * progress.
    */
   readonly hasConditionalVisibility: boolean;
+  /** Not documented in the spec; observed in live Bungie data. */
+  readonly scalarDenominator?: number;
 }

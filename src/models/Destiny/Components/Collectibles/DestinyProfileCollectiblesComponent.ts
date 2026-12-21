@@ -10,7 +10,7 @@
  */
 //
 
-import { DestinyCollectibleComponent } from './DestinyCollectibleComponent';
+import { DestinyCollectibleComponent } from './DestinyCollectibleComponent.js';
 
 /** @see {@link https://bungie-net.github.io/#/components/schemas/Destiny.Components.Collectibles.DestinyProfileCollectiblesComponent} */
 
@@ -29,7 +29,7 @@ export interface DestinyProfileCollectiblesComponent {
    * through the API. But in case anyone finds it useful, here it is. Mapped to
    * DestinyCollectibleDefinition in the manifest.
    */
-  readonly newnessFlaggedCollectibleHashes: number[];
+  readonly newnessFlaggedCollectibleHashes?: number[];
   /** Mapped to DestinyCollectibleDefinition in the manifest. */
   readonly collectibles: { [key: number]: DestinyCollectibleComponent };
   /**

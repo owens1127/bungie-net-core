@@ -29,4 +29,6 @@ export interface DestinyActivityInsertionPointDefinition {
    * comparing how different instances of Raids have phases in different orders!
    */
   readonly phaseHash: number;
+  /** Not documented in the spec; observed in live Bungie data. */
+  readonly unlockHash?: number;
 }

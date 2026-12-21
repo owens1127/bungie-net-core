@@ -10,7 +10,7 @@
  */
 //
 
-import { DestinyVendorCategory } from './DestinyVendorCategory';
+import { DestinyVendorCategory } from './DestinyVendorCategory.js';
 
 /**
  * A vendor can have many categories of items that they sell. This component will

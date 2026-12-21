@@ -10,13 +10,13 @@
  */
 //
 
-import { DestinyDisplayPropertiesDefinition } from '../Common/DestinyDisplayPropertiesDefinition';
-import { DestinyPresentationNodeType } from '../../DestinyPresentationNodeType';
-import { DestinyScope } from '../../DestinyScope';
-import { DestinyPresentationNodeChildrenBlock } from './DestinyPresentationNodeChildrenBlock';
-import { DestinyPresentationDisplayStyle } from '../../DestinyPresentationDisplayStyle';
-import { DestinyPresentationScreenStyle } from '../../DestinyPresentationScreenStyle';
-import { DestinyPresentationNodeRequirementsBlock } from './DestinyPresentationNodeRequirementsBlock';
+import { DestinyDisplayPropertiesDefinition } from '../Common/DestinyDisplayPropertiesDefinition.js';
+import { DestinyPresentationNodeType } from '../../DestinyPresentationNodeType.js';
+import { DestinyScope } from '../../DestinyScope.js';
+import { DestinyPresentationNodeChildrenBlock } from './DestinyPresentationNodeChildrenBlock.js';
+import { DestinyPresentationDisplayStyle } from '../../DestinyPresentationDisplayStyle.js';
+import { DestinyPresentationScreenStyle } from '../../DestinyPresentationScreenStyle.js';
+import { DestinyPresentationNodeRequirementsBlock } from './DestinyPresentationNodeRequirementsBlock.js';
 
 /**
  * A PresentationNode is an entity that represents a logical grouping of other
@@ -43,7 +43,7 @@ import { DestinyPresentationNodeRequirementsBlock } from './DestinyPresentationN
 export interface DestinyPresentationNodeDefinition {
   readonly displayProperties: DestinyDisplayPropertiesDefinition;
   /** The original icon for this presentation node, before we futzed with it. */
-  readonly originalIcon: string;
+  readonly originalIcon?: string;
   /**
    * Some presentation nodes are meant to be explicitly shown on the "root" or "entry"
    * screens for the feature to which they are related. You should use this icon
@@ -51,7 +51,7 @@ export interface DestinyPresentationNodeDefinition {
    * your UI. If you don't have a UI, then I guess it doesn't matter either way does
    * it?
    */
-  readonly rootViewIcon: string;
+  readonly rootViewIcon?: string;
   readonly nodeType: DestinyPresentationNodeType;
   /**
    * Primarily for Guardian Ranks, this property if the contents of this node are
@@ -121,4 +121,8 @@ export interface DestinyPresentationNodeDefinition {
    * but BNet is not yet allowed to show it. Sorry!
    */
   readonly redacted: boolean;
+  /** Not documented in the spec; observed in live Bungie data. */
+  readonly blacklisted?: boolean;
+  /** Not documented in the spec; observed in live Bungie data. */
+  readonly categoryScoreUnlockValueHash?: number;
 }

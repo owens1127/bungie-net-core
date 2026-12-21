@@ -10,7 +10,7 @@
  */
 //
 
-import { DestinyVendorReceipt } from '../../Vendors/DestinyVendorReceipt';
+import { DestinyVendorReceipt } from '../../Vendors/DestinyVendorReceipt.js';
 
 /**
  * For now, this isn't used for much: it's a record of the recent refundable

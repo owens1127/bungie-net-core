@@ -12,47 +12,68 @@ import path from 'path';
 import _ from 'underscore';
 import { isRequestBodyObject } from './open-api-3-util.mjs';
 import { resolveParamType } from './resolve-parameters.mjs';
-import { DefinitionObject, ServiceInterfaces } from './types.mjs';
+import { DefinitionObject, EndpointMeta, ServiceInterfaces } from './types.mjs';
 import { addValue, getTags, importInterface } from './util.mjs';
+import { endpointDocTags, resolveEndpointMeta } from './endpoint-meta.mjs';
+import { hostOverrides, parameterLocationOverrides } from './overrides.mjs';
 
 export function generateEndpointFile(
   tag: string,
   paths: [string, PathItemObject][],
   doc: OpenAPIObject,
   components: Map<string, DefinitionObject<any>>
-): void {
-  const importFiles = new Map<string, Set<string>>();
-  const defs = new Array<string>();
+): Record<string, EndpointMeta> {
+  const metaEntries: Record<string, EndpointMeta> = {};
+  const outputs = {
+    endpoints: { importFiles: new Map<string, Set<string>>(), defs: new Array<string>() },
+    restricted: { importFiles: new Map<string, Set<string>>(), defs: new Array<string>() }
+  };
+
   _.forEach(paths, ([route, pathDef]) => {
-    const pathDefinition = generateEndpointDefinition(route, pathDef, doc, components, importFiles);
-    defs.push(pathDefinition);
+    const meta = resolveEndpointMeta(pathDef.summary!, pathDef.get || pathDef.post!);
+    const output = meta.status === 'restricted' ? outputs.restricted : outputs.endpoints;
+    const { definition, functionName } = generateEndpointDefinition(
+      route,
+      pathDef,
+      meta,
+      doc,
+      components,
+      output.importFiles
+    );
+    output.defs.push(definition);
+    metaEntries[`${tag}.${functionName}`] = meta;
   });
 
-  const filename = path.join('./endpoints', tag);
+  _.forEach(outputs, ({ importFiles, defs }, directory) => {
+    if (!defs.length) return;
+    const filename = path.join(`./${directory}`, tag);
+    const definition = [
+      generateHeader(doc),
+      _.compact(
+        _.map(Array.from(importFiles.entries()), ([key, value]) => generateImports(filename, key, Array.from(value)))
+      ).join('\n'),
+      defs.join('\n\n')
+    ].join('\n\n');
 
-  const definition = [
-    generateHeader(doc),
-    _.compact(
-      _.map(Array.from(importFiles.entries()), ([key, value]) => generateImports(filename, key, Array.from(value)))
-    ).join('\n'),
-    defs.join('\n\n')
-  ].join('\n\n');
+    writeOutFile(path.join('./src', filename), '.ts', definition);
+  });
 
-  writeOutFile(path.join('./src', filename), '.ts', definition);
+  return metaEntries;
 }
 
 function generateEndpointDefinition(
   route: string,
   pathDef: PathItemObject,
+  meta: EndpointMeta,
   doc: OpenAPIObject,
   components: Map<string, DefinitionObject<any>>,
   importFiles: Map<string, Set<string>>
-): string {
+): { definition: string; functionName: string } {
   let server = doc.servers![0].url;
-  // per https://github.com/Bungie-net/api/issues/853
   // strict condition, so no surprises if doc.servers changes
-  if (server === 'https://www.bungie.net/Platform' && route.includes('/Stats/PostGameCarnageReport/')) {
-    server = 'https://stats.bungie.net/Platform';
+  const hostOverride = hostOverrides.find(override => route.includes(override.routeIncludes));
+  if (server === 'https://www.bungie.net/Platform' && hostOverride) {
+    server = hostOverride.server;
   }
   const name = _.last(pathDef.summary!.split('.'))!;
   const method = pathDef.get ? 'GET' : 'POST';
@@ -65,9 +86,8 @@ function generateEndpointDefinition(
     `Wait at least ${methodDef['x-documentation-attributes']?.ThrottleSecondsBetweenActionPerUser}s between actions.`;
 
   params.forEach(param => {
-    // per https://github.com/Bungie-net/api/pull/1718/commits/2d4225f5a93a814daba9f9443986da77bdd0e7bf
-    // current page is a query param, not a route param
-    if (param.name === 'currentpage') param.in = 'query';
+    const locationOverride = parameterLocationOverrides.find(override => override.name === param.name);
+    if (locationOverride) param.in = locationOverride.in;
   });
 
   const groupedParams = _.groupBy(params, param => param.in) as Partial<Record<ParameterLocation, ParameterObject[]>>;
@@ -115,7 +135,7 @@ function generateEndpointDefinition(
   const responseType = resolveParamType(methodDef.responses['200'], components, importFiles, null);
   httpGenericArgs.unshift(responseType);
 
-  const docs = docComment(methodDef.description! + (rateDoc ? '\n' + rateDoc : ''), [link]);
+  const docs = docComment(methodDef.description! + (rateDoc ? '\n' + rateDoc : ''), [link, ...endpointDocTags(meta)]);
 
   const generic = hasComponentResponse
     ? '<K extends readonly DestinyComponentType[]>'
@@ -142,7 +162,7 @@ function generateEndpointDefinition(
     '}'
   ].join('\n');
 
-  return [docs, definition].join('\n');
+  return { definition: [docs, definition].join('\n'), functionName: camelCase(name) };
 }
 
 function generateParamsType(

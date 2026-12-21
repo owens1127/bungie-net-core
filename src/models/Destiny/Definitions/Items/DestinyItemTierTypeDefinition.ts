@@ -10,8 +10,8 @@
  */
 //
 
-import { DestinyDisplayPropertiesDefinition } from '../Common/DestinyDisplayPropertiesDefinition';
-import { DestinyItemTierTypeInfusionBlock } from './DestinyItemTierTypeInfusionBlock';
+import { DestinyDisplayPropertiesDefinition } from '../Common/DestinyDisplayPropertiesDefinition.js';
+import { DestinyItemTierTypeInfusionBlock } from './DestinyItemTierTypeInfusionBlock.js';
 
 /**
  * Defines the tier type of an item. Mostly this provides human readable properties
@@ -40,4 +40,6 @@ export interface DestinyItemTierTypeDefinition {
    * but BNet is not yet allowed to show it. Sorry!
    */
   readonly redacted: boolean;
+  /** Not documented in the spec; observed in live Bungie data. */
+  readonly blacklisted?: boolean;
 }

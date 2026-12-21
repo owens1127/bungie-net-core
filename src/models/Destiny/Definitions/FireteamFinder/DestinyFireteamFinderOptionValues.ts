@@ -10,10 +10,10 @@
  */
 //
 
-import { DestinyDisplayPropertiesDefinition } from '../Common/DestinyDisplayPropertiesDefinition';
-import { FireteamFinderOptionDisplayFormat } from '../../FireteamFinderOptionDisplayFormat';
-import { FireteamFinderOptionValueProviderType } from '../../FireteamFinderOptionValueProviderType';
-import { DestinyFireteamFinderOptionValueDefinition } from './DestinyFireteamFinderOptionValueDefinition';
+import { DestinyDisplayPropertiesDefinition } from '../Common/DestinyDisplayPropertiesDefinition.js';
+import { FireteamFinderOptionDisplayFormat } from '../../FireteamFinderOptionDisplayFormat.js';
+import { FireteamFinderOptionValueProviderType } from '../../FireteamFinderOptionValueProviderType.js';
+import { DestinyFireteamFinderOptionValueDefinition } from './DestinyFireteamFinderOptionValueDefinition.js';
 
 /** @see {@link https://bungie-net.github.io/#/components/schemas/Destiny.Definitions.FireteamFinder.DestinyFireteamFinderOptionValues} */
 

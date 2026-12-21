@@ -10,7 +10,7 @@
  */
 //
 
-import { DestinyItemQuantity } from '../DestinyItemQuantity';
+import { DestinyItemQuantity } from '../DestinyItemQuantity.js';
 
 /**
  * Represents the public-facing status of an activity: any data about what is

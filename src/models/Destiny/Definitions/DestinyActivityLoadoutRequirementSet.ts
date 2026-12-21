@@ -10,7 +10,7 @@
  */
 //
 
-import { DestinyActivityLoadoutRequirement } from './DestinyActivityLoadoutRequirement';
+import { DestinyActivityLoadoutRequirement } from './DestinyActivityLoadoutRequirement.js';
 
 /** @see {@link https://bungie-net.github.io/#/components/schemas/Destiny.Definitions.DestinyActivityLoadoutRequirementSet} */
 

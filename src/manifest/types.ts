@@ -10,86 +10,89 @@
  */
 //
 
-import { DestinyProgressionDefinition } from '../models/Destiny/Definitions/DestinyProgressionDefinition';
-import { DestinyInventoryItemDefinition } from '../models/Destiny/Definitions/DestinyInventoryItemDefinition';
-import { DestinyCollectibleDefinition } from '../models/Destiny/Definitions/Collectibles/DestinyCollectibleDefinition';
-import { DestinyMaterialRequirementSetDefinition } from '../models/Destiny/Definitions/DestinyMaterialRequirementSetDefinition';
-import { DestinyPresentationNodeDefinition } from '../models/Destiny/Definitions/Presentation/DestinyPresentationNodeDefinition';
-import { DestinyObjectiveDefinition } from '../models/Destiny/Definitions/DestinyObjectiveDefinition';
-import { DestinyLocationDefinition } from '../models/Destiny/Definitions/DestinyLocationDefinition';
-import { DestinyVendorDefinition } from '../models/Destiny/Definitions/DestinyVendorDefinition';
-import { DestinyFactionDefinition } from '../models/Destiny/Definitions/DestinyFactionDefinition';
-import { DestinyDestinationDefinition } from '../models/Destiny/Definitions/DestinyDestinationDefinition';
-import { DestinyPlaceDefinition } from '../models/Destiny/Definitions/DestinyPlaceDefinition';
-import { DestinyActivityDefinition } from '../models/Destiny/Definitions/DestinyActivityDefinition';
-import { DestinyActivityTypeDefinition } from '../models/Destiny/Definitions/DestinyActivityTypeDefinition';
-import { DestinyActivityModifierDefinition } from '../models/Destiny/Definitions/ActivityModifiers/DestinyActivityModifierDefinition';
-import { DestinyActivityFamilyDefinition } from '../models/Destiny/Definitions/Activities/DestinyActivityFamilyDefinition';
-import { DestinyTraitDefinition } from '../models/Destiny/Definitions/Traits/DestinyTraitDefinition';
-import { DestinyActivitySkullCategoryDefinition } from '../models/Destiny/Definitions/Activities/DestinyActivitySkullCategoryDefinition';
-import { DestinyActivitySkullSubcategoryDefinition } from '../models/Destiny/Definitions/Activities/DestinyActivitySkullSubcategoryDefinition';
-import { DestinyActivityDifficultyTierCollectionDefinition } from '../models/Destiny/Definitions/Activities/DestinyActivityDifficultyTierCollectionDefinition';
-import { DestinyActivitySelectableSkullExclusionGroupDefinition } from '../models/Destiny/Definitions/Activities/DestinyActivitySelectableSkullExclusionGroupDefinition';
-import { DestinyActivitySelectableSkullCollectionDefinition } from '../models/Destiny/Definitions/Activities/DestinyActivitySelectableSkullCollectionDefinition';
-import { DestinyActivityLoadoutRestrictionDefinition } from '../models/Destiny/Definitions/Activities/DestinyActivityLoadoutRestrictionDefinition';
-import { DestinyEquipmentSlotDefinition } from '../models/Destiny/Definitions/DestinyEquipmentSlotDefinition';
-import { DestinyInventoryBucketDefinition } from '../models/Destiny/Definitions/DestinyInventoryBucketDefinition';
-import { DestinyActivityModeDefinition } from '../models/Destiny/Definitions/DestinyActivityModeDefinition';
-import { DestinyActivityGraphDefinition } from '../models/Destiny/Definitions/Director/DestinyActivityGraphDefinition';
-import { DestinySocketTypeDefinition } from '../models/Destiny/Definitions/Sockets/DestinySocketTypeDefinition';
-import { DestinySocketCategoryDefinition } from '../models/Destiny/Definitions/Sockets/DestinySocketCategoryDefinition';
-import { DestinyVendorGroupDefinition } from '../models/Destiny/Definitions/DestinyVendorGroupDefinition';
-import { DestinySandboxPerkDefinition } from '../models/Destiny/Definitions/DestinySandboxPerkDefinition';
-import { DestinyDamageTypeDefinition } from '../models/Destiny/Definitions/DestinyDamageTypeDefinition';
-import { DestinyStatDefinition } from '../models/Destiny/Definitions/DestinyStatDefinition';
-import { DestinyRecordDefinition } from '../models/Destiny/Definitions/Records/DestinyRecordDefinition';
-import { DestinyLoreDefinition } from '../models/Destiny/Definitions/Lore/DestinyLoreDefinition';
-import { DestinyGenderDefinition } from '../models/Destiny/Definitions/DestinyGenderDefinition';
-import { DestinyMetricDefinition } from '../models/Destiny/Definitions/Metrics/DestinyMetricDefinition';
-import { DestinyItemTierTypeDefinition } from '../models/Destiny/Definitions/Items/DestinyItemTierTypeDefinition';
-import { DestinyStatGroupDefinition } from '../models/Destiny/Definitions/DestinyStatGroupDefinition';
-import { DestinyEquipableItemSetDefinition } from '../models/Destiny/Definitions/Items/DestinyEquipableItemSetDefinition';
-import { DestinySandboxPatternDefinition } from '../models/Destiny/Definitions/DestinySandboxPatternDefinition';
-import { DestinyClassDefinition } from '../models/Destiny/Definitions/DestinyClassDefinition';
-import { DestinyArtifactDefinition } from '../models/Destiny/Definitions/Artifacts/DestinyArtifactDefinition';
-import { DestinyProgressionLevelRequirementDefinition } from '../models/Destiny/Definitions/Progression/DestinyProgressionLevelRequirementDefinition';
-import { DestinyPowerCapDefinition } from '../models/Destiny/Definitions/PowerCaps/DestinyPowerCapDefinition';
-import { DestinyRewardSourceDefinition } from '../models/Destiny/Definitions/DestinyRewardSourceDefinition';
-import { DestinyEnergyTypeDefinition } from '../models/Destiny/Definitions/EnergyTypes/DestinyEnergyTypeDefinition';
-import { DestinyPlugSetDefinition } from '../models/Destiny/Definitions/Sockets/DestinyPlugSetDefinition';
-import { DestinyItemCategoryDefinition } from '../models/Destiny/Definitions/DestinyItemCategoryDefinition';
-import { DestinyBreakerTypeDefinition } from '../models/Destiny/Definitions/BreakerTypes/DestinyBreakerTypeDefinition';
-import { DestinySeasonDefinition } from '../models/Destiny/Definitions/Seasons/DestinySeasonDefinition';
-import { DestinySeasonPassDefinition } from '../models/Destiny/Definitions/Seasons/DestinySeasonPassDefinition';
-import { DestinyEventCardDefinition } from '../models/Destiny/Definitions/Seasons/DestinyEventCardDefinition';
-import { DestinyGuardianRankDefinition } from '../models/Destiny/Definitions/GuardianRanks/DestinyGuardianRankDefinition';
-import { DestinyChecklistDefinition } from '../models/Destiny/Definitions/Checklists/DestinyChecklistDefinition';
-import { DestinySocialCommendationNodeDefinition } from '../models/Destiny/Definitions/Social/DestinySocialCommendationNodeDefinition';
-import { DestinySocialCommendationDefinition } from '../models/Destiny/Definitions/Social/DestinySocialCommendationDefinition';
-import { DestinyRaceDefinition } from '../models/Destiny/Definitions/DestinyRaceDefinition';
-import { DestinyLoadoutColorDefinition } from '../models/Destiny/Definitions/Loadouts/DestinyLoadoutColorDefinition';
-import { DestinyLoadoutIconDefinition } from '../models/Destiny/Definitions/Loadouts/DestinyLoadoutIconDefinition';
-import { DestinyLoadoutNameDefinition } from '../models/Destiny/Definitions/Loadouts/DestinyLoadoutNameDefinition';
-import { DestinyMilestoneDefinition } from '../models/Destiny/Definitions/Milestones/DestinyMilestoneDefinition';
-import { DestinyActivityInteractableDefinition } from '../models/Destiny/Definitions/Activities/DestinyActivityInteractableDefinition';
-import { DestinyUnlockDefinition } from '../models/Destiny/Definitions/DestinyUnlockDefinition';
-import { DestinyReportReasonCategoryDefinition } from '../models/Destiny/Definitions/Reporting/DestinyReportReasonCategoryDefinition';
-import { DestinyMedalTierDefinition } from '../models/Destiny/Definitions/DestinyMedalTierDefinition';
-import { DestinyFireteamFinderActivityGraphDefinition } from '../models/Destiny/Definitions/FireteamFinder/DestinyFireteamFinderActivityGraphDefinition';
-import { DestinyFireteamFinderActivitySetDefinition } from '../models/Destiny/Definitions/FireteamFinder/DestinyFireteamFinderActivitySetDefinition';
-import { DestinyFireteamFinderOptionDefinition } from '../models/Destiny/Definitions/FireteamFinder/DestinyFireteamFinderOptionDefinition';
-import { DestinyFireteamFinderOptionGroupDefinition } from '../models/Destiny/Definitions/FireteamFinder/DestinyFireteamFinderOptionGroupDefinition';
-import { DestinyFireteamFinderLabelDefinition } from '../models/Destiny/Definitions/FireteamFinder/DestinyFireteamFinderLabelDefinition';
-import { DestinyFireteamFinderLabelGroupDefinition } from '../models/Destiny/Definitions/FireteamFinder/DestinyFireteamFinderLabelGroupDefinition';
-import { DestinyLoadoutConstantsDefinition } from '../models/Destiny/Definitions/Loadouts/DestinyLoadoutConstantsDefinition';
-import { DestinyGuardianRankConstantsDefinition } from '../models/Destiny/Definitions/GuardianRanks/DestinyGuardianRankConstantsDefinition';
-import { DestinyFireteamFinderConstantsDefinition } from '../models/Destiny/Definitions/FireteamFinder/DestinyFireteamFinderConstantsDefinition';
-import { DestinyInventoryItemConstantsDefinition } from '../models/Destiny/Definitions/Items/DestinyInventoryItemConstantsDefinition';
-import { DestinyItemFilterDefinition } from '../models/Destiny/Definitions/Inventory/DestinyItemFilterDefinition';
-import { DestinyDefinition } from '../interfaces';
+import { DestinyProgressionDefinition } from '../models/Destiny/Definitions/DestinyProgressionDefinition.js';
+import { DestinyIconDefinition } from '../models/Destiny/Definitions/Inventory/DestinyIconDefinition.js';
+import { DestinyInventoryItemDefinition } from '../models/Destiny/Definitions/DestinyInventoryItemDefinition.js';
+import { DestinyCollectibleDefinition } from '../models/Destiny/Definitions/Collectibles/DestinyCollectibleDefinition.js';
+import { DestinyMaterialRequirementSetDefinition } from '../models/Destiny/Definitions/DestinyMaterialRequirementSetDefinition.js';
+import { DestinyPresentationNodeDefinition } from '../models/Destiny/Definitions/Presentation/DestinyPresentationNodeDefinition.js';
+import { DestinyObjectiveDefinition } from '../models/Destiny/Definitions/DestinyObjectiveDefinition.js';
+import { DestinyLocationDefinition } from '../models/Destiny/Definitions/DestinyLocationDefinition.js';
+import { DestinyVendorDefinition } from '../models/Destiny/Definitions/DestinyVendorDefinition.js';
+import { DestinyFactionDefinition } from '../models/Destiny/Definitions/DestinyFactionDefinition.js';
+import { DestinyDestinationDefinition } from '../models/Destiny/Definitions/DestinyDestinationDefinition.js';
+import { DestinyPlaceDefinition } from '../models/Destiny/Definitions/DestinyPlaceDefinition.js';
+import { DestinyActivityDefinition } from '../models/Destiny/Definitions/DestinyActivityDefinition.js';
+import { DestinyActivityTypeDefinition } from '../models/Destiny/Definitions/DestinyActivityTypeDefinition.js';
+import { DestinyActivityModifierDefinition } from '../models/Destiny/Definitions/ActivityModifiers/DestinyActivityModifierDefinition.js';
+import { DestinyActivityFamilyDefinition } from '../models/Destiny/Definitions/Activities/DestinyActivityFamilyDefinition.js';
+import { DestinyTraitDefinition } from '../models/Destiny/Definitions/Traits/DestinyTraitDefinition.js';
+import { DestinyActivitySkullCategoryDefinition } from '../models/Destiny/Definitions/Activities/DestinyActivitySkullCategoryDefinition.js';
+import { DestinyActivitySkullSubcategoryDefinition } from '../models/Destiny/Definitions/Activities/DestinyActivitySkullSubcategoryDefinition.js';
+import { DestinyActivityDifficultyTierCollectionDefinition } from '../models/Destiny/Definitions/Activities/DestinyActivityDifficultyTierCollectionDefinition.js';
+import { DestinyActivitySelectableSkullExclusionGroupDefinition } from '../models/Destiny/Definitions/Activities/DestinyActivitySelectableSkullExclusionGroupDefinition.js';
+import { DestinyActivitySelectableSkullCollectionDefinition } from '../models/Destiny/Definitions/Activities/DestinyActivitySelectableSkullCollectionDefinition.js';
+import { DestinyActivityLoadoutRestrictionDefinition } from '../models/Destiny/Definitions/Activities/DestinyActivityLoadoutRestrictionDefinition.js';
+import { DestinyEquipmentSlotDefinition } from '../models/Destiny/Definitions/DestinyEquipmentSlotDefinition.js';
+import { DestinyInventoryBucketDefinition } from '../models/Destiny/Definitions/DestinyInventoryBucketDefinition.js';
+import { DestinyActivityModeDefinition } from '../models/Destiny/Definitions/DestinyActivityModeDefinition.js';
+import { DestinyActivityGraphDefinition } from '../models/Destiny/Definitions/Director/DestinyActivityGraphDefinition.js';
+import { DestinySocketTypeDefinition } from '../models/Destiny/Definitions/Sockets/DestinySocketTypeDefinition.js';
+import { DestinySocketCategoryDefinition } from '../models/Destiny/Definitions/Sockets/DestinySocketCategoryDefinition.js';
+import { DestinyVendorGroupDefinition } from '../models/Destiny/Definitions/DestinyVendorGroupDefinition.js';
+import { DestinySandboxPerkDefinition } from '../models/Destiny/Definitions/DestinySandboxPerkDefinition.js';
+import { DestinyDamageTypeDefinition } from '../models/Destiny/Definitions/DestinyDamageTypeDefinition.js';
+import { DestinyStatDefinition } from '../models/Destiny/Definitions/DestinyStatDefinition.js';
+import { DestinyRecordDefinition } from '../models/Destiny/Definitions/Records/DestinyRecordDefinition.js';
+import { DestinyLoreDefinition } from '../models/Destiny/Definitions/Lore/DestinyLoreDefinition.js';
+import { DestinyGenderDefinition } from '../models/Destiny/Definitions/DestinyGenderDefinition.js';
+import { DestinyMetricDefinition } from '../models/Destiny/Definitions/Metrics/DestinyMetricDefinition.js';
+import { DestinyItemTierTypeDefinition } from '../models/Destiny/Definitions/Items/DestinyItemTierTypeDefinition.js';
+import { DestinyStatGroupDefinition } from '../models/Destiny/Definitions/DestinyStatGroupDefinition.js';
+import { DestinyEquipableItemSetDefinition } from '../models/Destiny/Definitions/Items/DestinyEquipableItemSetDefinition.js';
+import { DestinySandboxPatternDefinition } from '../models/Destiny/Definitions/DestinySandboxPatternDefinition.js';
+import { DestinyClassDefinition } from '../models/Destiny/Definitions/DestinyClassDefinition.js';
+import { DestinyArtifactDefinition } from '../models/Destiny/Definitions/Artifacts/DestinyArtifactDefinition.js';
+import { DestinyProgressionLevelRequirementDefinition } from '../models/Destiny/Definitions/Progression/DestinyProgressionLevelRequirementDefinition.js';
+import { DestinyPowerCapDefinition } from '../models/Destiny/Definitions/PowerCaps/DestinyPowerCapDefinition.js';
+import { DestinyRewardSourceDefinition } from '../models/Destiny/Definitions/DestinyRewardSourceDefinition.js';
+import { DestinyEnergyTypeDefinition } from '../models/Destiny/Definitions/EnergyTypes/DestinyEnergyTypeDefinition.js';
+import { DestinyPlugSetDefinition } from '../models/Destiny/Definitions/Sockets/DestinyPlugSetDefinition.js';
+import { DestinyItemCategoryDefinition } from '../models/Destiny/Definitions/DestinyItemCategoryDefinition.js';
+import { DestinyBreakerTypeDefinition } from '../models/Destiny/Definitions/BreakerTypes/DestinyBreakerTypeDefinition.js';
+import { DestinySeasonDefinition } from '../models/Destiny/Definitions/Seasons/DestinySeasonDefinition.js';
+import { DestinySeasonPassDefinition } from '../models/Destiny/Definitions/Seasons/DestinySeasonPassDefinition.js';
+import { DestinyEventCardDefinition } from '../models/Destiny/Definitions/Seasons/DestinyEventCardDefinition.js';
+import { DestinyGuardianRankDefinition } from '../models/Destiny/Definitions/GuardianRanks/DestinyGuardianRankDefinition.js';
+import { DestinyChecklistDefinition } from '../models/Destiny/Definitions/Checklists/DestinyChecklistDefinition.js';
+import { DestinySocialCommendationNodeDefinition } from '../models/Destiny/Definitions/Social/DestinySocialCommendationNodeDefinition.js';
+import { DestinySocialCommendationDefinition } from '../models/Destiny/Definitions/Social/DestinySocialCommendationDefinition.js';
+import { DestinyRaceDefinition } from '../models/Destiny/Definitions/DestinyRaceDefinition.js';
+import { DestinyLoadoutColorDefinition } from '../models/Destiny/Definitions/Loadouts/DestinyLoadoutColorDefinition.js';
+import { DestinyLoadoutIconDefinition } from '../models/Destiny/Definitions/Loadouts/DestinyLoadoutIconDefinition.js';
+import { DestinyLoadoutNameDefinition } from '../models/Destiny/Definitions/Loadouts/DestinyLoadoutNameDefinition.js';
+import { DestinyMilestoneDefinition } from '../models/Destiny/Definitions/Milestones/DestinyMilestoneDefinition.js';
+import { DestinyActivityInteractableDefinition } from '../models/Destiny/Definitions/Activities/DestinyActivityInteractableDefinition.js';
+import { DestinyUnlockDefinition } from '../models/Destiny/Definitions/DestinyUnlockDefinition.js';
+import { DestinyReportReasonCategoryDefinition } from '../models/Destiny/Definitions/Reporting/DestinyReportReasonCategoryDefinition.js';
+import { DestinyMedalTierDefinition } from '../models/Destiny/Definitions/DestinyMedalTierDefinition.js';
+import { DestinyGlobalConstantsDefinition } from '../models/Destiny/Definitions/Common/DestinyGlobalConstantsDefinition.js';
+import { DestinyItemFilterDefinition } from '../models/Destiny/Definitions/Inventory/DestinyItemFilterDefinition.js';
+import { DestinyLoadoutConstantsDefinition } from '../models/Destiny/Definitions/Loadouts/DestinyLoadoutConstantsDefinition.js';
+import { DestinyGuardianRankConstantsDefinition } from '../models/Destiny/Definitions/GuardianRanks/DestinyGuardianRankConstantsDefinition.js';
+import { DestinyFireteamFinderConstantsDefinition } from '../models/Destiny/Definitions/FireteamFinder/DestinyFireteamFinderConstantsDefinition.js';
+import { DestinyFireteamFinderActivityGraphDefinition } from '../models/Destiny/Definitions/FireteamFinder/DestinyFireteamFinderActivityGraphDefinition.js';
+import { DestinyFireteamFinderActivitySetDefinition } from '../models/Destiny/Definitions/FireteamFinder/DestinyFireteamFinderActivitySetDefinition.js';
+import { DestinyFireteamFinderOptionDefinition } from '../models/Destiny/Definitions/FireteamFinder/DestinyFireteamFinderOptionDefinition.js';
+import { DestinyFireteamFinderOptionGroupDefinition } from '../models/Destiny/Definitions/FireteamFinder/DestinyFireteamFinderOptionGroupDefinition.js';
+import { DestinyFireteamFinderLabelDefinition } from '../models/Destiny/Definitions/FireteamFinder/DestinyFireteamFinderLabelDefinition.js';
+import { DestinyFireteamFinderLabelGroupDefinition } from '../models/Destiny/Definitions/FireteamFinder/DestinyFireteamFinderLabelGroupDefinition.js';
+import { DestinyInventoryItemConstantsDefinition } from '../models/Destiny/Definitions/Items/DestinyInventoryItemConstantsDefinition.js';
+import { DestinyDefinition } from '../interfaces/index.js';
 
 export type AllManifestComponents = {
   DestinyProgressionDefinition: DestinyProgressionDefinition;
+  DestinyIconDefinition: DestinyIconDefinition;
   DestinyInventoryItemDefinition: DestinyInventoryItemDefinition;
   DestinyCollectibleDefinition: DestinyCollectibleDefinition;
   DestinyMaterialRequirementSetDefinition: DestinyMaterialRequirementSetDefinition;
@@ -154,17 +157,18 @@ export type AllManifestComponents = {
   DestinyUnlockDefinition: DestinyUnlockDefinition;
   DestinyReportReasonCategoryDefinition: DestinyReportReasonCategoryDefinition;
   DestinyMedalTierDefinition: DestinyMedalTierDefinition;
+  DestinyGlobalConstantsDefinition: DestinyGlobalConstantsDefinition;
+  DestinyItemFilterDefinition: DestinyItemFilterDefinition;
+  DestinyLoadoutConstantsDefinition: DestinyLoadoutConstantsDefinition;
+  DestinyGuardianRankConstantsDefinition: DestinyGuardianRankConstantsDefinition;
+  DestinyFireteamFinderConstantsDefinition: DestinyFireteamFinderConstantsDefinition;
   DestinyFireteamFinderActivityGraphDefinition: DestinyFireteamFinderActivityGraphDefinition;
   DestinyFireteamFinderActivitySetDefinition: DestinyFireteamFinderActivitySetDefinition;
   DestinyFireteamFinderOptionDefinition: DestinyFireteamFinderOptionDefinition;
   DestinyFireteamFinderOptionGroupDefinition: DestinyFireteamFinderOptionGroupDefinition;
   DestinyFireteamFinderLabelDefinition: DestinyFireteamFinderLabelDefinition;
   DestinyFireteamFinderLabelGroupDefinition: DestinyFireteamFinderLabelGroupDefinition;
-  DestinyLoadoutConstantsDefinition: DestinyLoadoutConstantsDefinition;
-  DestinyGuardianRankConstantsDefinition: DestinyGuardianRankConstantsDefinition;
-  DestinyFireteamFinderConstantsDefinition: DestinyFireteamFinderConstantsDefinition;
   DestinyInventoryItemConstantsDefinition: DestinyInventoryItemConstantsDefinition;
-  DestinyItemFilterDefinition: DestinyItemFilterDefinition;
   DestinyArtDyeChannelDefinition: DestinyDefinition<unknown>;
   DestinyArtDyeReferenceDefinition: DestinyDefinition<unknown>;
   DestinyProgressionMappingDefinition: DestinyDefinition<unknown>;
@@ -184,8 +188,53 @@ export type AllManifestComponents = {
   DestinyUnlockCountMappingDefinition: DestinyDefinition<unknown>;
   DestinyUnlockEventDefinition: DestinyDefinition<unknown>;
   DestinyUnlockExpressionMappingDefinition: DestinyDefinition<unknown>;
-  DestinyGlobalConstantsDefinition: DestinyDefinition<unknown>;
-  DestinyInventoryItemLiteDefinition: DestinyDefinition<DestinyInventoryItemDefinition> & { hash: never };
+  DestinyInventoryItemLiteDefinition: Pick<
+    DestinyInventoryItemDefinition,
+    | 'acquireRewardSiteHash'
+    | 'acquireUnlockHash'
+    | 'allowActions'
+    | 'breakerType'
+    | 'classType'
+    | 'defaultDamageType'
+    | 'displayProperties'
+    | 'doesPostmasterPullHaveSideEffects'
+    | 'equippable'
+    | 'inventory'
+    | 'isWrapper'
+    | 'itemSubType'
+    | 'itemType'
+    | 'nonTransferrable'
+    | 'specialItemType'
+  > &
+    Partial<
+      Pick<
+        DestinyInventoryItemDefinition,
+        | 'backgroundColor'
+        | 'breakerTypeHash'
+        | 'collectibleHash'
+        | 'damageTypeHashes'
+        | 'damageTypes'
+        | 'defaultDamageTypeHash'
+        | 'displaySource'
+        | 'equippingBlock'
+        | 'iconWatermark'
+        | 'itemCategoryHashes'
+        | 'itemTypeAndTierDisplayName'
+        | 'itemTypeDisplayName'
+        | 'loreHash'
+        | 'perks'
+        | 'quality'
+        | 'seasonHash'
+        | 'secondaryIcon'
+        | 'secondaryOverlay'
+        | 'secondarySpecial'
+        | 'setData'
+        | 'talentGrid'
+        | 'tooltipNotifications'
+        | 'uiItemDisplayStyle'
+        | 'value'
+      >
+    >;
 };
 
 export type ManifestLanguage =

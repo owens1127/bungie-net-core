@@ -10,9 +10,9 @@
  */
 //
 
-import { DestinyHistoricalStatsActivity } from './DestinyHistoricalStatsActivity';
-import { DestinyPostGameCarnageReportEntry } from './DestinyPostGameCarnageReportEntry';
-import { DestinyPostGameCarnageReportTeamEntry } from './DestinyPostGameCarnageReportTeamEntry';
+import { DestinyHistoricalStatsActivity } from './DestinyHistoricalStatsActivity.js';
+import { DestinyPostGameCarnageReportEntry } from './DestinyPostGameCarnageReportEntry.js';
+import { DestinyPostGameCarnageReportTeamEntry } from './DestinyPostGameCarnageReportTeamEntry.js';
 
 /** @see {@link https://bungie-net.github.io/#/components/schemas/Destiny.HistoricalStats.DestinyPostGameCarnageReportData} */
 

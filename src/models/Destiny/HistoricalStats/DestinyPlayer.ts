@@ -10,7 +10,7 @@
  */
 //
 
-import { UserInfoCard } from '../../User/UserInfoCard';
+import { UserInfoCard } from '../../User/UserInfoCard.js';
 
 /** @see {@link https://bungie-net.github.io/#/components/schemas/Destiny.HistoricalStats.DestinyPlayer} */
 

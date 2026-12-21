@@ -1,5 +1,6 @@
 import { OpenAPIObject, SchemaObject } from 'openapi3-ts';
-import { DefinitionObject, frequentlyNullProperties } from './types.mjs';
+import { DefinitionObject } from './types.mjs';
+import { isPropertyOptional } from './util.mjs';
 import path from 'path';
 import { docComment, generateHeader, generateImports, indent, seeLink, writeOutFile } from './writing-utils.mjs';
 import _ from 'underscore';
@@ -19,7 +20,7 @@ export function generateSuperIndex(componentsByFile: Record<string, DefinitionOb
   });
 
   const modelContents = [
-    'export * from "../interfaces"',
+    'export * from "../interfaces/index.js"',
     ...Array.from(models.entries()).map(([file, impts]) =>
       generateImports(path.join('models', 'index'), file, Array.from(impts), true)
     )
@@ -143,16 +144,7 @@ function generateInterface(
       );
     }
     const comment = docs.length ? docComment(docs.join(' ')) + '\n' : '';
-    return (
-      `${comment}` +
-      `readonly ${param}${
-        schema.nullable ||
-        frequentlyNullProperties.includes(param) ||
-        schema.description?.toLowerCase().includes('null')
-          ? '?'
-          : ''
-      }: ${paramDef};`
-    );
+    return `${comment}` + `readonly ${param}${isPropertyOptional(param, schema) ? '?' : ''}: ${paramDef};`;
   });
 
   const link = seeLink(definition.component);

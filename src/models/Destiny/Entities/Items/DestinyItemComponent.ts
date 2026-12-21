@@ -10,11 +10,11 @@
  */
 //
 
-import { ItemBindStatus } from '../../ItemBindStatus';
-import { ItemLocation } from '../../ItemLocation';
-import { TransferStatuses } from '../../TransferStatuses';
-import { ItemState } from '../../ItemState';
-import { DestinyObjectiveProgress } from '../../Quests/DestinyObjectiveProgress';
+import { ItemBindStatus } from '../../ItemBindStatus.js';
+import { ItemLocation } from '../../ItemLocation.js';
+import { TransferStatuses } from '../../TransferStatuses.js';
+import { ItemState } from '../../ItemState.js';
+import { DestinyObjectiveProgress } from '../../Quests/DestinyObjectiveProgress.js';
 
 /**
  * The base item component, filled with properties that are generally useful to
@@ -107,7 +107,7 @@ export interface DestinyItemComponent {
    * The objective progress for the currently-selected metric definition, to be
    * displayed on the emblem nameplate.
    */
-  readonly metricObjective: DestinyObjectiveProgress;
+  readonly metricObjective?: DestinyObjectiveProgress;
   /**
    * The version of this item, used to index into the versions list in the item
    * definition quality block.
@@ -117,5 +117,7 @@ export interface DestinyItemComponent {
    * If available, a list that describes which item values (rewards) should be shown (
    * true) or hidden (false).
    */
-  readonly itemValueVisibility: boolean[];
+  readonly itemValueVisibility?: boolean[];
+  /** Not documented in the spec; observed in live Bungie data. */
+  readonly dismantlePermission?: number;
 }

@@ -10,8 +10,8 @@
  */
 //
 
-import { DestinyDisplayPropertiesDefinition } from '../Common/DestinyDisplayPropertiesDefinition';
-import { DestinyMilestoneRewardEntryDefinition } from './DestinyMilestoneRewardEntryDefinition';
+import { DestinyDisplayPropertiesDefinition } from '../Common/DestinyDisplayPropertiesDefinition.js';
+import { DestinyMilestoneRewardEntryDefinition } from './DestinyMilestoneRewardEntryDefinition.js';
 
 /**
  * The definition of a category of rewards, that contains many individual rewards.

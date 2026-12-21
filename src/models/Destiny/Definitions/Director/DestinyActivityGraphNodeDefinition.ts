@@ -10,11 +10,11 @@
  */
 //
 
-import { DestinyDisplayPropertiesDefinition } from '../Common/DestinyDisplayPropertiesDefinition';
-import { DestinyPositionDefinition } from '../Common/DestinyPositionDefinition';
-import { DestinyActivityGraphNodeFeaturingStateDefinition } from './DestinyActivityGraphNodeFeaturingStateDefinition';
-import { DestinyActivityGraphNodeActivityDefinition } from './DestinyActivityGraphNodeActivityDefinition';
-import { DestinyActivityGraphNodeStateEntry } from './DestinyActivityGraphNodeStateEntry';
+import { DestinyDisplayPropertiesDefinition } from '../Common/DestinyDisplayPropertiesDefinition.js';
+import { DestinyPositionDefinition } from '../Common/DestinyPositionDefinition.js';
+import { DestinyActivityGraphNodeFeaturingStateDefinition } from './DestinyActivityGraphNodeFeaturingStateDefinition.js';
+import { DestinyActivityGraphNodeActivityDefinition } from './DestinyActivityGraphNodeActivityDefinition.js';
+import { DestinyActivityGraphNodeStateEntry } from './DestinyActivityGraphNodeStateEntry.js';
 
 /**
  * This is the position and other data related to nodes in the activity graph that
@@ -58,4 +58,8 @@ export interface DestinyActivityGraphNodeDefinition {
    * state is actually active at any given time.
    */
   readonly states: DestinyActivityGraphNodeStateEntry[];
+  /** Not documented in the spec; observed in live Bungie data. */
+  readonly uiActivityTypeOverrideHash?: number;
+  /** Not documented in the spec; observed in live Bungie data. */
+  readonly uiStyleHash?: number;
 }

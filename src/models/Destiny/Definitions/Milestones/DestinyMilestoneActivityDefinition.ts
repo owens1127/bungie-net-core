@@ -10,7 +10,7 @@
  */
 //
 
-import { DestinyMilestoneActivityVariantDefinition } from './DestinyMilestoneActivityVariantDefinition';
+import { DestinyMilestoneActivityVariantDefinition } from './DestinyMilestoneActivityVariantDefinition.js';
 
 /**
  * Milestones can have associated activities which provide additional information

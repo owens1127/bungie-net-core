@@ -10,9 +10,9 @@
  */
 //
 
-import { DestinyProgressionResetEntry } from '../DestinyProgressionResetEntry';
-import { DestinyProgressionRewardItemState } from '../DestinyProgressionRewardItemState';
-import { DestinyProgressionRewardItemSocketOverrideState } from '../DestinyProgressionRewardItemSocketOverrideState';
+import { DestinyProgressionResetEntry } from '../DestinyProgressionResetEntry.js';
+import { DestinyProgressionRewardItemState } from '../DestinyProgressionRewardItemState.js';
+import { DestinyProgressionRewardItemSocketOverrideState } from '../DestinyProgressionRewardItemSocketOverrideState.js';
 
 /**
  * Mostly for historical purposes, we segregate Faction progressions from other
@@ -87,15 +87,15 @@ export interface DestinyFactionProgression {
    * Information about historical resets of this progression, if there is any data
    * for it.
    */
-  readonly seasonResets: DestinyProgressionResetEntry[];
+  readonly seasonResets?: DestinyProgressionResetEntry[];
   /**
    * Information about historical rewards for this progression, if there is any data
    * for it.
    */
-  readonly rewardItemStates: DestinyProgressionRewardItemState[];
+  readonly rewardItemStates?: DestinyProgressionRewardItemState[];
   /**
    * Information about items stats and states that have socket overrides, if there is
    * any data for it.
    */
-  readonly rewardItemSocketOverrideStates: { [key: number]: DestinyProgressionRewardItemSocketOverrideState };
+  readonly rewardItemSocketOverrideStates?: { [key: number]: DestinyProgressionRewardItemSocketOverrideState };
 }

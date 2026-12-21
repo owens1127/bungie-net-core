@@ -10,9 +10,9 @@
  */
 //
 
-import { EmailOptInDefinition } from './EmailOptInDefinition';
-import { EmailSubscriptionDefinition } from './EmailSubscriptionDefinition';
-import { EmailViewDefinition } from './EmailViewDefinition';
+import { EmailOptInDefinition } from './EmailOptInDefinition.js';
+import { EmailSubscriptionDefinition } from './EmailSubscriptionDefinition.js';
+import { EmailViewDefinition } from './EmailViewDefinition.js';
 
 /**
  * The set of all email subscription/opt-in settings and definitions.

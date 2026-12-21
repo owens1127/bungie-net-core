@@ -10,7 +10,7 @@
  */
 //
 
-import { ItemPerkVisibility } from '../ItemPerkVisibility';
+import { ItemPerkVisibility } from '../ItemPerkVisibility.js';
 
 /**
  * An intrinsic perk on an item, and the requirements for it to be activated.

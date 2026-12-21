@@ -10,10 +10,12 @@
  */
 //
 
+import { ChatSecuritySetting } from './ChatSecuritySetting.js';
+
 /** @see {@link https://bungie-net.github.io/#/components/schemas/GroupsV2.GroupOptionalConversationEditRequest} */
 
 export interface GroupOptionalConversationEditRequest {
   readonly chatEnabled?: boolean;
   readonly chatName: string;
-  readonly chatSecurity?: number;
+  readonly chatSecurity?: ChatSecuritySetting;
 }

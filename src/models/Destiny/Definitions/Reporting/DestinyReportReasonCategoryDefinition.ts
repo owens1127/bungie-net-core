@@ -10,8 +10,8 @@
  */
 //
 
-import { DestinyDisplayPropertiesDefinition } from '../Common/DestinyDisplayPropertiesDefinition';
-import { DestinyReportReasonDefinition } from './DestinyReportReasonDefinition';
+import { DestinyDisplayPropertiesDefinition } from '../Common/DestinyDisplayPropertiesDefinition.js';
+import { DestinyReportReasonDefinition } from './DestinyReportReasonDefinition.js';
 
 /**
  * If you're going to report someone for a Terms of Service violation, you need to
@@ -44,4 +44,6 @@ export interface DestinyReportReasonCategoryDefinition {
    * but BNet is not yet allowed to show it. Sorry!
    */
   readonly redacted: boolean;
+  /** Not documented in the spec; observed in live Bungie data. */
+  readonly blacklisted?: boolean;
 }

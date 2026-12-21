@@ -10,11 +10,11 @@
  */
 //
 
-import { DestinyProgressionDisplayPropertiesDefinition } from './DestinyProgressionDisplayPropertiesDefinition';
-import { DestinyProgressionScope } from '../DestinyProgressionScope';
-import { DestinyProgressionStepDefinition } from './DestinyProgressionStepDefinition';
-import { DestinyColor } from '../Misc/DestinyColor';
-import { DestinyProgressionRewardItemQuantity } from './DestinyProgressionRewardItemQuantity';
+import { DestinyProgressionDisplayPropertiesDefinition } from './DestinyProgressionDisplayPropertiesDefinition.js';
+import { DestinyProgressionScope } from '../DestinyProgressionScope.js';
+import { DestinyProgressionStepDefinition } from './DestinyProgressionStepDefinition.js';
+import { DestinyColor } from '../Misc/DestinyColor.js';
+import { DestinyProgressionRewardItemQuantity } from './DestinyProgressionRewardItemQuantity.js';
 
 /**
  * A "Progression" in Destiny is best explained by an example.
@@ -61,7 +61,7 @@ export interface DestinyProgressionDefinition {
    * If there's a description of how to earn this progression in the local config,
    * this will be that localized description.
    */
-  readonly source: string;
+  readonly source?: string;
   /**
    * Progressions are divided into Steps, which roughly equate to "Levels" in the
    * traditional sense of a Progression. Notably, the last step can be repeated
@@ -72,7 +72,7 @@ export interface DestinyProgressionDefinition {
    * These and more calculations are done for you if you grab live character
    * progression data, such as in the DestinyCharacterProgressionComponent.
    */
-  readonly steps: DestinyProgressionStepDefinition[];
+  readonly steps?: DestinyProgressionStepDefinition[];
   /**
    * If true, the Progression is something worth showing to users.
    *
@@ -90,13 +90,13 @@ export interface DestinyProgressionDefinition {
    */
   readonly factionHash?: number;
   /** The #RGB string value for the color related to this progression, if there is one. */
-  readonly color: DestinyColor;
+  readonly color?: DestinyColor;
   /**
    * For progressions that have it, this is the rank icon we use in the Companion,
    * displayed above the progressions' rank value.
    */
-  readonly rankIcon: string;
-  readonly rewardItems: DestinyProgressionRewardItemQuantity[];
+  readonly rankIcon?: string;
+  readonly rewardItems?: DestinyProgressionRewardItemQuantity[];
   /**
    * The unique identifier for this entity. Guaranteed to be unique for the type of
    * entity, but not globally.
@@ -112,4 +112,12 @@ export interface DestinyProgressionDefinition {
    * but BNet is not yet allowed to show it. Sorry!
    */
   readonly redacted: boolean;
+  /** Not documented in the spec; observed in live Bungie data. */
+  readonly blacklisted?: boolean;
+  /** Not documented in the spec; observed in live Bungie data. */
+  readonly currentResetCountUnlockValueHash?: number;
+  /** Not documented in the spec; observed in live Bungie data. */
+  readonly progressToNextStepScaling?: number;
+  /** Not documented in the spec; observed in live Bungie data. */
+  readonly storageMappingIndex?: number;
 }

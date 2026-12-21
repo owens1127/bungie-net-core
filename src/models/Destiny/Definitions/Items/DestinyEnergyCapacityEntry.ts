@@ -10,7 +10,7 @@
  */
 //
 
-import { DestinyEnergyType } from '../../DestinyEnergyType';
+import { DestinyEnergyType } from '../../DestinyEnergyType.js';
 
 /**
  * Items can have Energy Capacity, and plugs can provide that capacity such as on a

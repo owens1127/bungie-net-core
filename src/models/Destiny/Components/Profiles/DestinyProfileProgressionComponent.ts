@@ -10,7 +10,7 @@
  */
 //
 
-import { DestinyArtifactProfileScoped } from '../../Artifacts/DestinyArtifactProfileScoped';
+import { DestinyArtifactProfileScoped } from '../../Artifacts/DestinyArtifactProfileScoped.js';
 
 /**
  * The set of progression-related information that applies at a Profile-wide level

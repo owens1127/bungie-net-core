@@ -10,7 +10,7 @@
  */
 //
 
-import { DestinyMilestoneQuestRewardItem } from './DestinyMilestoneQuestRewardItem';
+import { DestinyMilestoneQuestRewardItem } from './DestinyMilestoneQuestRewardItem.js';
 
 /**
  * If rewards are given in a quest - as opposed to overall in the entire Milestone -

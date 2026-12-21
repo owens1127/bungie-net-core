@@ -10,7 +10,7 @@
  */
 //
 
-import { TrendingCategory } from './TrendingCategory';
+import { TrendingCategory } from './TrendingCategory.js';
 
 /** @see {@link https://bungie-net.github.io/#/components/schemas/Trending.TrendingCategories} */
 

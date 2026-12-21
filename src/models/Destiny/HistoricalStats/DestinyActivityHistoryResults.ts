@@ -10,7 +10,7 @@
  */
 //
 
-import { DestinyHistoricalStatsPeriodGroup } from './DestinyHistoricalStatsPeriodGroup';
+import { DestinyHistoricalStatsPeriodGroup } from './DestinyHistoricalStatsPeriodGroup.js';
 
 /** @see {@link https://bungie-net.github.io/#/components/schemas/Destiny.HistoricalStats.DestinyActivityHistoryResults} */
 

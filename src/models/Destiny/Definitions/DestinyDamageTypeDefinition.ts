@@ -10,9 +10,9 @@
  */
 //
 
-import { DestinyDisplayPropertiesDefinition } from './Common/DestinyDisplayPropertiesDefinition';
-import { DamageType } from '../DamageType';
-import { DestinyColor } from '../Misc/DestinyColor';
+import { DestinyDisplayPropertiesDefinition } from './Common/DestinyDisplayPropertiesDefinition.js';
+import { DamageType } from '../DamageType.js';
+import { DestinyColor } from '../Misc/DestinyColor.js';
 
 /**
  * All damage types that are possible in the game are defined here, along with
@@ -24,7 +24,7 @@ export interface DestinyDamageTypeDefinition {
   /** The description of the damage type, icon etc... */
   readonly displayProperties: DestinyDisplayPropertiesDefinition;
   /** A variant of the icon that is transparent and colorless. */
-  readonly transparentIconPath: string;
+  readonly transparentIconPath?: string;
   /**
    * If TRUE, the game shows this damage type's icon. Otherwise, it doesn't. Whether
    * you show it or not is up to you.
@@ -39,7 +39,7 @@ export interface DestinyDamageTypeDefinition {
    * A color associated with the damage type. The displayProperties icon is tinted
    * with a color close to this.
    */
-  readonly color: DestinyColor;
+  readonly color?: DestinyColor;
   /**
    * The unique identifier for this entity. Guaranteed to be unique for the type of
    * entity, but not globally.
@@ -55,4 +55,6 @@ export interface DestinyDamageTypeDefinition {
    * but BNet is not yet allowed to show it. Sorry!
    */
   readonly redacted: boolean;
+  /** Not documented in the spec; observed in live Bungie data. */
+  readonly blacklisted?: boolean;
 }

@@ -1,8 +1,31 @@
-import mkdirp from 'mkdirp';
-import { writeFile } from 'fs';
+import { mkdir, writeFile } from 'fs';
+import prettier from 'prettier';
 import path from 'path';
 import _ from 'underscore';
 import { OpenAPIObject } from 'openapi3-ts';
+import { textPatches } from './overrides.mjs';
+
+const appliedPatches = new Set<number>();
+
+function applyTextPatches(fullPath: string, contents: string): string {
+  const normalized = path.normalize(fullPath);
+  return textPatches.reduce((text, patch, index) => {
+    if (path.normalize(patch.file) !== normalized || !text.includes(patch.find)) return text;
+    appliedPatches.add(index);
+    return text.split(patch.find).join(patch.replace);
+  }, contents);
+}
+
+export function assertAllTextPatchesApplied() {
+  const unapplied = textPatches.filter((_patch, index) => !appliedPatches.has(index));
+  if (unapplied.length) {
+    throw new Error(
+      `Text patches in overrides.mts matched nothing; the spec may have changed:\n${unapplied
+        .map(patch => `${patch.file}: ${patch.find}`)
+        .join('\n')}`
+    );
+  }
+}
 
 export function generateHeader(doc: OpenAPIObject): string {
   const { info } = doc;
@@ -53,15 +76,29 @@ export function indent(text: string, indentLevel: number) {
   return lines.map(line => '  '.repeat(indentLevel) + line).join('\n');
 }
 
-export async function writeOutFile(filename: string, suffix: string, contents: string) {
-  const fullPath = filename + suffix;
-  try {
-    await mkdirp(path.dirname(fullPath));
+const pendingWrites: Promise<void>[] = [];
 
-    writeFile(fullPath, contents, () => {});
-  } catch (e) {
-    console.error(e);
-  }
+const format = (fullPath: string, contents: string) =>
+  prettier.format(contents, { ...prettier.resolveConfig.sync(fullPath), filepath: fullPath });
+
+export function writeOutFile(filename: string, suffix: string, contents: string) {
+  const fullPath = filename + suffix;
+  pendingWrites.push(
+    new Promise<void>((resolve, reject) =>
+      mkdir(path.dirname(fullPath), { recursive: true }, error => (error ? reject(error) : resolve()))
+    ).then(
+      () =>
+        new Promise<void>((resolve, reject) =>
+          writeFile(fullPath, format(fullPath, applyTextPatches(fullPath, contents)), error =>
+            error ? reject(error) : resolve()
+          )
+        )
+    )
+  );
+}
+
+export async function flushWrites() {
+  await Promise.all(pendingWrites);
 }
 
 export function generateImports(
@@ -73,11 +110,11 @@ export function generateImports(
   const components = _.compact(componentNames);
   if (fileName === currentFile || !components.length) return null;
   const start = path.join(process.cwd(), './src', currentFile);
-  const end = path.join(process.cwd(), './src', fileName);
+  const end = path.join(process.cwd(), './src', fileName === './' ? './index' : fileName);
   const relative = path.relative(start, end);
   return `${exprt ? 'export' : 'import'} { ${components.join(', ')} } from '${
     relative.startsWith('../../') ? relative.substring(3) : relative.substring(1)
-  }'`;
+  }.js'`;
 }
 
 export function seeLink(component: string) {

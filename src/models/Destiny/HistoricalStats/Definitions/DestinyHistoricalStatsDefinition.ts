@@ -10,11 +10,12 @@
  */
 //
 
-import { DestinyStatsGroupType } from './DestinyStatsGroupType';
-import { PeriodType } from './PeriodType';
-import { DestinyActivityModeType } from './DestinyActivityModeType';
-import { DestinyStatsCategoryType } from './DestinyStatsCategoryType';
-import { UnitType } from './UnitType';
+import { DestinyStatsGroupType } from './DestinyStatsGroupType.js';
+import { PeriodType } from './PeriodType.js';
+import { DestinyActivityModeType } from './DestinyActivityModeType.js';
+import { DestinyStatsCategoryType } from './DestinyStatsCategoryType.js';
+import { UnitType } from './UnitType.js';
+import { DestinyStatsMergeMethod } from './DestinyStatsMergeMethod.js';
 
 /** @see {@link https://bungie-net.github.io/#/components/schemas/Destiny.HistoricalStats.Definitions.DestinyHistoricalStatsDefinition} */
 
@@ -32,15 +33,15 @@ export interface DestinyHistoricalStatsDefinition {
   /** Display name */
   readonly statName: string;
   /** Display name abbreviated */
-  readonly statNameAbbr: string;
+  readonly statNameAbbr?: string;
   /** Description of a stat if applicable. */
-  readonly statDescription: string;
+  readonly statDescription?: string;
   /** Unit, if any, for the statistic */
   readonly unitType: UnitType;
   /** Optional URI to an icon for the statistic */
-  readonly iconImage: string;
+  readonly iconImage?: string;
   /** Optional icon for the statistic */
-  readonly mergeMethod?: number;
+  readonly mergeMethod?: DestinyStatsMergeMethod;
   /** Localized Unit Name for the stat. */
   readonly unitLabel: string;
   /** Weight assigned to this stat indicating its relative impressiveness. */
@@ -50,4 +51,14 @@ export interface DestinyHistoricalStatsDefinition {
    * DestinyMedalTierDefinition in the manifest.
    */
   readonly medalTierHash?: number;
+  /** Not documented in the spec; observed in live Bungie data. */
+  readonly bestActivityIdPropertyName?: string;
+  /** Not documented in the spec; observed in live Bungie data. */
+  readonly contentIconOverrideId?: string;
+  /** Not documented in the spec; observed in live Bungie data. */
+  readonly hash?: number;
+  /** Not documented in the spec; observed in live Bungie data. */
+  readonly hashSigned?: number;
+  /** Not documented in the spec; observed in live Bungie data. */
+  readonly medalTierIdentifier?: string;
 }

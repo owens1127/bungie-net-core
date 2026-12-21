@@ -10,7 +10,7 @@
  */
 //
 
-import { DestinyObjectiveProgress } from '../../Quests/DestinyObjectiveProgress';
+import { DestinyObjectiveProgress } from '../../Quests/DestinyObjectiveProgress.js';
 
 /**
  * Plugs are non-instanced items that can provide Stat and Perk benefits when
@@ -35,7 +35,7 @@ export interface DestinyItemPlugComponent {
    * progressDescription property. Refer to the plug's itemHash and objective
    * property for more information if you would like to display even more data.
    */
-  readonly plugObjectives: DestinyObjectiveProgress[];
+  readonly plugObjectives?: DestinyObjectiveProgress[];
   /**
    * The hash identifier of the DestinyInventoryItemDefinition that represents this
    * plug. Mapped to DestinyInventoryItemDefinition in the manifest.
@@ -52,7 +52,7 @@ export interface DestinyItemPlugComponent {
    *
    * This list will be empty if the plug can be inserted.
    */
-  readonly insertFailIndexes: number[];
+  readonly insertFailIndexes?: number[];
   /**
    * If a plug is not enabled, this will be populated with indexes into the plug item
    * definition's plug.enabledRules property, so that you can show the reasons why it
@@ -60,7 +60,7 @@ export interface DestinyItemPlugComponent {
    *
    * This list will be empty if the plug is enabled.
    */
-  readonly enableFailIndexes: number[];
+  readonly enableFailIndexes?: number[];
   /** If available, this is the stack size to display for the socket plug item. */
   readonly stackSize?: number;
   /** If available, this is the maximum stack size to display for the socket plug item. */

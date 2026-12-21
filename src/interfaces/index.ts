@@ -1,8 +1,8 @@
-export { BungieNetResponse } from './BungieNetResponse';
-export { DestinyBaseItemComponentSet } from './DestinyBaseItemComponentSet';
-export { DestinyDefinition } from './DestinyDefinition';
-export { DestinyItemComponentSet } from './DestinyItemComponentSet';
-export { DestinyVendorItemComponentSet } from './DestinyVendorItemComponentSet';
-export { DictionaryComponentResponse } from './DictionaryComponentResponse';
-export { ResponseComponent } from './ResponseComponent';
-export { SingleComponentResponse } from './SingleComponentResponse';
+export { BungieNetResponse } from './BungieNetResponse.js';
+export { DestinyBaseItemComponentSet } from './DestinyBaseItemComponentSet.js';
+export { DestinyDefinition } from './DestinyDefinition.js';
+export { DestinyItemComponentSet } from './DestinyItemComponentSet.js';
+export { DestinyVendorItemComponentSet } from './DestinyVendorItemComponentSet.js';
+export { DictionaryComponentResponse } from './DictionaryComponentResponse.js';
+export { ResponseComponent } from './ResponseComponent.js';
+export { SingleComponentResponse } from './SingleComponentResponse.js';

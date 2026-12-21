@@ -10,7 +10,7 @@
  */
 //
 
-import { DestinySocketArrayType } from './DestinySocketArrayType';
+import { DestinySocketArrayType } from './DestinySocketArrayType.js';
 
 /**
  * Represents all of the data related to a single plug to be inserted.

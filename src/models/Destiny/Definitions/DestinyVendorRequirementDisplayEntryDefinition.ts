@@ -17,7 +17,7 @@
  */
 
 export interface DestinyVendorRequirementDisplayEntryDefinition {
-  readonly icon: string;
+  readonly icon?: string;
   readonly name: string;
   readonly source: string;
   readonly type: string;

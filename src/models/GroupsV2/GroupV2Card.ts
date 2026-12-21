@@ -10,10 +10,10 @@
  */
 //
 
-import { GroupType } from './GroupType';
-import { MembershipOption } from './MembershipOption';
-import { Capabilities } from './Capabilities';
-import { GroupV2ClanInfo } from './GroupV2ClanInfo';
+import { GroupType } from './GroupType.js';
+import { MembershipOption } from './MembershipOption.js';
+import { Capabilities } from './Capabilities.js';
+import { GroupV2ClanInfo } from './GroupV2ClanInfo.js';
 
 /**
  * A small infocard of group information, usually used for when a list of groups

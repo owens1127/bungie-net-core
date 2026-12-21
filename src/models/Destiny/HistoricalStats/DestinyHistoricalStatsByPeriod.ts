@@ -10,16 +10,16 @@
  */
 //
 
-import { DestinyHistoricalStatsValue } from './DestinyHistoricalStatsValue';
-import { DestinyHistoricalStatsPeriodGroup } from './DestinyHistoricalStatsPeriodGroup';
+import { DestinyHistoricalStatsValue } from './DestinyHistoricalStatsValue.js';
+import { DestinyHistoricalStatsPeriodGroup } from './DestinyHistoricalStatsPeriodGroup.js';
 
 /** @see {@link https://bungie-net.github.io/#/components/schemas/Destiny.HistoricalStats.DestinyHistoricalStatsByPeriod} */
 
 export interface DestinyHistoricalStatsByPeriod {
   readonly allTime: { [key: string]: DestinyHistoricalStatsValue };
-  readonly allTimeTier1: { [key: string]: DestinyHistoricalStatsValue };
-  readonly allTimeTier2: { [key: string]: DestinyHistoricalStatsValue };
-  readonly allTimeTier3: { [key: string]: DestinyHistoricalStatsValue };
-  readonly daily: DestinyHistoricalStatsPeriodGroup[];
-  readonly monthly: DestinyHistoricalStatsPeriodGroup[];
+  readonly allTimeTier1?: { [key: string]: DestinyHistoricalStatsValue };
+  readonly allTimeTier2?: { [key: string]: DestinyHistoricalStatsValue };
+  readonly allTimeTier3?: { [key: string]: DestinyHistoricalStatsValue };
+  readonly daily?: DestinyHistoricalStatsPeriodGroup[];
+  readonly monthly?: DestinyHistoricalStatsPeriodGroup[];
 }

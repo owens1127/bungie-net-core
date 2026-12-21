@@ -18,4 +18,6 @@ export interface DestinyMilestoneChallengeDefinition {
    * the manifest.
    */
   readonly challengeObjectiveHash: number;
+  /** Not documented in the spec; observed in live Bungie data. */
+  readonly completeUnlockHash?: number;
 }

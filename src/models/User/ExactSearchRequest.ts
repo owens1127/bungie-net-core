@@ -14,5 +14,5 @@
 
 export interface ExactSearchRequest {
   readonly displayName: string;
-  readonly displayNameCode: number;
+  readonly displayNameCode?: number;
 }

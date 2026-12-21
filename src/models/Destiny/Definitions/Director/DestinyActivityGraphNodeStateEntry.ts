@@ -10,7 +10,7 @@
  */
 //
 
-import { DestinyGraphNodeState } from '../../DestinyGraphNodeState';
+import { DestinyGraphNodeState } from '../../DestinyGraphNodeState.js';
 
 /**
  * Represents a single state that a graph node might end up in. Depending on what's

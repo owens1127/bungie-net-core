@@ -10,7 +10,7 @@
  */
 //
 
-import { DestinyActivityModeType } from '../HistoricalStats/Definitions/DestinyActivityModeType';
+import { DestinyActivityModeType } from '../HistoricalStats/Definitions/DestinyActivityModeType.js';
 
 /**
  * If the activity is a playlist, this is the definition for a specific entry in
@@ -34,7 +34,7 @@ export interface DestinyActivityPlaylistItemDefinition {
    * If the playlist entry had an activity mode directly defined on it, this will be
    * the enum value of that mode.
    */
-  readonly directActivityModeType?: number;
+  readonly directActivityModeType?: DestinyActivityModeType;
   /**
    * The hash identifiers for Activity Modes relevant to this entry. Mapped to
    * DestinyActivityModeDefinition in the manifest.
@@ -45,4 +45,6 @@ export interface DestinyActivityPlaylistItemDefinition {
    * enums.
    */
   readonly activityModeTypes: DestinyActivityModeType[];
+  /** Not documented in the spec; observed in live Bungie data. */
+  readonly weight?: number;
 }

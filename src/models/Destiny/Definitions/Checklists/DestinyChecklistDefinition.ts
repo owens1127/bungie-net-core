@@ -10,9 +10,9 @@
  */
 //
 
-import { DestinyDisplayPropertiesDefinition } from '../Common/DestinyDisplayPropertiesDefinition';
-import { DestinyScope } from '../../DestinyScope';
-import { DestinyChecklistEntryDefinition } from './DestinyChecklistEntryDefinition';
+import { DestinyDisplayPropertiesDefinition } from '../Common/DestinyDisplayPropertiesDefinition.js';
+import { DestinyScope } from '../../DestinyScope.js';
+import { DestinyChecklistEntryDefinition } from './DestinyChecklistEntryDefinition.js';
 
 /**
  * By public demand, Checklists are loose sets of "things to do/things you have
@@ -63,4 +63,6 @@ export interface DestinyChecklistDefinition {
    * but BNet is not yet allowed to show it. Sorry!
    */
   readonly redacted: boolean;
+  /** Not documented in the spec; observed in live Bungie data. */
+  readonly blacklisted?: boolean;
 }

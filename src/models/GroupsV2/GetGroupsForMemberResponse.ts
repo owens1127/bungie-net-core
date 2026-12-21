@@ -10,8 +10,8 @@
  */
 //
 
-import { GroupMembership } from './GroupMembership';
-import { PagedQuery } from '../Queries/PagedQuery';
+import { GroupMembership } from './GroupMembership.js';
+import { PagedQuery } from '../Queries/PagedQuery.js';
 
 /** @see {@link https://bungie-net.github.io/#/components/schemas/GroupsV2.GetGroupsForMemberResponse} */
 

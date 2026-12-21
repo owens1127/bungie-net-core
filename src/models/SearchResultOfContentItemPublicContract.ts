@@ -10,8 +10,8 @@
  */
 //
 
-import { ContentItemPublicContract } from './Content/ContentItemPublicContract';
-import { PagedQuery } from './Queries/PagedQuery';
+import { ContentItemPublicContract } from './Content/ContentItemPublicContract.js';
+import { PagedQuery } from './Queries/PagedQuery.js';
 
 /** @see {@link https://bungie-net.github.io/#/components/schemas/SearchResultOfContentItemPublicContract} */
 

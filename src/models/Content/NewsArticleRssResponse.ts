@@ -10,7 +10,7 @@
  */
 //
 
-import { NewsArticleRssItem } from './NewsArticleRssItem';
+import { NewsArticleRssItem } from './NewsArticleRssItem.js';
 
 /** @see {@link https://bungie-net.github.io/#/components/schemas/Content.NewsArticleRssResponse} */
 

@@ -10,7 +10,8 @@
  */
 //
 
-import { DestinyPublicMilestoneActivityVariant } from './DestinyPublicMilestoneActivityVariant';
+import { DestinyPublicMilestoneActivityVariant } from './DestinyPublicMilestoneActivityVariant.js';
+import { DestinyActivityModeType } from '../HistoricalStats/Definitions/DestinyActivityModeType.js';
 
 /**
  * A milestone may have one or more conceptual Activities associated with it, and
@@ -52,5 +53,5 @@ export interface DestinyPublicMilestoneActivity {
    * The enumeration equivalent of the most specific Activity Mode under which this
    * activity is played.
    */
-  readonly activityModeType?: number;
+  readonly activityModeType?: DestinyActivityModeType;
 }

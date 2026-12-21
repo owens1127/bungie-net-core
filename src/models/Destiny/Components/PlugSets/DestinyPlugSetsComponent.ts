@@ -10,7 +10,7 @@
  */
 //
 
-import { DestinyItemPlug } from '../../Sockets/DestinyItemPlug';
+import { DestinyItemPlug } from '../../Sockets/DestinyItemPlug.js';
 
 /**
  * Sockets may refer to a "Plug Set": a set of reusable plugs that may be shared

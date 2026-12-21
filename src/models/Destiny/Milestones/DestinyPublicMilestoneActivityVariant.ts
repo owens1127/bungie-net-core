@@ -10,6 +10,8 @@
  */
 //
 
+import { DestinyActivityModeType } from '../HistoricalStats/Definitions/DestinyActivityModeType.js';
+
 /**
  * Represents a variant of an activity that's relevant to a milestone.
  * @see {@link https://bungie-net.github.io/#/components/schemas/Destiny.Milestones.DestinyPublicMilestoneActivityVariant}
@@ -36,5 +38,5 @@ export interface DestinyPublicMilestoneActivityVariant {
    * The enumeration equivalent of the most specific Activity Mode under which this
    * activity is played.
    */
-  readonly activityModeType?: number;
+  readonly activityModeType?: DestinyActivityModeType;
 }

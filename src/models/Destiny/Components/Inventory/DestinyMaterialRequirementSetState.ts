@@ -10,7 +10,7 @@
  */
 //
 
-import { DestinyMaterialRequirementState } from './DestinyMaterialRequirementState';
+import { DestinyMaterialRequirementState } from './DestinyMaterialRequirementState.js';
 
 /** @see {@link https://bungie-net.github.io/#/components/schemas/Destiny.Components.Inventory.DestinyMaterialRequirementSetState} */
 

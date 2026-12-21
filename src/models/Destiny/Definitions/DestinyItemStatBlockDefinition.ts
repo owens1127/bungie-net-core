@@ -10,7 +10,7 @@
  */
 //
 
-import { DestinyInventoryItemStatDefinition } from './DestinyInventoryItemStatDefinition';
+import { DestinyInventoryItemStatDefinition } from './DestinyInventoryItemStatDefinition.js';
 
 /**
  * Information about the item's calculated stats, with as much data as we can find

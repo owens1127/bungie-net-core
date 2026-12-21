@@ -10,7 +10,7 @@
  */
 //
 
-import { DestinyStat } from '../../DestinyStat';
+import { DestinyStat } from '../../DestinyStat.js';
 
 /**
  * If you want the stats on an item's instanced data, get this component.

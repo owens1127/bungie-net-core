@@ -10,8 +10,8 @@
  */
 //
 
-import { DestinyDisplayPropertiesDefinition } from '../Common/DestinyDisplayPropertiesDefinition';
-import { FireteamFinderOptionValueFlags } from '../../FireteamFinderOptionValueFlags';
+import { DestinyDisplayPropertiesDefinition } from '../Common/DestinyDisplayPropertiesDefinition.js';
+import { FireteamFinderOptionValueFlags } from '../../FireteamFinderOptionValueFlags.js';
 
 /** @see {@link https://bungie-net.github.io/#/components/schemas/Destiny.Definitions.FireteamFinder.DestinyFireteamFinderOptionValueDefinition} */
 

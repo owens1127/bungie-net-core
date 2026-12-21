@@ -10,10 +10,10 @@
  */
 //
 
-import { Capabilities } from './Capabilities';
-import { BungieMembershipType } from '../BungieMembershipType';
-import { HostGuidedGamesPermissionLevel } from './HostGuidedGamesPermissionLevel';
-import { RuntimeGroupMemberType } from './RuntimeGroupMemberType';
+import { Capabilities } from './Capabilities.js';
+import { BungieMembershipType } from '../BungieMembershipType.js';
+import { HostGuidedGamesPermissionLevel } from './HostGuidedGamesPermissionLevel.js';
+import { RuntimeGroupMemberType } from './RuntimeGroupMemberType.js';
 
 /** @see {@link https://bungie-net.github.io/#/components/schemas/GroupsV2.GroupFeatures} */
 

@@ -10,11 +10,13 @@
  */
 //
 
+import { DropStateEnum } from '../Streaming/DropStateEnum.js';
+
 /** @see {@link https://bungie-net.github.io/#/components/schemas/Tokens.TwitchDropHistoryResponse} */
 
 export interface TwitchDropHistoryResponse {
   readonly Title: string;
   readonly Description: string;
   readonly CreatedAt?: string;
-  readonly ClaimState?: number;
+  readonly ClaimState?: DropStateEnum;
 }

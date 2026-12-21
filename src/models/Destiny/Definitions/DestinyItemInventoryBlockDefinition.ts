@@ -10,7 +10,7 @@
  */
 //
 
-import { TierType } from '../TierType';
+import { TierType } from '../TierType.js';
 
 /**
  * If the item can exist in an inventory - the overwhelming majority of them can
@@ -25,7 +25,7 @@ export interface DestinyItemInventoryBlockDefinition {
    * in a given inventory. Note that this is different from the equipping block's
    * unique label, which is used for equipping uniqueness.
    */
-  readonly stackUniqueLabel: string;
+  readonly stackUniqueLabel?: string;
   /** The maximum quantity of this item that can exist in a stack. */
   readonly maxStackSize: number;
   /**
@@ -57,25 +57,27 @@ export interface DestinyItemInventoryBlockDefinition {
    * have to look up the definition every time. However, it's mostly a holdover from
    * days before we had a DestinyItemTierTypeDefinition to refer to.
    */
-  readonly tierTypeName: string;
+  readonly tierTypeName?: string;
   /**
    * The enumeration matching the tier type of the item to known values, again for
    * convenience sake.
    */
   readonly tierType: TierType;
   /** The tooltip message to show, if any, when the item expires. */
-  readonly expirationTooltip: string;
+  readonly expirationTooltip?: string;
   /** If the item expires while playing in an activity, we show a different message. */
-  readonly expiredInActivityMessage: string;
+  readonly expiredInActivityMessage?: string;
   /**
    * If the item expires in orbit, we show a... more different message. ("Consummate
    * V's, consummate!")
    */
-  readonly expiredInOrbitMessage: string;
+  readonly expiredInOrbitMessage?: string;
   readonly suppressExpirationWhenObjectivesComplete: boolean;
   /**
    * A reference to the associated crafting 'recipe' item definition, if this item
    * can be crafted. Mapped to DestinyInventoryItemDefinition in the manifest.
    */
   readonly recipeItemHash?: number;
+  /** Not documented in the spec; observed in live Bungie data. */
+  readonly nonTransferrableOriginal?: boolean;
 }

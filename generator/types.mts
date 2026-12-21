@@ -62,8 +62,16 @@ export enum ServiceInterfaces {
   DestinyDefinition = 'DestinyDefinition'
 }
 
-export const frequentlyNullProperties = ['itemCategoryHashes'];
-
 export const DestinyComponentTypeEnumComponent = '#/components/schemas/Destiny.DestinyComponentType';
 
 export const DestinyDefinitionModel = '#/components/schemas/Destiny.Definitions.DestinyDefinition';
+
+export type EndpointStatus = 'public' | 'scoped' | 'restricted' | 'preview' | 'obsolete' | 'disabled';
+
+export interface EndpointMeta {
+  status: EndpointStatus;
+  scopes: string[];
+  throttleSeconds?: number;
+  note?: string;
+  evidence?: string;
+}

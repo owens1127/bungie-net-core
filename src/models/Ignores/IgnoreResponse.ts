@@ -10,7 +10,7 @@
  */
 //
 
-import { IgnoreStatus } from './IgnoreStatus';
+import { IgnoreStatus } from './IgnoreStatus.js';
 
 /** @see {@link https://bungie-net.github.io/#/components/schemas/Ignores.IgnoreResponse} */
 

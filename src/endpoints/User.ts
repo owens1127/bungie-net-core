@@ -10,17 +10,17 @@
  */
 //
 
-import { BungieHttpProtocol } from './..';
-import { BungieNetResponse } from '../interfaces/BungieNetResponse';
-import { GeneralUser } from '../models/User/GeneralUser';
-import { BungieCredentialType } from '../models/BungieCredentialType';
-import { GetCredentialTypesForAccountResponse } from '../models/User/Models/GetCredentialTypesForAccountResponse';
-import { UserTheme } from '../models/Config/UserTheme';
-import { BungieMembershipType } from '../models/BungieMembershipType';
-import { UserMembershipData } from '../models/User/UserMembershipData';
-import { HardLinkedUserMembership } from '../models/User/HardLinkedUserMembership';
-import { UserSearchResponse } from '../models/User/UserSearchResponse';
-import { UserSearchPrefixRequest } from '../models/User/UserSearchPrefixRequest';
+import { BungieHttpProtocol } from '../index.js';
+import { BungieNetResponse } from '../interfaces/BungieNetResponse.js';
+import { GeneralUser } from '../models/User/GeneralUser.js';
+import { BungieCredentialType } from '../models/BungieCredentialType.js';
+import { GetCredentialTypesForAccountResponse } from '../models/User/Models/GetCredentialTypesForAccountResponse.js';
+import { UserTheme } from '../models/Config/UserTheme.js';
+import { BungieMembershipType } from '../models/BungieMembershipType.js';
+import { UserMembershipData } from '../models/User/UserMembershipData.js';
+import { HardLinkedUserMembership } from '../models/User/HardLinkedUserMembership.js';
+import { UserSearchResponse } from '../models/User/UserSearchResponse.js';
+import { UserSearchPrefixRequest } from '../models/User/UserSearchPrefixRequest.js';
 
 /**
  * Loads a bungienet user by membership id.
@@ -116,6 +116,7 @@ export async function getMembershipDataById(
  * Returns a list of accounts associated with signed in user. This is useful for
  * OAuth implementations that do not give you access to the token response.
  * @see {@link https://bungie-net.github.io/#User.GetMembershipDataForCurrentUser}
+ * @requires OAuth scope: ReadBasicUserProfile
  */
 export async function getMembershipDataForCurrentUser(
   http: BungieHttpProtocol
@@ -152,6 +153,7 @@ export async function getMembershipFromHardLinkedCredential(
 /**
  * [OBSOLETE] Do not use this to search users, use SearchByGlobalNamePost instead.
  * @see {@link https://bungie-net.github.io/#User.SearchByGlobalNamePrefix}
+ * @deprecated Marked obsolete by Bungie.
  */
 export async function searchByGlobalNamePrefix(
   http: BungieHttpProtocol,

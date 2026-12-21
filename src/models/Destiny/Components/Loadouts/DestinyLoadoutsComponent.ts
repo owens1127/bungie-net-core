@@ -10,7 +10,7 @@
  */
 //
 
-import { DestinyLoadoutComponent } from './DestinyLoadoutComponent';
+import { DestinyLoadoutComponent } from './DestinyLoadoutComponent.js';
 
 /** @see {@link https://bungie-net.github.io/#/components/schemas/Destiny.Components.Loadouts.DestinyLoadoutsComponent} */
 

@@ -10,14 +10,14 @@
  */
 //
 
-import { DestinyDisplayPropertiesDefinition } from '../Common/DestinyDisplayPropertiesDefinition';
-import { DestinyMilestoneDisplayPreference } from './DestinyMilestoneDisplayPreference';
-import { DestinyMilestoneType } from './DestinyMilestoneType';
-import { DestinyMilestoneQuestDefinition } from './DestinyMilestoneQuestDefinition';
-import { DestinyMilestoneRewardCategoryDefinition } from './DestinyMilestoneRewardCategoryDefinition';
-import { DestinyMilestoneVendorDefinition } from './DestinyMilestoneVendorDefinition';
-import { DestinyMilestoneValueDefinition } from './DestinyMilestoneValueDefinition';
-import { DestinyMilestoneChallengeActivityDefinition } from './DestinyMilestoneChallengeActivityDefinition';
+import { DestinyDisplayPropertiesDefinition } from '../Common/DestinyDisplayPropertiesDefinition.js';
+import { DestinyMilestoneDisplayPreference } from './DestinyMilestoneDisplayPreference.js';
+import { DestinyMilestoneType } from './DestinyMilestoneType.js';
+import { DestinyMilestoneQuestDefinition } from './DestinyMilestoneQuestDefinition.js';
+import { DestinyMilestoneRewardCategoryDefinition } from './DestinyMilestoneRewardCategoryDefinition.js';
+import { DestinyMilestoneVendorDefinition } from './DestinyMilestoneVendorDefinition.js';
+import { DestinyMilestoneValueDefinition } from './DestinyMilestoneValueDefinition.js';
+import { DestinyMilestoneChallengeActivityDefinition } from './DestinyMilestoneChallengeActivityDefinition.js';
 
 /**
  * Milestones are an in-game concept where they're attempting to tell you what you
@@ -75,9 +75,9 @@ export interface DestinyMilestoneDefinition {
    * if desired: this hint is meant to simplify our own UI, but it may prove useful
    * to you as well.
    */
-  readonly displayPreference: DestinyMilestoneDisplayPreference;
+  readonly displayPreference?: DestinyMilestoneDisplayPreference;
   /** A custom image someone made just for the milestone. Isn't that special? */
-  readonly image: string;
+  readonly image?: string;
   /**
    * An enumeration listing one of the possible types of milestones. Check out the
    * DestinyMilestoneType enum for more info!
@@ -91,7 +91,7 @@ export interface DestinyMilestoneDefinition {
    * that it looks better in a URL than whatever the identifier for the Milestone
    * actually is.
    */
-  readonly friendlyName: string;
+  readonly friendlyName?: string;
   /**
    * If TRUE, this entry should be returned in the list of milestones for the "
    * Explore Destiny" (i.e. new BNet homepage) features of Bungie.net (as long as the
@@ -130,7 +130,7 @@ export interface DestinyMilestoneDefinition {
    * many types of activities. There will likely be further revisions to the
    * Milestone concept in the future.
    */
-  readonly quests: { [key: number]: DestinyMilestoneQuestDefinition };
+  readonly quests?: { [key: number]: DestinyMilestoneQuestDefinition };
   /**
    * If this milestone can provide rewards, this will define the categories into
    * which the individual reward entries are placed.
@@ -138,28 +138,28 @@ export interface DestinyMilestoneDefinition {
    * This is keyed by the Category's hash, which is only guaranteed to be unique
    * within a given Milestone.
    */
-  readonly rewards: { [key: number]: DestinyMilestoneRewardCategoryDefinition };
+  readonly rewards?: { [key: number]: DestinyMilestoneRewardCategoryDefinition };
   /**
    * If you're going to show Vendors for the Milestone, you can use this as a
    * localized "header" for the section where you show that vendor data. It'll
    * provide a more context-relevant clue about what the vendor's role is in the
    * Milestone.
    */
-  readonly vendorsDisplayTitle: string;
+  readonly vendorsDisplayTitle?: string;
   /**
    * Sometimes, milestones will have rewards provided by Vendors. This definition
    * gives the information needed to understand which vendors are relevant, the order
    * in which they should be returned if order matters, and the conditions under
    * which the Vendor is relevant to the user.
    */
-  readonly vendors: DestinyMilestoneVendorDefinition[];
+  readonly vendors?: DestinyMilestoneVendorDefinition[];
   /**
    * Sometimes, milestones will have arbitrary values associated with them that are
    * of interest to us or to third party developers. This is the collection of those
    * values' definitions, keyed by the identifier of the value and providing useful
    * definition information such as localizable names and descriptions for the value.
    */
-  readonly values: { [key: string]: DestinyMilestoneValueDefinition };
+  readonly values?: { [key: string]: DestinyMilestoneValueDefinition };
   /**
    * Some milestones are explicit objectives that you can see and interact with in
    * the game. Some milestones are more conceptual, built by BNet to help advise you
@@ -174,7 +174,7 @@ export interface DestinyMilestoneDefinition {
    * backing Quest), and that activity can have many challenges, modifiers, and
    * related to it.
    */
-  readonly activities: DestinyMilestoneChallengeActivityDefinition[];
+  readonly activities?: DestinyMilestoneChallengeActivityDefinition[];
   readonly defaultOrder: number;
   /**
    * The unique identifier for this entity. Guaranteed to be unique for the type of
@@ -191,4 +191,6 @@ export interface DestinyMilestoneDefinition {
    * but BNet is not yet allowed to show it. Sorry!
    */
   readonly redacted: boolean;
+  /** Not documented in the spec; observed in live Bungie data. */
+  readonly blacklisted?: boolean;
 }

@@ -10,8 +10,8 @@
  */
 //
 
-import { DestinyProgression } from '../Destiny/DestinyProgression';
-import { ClanBanner } from './ClanBanner';
+import { DestinyProgression } from '../Destiny/DestinyProgression.js';
+import { ClanBanner } from './ClanBanner.js';
 
 /**
  * The same as GroupV2ClanInfo, but includes any investment data.

@@ -10,10 +10,10 @@
  */
 //
 
-import { DestinyMilestoneQuest } from './DestinyMilestoneQuest';
-import { DestinyMilestoneChallengeActivity } from './DestinyMilestoneChallengeActivity';
-import { DestinyMilestoneVendor } from './DestinyMilestoneVendor';
-import { DestinyMilestoneRewardCategory } from './DestinyMilestoneRewardCategory';
+import { DestinyMilestoneQuest } from './DestinyMilestoneQuest.js';
+import { DestinyMilestoneChallengeActivity } from './DestinyMilestoneChallengeActivity.js';
+import { DestinyMilestoneVendor } from './DestinyMilestoneVendor.js';
+import { DestinyMilestoneRewardCategory } from './DestinyMilestoneRewardCategory.js';
 
 /**
  * Represents a runtime instance of a user's milestone status. Live Milestone data
@@ -40,7 +40,7 @@ export interface DestinyMilestone {
    * determine which one(s) are actually active right now. It is possible for
    * Milestones to not have any quests.
    */
-  readonly availableQuests: DestinyMilestoneQuest[];
+  readonly availableQuests?: DestinyMilestoneQuest[];
   /**
    * The currently active Activities in this milestone, when the Milestone is driven
    * by Challenges.
@@ -48,7 +48,7 @@ export interface DestinyMilestone {
    * Not all Milestones have Challenges, but when they do this will indicate the
    * Activities and Challenges under those Activities related to this Milestone.
    */
-  readonly activities: DestinyMilestoneChallengeActivity[];
+  readonly activities?: DestinyMilestoneChallengeActivity[];
   /**
    * Milestones may have arbitrary key/value pairs associated with them, for data
    * that users will want to know about but that doesn't fit neatly into any of the
@@ -60,7 +60,7 @@ export interface DestinyMilestone {
    * is the floating point number. The definition will tell you how to format this
    * number.
    */
-  readonly values: { [key: string]: number };
+  readonly values?: { [key: string]: number };
   /**
    * A milestone may have one or more active vendors that are "related" to it (that
    * provide rewards, or that are the initiators of the Milestone). I already regret
@@ -74,7 +74,7 @@ export interface DestinyMilestone {
    * Before we even use it, it's already deprecated! How much of a bummer is that? We
    * need more data. Mapped to DestinyVendorDefinition in the manifest.
    */
-  readonly vendorHashes: number[];
+  readonly vendorHashes?: number[];
   /**
    * Replaces vendorHashes, which I knew was going to be trouble the day it walked in
    * the door. This will return not only what Vendors are active and relevant to the
@@ -82,7 +82,7 @@ export interface DestinyMilestone {
    * data - for example, if the Vendor is featuring a specific item relevant to this
    * event that you should show with them.
    */
-  readonly vendors: DestinyMilestoneVendor[];
+  readonly vendors?: DestinyMilestoneVendor[];
   /**
    * If the entity to which this component is attached has known active Rewards for
    * the player, this will detail information about those rewards, keyed by the
@@ -92,7 +92,7 @@ export interface DestinyMilestone {
    * for Milestones that may provide rewards for performing a variety of tasks that
    * aren't under a specific Quest.
    */
-  readonly rewards: DestinyMilestoneRewardCategory[];
+  readonly rewards?: DestinyMilestoneRewardCategory[];
   /**
    * If known, this is the date when the event last began or refreshed. It will only
    * be populated for events with fixed and repeating start and end dates.

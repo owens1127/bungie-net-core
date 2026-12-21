@@ -15,4 +15,6 @@
 export interface DestinyMilestoneChallengeActivityPhase {
   /** The hash identifier of the activity's phase. */
   readonly phaseHash: number;
+  /** Not documented in the spec; observed in live Bungie data. */
+  readonly phaseCompleteUnlockHash?: number;
 }

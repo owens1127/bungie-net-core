@@ -10,7 +10,7 @@
  */
 //
 
-import { GroupV2 } from './GroupV2';
+import { GroupV2 } from './GroupV2.js';
 
 /** @see {@link https://bungie-net.github.io/#/components/schemas/GroupsV2.GroupMemberLeaveResult} */
 

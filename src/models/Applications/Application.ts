@@ -10,9 +10,9 @@
  */
 //
 
-import { OAuthApplicationType } from './OAuthApplicationType';
-import { ApplicationStatus } from './ApplicationStatus';
-import { ApplicationDeveloper } from './ApplicationDeveloper';
+import { OAuthApplicationType } from './OAuthApplicationType.js';
+import { ApplicationStatus } from './ApplicationStatus.js';
+import { ApplicationDeveloper } from './ApplicationDeveloper.js';
 
 /** @see {@link https://bungie-net.github.io/#/components/schemas/Applications.Application} */
 

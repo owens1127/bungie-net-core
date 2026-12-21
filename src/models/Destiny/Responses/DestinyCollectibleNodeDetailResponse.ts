@@ -10,10 +10,10 @@
  */
 //
 
-import { DestinyComponentType } from '../DestinyComponentType';
-import { SingleComponentResponse } from '../../../interfaces/SingleComponentResponse';
-import { DestinyCollectiblesComponent } from '../Components/Collectibles/DestinyCollectiblesComponent';
-import { DestinyItemComponentSet } from '../../../interfaces/DestinyItemComponentSet';
+import { DestinyComponentType } from '../DestinyComponentType.js';
+import { SingleComponentResponse } from '../../../interfaces/SingleComponentResponse.js';
+import { DestinyCollectiblesComponent } from '../Components/Collectibles/DestinyCollectiblesComponent.js';
+import { DestinyItemComponentSet } from '../../../interfaces/DestinyItemComponentSet.js';
 
 /**
  * Returns the detailed information about a Collectible Presentation Node and any

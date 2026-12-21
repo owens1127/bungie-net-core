@@ -10,11 +10,11 @@
  */
 //
 
-import { GroupType } from './GroupType';
+import { GroupType } from './GroupType.js';
 
 /** @see {@link https://bungie-net.github.io/#/components/schemas/GroupsV2.GroupNameSearchRequest} */
 
 export interface GroupNameSearchRequest {
   readonly groupName: string;
-  readonly groupType: GroupType;
+  readonly groupType?: GroupType;
 }

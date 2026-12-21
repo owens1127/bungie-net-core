@@ -10,9 +10,9 @@
  */
 //
 
-import { DestinyDisplayPropertiesDefinition } from './Common/DestinyDisplayPropertiesDefinition';
-import { DestinyActivityModeType } from '../HistoricalStats/Definitions/DestinyActivityModeType';
-import { DestinyActivityModeCategory } from '../DestinyActivityModeCategory';
+import { DestinyDisplayPropertiesDefinition } from './Common/DestinyDisplayPropertiesDefinition.js';
+import { DestinyActivityModeType } from '../HistoricalStats/Definitions/DestinyActivityModeType.js';
+import { DestinyActivityModeCategory } from '../DestinyActivityModeCategory.js';
 
 /**
  * This definition represents an "Activity Mode" as it exists in the Historical
@@ -65,7 +65,7 @@ export interface DestinyActivityModeDefinition {
    * the "parent" modes for this mode. For instance, the Nightfall Mode is also a
    * member of AllStrikes and AllPvE.
    */
-  readonly parentHashes: number[];
+  readonly parentHashes?: number[];
   /**
    * A Friendly identifier you can use for referring to this Activity Mode. We really
    * only used this in our URLs, so... you know, take that for whatever it's worth.
@@ -77,7 +77,7 @@ export interface DestinyActivityModeDefinition {
    * in D1 for Private Matches, where we wanted to have Private Matches as an
    * activity mode while still referring to the specific mode being played.
    */
-  readonly activityModeMappings: { [key: number]: DestinyActivityModeType };
+  readonly activityModeMappings?: { [key: number]: DestinyActivityModeType };
   /**
    * If FALSE, we want to ignore this type when we're showing activity modes in BNet
    * UI. It will still be returned in case 3rd parties want to use it for any purpose.
@@ -100,4 +100,10 @@ export interface DestinyActivityModeDefinition {
    * but BNet is not yet allowed to show it. Sorry!
    */
   readonly redacted: boolean;
+  /** Not documented in the spec; observed in live Bungie data. */
+  readonly blacklisted?: boolean;
+  /** Not documented in the spec; observed in live Bungie data. */
+  readonly supportsFeedFiltering?: boolean;
+  /** Not documented in the spec; observed in live Bungie data. */
+  readonly tier?: number;
 }

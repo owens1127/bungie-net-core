@@ -14,5 +14,5 @@
 
 export interface DestinyParentItemOverride {
   readonly additionalEquipRequirementsDisplayStrings: string[];
-  readonly pipIcon: string;
+  readonly pipIcon?: string;
 }

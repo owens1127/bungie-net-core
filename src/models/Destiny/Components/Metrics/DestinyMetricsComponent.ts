@@ -10,7 +10,7 @@
  */
 //
 
-import { DestinyMetricComponent } from './DestinyMetricComponent';
+import { DestinyMetricComponent } from './DestinyMetricComponent.js';
 
 /** @see {@link https://bungie-net.github.io/#/components/schemas/Destiny.Components.Metrics.DestinyMetricsComponent} */
 

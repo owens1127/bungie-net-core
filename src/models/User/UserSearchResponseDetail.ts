@@ -10,7 +10,7 @@
  */
 //
 
-import { UserInfoCard } from './UserInfoCard';
+import { UserInfoCard } from './UserInfoCard.js';
 
 /** @see {@link https://bungie-net.github.io/#/components/schemas/User.UserSearchResponseDetail} */
 

@@ -10,8 +10,8 @@
  */
 //
 
-import { BungieMembershipType } from '../../../BungieMembershipType';
-import { DestinyItemComponent } from '../../Entities/Items/DestinyItemComponent';
+import { BungieMembershipType } from '../../../BungieMembershipType.js';
+import { DestinyItemComponent } from '../../Entities/Items/DestinyItemComponent.js';
 
 /** @see {@link https://bungie-net.github.io/#/components/schemas/Destiny.Components.Inventory.DestinyPlatformSilverComponent} */
 

@@ -10,9 +10,9 @@
  */
 //
 
-import { GeneralUser } from '../User/GeneralUser';
-import { ContentRepresentation } from './ContentRepresentation';
-import { CommentSummary } from './CommentSummary';
+import { GeneralUser } from '../User/GeneralUser.js';
+import { ContentRepresentation } from './ContentRepresentation.js';
+import { CommentSummary } from './CommentSummary.js';
 
 /** @see {@link https://bungie-net.github.io/#/components/schemas/Content.ContentItemPublicContract} */
 

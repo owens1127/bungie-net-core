@@ -10,7 +10,7 @@
  */
 //
 
-import { PartnerOfferHistoryResponse } from './PartnerOfferHistoryResponse';
+import { PartnerOfferHistoryResponse } from './PartnerOfferHistoryResponse.js';
 
 /** @see {@link https://bungie-net.github.io/#/components/schemas/Tokens.PartnerOfferSkuHistoryResponse} */
 

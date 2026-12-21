@@ -10,7 +10,7 @@
  */
 //
 
-import { DestinyItemQuantity } from '../DestinyItemQuantity';
+import { DestinyItemQuantity } from '../DestinyItemQuantity.js';
 
 /**
  * Represents a reference to a Challenge, which for now is just an Objective.
@@ -31,4 +31,10 @@ export interface DestinyActivityChallengeDefinition {
    * If the quantity is 0, don't show the quantity.
    */
   readonly dummyRewards: DestinyItemQuantity[];
+  /** Not documented in the spec; observed in live Bungie data. */
+  readonly displayRewards?: object[];
+  /** Not documented in the spec; observed in live Bungie data. */
+  readonly inhibitRewardsUnlockHash?: number;
+  /** Not documented in the spec; observed in live Bungie data. */
+  readonly rewardSiteHash?: number;
 }

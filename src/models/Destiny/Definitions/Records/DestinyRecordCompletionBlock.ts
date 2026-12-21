@@ -10,7 +10,7 @@
  */
 //
 
-import { DestinyRecordToastStyle } from '../../DestinyRecordToastStyle';
+import { DestinyRecordToastStyle } from '../../DestinyRecordToastStyle.js';
 
 /** @see {@link https://bungie-net.github.io/#/components/schemas/Destiny.Definitions.Records.DestinyRecordCompletionBlock} */
 

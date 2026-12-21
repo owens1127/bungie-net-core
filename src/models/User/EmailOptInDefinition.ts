@@ -10,8 +10,8 @@
  */
 //
 
-import { OptInFlags } from './OptInFlags';
-import { EmailSubscriptionDefinition } from './EmailSubscriptionDefinition';
+import { OptInFlags } from './OptInFlags.js';
+import { EmailSubscriptionDefinition } from './EmailSubscriptionDefinition.js';
 
 /**
  * Defines a single opt-in category: a wide-scoped permission to send emails for

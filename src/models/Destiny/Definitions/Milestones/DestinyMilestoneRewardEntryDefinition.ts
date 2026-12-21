@@ -10,8 +10,8 @@
  */
 //
 
-import { DestinyItemQuantity } from '../../DestinyItemQuantity';
-import { DestinyDisplayPropertiesDefinition } from '../Common/DestinyDisplayPropertiesDefinition';
+import { DestinyItemQuantity } from '../../DestinyItemQuantity.js';
+import { DestinyDisplayPropertiesDefinition } from '../Common/DestinyDisplayPropertiesDefinition.js';
 
 /**
  * The definition of a specific reward, which may be contained in a category of
@@ -49,4 +49,8 @@ export interface DestinyMilestoneRewardEntryDefinition {
    * given category to order the rewards. Yeah, I know. I feel dirty too.
    */
   readonly order: number;
+  /** Not documented in the spec; observed in live Bungie data. */
+  readonly earnedUnlockHash?: number;
+  /** Not documented in the spec; observed in live Bungie data. */
+  readonly redeemedUnlockHash?: number;
 }

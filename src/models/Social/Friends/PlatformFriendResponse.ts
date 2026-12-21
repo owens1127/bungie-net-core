@@ -10,7 +10,7 @@
  */
 //
 
-import { PlatformFriend } from './PlatformFriend';
+import { PlatformFriend } from './PlatformFriend.js';
 
 /** @see {@link https://bungie-net.github.io/#/components/schemas/Social.Friends.PlatformFriendResponse} */
 

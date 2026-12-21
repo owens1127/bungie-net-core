@@ -10,7 +10,7 @@
  */
 //
 
-import { UserMembership } from '../User/UserMembership';
+import { UserMembership } from '../User/UserMembership.js';
 
 /** @see {@link https://bungie-net.github.io/#/components/schemas/GroupsV2.GroupApplicationListRequest} */
 

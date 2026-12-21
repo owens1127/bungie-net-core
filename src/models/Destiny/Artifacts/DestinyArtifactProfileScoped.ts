@@ -10,7 +10,7 @@
  */
 //
 
-import { DestinyProgression } from '../DestinyProgression';
+import { DestinyProgression } from '../DestinyProgression.js';
 
 /**
  * Represents a Seasonal Artifact and all data related to it for the requested
@@ -27,6 +27,6 @@ export interface DestinyArtifactProfileScoped {
   readonly artifactHash: number;
   readonly pointProgression: DestinyProgression;
   readonly pointsAcquired: number;
-  readonly powerBonusProgression: DestinyProgression;
+  readonly powerBonusProgression?: DestinyProgression;
   readonly powerBonus: number;
 }

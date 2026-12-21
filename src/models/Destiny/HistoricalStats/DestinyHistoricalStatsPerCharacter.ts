@@ -10,7 +10,7 @@
  */
 //
 
-import { DestinyHistoricalStatsByPeriod } from './DestinyHistoricalStatsByPeriod';
+import { DestinyHistoricalStatsByPeriod } from './DestinyHistoricalStatsByPeriod.js';
 
 /** @see {@link https://bungie-net.github.io/#/components/schemas/Destiny.HistoricalStats.DestinyHistoricalStatsPerCharacter} */
 

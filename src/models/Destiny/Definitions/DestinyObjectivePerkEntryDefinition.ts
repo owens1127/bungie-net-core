@@ -10,7 +10,7 @@
  */
 //
 
-import { DestinyObjectiveGrantStyle } from '../DestinyObjectiveGrantStyle';
+import { DestinyObjectiveGrantStyle } from '../DestinyObjectiveGrantStyle.js';
 
 /**
  * Defines the conditions under which an intrinsic perk is applied while

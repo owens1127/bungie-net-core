@@ -10,8 +10,8 @@
  */
 //
 
-import { DestinyDisplayPropertiesDefinition } from '../Common/DestinyDisplayPropertiesDefinition';
-import { DestinyItemSetPerkDefinition } from './DestinyItemSetPerkDefinition';
+import { DestinyDisplayPropertiesDefinition } from '../Common/DestinyDisplayPropertiesDefinition.js';
+import { DestinyItemSetPerkDefinition } from './DestinyItemSetPerkDefinition.js';
 
 /**
  * Perks that are active only when you have a certain number of set items equipped.
@@ -43,4 +43,6 @@ export interface DestinyEquipableItemSetDefinition {
    * but BNet is not yet allowed to show it. Sorry!
    */
   readonly redacted: boolean;
+  /** Not documented in the spec; observed in live Bungie data. */
+  readonly blacklisted?: boolean;
 }

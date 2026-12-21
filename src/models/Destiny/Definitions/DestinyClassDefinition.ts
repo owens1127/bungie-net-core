@@ -10,9 +10,9 @@
  */
 //
 
-import { DestinyClass } from '../DestinyClass';
-import { DestinyDisplayPropertiesDefinition } from './Common/DestinyDisplayPropertiesDefinition';
-import { DestinyGender } from '../DestinyGender';
+import { DestinyClass } from '../DestinyClass.js';
+import { DestinyDisplayPropertiesDefinition } from './Common/DestinyDisplayPropertiesDefinition.js';
+import { DestinyGender } from '../DestinyGender.js';
 
 /**
  * Defines a Character Class in Destiny 2. These are types of characters you can
@@ -55,4 +55,6 @@ export interface DestinyClassDefinition {
    * but BNet is not yet allowed to show it. Sorry!
    */
   readonly redacted: boolean;
+  /** Not documented in the spec; observed in live Bungie data. */
+  readonly blacklisted?: boolean;
 }

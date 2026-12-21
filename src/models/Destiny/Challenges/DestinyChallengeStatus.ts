@@ -10,7 +10,7 @@
  */
 //
 
-import { DestinyObjectiveProgress } from '../Quests/DestinyObjectiveProgress';
+import { DestinyObjectiveProgress } from '../Quests/DestinyObjectiveProgress.js';
 
 /**
  * Represents the status and other related information for a challenge that is - or

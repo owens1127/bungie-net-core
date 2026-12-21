@@ -10,7 +10,7 @@
  */
 //
 
-import { InterpolationPoint } from '../../Interpolation/InterpolationPoint';
+import { InterpolationPoint } from '../../Interpolation/InterpolationPoint.js';
 
 /**
  * Describes the way that an Item Stat (see DestinyStatDefinition) is transformed

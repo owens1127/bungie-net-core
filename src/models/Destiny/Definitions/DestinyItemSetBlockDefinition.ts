@@ -10,7 +10,7 @@
  */
 //
 
-import { DestinyItemSetBlockEntryDefinition } from './DestinyItemSetBlockEntryDefinition';
+import { DestinyItemSetBlockEntryDefinition } from './DestinyItemSetBlockEntryDefinition.js';
 
 /**
  * Primarily for Quests, this is the definition of properties related to the item
@@ -41,4 +41,8 @@ export interface DestinyItemSetBlockDefinition {
   readonly questLineDescription: string;
   /** An additional summary of this step in the quest line. */
   readonly questStepSummary: string;
+  /** Not documented in the spec; observed in live Bungie data. */
+  readonly abandonmentUnlockHash?: number;
+  /** Not documented in the spec; observed in live Bungie data. */
+  readonly trackingUnlockValueHash?: number;
 }

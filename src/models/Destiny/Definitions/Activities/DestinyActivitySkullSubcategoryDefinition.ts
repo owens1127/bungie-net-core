@@ -10,7 +10,7 @@
  */
 //
 
-import { DestinyDisplayPropertiesDefinition } from '../Common/DestinyDisplayPropertiesDefinition';
+import { DestinyDisplayPropertiesDefinition } from '../Common/DestinyDisplayPropertiesDefinition.js';
 
 /** @see {@link https://bungie-net.github.io/#/components/schemas/Destiny.Definitions.Activities.DestinyActivitySkullSubcategoryDefinition} */
 
@@ -19,7 +19,7 @@ export interface DestinyActivitySkullSubcategoryDefinition {
   /** Mapped to DestinyActivitySkullCategoryDefinition in the manifest. */
   readonly parentSkullCategoryHash: number;
   readonly availabilityTierRank: number;
-  readonly defaultSkullHashes: number[];
+  readonly defaultSkullHashes?: number[];
   /**
    * The unique identifier for this entity. Guaranteed to be unique for the type of
    * entity, but not globally.
@@ -35,4 +35,6 @@ export interface DestinyActivitySkullSubcategoryDefinition {
    * but BNet is not yet allowed to show it. Sorry!
    */
   readonly redacted: boolean;
+  /** Not documented in the spec; observed in live Bungie data. */
+  readonly blacklisted?: boolean;
 }

@@ -10,15 +10,16 @@
  */
 //
 
-import { ForumTopicsCategoryFiltersEnum } from '../models/Forum/ForumTopicsCategoryFiltersEnum';
-import { CommunityContentSortMode } from '../models/Forum/CommunityContentSortMode';
-import { BungieHttpProtocol } from './..';
-import { BungieNetResponse } from '../interfaces/BungieNetResponse';
-import { PostSearchResponse } from '../models/Forum/PostSearchResponse';
+import { ForumTopicsCategoryFiltersEnum } from '../models/Forum/ForumTopicsCategoryFiltersEnum.js';
+import { CommunityContentSortMode } from '../models/Forum/CommunityContentSortMode.js';
+import { BungieHttpProtocol } from '../index.js';
+import { BungieNetResponse } from '../interfaces/BungieNetResponse.js';
+import { PostSearchResponse } from '../models/Forum/PostSearchResponse.js';
 
 /**
  * Returns community content.
  * @see {@link https://bungie-net.github.io/#CommunityContent.GetCommunityContent}
+ * @deprecated Bungie answers SystemDisabled; the route is documented but switched off.
  */
 export async function getCommunityContent(
   http: BungieHttpProtocol,

@@ -10,10 +10,10 @@
  */
 //
 
-import { VendorItemStatus } from '../../VendorItemStatus';
-import { DestinyUnlockStatus } from '../../DestinyUnlockStatus';
-import { DestinyVendorItemState } from '../../DestinyVendorItemState';
-import { DestinyItemQuantity } from '../../DestinyItemQuantity';
+import { VendorItemStatus } from '../../VendorItemStatus.js';
+import { DestinyUnlockStatus } from '../../DestinyUnlockStatus.js';
+import { DestinyVendorItemState } from '../../DestinyVendorItemState.js';
+import { DestinyItemQuantity } from '../../DestinyItemQuantity.js';
 
 /**
  * Request this component if you want the details about an item being sold in

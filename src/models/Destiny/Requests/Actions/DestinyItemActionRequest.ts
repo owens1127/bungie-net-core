@@ -10,7 +10,7 @@
  */
 //
 
-import { BungieMembershipType } from '../../../BungieMembershipType';
+import { BungieMembershipType } from '../../../BungieMembershipType.js';
 
 /** @see {@link https://bungie-net.github.io/#/components/schemas/Destiny.Requests.Actions.DestinyItemActionRequest} */
 

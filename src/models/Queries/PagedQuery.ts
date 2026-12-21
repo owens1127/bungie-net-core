@@ -15,5 +15,9 @@
 export interface PagedQuery {
   readonly itemsPerPage: number;
   readonly currentPage: number;
-  readonly requestContinuationToken: string;
+  readonly requestContinuationToken?: string;
+  /** Not documented in the spec; observed in live Bungie data. */
+  readonly contentType?: string;
+  /** Not documented in the spec; observed in live Bungie data. */
+  readonly tags?: string[];
 }

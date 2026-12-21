@@ -10,8 +10,8 @@
  */
 //
 
-import { DestinyDisplayPropertiesDefinition } from '../Common/DestinyDisplayPropertiesDefinition';
-import { DestinyItemSocketEntryPlugItemRandomizedDefinition } from '../DestinyItemSocketEntryPlugItemRandomizedDefinition';
+import { DestinyDisplayPropertiesDefinition } from '../Common/DestinyDisplayPropertiesDefinition.js';
+import { DestinyItemSocketEntryPlugItemRandomizedDefinition } from '../DestinyItemSocketEntryPlugItemRandomizedDefinition.js';
 
 /**
  * Sometimes, we have large sets of reusable plugs that are defined identically and
@@ -38,7 +38,7 @@ export interface DestinyPlugSetDefinition {
    * If you want to show these plugs in isolation, these are the display properties
    * for them.
    */
-  readonly displayProperties: DestinyDisplayPropertiesDefinition;
+  readonly displayProperties?: DestinyDisplayPropertiesDefinition;
   /**
    * This is a list of pre-determined plugs that can be plugged into this socket,
    * without the character having the plug in their inventory.
@@ -70,4 +70,6 @@ export interface DestinyPlugSetDefinition {
    * but BNet is not yet allowed to show it. Sorry!
    */
   readonly redacted: boolean;
+  /** Not documented in the spec; observed in live Bungie data. */
+  readonly blacklisted?: boolean;
 }

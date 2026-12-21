@@ -10,8 +10,8 @@
  */
 //
 
-import { DestinyTalentNode } from '../../DestinyTalentNode';
-import { DestinyProgression } from '../../DestinyProgression';
+import { DestinyTalentNode } from '../../DestinyTalentNode.js';
+import { DestinyProgression } from '../../DestinyProgression.js';
 
 /**
  * Well, we're here in Destiny 2, and Talent Grids are unfortunately still around.

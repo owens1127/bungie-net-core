@@ -10,8 +10,8 @@
  */
 //
 
-import { DestinyDisplayPropertiesDefinition } from './Common/DestinyDisplayPropertiesDefinition';
-import { DestinyArtDyeReference } from './DestinyArtDyeReference';
+import { DestinyDisplayPropertiesDefinition } from './Common/DestinyDisplayPropertiesDefinition.js';
+import { DestinyArtDyeReference } from './DestinyArtDyeReference.js';
 
 /**
  * Characters can not only have Inventory buckets (containers of items that are
@@ -67,4 +67,6 @@ export interface DestinyEquipmentSlotDefinition {
    * but BNet is not yet allowed to show it. Sorry!
    */
   readonly redacted: boolean;
+  /** Not documented in the spec; observed in live Bungie data. */
+  readonly blacklisted?: boolean;
 }

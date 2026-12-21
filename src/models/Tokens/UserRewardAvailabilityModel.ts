@@ -10,7 +10,7 @@
  */
 //
 
-import { RewardAvailabilityModel } from './RewardAvailabilityModel';
+import { RewardAvailabilityModel } from './RewardAvailabilityModel.js';
 
 /** @see {@link https://bungie-net.github.io/#/components/schemas/Tokens.UserRewardAvailabilityModel} */
 

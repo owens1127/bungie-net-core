@@ -10,7 +10,7 @@
  */
 //
 
-import { DestinyArtifactTierItemDefinition } from './DestinyArtifactTierItemDefinition';
+import { DestinyArtifactTierItemDefinition } from './DestinyArtifactTierItemDefinition.js';
 
 /** @see {@link https://bungie-net.github.io/#/components/schemas/Destiny.Definitions.Artifacts.DestinyArtifactTierDefinition} */
 
@@ -23,7 +23,7 @@ export interface DestinyArtifactTierDefinition {
    * A string representing the localized minimum requirement text for this Tier, if
    * any.
    */
-  readonly progressRequirementMessage: string;
+  readonly progressRequirementMessage?: string;
   /** The items that can be earned within this tier. */
   readonly items: DestinyArtifactTierItemDefinition[];
   /**

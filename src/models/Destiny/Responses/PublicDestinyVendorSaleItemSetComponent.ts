@@ -10,7 +10,7 @@
  */
 //
 
-import { DestinyPublicVendorSaleItemComponent } from '../Components/Vendors/DestinyPublicVendorSaleItemComponent';
+import { DestinyPublicVendorSaleItemComponent } from '../Components/Vendors/DestinyPublicVendorSaleItemComponent.js';
 
 /** @see {@link https://bungie-net.github.io/#/components/schemas/Destiny.Responses.PublicDestinyVendorSaleItemSetComponent} */
 

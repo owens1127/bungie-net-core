@@ -10,12 +10,12 @@
  */
 //
 
-import { BungieHttpProtocol } from './..';
-import { BungieNetResponse } from '../interfaces/BungieNetResponse';
-import { ContentTypeDescription } from '../models/Content/Models/ContentTypeDescription';
-import { ContentItemPublicContract } from '../models/Content/ContentItemPublicContract';
-import { SearchResultOfContentItemPublicContract } from '../models/SearchResultOfContentItemPublicContract';
-import { NewsArticleRssResponse } from '../models/Content/NewsArticleRssResponse';
+import { BungieHttpProtocol } from '../index.js';
+import { BungieNetResponse } from '../interfaces/BungieNetResponse.js';
+import { ContentTypeDescription } from '../models/Content/Models/ContentTypeDescription.js';
+import { ContentItemPublicContract } from '../models/Content/ContentItemPublicContract.js';
+import { SearchResultOfContentItemPublicContract } from '../models/SearchResultOfContentItemPublicContract.js';
+import { NewsArticleRssResponse } from '../models/Content/NewsArticleRssResponse.js';
 
 /**
  * Gets an object describing a particular variant of content.

@@ -10,13 +10,13 @@
  */
 //
 
-import { DestinyActivityDifficultyId } from '../../DestinyActivityDifficultyId';
+import { DestinyActivityDifficultyId } from '../../DestinyActivityDifficultyId.js';
 
 /** @see {@link https://bungie-net.github.io/#/components/schemas/Destiny.Definitions.Activities.DestinyActivitySkullOption} */
 
 export interface DestinyActivitySkullOption {
   readonly optionHash: number;
-  readonly stringValue: string;
+  readonly stringValue?: string;
   readonly boolValue: boolean;
   readonly integerValue: number;
   readonly floatValue: number;

@@ -10,8 +10,8 @@
  */
 //
 
-import { GroupEditHistory } from './GroupsV2/GroupEditHistory';
-import { PagedQuery } from './Queries/PagedQuery';
+import { GroupEditHistory } from './GroupsV2/GroupEditHistory.js';
+import { PagedQuery } from './Queries/PagedQuery.js';
 
 /** @see {@link https://bungie-net.github.io/#/components/schemas/SearchResultOfGroupEditHistory} */
 

@@ -27,13 +27,13 @@ export interface DestinyDerivedItemDefinition {
    */
   readonly itemHash?: number;
   /** The name of the derived item. */
-  readonly itemName: string;
+  readonly itemName?: string;
   /** Additional details about the derived item, in addition to the description. */
-  readonly itemDetail: string;
+  readonly itemDetail?: string;
   /** A brief description of the item. */
-  readonly itemDescription: string;
+  readonly itemDescription?: string;
   /** An icon for the item. */
-  readonly iconPath: string;
+  readonly iconPath?: string;
   /**
    * If the item was derived from a "Preview Vendor", this will be an index into the
    * DestinyVendorDefinition's itemList property. Otherwise, -1.

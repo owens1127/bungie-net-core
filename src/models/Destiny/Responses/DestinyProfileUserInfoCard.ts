@@ -10,8 +10,9 @@
  */
 //
 
-import { DestinyPlatformSilverComponent } from '../Components/Inventory/DestinyPlatformSilverComponent';
-import { BungieMembershipType } from '../../BungieMembershipType';
+import { DestinyPlatformSilverComponent } from '../Components/Inventory/DestinyPlatformSilverComponent.js';
+import { DestinyGameVersions } from '../DestinyGameVersions.js';
+import { BungieMembershipType } from '../../BungieMembershipType.js';
 
 /** @see {@link https://bungie-net.github.io/#/components/schemas/Destiny.Responses.DestinyProfileUserInfoCard} */
 
@@ -35,7 +36,7 @@ export interface DestinyProfileUserInfoCard {
    *
    * This is only available if you are requesting yourself.
    */
-  readonly platformSilver: DestinyPlatformSilverComponent;
+  readonly platformSilver?: DestinyPlatformSilverComponent;
   /**
    * If this profile is not in a cross save pairing, this will return the game
    * versions that we believe this profile has access to.
@@ -53,14 +54,14 @@ export interface DestinyProfileUserInfoCard {
    * represents a set of flags - use bitwise operators to check which of these match
    * your value.
    */
-  readonly unpairedGameVersions?: number;
+  readonly unpairedGameVersions?: DestinyGameVersions;
   /**
    * A platform specific additional display name - ex: psn Real Name, bnet Unique
    * Name, etc.
    */
-  readonly supplementalDisplayName: string;
+  readonly supplementalDisplayName?: string;
   /** URL the Icon if available. */
-  readonly iconPath: string;
+  readonly iconPath?: string;
   /**
    * If there is a cross save override in effect, this value will tell you the type
    * that is overridding this one.

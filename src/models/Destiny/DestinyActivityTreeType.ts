@@ -16,5 +16,9 @@ export declare enum DestinyActivityTreeType {
   Curator = 1,
   EventHome = 2,
   SeasonHome = 3,
-  Count = 4
+  Count = 4,
+  /** Not documented in the spec; observed in live Bungie data. */
+  Undocumented5 = 5,
+  /** Not documented in the spec; observed in live Bungie data. */
+  Undocumented6 = 6
 }

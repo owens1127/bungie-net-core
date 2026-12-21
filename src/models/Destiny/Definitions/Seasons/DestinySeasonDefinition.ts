@@ -10,10 +10,10 @@
  */
 //
 
-import { DestinyDisplayPropertiesDefinition } from '../Common/DestinyDisplayPropertiesDefinition';
-import { DestinySeasonPassReference } from './DestinySeasonPassReference';
-import { DestinySeasonActDefinition } from './DestinySeasonActDefinition';
-import { DestinySeasonPreviewDefinition } from './DestinySeasonPreviewDefinition';
+import { DestinyDisplayPropertiesDefinition } from '../Common/DestinyDisplayPropertiesDefinition.js';
+import { DestinySeasonPassReference } from './DestinySeasonPassReference.js';
+import { DestinySeasonActDefinition } from './DestinySeasonActDefinition.js';
+import { DestinySeasonPreviewDefinition } from './DestinySeasonPreviewDefinition.js';
 
 /**
  * Defines a canonical "Season" of Destiny: a range of a few months where the game
@@ -24,7 +24,7 @@ import { DestinySeasonPreviewDefinition } from './DestinySeasonPreviewDefinition
 
 export interface DestinySeasonDefinition {
   readonly displayProperties: DestinyDisplayPropertiesDefinition;
-  readonly backgroundImagePath: string;
+  readonly backgroundImagePath?: string;
   readonly seasonNumber: number;
   readonly startDate?: string;
   readonly endDate?: string;
@@ -39,14 +39,14 @@ export interface DestinySeasonDefinition {
   /** Mapped to DestinyPresentationNodeDefinition in the manifest. */
   readonly sealPresentationNodeHash?: number;
   /** A list of Acts for the Episode */
-  readonly acts: DestinySeasonActDefinition[];
+  readonly acts?: DestinySeasonActDefinition[];
   /** Mapped to DestinyPresentationNodeDefinition in the manifest. */
   readonly seasonalChallengesPresentationNodeHash?: number;
   /**
    * Optional - Defines the promotional text, images, and links to preview this
    * season.
    */
-  readonly preview: DestinySeasonPreviewDefinition;
+  readonly preview?: DestinySeasonPreviewDefinition;
   /**
    * The unique identifier for this entity. Guaranteed to be unique for the type of
    * entity, but not globally.
@@ -62,4 +62,10 @@ export interface DestinySeasonDefinition {
    * but BNet is not yet allowed to show it. Sorry!
    */
   readonly redacted: boolean;
+  /** Not documented in the spec; observed in live Bungie data. */
+  readonly blacklisted?: boolean;
+  /** Not documented in the spec; observed in live Bungie data. */
+  readonly seasonPassUnlockHash?: number;
+  /** Not documented in the spec; observed in live Bungie data. */
+  readonly startTimeInSeconds?: string;
 }

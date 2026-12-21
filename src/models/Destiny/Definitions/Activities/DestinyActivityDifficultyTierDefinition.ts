@@ -10,11 +10,10 @@
  */
 //
 
-import { DestinyDisplayPropertiesDefinition } from '../Common/DestinyDisplayPropertiesDefinition';
-import { DestinyActivitySkull } from './DestinyActivitySkull';
-import { DestinyUnlockExpressionDefinition } from '../DestinyUnlockExpressionDefinition';
-import { DestinyActivityDifficultyTierType } from '../../DestinyActivityDifficultyTierType';
-import { DestinyActivityDifficultyTierSubcategoryOverride } from './DestinyActivityDifficultyTierSubcategoryOverride';
+import { DestinyDisplayPropertiesDefinition } from '../Common/DestinyDisplayPropertiesDefinition.js';
+import { DestinyActivitySkull } from './DestinyActivitySkull.js';
+import { DestinyActivityDifficultyTierType } from '../../DestinyActivityDifficultyTierType.js';
+import { DestinyActivityDifficultyTierSubcategoryOverride } from './DestinyActivityDifficultyTierSubcategoryOverride.js';
 
 /** @see {@link https://bungie-net.github.io/#/components/schemas/Destiny.Definitions.Activities.DestinyActivityDifficultyTierDefinition} */
 
@@ -22,7 +21,6 @@ export interface DestinyActivityDifficultyTierDefinition {
   readonly displayProperties: DestinyDisplayPropertiesDefinition;
   readonly recommendedActivityLevelOffset: number;
   readonly fixedActivitySkulls: DestinyActivitySkull[];
-  readonly tierEnabledUnlockExpression: DestinyUnlockExpressionDefinition;
   readonly tierType: DestinyActivityDifficultyTierType;
   /** Mapped to DestinyTraitDefinition in the manifest. */
   readonly optionalRequiredTrait?: number;

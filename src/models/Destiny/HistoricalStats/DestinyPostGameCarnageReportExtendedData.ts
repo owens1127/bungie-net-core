@@ -10,8 +10,8 @@
  */
 //
 
-import { DestinyHistoricalWeaponStats } from './DestinyHistoricalWeaponStats';
-import { DestinyHistoricalStatsValue } from './DestinyHistoricalStatsValue';
+import { DestinyHistoricalWeaponStats } from './DestinyHistoricalWeaponStats.js';
+import { DestinyHistoricalStatsValue } from './DestinyHistoricalStatsValue.js';
 
 /** @see {@link https://bungie-net.github.io/#/components/schemas/Destiny.HistoricalStats.DestinyPostGameCarnageReportExtendedData} */
 
@@ -20,4 +20,6 @@ export interface DestinyPostGameCarnageReportExtendedData {
   readonly weapons: DestinyHistoricalWeaponStats[];
   /** Collection of stats for the player in this activity. */
   readonly values: { [key: string]: DestinyHistoricalStatsValue };
+  /** Collection of stats from the player scoreboard in this activity. */
+  readonly scoreboardValues: { [key: string]: DestinyHistoricalStatsValue };
 }

@@ -29,6 +29,10 @@ export declare enum VendorItemStatus {
   AlreadySelling = 512,
   Unsellable = 1024,
   SellingInhibited = 2048,
+  /**
+   * DEPRECATED - Owned items use the NoUnlock state and a failure string indicating
+   * the proper display state.
+   */
   AlreadyOwned = 4096,
   DisplayOnly = 8192
 }

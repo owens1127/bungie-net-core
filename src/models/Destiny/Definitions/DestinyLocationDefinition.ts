@@ -10,7 +10,7 @@
  */
 //
 
-import { DestinyLocationReleaseDefinition } from './DestinyLocationReleaseDefinition';
+import { DestinyLocationReleaseDefinition } from './DestinyLocationReleaseDefinition.js';
 
 /**
  * A "Location" is a sort of shortcut for referring to a specific combination of
@@ -34,7 +34,7 @@ export interface DestinyLocationDefinition {
    * s current state. This is a list of those potential spots, and the data we can
    * use at runtime to determine which one of the spots is the currently valid one.
    */
-  readonly locationReleases: DestinyLocationReleaseDefinition[];
+  readonly locationReleases?: DestinyLocationReleaseDefinition[];
   /**
    * The unique identifier for this entity. Guaranteed to be unique for the type of
    * entity, but not globally.
@@ -50,4 +50,6 @@ export interface DestinyLocationDefinition {
    * but BNet is not yet allowed to show it. Sorry!
    */
   readonly redacted: boolean;
+  /** Not documented in the spec; observed in live Bungie data. */
+  readonly blacklisted?: boolean;
 }

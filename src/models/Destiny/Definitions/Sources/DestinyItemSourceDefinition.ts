@@ -10,7 +10,7 @@
  */
 //
 
-import { DestinyInventoryItemStatDefinition } from '../DestinyInventoryItemStatDefinition';
+import { DestinyInventoryItemStatDefinition } from '../DestinyInventoryItemStatDefinition.js';
 
 /**
  * Properties of a DestinyInventoryItemDefinition that store all of the information

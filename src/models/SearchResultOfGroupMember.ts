@@ -10,8 +10,8 @@
  */
 //
 
-import { GroupMember } from './GroupsV2/GroupMember';
-import { PagedQuery } from './Queries/PagedQuery';
+import { GroupMember } from './GroupsV2/GroupMember.js';
+import { PagedQuery } from './Queries/PagedQuery.js';
 
 /** @see {@link https://bungie-net.github.io/#/components/schemas/SearchResultOfGroupMember} */
 

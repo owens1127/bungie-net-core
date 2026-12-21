@@ -10,7 +10,7 @@
  */
 //
 
-import { BungieMembershipType } from '../BungieMembershipType';
+import { BungieMembershipType } from '../BungieMembershipType.js';
 
 /** @see {@link https://bungie-net.github.io/#/components/schemas/GroupsV2.GroupUserInfoCard} */
 
@@ -27,7 +27,7 @@ export interface GroupUserInfoCard {
    * A platform specific additional display name - ex: psn Real Name, bnet Unique
    * Name, etc.
    */
-  readonly supplementalDisplayName: string;
+  readonly supplementalDisplayName?: string;
   /** URL the Icon if available. */
   readonly iconPath: string;
   /**

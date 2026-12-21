@@ -45,5 +45,7 @@ export declare enum ItemState {
    * If this bit is set, the item has a 'highlighted' objective. You may want to
    * represent this with an orange-red icon border color.
    */
-  HighlightedObjective = 16
+  HighlightedObjective = 16,
+  /** If this bit is set, the item has been 'enhanced' by the player. */
+  Enhanced = 32
 }

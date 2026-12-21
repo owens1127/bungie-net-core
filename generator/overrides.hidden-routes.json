@@ -1,0 +1,2675 @@
+[
+  {
+    "operation": "Activity.CaptureActivity",
+    "method": "POST",
+    "path": "/Activity/Capture/Activity/{}/",
+    "queryParams": [],
+    "access": "key-only",
+    "errorStatus": "Success",
+    "evidence": "called by the bungie.net web app; probed with an API key and no user authentication"
+  },
+  {
+    "operation": "Activity.FollowTag",
+    "method": "POST",
+    "path": "/Activity/Tag/Follow/",
+    "queryParams": ["tag"],
+    "access": "user-auth",
+    "errorStatus": "WebAuthRequired",
+    "evidence": "called by the bungie.net web app; probed with an API key and no user authentication"
+  },
+  {
+    "operation": "Activity.FollowUser",
+    "method": "POST",
+    "path": "/Activity/User/{}/Follow/",
+    "queryParams": [],
+    "access": "user-auth",
+    "errorStatus": "WebAuthRequired",
+    "evidence": "called by the bungie.net web app; probed with an API key and no user authentication"
+  },
+  {
+    "operation": "Activity.GetApplicationActivityForUser",
+    "method": "GET",
+    "path": "/Activity/User/{}/Activities/Application/{}/",
+    "queryParams": ["currentpage", "format"],
+    "access": "key-only",
+    "errorStatus": "ParameterNotFound",
+    "evidence": "called by the bungie.net web app; probed with an API key and no user authentication"
+  },
+  {
+    "operation": "Activity.GetDestinyItemActivities",
+    "method": "GET",
+    "path": "/Activity/User/{}/{}/Activities/DestinyItem/",
+    "queryParams": ["continuationToken", "applicationId", "correlationId", "daysInPast", "activityType"],
+    "access": "user-auth",
+    "errorStatus": "WebAuthRequired",
+    "evidence": "called by the bungie.net web app; probed with an API key and no user authentication"
+  },
+  {
+    "operation": "Activity.GetEntitiesFollowedByCurrentUserV2",
+    "method": "GET",
+    "path": "/Activity/Following/V2/{}/{}/",
+    "queryParams": [],
+    "access": "user-auth",
+    "errorStatus": "WebAuthRequired",
+    "evidence": "called by the bungie.net web app; probed with an API key and no user authentication"
+  },
+  {
+    "operation": "Activity.GetEntitiesFollowedByUserV2",
+    "method": "GET",
+    "path": "/Activity/User/{}/Following/V2/{}/{}/",
+    "queryParams": [],
+    "access": "key-only",
+    "errorStatus": "Success",
+    "evidence": "called by the bungie.net web app; probed with an API key and no user authentication"
+  },
+  {
+    "operation": "Activity.GetFollowersOfTag",
+    "method": "GET",
+    "path": "/Activity/Tag/Followers/",
+    "queryParams": ["tag", "itemsperpage", "currentpage"],
+    "access": "key-only",
+    "errorStatus": "ActivitySearchInvalidParameters",
+    "evidence": "called by the bungie.net web app; probed with an API key and no user authentication"
+  },
+  {
+    "operation": "Activity.GetFollowersOfUser",
+    "method": "GET",
+    "path": "/Activity/User/{}/Followers/",
+    "queryParams": ["itemsperpage", "currentpage"],
+    "access": "key-only",
+    "errorStatus": "Success",
+    "evidence": "called by the bungie.net web app; probed with an API key and no user authentication"
+  },
+  {
+    "operation": "Activity.GetForumActivityForUser",
+    "method": "GET",
+    "path": "/Activity/User/{}/Activities/Forums/",
+    "queryParams": ["itemsperpage", "currentpage", "format"],
+    "access": "key-only",
+    "errorStatus": "ParameterNotFound",
+    "evidence": "called by the bungie.net web app; probed with an API key and no user authentication"
+  },
+  {
+    "operation": "Activity.GetForumActivityForUserV2",
+    "method": "GET",
+    "path": "/Activity/User/{}/Activities/ForumsV2/",
+    "queryParams": ["currentpage", "format"],
+    "access": "key-only",
+    "errorStatus": "ParameterNotFound",
+    "evidence": "called by the bungie.net web app; probed with an API key and no user authentication"
+  },
+  {
+    "operation": "Activity.GetLikeAndShareActivityForUser",
+    "method": "GET",
+    "path": "/Activity/User/{}/Activities/LikesAndShares/",
+    "queryParams": ["itemsperpage", "currentpage", "format"],
+    "access": "key-only",
+    "errorStatus": "ParameterNotFound",
+    "evidence": "called by the bungie.net web app; probed with an API key and no user authentication"
+  },
+  {
+    "operation": "Activity.GetLikeAndShareActivityForUserV2",
+    "method": "GET",
+    "path": "/Activity/User/{}/Activities/LikesAndSharesV2/",
+    "queryParams": ["currentpage", "format"],
+    "access": "key-only",
+    "errorStatus": "ParameterNotFound",
+    "evidence": "called by the bungie.net web app; probed with an API key and no user authentication"
+  },
+  {
+    "operation": "Activity.GetLikeShareAndForumActivityForUser",
+    "method": "GET",
+    "path": "/Activity/User/{}/Activities/LikeShareAndForum/",
+    "queryParams": ["currentpage", "format"],
+    "access": "key-only",
+    "errorStatus": "ParameterNotFound",
+    "evidence": "called by the bungie.net web app; probed with an API key and no user authentication"
+  },
+  {
+    "operation": "Activity.GetUsersFollowedByCurrentUser",
+    "method": "GET",
+    "path": "/Activity/Following/Users/",
+    "queryParams": [],
+    "access": "key-only",
+    "errorStatus": "Success",
+    "evidence": "called by the bungie.net web app; probed with an API key and no user authentication"
+  },
+  {
+    "operation": "Activity.LogProductBuyButtonActivity",
+    "method": "POST",
+    "path": "/Activity/Log/SkuBuyButton/",
+    "queryParams": ["product", "store", "region"],
+    "access": "user-auth",
+    "errorStatus": "WebAuthRequired",
+    "evidence": "called by the bungie.net web app; probed with an API key and no user authentication"
+  },
+  {
+    "operation": "Activity.UnfollowTag",
+    "method": "POST",
+    "path": "/Activity/Tag/Unfollow/",
+    "queryParams": ["tag"],
+    "access": "user-auth",
+    "errorStatus": "WebAuthRequired",
+    "evidence": "called by the bungie.net web app; probed with an API key and no user authentication"
+  },
+  {
+    "operation": "Activity.UnfollowUser",
+    "method": "POST",
+    "path": "/Activity/User/{}/Unfollow/",
+    "queryParams": [],
+    "access": "user-auth",
+    "errorStatus": "WebAuthRequired",
+    "evidence": "called by the bungie.net web app; probed with an API key and no user authentication"
+  },
+  {
+    "operation": "Admin.AdminUserSearch",
+    "method": "GET",
+    "path": "/Admin/Member/Search/",
+    "queryParams": ["q"],
+    "access": "key-only",
+    "errorStatus": "InvalidParameters",
+    "evidence": "called by the bungie.net web app; probed with an API key and no user authentication"
+  },
+  {
+    "operation": "Admin.BulkEditPost",
+    "method": "POST",
+    "path": "/Admin/BulkEditPost/",
+    "queryParams": [],
+    "access": "user-auth",
+    "errorStatus": "WebAuthRequired",
+    "evidence": "called by the bungie.net web app; probed with an API key and no user authentication"
+  },
+  {
+    "operation": "Admin.GetAdminHistory",
+    "method": "GET",
+    "path": "/Admin/GlobalHistory/{}/{}/",
+    "queryParams": ["membershipFilter", "startdate", "enddate", "groupIdFilter"],
+    "access": "user-auth",
+    "errorStatus": "WebAuthRequired",
+    "evidence": "called by the bungie.net web app; probed with an API key and no user authentication"
+  },
+  {
+    "operation": "Admin.GetAssignedReports",
+    "method": "POST",
+    "path": "/Admin/Assigned/",
+    "queryParams": [],
+    "access": "user-auth",
+    "errorStatus": "WebAuthRequired",
+    "evidence": "called by the bungie.net web app; probed with an API key and no user authentication"
+  },
+  {
+    "operation": "Admin.GetAutoTriggerFromId",
+    "method": "GET",
+    "path": "/Admin/ReportTrigger/{}/",
+    "queryParams": [],
+    "access": "user-auth",
+    "errorStatus": "WebAuthRequired",
+    "evidence": "called by the bungie.net web app; probed with an API key and no user authentication"
+  },
+  {
+    "operation": "Admin.GetDisciplinedReportsForMember",
+    "method": "POST",
+    "path": "/Admin/Member/{}/Reports/",
+    "queryParams": [],
+    "access": "user-auth",
+    "errorStatus": "WebAuthRequired",
+    "evidence": "called by the bungie.net web app; probed with an API key and no user authentication"
+  },
+  {
+    "operation": "Admin.GetGiftSubscriptionBountyHistory",
+    "method": "GET",
+    "path": "/Admin/Twitch/GiftSubscriptions/{}/",
+    "queryParams": ["broadcasterTwitchName"],
+    "access": "user-auth",
+    "errorStatus": "WebAuthRequired",
+    "evidence": "called by the bungie.net web app; probed with an API key and no user authentication"
+  },
+  {
+    "operation": "Admin.GetPendingReportCount",
+    "method": "GET",
+    "path": "/Admin/Assigned/Count/",
+    "queryParams": [],
+    "access": "user-auth",
+    "errorStatus": "WebAuthRequired",
+    "evidence": "called by the bungie.net web app; probed with an API key and no user authentication"
+  },
+  {
+    "operation": "Admin.GetPostRevisionHistory",
+    "method": "GET",
+    "path": "/Admin/Forum/{}/",
+    "queryParams": [],
+    "access": "user-auth",
+    "errorStatus": "WebAuthRequired",
+    "evidence": "called by the bungie.net web app; probed with an API key and no user authentication"
+  },
+  {
+    "operation": "Admin.GetRecentDisciplineAndFlagHistoryForMember",
+    "method": "GET",
+    "path": "/Admin/Member/{}/RecentIncludingFlags/{}/",
+    "queryParams": [],
+    "access": "user-auth",
+    "errorStatus": "WebAuthRequired",
+    "evidence": "called by the bungie.net web app; probed with an API key and no user authentication"
+  },
+  {
+    "operation": "Admin.GetReportFromId",
+    "method": "GET",
+    "path": "/Admin/Report/{}/",
+    "queryParams": [],
+    "access": "user-auth",
+    "errorStatus": "WebAuthRequired",
+    "evidence": "called by the bungie.net web app; probed with an API key and no user authentication"
+  },
+  {
+    "operation": "Admin.GetResolvedReports",
+    "method": "POST",
+    "path": "/Admin/Reports/",
+    "queryParams": [],
+    "access": "user-auth",
+    "errorStatus": "WebAuthRequired",
+    "evidence": "called by the bungie.net web app; probed with an API key and no user authentication"
+  },
+  {
+    "operation": "Admin.GetTokenDetails",
+    "method": "GET",
+    "path": "/Admin/Tokens/{}/",
+    "queryParams": ["currentPage"],
+    "access": "restricted",
+    "errorStatus": "InsufficientPrivileges",
+    "evidence": "called by the bungie.net web app; probed with an API key and no user authentication"
+  },
+  {
+    "operation": "Admin.GetUserBanState",
+    "method": "GET",
+    "path": "/Admin/Member/{}/GetBanState/",
+    "queryParams": [],
+    "access": "user-auth",
+    "errorStatus": "WebAuthRequired",
+    "evidence": "called by the bungie.net web app; probed with an API key and no user authentication"
+  },
+  {
+    "operation": "Admin.GetUserPostHistory",
+    "method": "GET",
+    "path": "/Admin/Member/{}/PostHistory/{}/",
+    "queryParams": [],
+    "access": "user-auth",
+    "errorStatus": "WebAuthRequired",
+    "evidence": "called by the bungie.net web app; probed with an API key and no user authentication"
+  },
+  {
+    "operation": "Admin.GetUserWebClientIpHistory",
+    "method": "GET",
+    "path": "/Admin/Member/{}/GetWebClientIpHistory/",
+    "queryParams": [],
+    "access": "user-auth",
+    "errorStatus": "WebAuthRequired",
+    "evidence": "called by the bungie.net web app; probed with an API key and no user authentication"
+  },
+  {
+    "operation": "Admin.GloballyIgnoreItem",
+    "method": "POST",
+    "path": "/Admin/Ignores/GloballyIgnore/",
+    "queryParams": [],
+    "access": "user-auth",
+    "errorStatus": "WebAuthRequired",
+    "evidence": "called by the bungie.net web app; probed with an API key and no user authentication"
+  },
+  {
+    "operation": "Admin.GrantGiftSubscription",
+    "method": "POST",
+    "path": "/Admin/Twitch/GiftSubscriptions/Grant/",
+    "queryParams": [],
+    "access": "user-auth",
+    "errorStatus": "WebAuthRequired",
+    "evidence": "called by the bungie.net web app; probed with an API key and no user authentication"
+  },
+  {
+    "operation": "Admin.OverrideBanOnUser",
+    "method": "POST",
+    "path": "/Admin/Member/{}/SetBan/",
+    "queryParams": [],
+    "access": "user-auth",
+    "errorStatus": "WebAuthRequired",
+    "evidence": "called by the bungie.net web app; probed with an API key and no user authentication"
+  },
+  {
+    "operation": "Admin.OverrideFireteamBanOnUser",
+    "method": "POST",
+    "path": "/Admin/Member/{}/SetFireteamBan/",
+    "queryParams": [],
+    "access": "user-auth",
+    "errorStatus": "WebAuthRequired",
+    "evidence": "called by the bungie.net web app; probed with an API key and no user authentication"
+  },
+  {
+    "operation": "Admin.OverrideGlobalIgnore",
+    "method": "POST",
+    "path": "/Admin/Ignores/OverrideGlobalIgnore/",
+    "queryParams": [],
+    "access": "user-auth",
+    "errorStatus": "WebAuthRequired",
+    "evidence": "called by the bungie.net web app; probed with an API key and no user authentication"
+  },
+  {
+    "operation": "Admin.OverrideGroupWallBanOnUser",
+    "method": "POST",
+    "path": "/Admin/Member/{}/SetGroupWallBan/",
+    "queryParams": [],
+    "access": "user-auth",
+    "errorStatus": "WebAuthRequired",
+    "evidence": "called by the bungie.net web app; probed with an API key and no user authentication"
+  },
+  {
+    "operation": "Admin.OverrideMsgBanOnUser",
+    "method": "POST",
+    "path": "/Admin/Member/{}/SetMsgBan/",
+    "queryParams": [],
+    "access": "user-auth",
+    "errorStatus": "WebAuthRequired",
+    "evidence": "called by the bungie.net web app; probed with an API key and no user authentication"
+  },
+  {
+    "operation": "Admin.OverturnReport",
+    "method": "POST",
+    "path": "/Admin/Reports/Overturn/",
+    "queryParams": [],
+    "access": "user-auth",
+    "errorStatus": "WebAuthRequired",
+    "evidence": "called by the bungie.net web app; probed with an API key and no user authentication"
+  },
+  {
+    "operation": "Admin.ResolveReport",
+    "method": "POST",
+    "path": "/Admin/Assigned/Resolve/",
+    "queryParams": [],
+    "access": "user-auth",
+    "errorStatus": "WebAuthRequired",
+    "evidence": "called by the bungie.net web app; probed with an API key and no user authentication"
+  },
+  {
+    "operation": "Admin.ReturnAssignedReports",
+    "method": "POST",
+    "path": "/Admin/Assigned/ReturnAll/",
+    "queryParams": [],
+    "access": "user-auth",
+    "errorStatus": "WebAuthRequired",
+    "evidence": "called by the bungie.net web app; probed with an API key and no user authentication"
+  },
+  {
+    "operation": "Admin.SendReportEmail",
+    "method": "POST",
+    "path": "/Admin/SendEmail/{}/",
+    "queryParams": [],
+    "access": "user-auth",
+    "errorStatus": "WebAuthRequired",
+    "evidence": "called by the bungie.net web app; probed with an API key and no user authentication"
+  },
+  {
+    "operation": "App.AppCloudDump",
+    "method": "GET",
+    "path": "/App/AppCloudDump/",
+    "queryParams": [],
+    "access": "key-only",
+    "errorStatus": "Success",
+    "evidence": "called by the bungie.net web app; probed with an API key and no user authentication"
+  },
+  {
+    "operation": "App.ApplicationSearch",
+    "method": "POST",
+    "path": "/App/Search/",
+    "queryParams": [],
+    "access": "key-only",
+    "errorStatus": "Success",
+    "evidence": "called by the bungie.net web app; probed with an API key and no user authentication"
+  },
+  {
+    "operation": "App.ChangeApiKeyStatus",
+    "method": "POST",
+    "path": "/App/ChangeApiKeyState/{}/{}/",
+    "queryParams": [],
+    "access": "user-auth",
+    "errorStatus": "WebAuthRequired",
+    "evidence": "called by the bungie.net web app; probed with an API key and no user authentication"
+  },
+  {
+    "operation": "App.CreateApiKey",
+    "method": "POST",
+    "path": "/App/CreateApiKey/{}/",
+    "queryParams": [],
+    "access": "user-auth",
+    "errorStatus": "WebAuthRequired",
+    "evidence": "called by the bungie.net web app; probed with an API key and no user authentication"
+  },
+  {
+    "operation": "App.CreateApplication",
+    "method": "POST",
+    "path": "/App/CreateApplication/",
+    "queryParams": [],
+    "access": "user-auth",
+    "errorStatus": "WebAuthRequired",
+    "evidence": "called by the bungie.net web app; probed with an API key and no user authentication"
+  },
+  {
+    "operation": "App.EditApplication",
+    "method": "POST",
+    "path": "/App/EditApplication/{}/",
+    "queryParams": [],
+    "access": "user-auth",
+    "errorStatus": "WebAuthRequired",
+    "evidence": "called by the bungie.net web app; probed with an API key and no user authentication"
+  },
+  {
+    "operation": "App.GetAccessTokensFromCode",
+    "method": "POST",
+    "path": "/App/GetAccessTokensFromCode/",
+    "queryParams": [],
+    "access": "key-only",
+    "errorStatus": "ParameterNotFound",
+    "evidence": "called by the bungie.net web app; probed with an API key and no user authentication"
+  },
+  {
+    "operation": "App.GetAccessTokensFromRefreshToken",
+    "method": "POST",
+    "path": "/App/GetAccessTokensFromRefreshToken/",
+    "queryParams": [],
+    "access": "key-only",
+    "errorStatus": "ParameterNotFound",
+    "evidence": "called by the bungie.net web app; probed with an API key and no user authentication"
+  },
+  {
+    "operation": "App.GetApplication",
+    "method": "GET",
+    "path": "/App/Application/{}/",
+    "queryParams": [],
+    "access": "key-only",
+    "errorStatus": "Success",
+    "evidence": "called by the bungie.net web app; probed with an API key and no user authentication"
+  },
+  {
+    "operation": "App.GetApplicationApiKeys",
+    "method": "GET",
+    "path": "/App/ApplicationApiKeys/{}/",
+    "queryParams": [],
+    "access": "user-auth",
+    "errorStatus": "WebAuthRequired",
+    "evidence": "called by the bungie.net web app; probed with an API key and no user authentication"
+  },
+  {
+    "operation": "App.GetApplicationByApiKeyId",
+    "method": "GET",
+    "path": "/App/GetApplicationByApiKeyId/{}/",
+    "queryParams": [],
+    "access": "key-only",
+    "errorStatus": "NotFound",
+    "evidence": "called by the bungie.net web app; probed with an API key and no user authentication"
+  },
+  {
+    "operation": "App.GetApplicationDeviceTypeByApiKey",
+    "method": "GET",
+    "path": "/App/GetApplicationDeviceTypeByApiKey/{}/",
+    "queryParams": [],
+    "access": "key-only",
+    "errorStatus": "Success",
+    "evidence": "called by the bungie.net web app; probed with an API key and no user authentication"
+  },
+  {
+    "operation": "App.GetAuthorizationForUserAndApplication",
+    "method": "GET",
+    "path": "/App/Authorization/{}/{}/",
+    "queryParams": [],
+    "access": "user-auth",
+    "errorStatus": "WebAuthRequired",
+    "evidence": "called by the bungie.net web app; probed with an API key and no user authentication"
+  },
+  {
+    "operation": "App.GetAuthorizations",
+    "method": "GET",
+    "path": "/App/Authorizations/{}/",
+    "queryParams": ["currentPage"],
+    "access": "user-auth",
+    "errorStatus": "WebAuthRequired",
+    "evidence": "called by the bungie.net web app; probed with an API key and no user authentication"
+  },
+  {
+    "operation": "App.GetOAuthClientCredentialToken",
+    "method": "POST",
+    "path": "/App/oauth/service/token/",
+    "queryParams": [],
+    "access": "unknown",
+    "errorStatus": null,
+    "evidence": "called by the bungie.net web app; probed with an API key and no user authentication"
+  },
+  {
+    "operation": "App.GetOAuthTokens",
+    "method": "POST",
+    "path": "/App/oauth/token/",
+    "queryParams": [],
+    "access": "unknown",
+    "errorStatus": null,
+    "evidence": "called by the bungie.net web app; probed with an API key and no user authentication"
+  },
+  {
+    "operation": "App.PrivateApplicationSearch",
+    "method": "POST",
+    "path": "/App/PrivateSearch/",
+    "queryParams": [],
+    "access": "user-auth",
+    "errorStatus": "WebAuthRequired",
+    "evidence": "called by the bungie.net web app; probed with an API key and no user authentication"
+  },
+  {
+    "operation": "App.RevokeAuthorization",
+    "method": "POST",
+    "path": "/App/RevokeAuthorization/{}/{}/",
+    "queryParams": [],
+    "access": "user-auth",
+    "errorStatus": "WebAuthRequired",
+    "evidence": "called by the bungie.net web app; probed with an API key and no user authentication"
+  },
+  {
+    "operation": "CommunityContent.AlterApprovalState",
+    "method": "POST",
+    "path": "/CommunityContent/AlterApprovalState/{}/",
+    "queryParams": [],
+    "access": "user-auth",
+    "errorStatus": "WebAuthRequired",
+    "evidence": "called by the bungie.net web app; probed with an API key and no user authentication"
+  },
+  {
+    "operation": "CommunityContent.EditContent",
+    "method": "POST",
+    "path": "/CommunityContent/Edit/{}/",
+    "queryParams": [],
+    "access": "user-auth",
+    "errorStatus": "WebAuthRequired",
+    "evidence": "called by the bungie.net web app; probed with an API key and no user authentication"
+  },
+  {
+    "operation": "CommunityContent.GetApprovalQueue",
+    "method": "GET",
+    "path": "/CommunityContent/Queue/{}/{}/{}/",
+    "queryParams": [],
+    "access": "user-auth",
+    "errorStatus": "WebAuthRequired",
+    "evidence": "called by the bungie.net web app; probed with an API key and no user authentication"
+  },
+  {
+    "operation": "CommunityContent.SubmitContent",
+    "method": "POST",
+    "path": "/CommunityContent/Submit/",
+    "queryParams": [],
+    "access": "user-auth",
+    "errorStatus": "WebAuthRequired",
+    "evidence": "called by the bungie.net web app; probed with an API key and no user authentication"
+  },
+  {
+    "operation": "CompanionPermission.GetDirectAcls",
+    "method": "GET",
+    "path": "/CompanionPermission/DirectAcls/{}/",
+    "queryParams": [],
+    "access": "user-auth",
+    "errorStatus": "WebAuthRequired",
+    "evidence": "called by the bungie.net web app; probed with an API key and no user authentication"
+  },
+  {
+    "operation": "CompanionPermission.GetFireteamPermission",
+    "method": "GET",
+    "path": "/CompanionPermission/{}/Group/{}/Fireteam/{}/",
+    "queryParams": [],
+    "access": "user-auth",
+    "errorStatus": "WebAuthRequired",
+    "evidence": "called by the bungie.net web app; probed with an API key and no user authentication"
+  },
+  {
+    "operation": "CompanionPermission.GetGroupPermission",
+    "method": "GET",
+    "path": "/CompanionPermission/{}/Group/{}/",
+    "queryParams": [],
+    "access": "user-auth",
+    "errorStatus": "WebAuthRequired",
+    "evidence": "called by the bungie.net web app; probed with an API key and no user authentication"
+  },
+  {
+    "operation": "CompanionPermission.GetPermission",
+    "method": "GET",
+    "path": "/CompanionPermission/{}/",
+    "queryParams": [],
+    "access": "user-auth",
+    "errorStatus": "WebAuthRequired",
+    "evidence": "called by the bungie.net web app; probed with an API key and no user authentication"
+  },
+  {
+    "operation": "Content.GetNews",
+    "method": "GET",
+    "path": "/Content/Site/News/{}/{}/",
+    "queryParams": ["itemsperpage", "currentpage"],
+    "access": "key-only",
+    "errorStatus": "Success",
+    "evidence": "called by the bungie.net web app; probed with an API key and no user authentication"
+  },
+  {
+    "operation": "CrossSave.ClearCrossSavePairing",
+    "method": "POST",
+    "path": "/CrossSave/Clear/",
+    "queryParams": ["stateIdentifier"],
+    "access": "user-auth",
+    "errorStatus": "WebAuthRequired",
+    "evidence": "called by the bungie.net web app; probed with an API key and no user authentication"
+  },
+  {
+    "operation": "CrossSave.GetCrossSavePairingStatus",
+    "method": "GET",
+    "path": "/CrossSave/",
+    "queryParams": [],
+    "access": "user-auth",
+    "errorStatus": "WebAuthRequired",
+    "evidence": "called by the bungie.net web app; probed with an API key and no user authentication"
+  },
+  {
+    "operation": "CrossSave.GetCrossSavePairValidationStatus",
+    "method": "GET",
+    "path": "/CrossSave/Validation/Pairing/",
+    "queryParams": ["stateIdentifier"],
+    "access": "user-auth",
+    "errorStatus": "WebAuthRequired",
+    "evidence": "called by the bungie.net web app; probed with an API key and no user authentication"
+  },
+  {
+    "operation": "CrossSave.GetCrossSaveUnpairValidationStatus",
+    "method": "GET",
+    "path": "/CrossSave/Validation/Unpairing/",
+    "queryParams": ["stateIdentifier"],
+    "access": "user-auth",
+    "errorStatus": "WebAuthRequired",
+    "evidence": "called by the bungie.net web app; probed with an API key and no user authentication"
+  },
+  {
+    "operation": "CrossSave.SetCrossSavePairing",
+    "method": "POST",
+    "path": "/CrossSave/Set/",
+    "queryParams": ["stateIdentifier"],
+    "access": "user-auth",
+    "errorStatus": "WebAuthRequired",
+    "evidence": "called by the bungie.net web app; probed with an API key and no user authentication"
+  },
+  {
+    "operation": "Destiny2.ClaimSeasonPassReward",
+    "method": "POST",
+    "path": "/Destiny2/Actions/Seasons/ClaimReward/",
+    "queryParams": [],
+    "access": "user-auth",
+    "errorStatus": "WebAuthRequired",
+    "evidence": "called by the bungie.net web app; probed with an API key and no user authentication"
+  },
+  {
+    "operation": "Destiny2.CopyCharactersInPreview",
+    "method": "POST",
+    "path": "/Destiny2/7thColumnPreview/CopyCharacters/{}/",
+    "queryParams": [],
+    "access": "user-auth",
+    "errorStatus": "WebAuthRequired",
+    "evidence": "called by the bungie.net web app; probed with an API key and no user authentication"
+  },
+  {
+    "operation": "Destiny2.GetActivityBlob",
+    "method": "GET",
+    "path": "/Destiny2/Stats/ActivityBlob/{}/",
+    "queryParams": [],
+    "access": "unknown",
+    "errorStatus": null,
+    "evidence": "called by the bungie.net web app; probed with an API key and no user authentication"
+  },
+  {
+    "operation": "Destiny2.GetArmoryItems",
+    "method": "GET",
+    "path": "/Destiny2/Armory/Items/",
+    "queryParams": [
+      "page",
+      "count",
+      "name",
+      "order",
+      "orderstathash",
+      "direction",
+      "rarity",
+      "step",
+      "categories",
+      "weaponPerformance",
+      "impactEffects",
+      "guardianAttributes",
+      "lightAbilities",
+      "damageTypes",
+      "matchrandomsteps",
+      "sourcecat",
+      "sourcehash"
+    ],
+    "access": "broken",
+    "errorStatus": "UnhandledException",
+    "evidence": "called by the bungie.net web app; probed with an API key and no user authentication"
+  },
+  {
+    "operation": "Destiny2.GetDestinyLiveTileContentItems",
+    "method": "GET",
+    "path": "/Destiny2/LiveTiles/",
+    "queryParams": [],
+    "access": "key-only",
+    "errorStatus": "Success",
+    "evidence": "called by the bungie.net web app; probed with an API key and no user authentication"
+  },
+  {
+    "operation": "Destiny2.GetLeaderboardsForPsn",
+    "method": "GET",
+    "path": "/Destiny2/Stats/Leaderboards/Psn/",
+    "queryParams": ["modes", "code"],
+    "access": "user-auth",
+    "errorStatus": "WebAuthRequired",
+    "evidence": "called by the bungie.net web app; probed with an API key and no user authentication"
+  },
+  {
+    "operation": "Destiny2.GetOriginalProfileSummaryForMembershipType",
+    "method": "GET",
+    "path": "/Destiny2/{}/OriginalProfileSummary/",
+    "queryParams": [],
+    "access": "user-auth",
+    "errorStatus": "WebAuthRequired",
+    "evidence": "called by the bungie.net web app; probed with an API key and no user authentication"
+  },
+  {
+    "operation": "Destiny2.GetProfileInternal",
+    "method": "GET",
+    "path": "/Destiny2/{}/ProfileInternal/{}/",
+    "queryParams": [],
+    "access": "key-only",
+    "errorStatus": "ParameterInvalidRange",
+    "evidence": "called by the bungie.net web app; probed with an API key and no user authentication"
+  },
+  {
+    "operation": "Destiny2.GetTriumphsDiscountThrowaway",
+    "method": "POST",
+    "path": "/Destiny2/{}/Triumphs/Reward/",
+    "queryParams": [],
+    "access": "user-auth",
+    "errorStatus": "WebAuthRequired",
+    "evidence": "called by the bungie.net web app; probed with an API key and no user authentication"
+  },
+  {
+    "operation": "Destiny2.GetTriumphsThrowaway",
+    "method": "GET",
+    "path": "/Destiny2/{}/Triumphs/{}/",
+    "queryParams": [],
+    "access": "retired",
+    "errorStatus": "SystemDisabled",
+    "evidence": "called by the bungie.net web app; probed with an API key and no user authentication"
+  },
+  {
+    "operation": "Destiny2.QueryUnlocks",
+    "method": "POST",
+    "path": "/Destiny2/{}/Profile/{}/Unlocks/",
+    "queryParams": [],
+    "access": "user-auth",
+    "errorStatus": "WebAuthRequired",
+    "evidence": "called by the bungie.net web app; probed with an API key and no user authentication"
+  },
+  {
+    "operation": "Destiny2.SearchDestinyPlayer",
+    "method": "GET",
+    "path": "/Destiny2/SearchDestinyPlayer/{}/{}/",
+    "queryParams": [],
+    "access": "key-only",
+    "errorStatus": "Success",
+    "evidence": "called by the bungie.net web app; probed with an API key and no user authentication"
+  },
+  {
+    "operation": "Explore.GetExploreSections",
+    "method": "GET",
+    "path": "/Explore/{}/Profile/{}/Character/{}/",
+    "queryParams": [],
+    "access": "user-auth",
+    "errorStatus": "WebAuthRequired",
+    "evidence": "called by the bungie.net web app; probed with an API key and no user authentication"
+  },
+  {
+    "operation": "ExternalSocial.GetAggregatedSocialFeed",
+    "method": "GET",
+    "path": "/ExternalSocial/GetAggregatedSocialFeed/{}/",
+    "queryParams": ["types"],
+    "access": "key-only",
+    "errorStatus": "Success",
+    "evidence": "called by the bungie.net web app; probed with an API key and no user authentication"
+  },
+  {
+    "operation": "Fireteam.CloseFireteam",
+    "method": "POST",
+    "path": "/Fireteam/Clan/{}/Close/{}/",
+    "queryParams": [],
+    "access": "user-auth",
+    "errorStatus": "WebAuthRequired",
+    "evidence": "called by the bungie.net web app; probed with an API key and no user authentication"
+  },
+  {
+    "operation": "Fireteam.CreateClanFireteam",
+    "method": "POST",
+    "path": "/Fireteam/Clan/{}/Create/",
+    "queryParams": [],
+    "access": "user-auth",
+    "errorStatus": "WebAuthRequired",
+    "evidence": "called by the bungie.net web app; probed with an API key and no user authentication"
+  },
+  {
+    "operation": "Fireteam.EditClanFireteam",
+    "method": "POST",
+    "path": "/Fireteam/Clan/{}/Edit/{}/",
+    "queryParams": [],
+    "access": "user-auth",
+    "errorStatus": "WebAuthRequired",
+    "evidence": "called by the bungie.net web app; probed with an API key and no user authentication"
+  },
+  {
+    "operation": "Fireteam.IndividualInviteToDestiny2Fireteam",
+    "method": "POST",
+    "path": "/Fireteam/Clan/{}/Invite/{}/User/{}/",
+    "queryParams": [],
+    "access": "user-auth",
+    "errorStatus": "WebAuthRequired",
+    "evidence": "called by the bungie.net web app; probed with an API key and no user authentication"
+  },
+  {
+    "operation": "Fireteam.InviteToDestiny2Fireteam",
+    "method": "POST",
+    "path": "/Fireteam/Clan/{}/Invite/{}/{}/",
+    "queryParams": [],
+    "access": "user-auth",
+    "errorStatus": "WebAuthRequired",
+    "evidence": "called by the bungie.net web app; probed with an API key and no user authentication"
+  },
+  {
+    "operation": "Fireteam.JoinClanFireteam",
+    "method": "POST",
+    "path": "/Fireteam/Clan/{}/Join/{}/Character/{}/{}/",
+    "queryParams": ["joiningAsPlatform"],
+    "access": "user-auth",
+    "errorStatus": "WebAuthRequired",
+    "evidence": "called by the bungie.net web app; probed with an API key and no user authentication"
+  },
+  {
+    "operation": "Fireteam.JoinClanFireteamAsAlternate",
+    "method": "POST",
+    "path": "/Fireteam/Clan/{}/JoinAlternate/{}/Character/{}/{}/",
+    "queryParams": ["joiningAsPlatform"],
+    "access": "user-auth",
+    "errorStatus": "WebAuthRequired",
+    "evidence": "called by the bungie.net web app; probed with an API key and no user authentication"
+  },
+  {
+    "operation": "Fireteam.KickFromClanFireteam",
+    "method": "POST",
+    "path": "/Fireteam/Clan/{}/Kick/{}/{}/{}/",
+    "queryParams": [],
+    "access": "user-auth",
+    "errorStatus": "WebAuthRequired",
+    "evidence": "called by the bungie.net web app; probed with an API key and no user authentication"
+  },
+  {
+    "operation": "Fireteam.LeaveClanFireteam",
+    "method": "POST",
+    "path": "/Fireteam/Clan/{}/Leave/{}/",
+    "queryParams": [],
+    "access": "user-auth",
+    "errorStatus": "WebAuthRequired",
+    "evidence": "called by the bungie.net web app; probed with an API key and no user authentication"
+  },
+  {
+    "operation": "Fireteam.ReopenFireteam",
+    "method": "POST",
+    "path": "/Fireteam/Clan/{}/Open/{}/",
+    "queryParams": [],
+    "access": "user-auth",
+    "errorStatus": "WebAuthRequired",
+    "evidence": "called by the bungie.net web app; probed with an API key and no user authentication"
+  },
+  {
+    "operation": "FireteamFinder.ActivateLobby",
+    "method": "POST",
+    "path": "/FireteamFinder/Lobby/Activate/{}/{}/{}/{}/",
+    "queryParams": ["forceActivation"],
+    "access": "user-auth",
+    "errorStatus": "WebAuthRequired",
+    "evidence": "called by the bungie.net web app; probed with an API key and no user authentication"
+  },
+  {
+    "operation": "FireteamFinder.ActivateLobbyForNewListingId",
+    "method": "POST",
+    "path": "/FireteamFinder/Lobby/ActivateForNewListingId/{}/{}/{}/{}/",
+    "queryParams": ["forceActivation"],
+    "access": "user-auth",
+    "errorStatus": "WebAuthRequired",
+    "evidence": "called by the bungie.net web app; probed with an API key and no user authentication"
+  },
+  {
+    "operation": "FireteamFinder.ApplyToListing",
+    "method": "POST",
+    "path": "/FireteamFinder/Listing/{}/Apply/{}/{}/{}/{}/",
+    "queryParams": [],
+    "access": "user-auth",
+    "errorStatus": "WebAuthRequired",
+    "evidence": "called by the bungie.net web app; probed with an API key and no user authentication"
+  },
+  {
+    "operation": "FireteamFinder.BulkGetListingStatus",
+    "method": "POST",
+    "path": "/FireteamFinder/Listing/BulkStatus/{}/{}/{}/",
+    "queryParams": [],
+    "access": "user-auth",
+    "errorStatus": "WebAuthRequired",
+    "evidence": "called by the bungie.net web app; probed with an API key and no user authentication"
+  },
+  {
+    "operation": "FireteamFinder.FireteamFinderNetworkSessionInvite",
+    "method": "POST",
+    "path": "/FireteamFinder/Invite/{}/{}/{}/{}/{}/",
+    "queryParams": [],
+    "access": "user-auth",
+    "errorStatus": "WebAuthRequired",
+    "evidence": "called by the bungie.net web app; probed with an API key and no user authentication"
+  },
+  {
+    "operation": "FireteamFinder.GetApplication",
+    "method": "GET",
+    "path": "/FireteamFinder/Application/{}/{}/{}/{}/",
+    "queryParams": [],
+    "access": "user-auth",
+    "errorStatus": "WebAuthRequired",
+    "evidence": "called by the bungie.net web app; probed with an API key and no user authentication"
+  },
+  {
+    "operation": "FireteamFinder.GetCharacterActivityAccess",
+    "method": "GET",
+    "path": "/FireteamFinder/CharacterActivityAccess/{}/{}/{}/",
+    "queryParams": [],
+    "access": "user-auth",
+    "errorStatus": "WebAuthRequired",
+    "evidence": "called by the bungie.net web app; probed with an API key and no user authentication"
+  },
+  {
+    "operation": "FireteamFinder.GetListing",
+    "method": "GET",
+    "path": "/FireteamFinder/Listing/{}/",
+    "queryParams": [],
+    "access": "user-auth",
+    "errorStatus": "WebAuthRequired",
+    "evidence": "called by the bungie.net web app; probed with an API key and no user authentication"
+  },
+  {
+    "operation": "FireteamFinder.GetListingApplications",
+    "method": "GET",
+    "path": "/FireteamFinder/Listing/{}/Applications/{}/{}/{}/",
+    "queryParams": ["pageSize", "nextPageToken", "flags"],
+    "access": "user-auth",
+    "errorStatus": "WebAuthRequired",
+    "evidence": "called by the bungie.net web app; probed with an API key and no user authentication"
+  },
+  {
+    "operation": "FireteamFinder.GetLobby",
+    "method": "GET",
+    "path": "/FireteamFinder/Lobby/{}/{}/{}/{}/",
+    "queryParams": [],
+    "access": "user-auth",
+    "errorStatus": "WebAuthRequired",
+    "evidence": "called by the bungie.net web app; probed with an API key and no user authentication"
+  },
+  {
+    "operation": "FireteamFinder.GetLobbyOffers",
+    "method": "GET",
+    "path": "/FireteamFinder/Lobby/{}/Offers/{}/{}/{}/",
+    "queryParams": ["pageSize", "nextPageToken"],
+    "access": "user-auth",
+    "errorStatus": "WebAuthRequired",
+    "evidence": "called by the bungie.net web app; probed with an API key and no user authentication"
+  },
+  {
+    "operation": "FireteamFinder.GetOffer",
+    "method": "GET",
+    "path": "/FireteamFinder/Offer/{}/{}/{}/{}/",
+    "queryParams": [],
+    "access": "user-auth",
+    "errorStatus": "WebAuthRequired",
+    "evidence": "called by the bungie.net web app; probed with an API key and no user authentication"
+  },
+  {
+    "operation": "FireteamFinder.GetPlayerApplications",
+    "method": "GET",
+    "path": "/FireteamFinder/PlayerApplications/{}/{}/{}/",
+    "queryParams": ["pageSize", "nextPageToken"],
+    "access": "user-auth",
+    "errorStatus": "WebAuthRequired",
+    "evidence": "called by the bungie.net web app; probed with an API key and no user authentication"
+  },
+  {
+    "operation": "FireteamFinder.GetPlayerLobbies",
+    "method": "GET",
+    "path": "/FireteamFinder/PlayerLobbies/{}/{}/{}/",
+    "queryParams": ["pageSize", "nextPageToken"],
+    "access": "user-auth",
+    "errorStatus": "WebAuthRequired",
+    "evidence": "called by the bungie.net web app; probed with an API key and no user authentication"
+  },
+  {
+    "operation": "FireteamFinder.GetPlayerOffers",
+    "method": "GET",
+    "path": "/FireteamFinder/PlayerOffers/{}/{}/{}/",
+    "queryParams": ["pageSize", "nextPageToken"],
+    "access": "user-auth",
+    "errorStatus": "WebAuthRequired",
+    "evidence": "called by the bungie.net web app; probed with an API key and no user authentication"
+  },
+  {
+    "operation": "FireteamFinder.HostLobby",
+    "method": "POST",
+    "path": "/FireteamFinder/Lobby/Host/{}/{}/{}/",
+    "queryParams": [],
+    "access": "user-auth",
+    "errorStatus": "WebAuthRequired",
+    "evidence": "called by the bungie.net web app; probed with an API key and no user authentication"
+  },
+  {
+    "operation": "FireteamFinder.JoinLobby",
+    "method": "POST",
+    "path": "/FireteamFinder/Lobby/Join/{}/{}/{}/",
+    "queryParams": [],
+    "access": "user-auth",
+    "errorStatus": "WebAuthRequired",
+    "evidence": "called by the bungie.net web app; probed with an API key and no user authentication"
+  },
+  {
+    "operation": "FireteamFinder.KickPlayer",
+    "method": "POST",
+    "path": "/FireteamFinder/Lobby/{}/KickPlayer/{}/{}/{}/{}/",
+    "queryParams": [],
+    "access": "user-auth",
+    "errorStatus": "WebAuthRequired",
+    "evidence": "called by the bungie.net web app; probed with an API key and no user authentication"
+  },
+  {
+    "operation": "FireteamFinder.LeaveApplication",
+    "method": "POST",
+    "path": "/FireteamFinder/Application/Leave/{}/{}/{}/{}/",
+    "queryParams": [],
+    "access": "user-auth",
+    "errorStatus": "WebAuthRequired",
+    "evidence": "called by the bungie.net web app; probed with an API key and no user authentication"
+  },
+  {
+    "operation": "FireteamFinder.LeaveLobby",
+    "method": "POST",
+    "path": "/FireteamFinder/Lobby/Leave/{}/{}/{}/{}/",
+    "queryParams": [],
+    "access": "user-auth",
+    "errorStatus": "WebAuthRequired",
+    "evidence": "called by the bungie.net web app; probed with an API key and no user authentication"
+  },
+  {
+    "operation": "FireteamFinder.RespondToApplication",
+    "method": "POST",
+    "path": "/FireteamFinder/Application/Respond/{}/{}/{}/{}/",
+    "queryParams": [],
+    "access": "user-auth",
+    "errorStatus": "WebAuthRequired",
+    "evidence": "called by the bungie.net web app; probed with an API key and no user authentication"
+  },
+  {
+    "operation": "FireteamFinder.RespondToAuthentication",
+    "method": "POST",
+    "path": "/FireteamFinder/Authentication/Respond/{}/{}/{}/{}/",
+    "queryParams": [],
+    "access": "user-auth",
+    "errorStatus": "WebAuthRequired",
+    "evidence": "called by the bungie.net web app; probed with an API key and no user authentication"
+  },
+  {
+    "operation": "FireteamFinder.RespondToOffer",
+    "method": "POST",
+    "path": "/FireteamFinder/Offer/Respond/{}/{}/{}/{}/",
+    "queryParams": [],
+    "access": "user-auth",
+    "errorStatus": "WebAuthRequired",
+    "evidence": "called by the bungie.net web app; probed with an API key and no user authentication"
+  },
+  {
+    "operation": "FireteamFinder.SearchListingsByClan",
+    "method": "POST",
+    "path": "/FireteamFinder/Search/Clan/{}/{}/{}/",
+    "queryParams": [],
+    "access": "user-auth",
+    "errorStatus": "WebAuthRequired",
+    "evidence": "called by the bungie.net web app; probed with an API key and no user authentication"
+  },
+  {
+    "operation": "FireteamFinder.SearchListingsByFilters",
+    "method": "POST",
+    "path": "/FireteamFinder/Search/{}/{}/{}/",
+    "queryParams": ["overrideOfflineFilter"],
+    "access": "user-auth",
+    "errorStatus": "WebAuthRequired",
+    "evidence": "called by the bungie.net web app; probed with an API key and no user authentication"
+  },
+  {
+    "operation": "FireteamFinder.UpdateLobbySettings",
+    "method": "POST",
+    "path": "/FireteamFinder/Lobby/UpdateSettings/{}/{}/{}/{}/",
+    "queryParams": [],
+    "access": "user-auth",
+    "errorStatus": "WebAuthRequired",
+    "evidence": "called by the bungie.net web app; probed with an API key and no user authentication"
+  },
+  {
+    "operation": "Forum.ApproveFireteamThread",
+    "method": "POST",
+    "path": "/Forum/Recruit/Approve/{}/",
+    "queryParams": [],
+    "access": "user-auth",
+    "errorStatus": "WebAuthRequired",
+    "evidence": "called by the bungie.net web app; probed with an API key and no user authentication"
+  },
+  {
+    "operation": "Forum.ChangeLockState",
+    "method": "POST",
+    "path": "/Forum/ChangeLockState/{}/{}/",
+    "queryParams": [],
+    "access": "user-auth",
+    "errorStatus": "WebAuthRequired",
+    "evidence": "called by the bungie.net web app; probed with an API key and no user authentication"
+  },
+  {
+    "operation": "Forum.ChangePinState",
+    "method": "POST",
+    "path": "/Forum/ChangePinState/{}/{}/",
+    "queryParams": [],
+    "access": "user-auth",
+    "errorStatus": "WebAuthRequired",
+    "evidence": "called by the bungie.net web app; probed with an API key and no user authentication"
+  },
+  {
+    "operation": "Forum.CreateContentComment",
+    "method": "POST",
+    "path": "/Forum/CreateContentComment/",
+    "queryParams": [],
+    "access": "user-auth",
+    "errorStatus": "WebAuthRequired",
+    "evidence": "called by the bungie.net web app; probed with an API key and no user authentication"
+  },
+  {
+    "operation": "Forum.CreatePost",
+    "method": "POST",
+    "path": "/Forum/CreatePost/",
+    "queryParams": [],
+    "access": "user-auth",
+    "errorStatus": "WebAuthRequired",
+    "evidence": "called by the bungie.net web app; probed with an API key and no user authentication"
+  },
+  {
+    "operation": "Forum.DeletePost",
+    "method": "POST",
+    "path": "/Forum/DeletePost/{}/",
+    "queryParams": [],
+    "access": "user-auth",
+    "errorStatus": "WebAuthRequired",
+    "evidence": "called by the bungie.net web app; probed with an API key and no user authentication"
+  },
+  {
+    "operation": "Forum.EditPost",
+    "method": "POST",
+    "path": "/Forum/EditPost/{}/",
+    "queryParams": [],
+    "access": "user-auth",
+    "errorStatus": "WebAuthRequired",
+    "evidence": "called by the bungie.net web app; probed with an API key and no user authentication"
+  },
+  {
+    "operation": "Forum.GetForumTagCountEstimate",
+    "method": "GET",
+    "path": "/Forum/GetForumTagCountEstimate/{}/",
+    "queryParams": [],
+    "access": "key-only",
+    "errorStatus": "TagInvalid",
+    "evidence": "called by the bungie.net web app; probed with an API key and no user authentication"
+  },
+  {
+    "operation": "Forum.GetPopularTags",
+    "method": "GET",
+    "path": "/Forum/GetPopularTags/",
+    "queryParams": ["quantity", "tagsSinceDate"],
+    "access": "key-only",
+    "errorStatus": "ParameterNotFound",
+    "evidence": "called by the bungie.net web app; probed with an API key and no user authentication"
+  },
+  {
+    "operation": "Forum.JoinFireteamThread",
+    "method": "POST",
+    "path": "/Forum/Recruit/Join/{}/",
+    "queryParams": [],
+    "access": "user-auth",
+    "errorStatus": "WebAuthRequired",
+    "evidence": "called by the bungie.net web app; probed with an API key and no user authentication"
+  },
+  {
+    "operation": "Forum.KickBanFireteamApplicant",
+    "method": "POST",
+    "path": "/Forum/Recruit/KickBan/{}/{}/",
+    "queryParams": [],
+    "access": "user-auth",
+    "errorStatus": "WebAuthRequired",
+    "evidence": "called by the bungie.net web app; probed with an API key and no user authentication"
+  },
+  {
+    "operation": "Forum.LeaveFireteamThread",
+    "method": "POST",
+    "path": "/Forum/Recruit/Leave/{}/",
+    "queryParams": [],
+    "access": "user-auth",
+    "errorStatus": "WebAuthRequired",
+    "evidence": "called by the bungie.net web app; probed with an API key and no user authentication"
+  },
+  {
+    "operation": "Forum.MarkReplyAsAnswer",
+    "method": "POST",
+    "path": "/Forum/MarkReplyAsAnswer/{}/{}/",
+    "queryParams": [],
+    "access": "user-auth",
+    "errorStatus": "WebAuthRequired",
+    "evidence": "called by the bungie.net web app; probed with an API key and no user authentication"
+  },
+  {
+    "operation": "Forum.ModerateGroupPost",
+    "method": "POST",
+    "path": "/Forum/Post/{}/GroupModerate/{}/",
+    "queryParams": [],
+    "access": "user-auth",
+    "errorStatus": "WebAuthRequired",
+    "evidence": "called by the bungie.net web app; probed with an API key and no user authentication"
+  },
+  {
+    "operation": "Forum.ModeratePost",
+    "method": "POST",
+    "path": "/Forum/Post/{}/Moderate/",
+    "queryParams": [],
+    "access": "user-auth",
+    "errorStatus": "WebAuthRequired",
+    "evidence": "called by the bungie.net web app; probed with an API key and no user authentication"
+  },
+  {
+    "operation": "Forum.ModerateTag",
+    "method": "POST",
+    "path": "/Forum/Tags/{}/Moderate/",
+    "queryParams": [],
+    "access": "user-auth",
+    "errorStatus": "WebAuthRequired",
+    "evidence": "called by the bungie.net web app; probed with an API key and no user authentication"
+  },
+  {
+    "operation": "Forum.PollVote",
+    "method": "POST",
+    "path": "/Forum/Poll/Vote/{}/{}/",
+    "queryParams": [],
+    "access": "user-auth",
+    "errorStatus": "WebAuthRequired",
+    "evidence": "called by the bungie.net web app; probed with an API key and no user authentication"
+  },
+  {
+    "operation": "Forum.RatePost",
+    "method": "POST",
+    "path": "/Forum/RatePost/{}/{}/",
+    "queryParams": [],
+    "access": "user-auth",
+    "errorStatus": "WebAuthRequired",
+    "evidence": "called by the bungie.net web app; probed with an API key and no user authentication"
+  },
+  {
+    "operation": "Forum.UnmarkReplyAsAnswer",
+    "method": "POST",
+    "path": "/Forum/UnmarkReplyAsAnswer/{}/",
+    "queryParams": [],
+    "access": "user-auth",
+    "errorStatus": "WebAuthRequired",
+    "evidence": "called by the bungie.net web app; probed with an API key and no user authentication"
+  },
+  {
+    "operation": "Forum.VerifyCreatePostAvailability",
+    "method": "POST",
+    "path": "/Forum/VerifyCreatePostAvailability/",
+    "queryParams": [],
+    "access": "user-auth",
+    "errorStatus": "WebAuthRequired",
+    "evidence": "called by the bungie.net web app; probed with an API key and no user authentication"
+  },
+  {
+    "operation": "GroupV2.CreateGroup",
+    "method": "POST",
+    "path": "/GroupV2/Create/",
+    "queryParams": [],
+    "access": "user-auth",
+    "errorStatus": "WebAuthRequired",
+    "evidence": "called by the bungie.net web app; probed with an API key and no user authentication"
+  },
+  {
+    "operation": "GroupV2.RequestGroupMembership",
+    "method": "POST",
+    "path": "/GroupV2/{}/Members/Apply/{}/",
+    "queryParams": [],
+    "access": "user-auth",
+    "errorStatus": "WebAuthRequired",
+    "evidence": "called by the bungie.net web app; probed with an API key and no user authentication"
+  },
+  {
+    "operation": "GroupV2.RescindGroupMembership",
+    "method": "POST",
+    "path": "/GroupV2/{}/Members/Rescind/{}/",
+    "queryParams": [],
+    "access": "user-auth",
+    "errorStatus": "WebAuthRequired",
+    "evidence": "called by the bungie.net web app; probed with an API key and no user authentication"
+  },
+  {
+    "operation": "GroupV2.SetUserClanInviteSetting",
+    "method": "POST",
+    "path": "/GroupV2/SetUserClanInviteSetting/{}/{}/",
+    "queryParams": [],
+    "access": "user-auth",
+    "errorStatus": "WebAuthRequired",
+    "evidence": "called by the bungie.net web app; probed with an API key and no user authentication"
+  },
+  {
+    "operation": "Ignore.FlagItem",
+    "method": "POST",
+    "path": "/Ignore/Flag/",
+    "queryParams": [],
+    "access": "user-auth",
+    "errorStatus": "WebAuthRequired",
+    "evidence": "called by the bungie.net web app; probed with an API key and no user authentication"
+  },
+  {
+    "operation": "Ignore.GetIgnoresForUser",
+    "method": "POST",
+    "path": "/Ignore/MyIgnores/",
+    "queryParams": [],
+    "access": "user-auth",
+    "errorStatus": "WebAuthRequired",
+    "evidence": "called by the bungie.net web app; probed with an API key and no user authentication"
+  },
+  {
+    "operation": "Ignore.GetIgnoreStatusForPost",
+    "method": "GET",
+    "path": "/Ignore/MyIgnores/Posts/{}/",
+    "queryParams": [],
+    "access": "user-auth",
+    "errorStatus": "WebAuthRequired",
+    "evidence": "called by the bungie.net web app; probed with an API key and no user authentication"
+  },
+  {
+    "operation": "Ignore.GetIgnoreStatusForUser",
+    "method": "GET",
+    "path": "/Ignore/MyIgnores/Users/{}/",
+    "queryParams": ["globalignore"],
+    "access": "user-auth",
+    "errorStatus": "WebAuthRequired",
+    "evidence": "called by the bungie.net web app; probed with an API key and no user authentication"
+  },
+  {
+    "operation": "Ignore.GetReportContext",
+    "method": "GET",
+    "path": "/Ignore/ReportContext/{}/",
+    "queryParams": [],
+    "access": "user-auth",
+    "errorStatus": "WebAuthRequired",
+    "evidence": "called by the bungie.net web app; probed with an API key and no user authentication"
+  },
+  {
+    "operation": "Ignore.GlobalIgnoreImportsAvailable",
+    "method": "GET",
+    "path": "/Ignore/MyIgnores/GlobalIgnoreImportsAvailable/",
+    "queryParams": [],
+    "access": "user-auth",
+    "errorStatus": "WebAuthRequired",
+    "evidence": "called by the bungie.net web app; probed with an API key and no user authentication"
+  },
+  {
+    "operation": "Ignore.IgnoreItem",
+    "method": "POST",
+    "path": "/Ignore/Ignore/",
+    "queryParams": [],
+    "access": "user-auth",
+    "errorStatus": "WebAuthRequired",
+    "evidence": "called by the bungie.net web app; probed with an API key and no user authentication"
+  },
+  {
+    "operation": "Ignore.ImportToGlobal",
+    "method": "POST",
+    "path": "/Ignore/MyIgnores/ImportToGlobal/",
+    "queryParams": [],
+    "access": "user-auth",
+    "errorStatus": "WebAuthRequired",
+    "evidence": "called by the bungie.net web app; probed with an API key and no user authentication"
+  },
+  {
+    "operation": "Ignore.ManageIgnoresForUser",
+    "method": "GET",
+    "path": "/Ignore/MyIgnores/Users/Manage/{}/",
+    "queryParams": [],
+    "access": "user-auth",
+    "errorStatus": "WebAuthRequired",
+    "evidence": "called by the bungie.net web app; probed with an API key and no user authentication"
+  },
+  {
+    "operation": "Ignore.MyLastReport",
+    "method": "GET",
+    "path": "/Ignore/MyLastReport/",
+    "queryParams": [],
+    "access": "user-auth",
+    "errorStatus": "WebAuthRequired",
+    "evidence": "called by the bungie.net web app; probed with an API key and no user authentication"
+  },
+  {
+    "operation": "Ignore.UnignoreItem",
+    "method": "POST",
+    "path": "/Ignore/Unignore/",
+    "queryParams": [],
+    "access": "user-auth",
+    "errorStatus": "WebAuthRequired",
+    "evidence": "called by the bungie.net web app; probed with an API key and no user authentication"
+  },
+  {
+    "operation": "JSONP.GetCurrentUser",
+    "method": "GET",
+    "path": "/JSONP/GetBungieNetUser/",
+    "queryParams": ["callback"],
+    "access": "unknown",
+    "errorStatus": null,
+    "evidence": "called by the bungie.net web app; probed with an API key and no user authentication"
+  },
+  {
+    "operation": "Message.CheckGroupConversationReadState",
+    "method": "GET",
+    "path": "/Message/CheckGroupConversationReadState/{}/",
+    "queryParams": [],
+    "access": "user-auth",
+    "errorStatus": "WebAuthRequired",
+    "evidence": "called by the bungie.net web app; probed with an API key and no user authentication"
+  },
+  {
+    "operation": "Message.CreateConversation",
+    "method": "POST",
+    "path": "/Message/CreateConversation/",
+    "queryParams": [],
+    "access": "user-auth",
+    "errorStatus": "WebAuthRequired",
+    "evidence": "called by the bungie.net web app; probed with an API key and no user authentication"
+  },
+  {
+    "operation": "Message.CreateConversationV2",
+    "method": "POST",
+    "path": "/Message/CreateConversationV2/",
+    "queryParams": [],
+    "access": "user-auth",
+    "errorStatus": "WebAuthRequired",
+    "evidence": "called by the bungie.net web app; probed with an API key and no user authentication"
+  },
+  {
+    "operation": "Message.GetAllianceInvitedToJoinInvitations",
+    "method": "GET",
+    "path": "/Message/AllianceInvitations/InvitationsToJoinAnotherGroup/{}/{}/",
+    "queryParams": [],
+    "access": "user-auth",
+    "errorStatus": "WebAuthRequired",
+    "evidence": "called by the bungie.net web app; probed with an API key and no user authentication"
+  },
+  {
+    "operation": "Message.GetAllianceJoinInvitations",
+    "method": "GET",
+    "path": "/Message/AllianceInvitations/RequestsToJoinYourGroup/{}/{}/",
+    "queryParams": [],
+    "access": "user-auth",
+    "errorStatus": "WebAuthRequired",
+    "evidence": "called by the bungie.net web app; probed with an API key and no user authentication"
+  },
+  {
+    "operation": "Message.GetConversationById",
+    "method": "GET",
+    "path": "/Message/GetConversationById/{}/",
+    "queryParams": [],
+    "access": "user-auth",
+    "errorStatus": "WebAuthRequired",
+    "evidence": "called by the bungie.net web app; probed with an API key and no user authentication"
+  },
+  {
+    "operation": "Message.GetConversationByIdV2",
+    "method": "GET",
+    "path": "/Message/GetConversationByIdV2/{}/",
+    "queryParams": ["format"],
+    "access": "user-auth",
+    "errorStatus": "WebAuthRequired",
+    "evidence": "called by the bungie.net web app; probed with an API key and no user authentication"
+  },
+  {
+    "operation": "Message.GetConversationsV2",
+    "method": "GET",
+    "path": "/Message/GetConversationsV2/{}/{}/",
+    "queryParams": [],
+    "access": "user-auth",
+    "errorStatus": "WebAuthRequired",
+    "evidence": "called by the bungie.net web app; probed with an API key and no user authentication"
+  },
+  {
+    "operation": "Message.GetConversationsV3",
+    "method": "GET",
+    "path": "/Message/GetConversationsV3/{}/{}/",
+    "queryParams": [],
+    "access": "user-auth",
+    "errorStatus": "WebAuthRequired",
+    "evidence": "called by the bungie.net web app; probed with an API key and no user authentication"
+  },
+  {
+    "operation": "Message.GetConversationsV5",
+    "method": "GET",
+    "path": "/Message/GetConversationsV5/{}/",
+    "queryParams": ["format"],
+    "access": "user-auth",
+    "errorStatus": "WebAuthRequired",
+    "evidence": "called by the bungie.net web app; probed with an API key and no user authentication"
+  },
+  {
+    "operation": "Message.GetConversationThreadV2",
+    "method": "GET",
+    "path": "/Message/GetConversationThreadV2/{}/{}/{}/",
+    "queryParams": [],
+    "access": "user-auth",
+    "errorStatus": "WebAuthRequired",
+    "evidence": "called by the bungie.net web app; probed with an API key and no user authentication"
+  },
+  {
+    "operation": "Message.GetConversationThreadV3",
+    "method": "GET",
+    "path": "/Message/GetConversationThreadV3/{}/{}/",
+    "queryParams": ["format", "before", "after"],
+    "access": "user-auth",
+    "errorStatus": "WebAuthRequired",
+    "evidence": "called by the bungie.net web app; probed with an API key and no user authentication"
+  },
+  {
+    "operation": "Message.GetConversationWithMemberId",
+    "method": "GET",
+    "path": "/Message/GetConversationWithMember/{}/",
+    "queryParams": [],
+    "access": "user-auth",
+    "errorStatus": "WebAuthRequired",
+    "evidence": "called by the bungie.net web app; probed with an API key and no user authentication"
+  },
+  {
+    "operation": "Message.GetConversationWithMemberIdV2",
+    "method": "GET",
+    "path": "/Message/GetConversationWithMemberV2/{}/",
+    "queryParams": ["format"],
+    "access": "user-auth",
+    "errorStatus": "WebAuthRequired",
+    "evidence": "called by the bungie.net web app; probed with an API key and no user authentication"
+  },
+  {
+    "operation": "Message.GetGroupConversations",
+    "method": "GET",
+    "path": "/Message/GetGroupConversations/{}/",
+    "queryParams": ["format"],
+    "access": "user-auth",
+    "errorStatus": "WebAuthRequired",
+    "evidence": "called by the bungie.net web app; probed with an API key and no user authentication"
+  },
+  {
+    "operation": "Message.GetGroupConversationsV2",
+    "method": "GET",
+    "path": "/Message/GetGroupConversationsV2/{}/{}/",
+    "queryParams": ["format"],
+    "access": "user-auth",
+    "errorStatus": "WebAuthRequired",
+    "evidence": "called by the bungie.net web app; probed with an API key and no user authentication"
+  },
+  {
+    "operation": "Message.GetInvitationDetails",
+    "method": "GET",
+    "path": "/Message/Invitations/{}/Details/",
+    "queryParams": [],
+    "access": "user-auth",
+    "errorStatus": "WebAuthRequired",
+    "evidence": "called by the bungie.net web app; probed with an API key and no user authentication"
+  },
+  {
+    "operation": "Message.GetTotalConversationCount",
+    "method": "GET",
+    "path": "/Message/GetTotalConversationCount/",
+    "queryParams": [],
+    "access": "user-auth",
+    "errorStatus": "WebAuthRequired",
+    "evidence": "called by the bungie.net web app; probed with an API key and no user authentication"
+  },
+  {
+    "operation": "Message.GetUnreadConversationCountV2",
+    "method": "GET",
+    "path": "/Message/GetUnreadPrivateConversationCount/",
+    "queryParams": [],
+    "access": "user-auth",
+    "errorStatus": "WebAuthRequired",
+    "evidence": "called by the bungie.net web app; probed with an API key and no user authentication"
+  },
+  {
+    "operation": "Message.GetUnreadConversationCountV4",
+    "method": "GET",
+    "path": "/Message/GetUnreadConversationCountV4/",
+    "queryParams": [],
+    "access": "user-auth",
+    "errorStatus": "WebAuthRequired",
+    "evidence": "called by the bungie.net web app; probed with an API key and no user authentication"
+  },
+  {
+    "operation": "Message.GetUnreadGroupConversationCount",
+    "method": "GET",
+    "path": "/Message/GetUnreadGroupConversationCount/",
+    "queryParams": [],
+    "access": "user-auth",
+    "errorStatus": "WebAuthRequired",
+    "evidence": "called by the bungie.net web app; probed with an API key and no user authentication"
+  },
+  {
+    "operation": "Message.LeaveConversation",
+    "method": "GET",
+    "path": "/Message/LeaveConversation/{}/",
+    "queryParams": [],
+    "access": "user-auth",
+    "errorStatus": "WebAuthRequired",
+    "evidence": "called by the bungie.net web app; probed with an API key and no user authentication"
+  },
+  {
+    "operation": "Message.ModerateGroupWall",
+    "method": "POST",
+    "path": "/Message/ModerateGroupWall/{}/{}/",
+    "queryParams": [],
+    "access": "user-auth",
+    "errorStatus": "WebAuthRequired",
+    "evidence": "called by the bungie.net web app; probed with an API key and no user authentication"
+  },
+  {
+    "operation": "Message.ReviewAllInvitations",
+    "method": "POST",
+    "path": "/Message/Invitations/ReviewAllDirect/{}/{}/",
+    "queryParams": [],
+    "access": "user-auth",
+    "errorStatus": "WebAuthRequired",
+    "evidence": "called by the bungie.net web app; probed with an API key and no user authentication"
+  },
+  {
+    "operation": "Message.ReviewInvitation",
+    "method": "POST",
+    "path": "/Message/Invitations/{}/{}/{}/",
+    "queryParams": [],
+    "access": "key-only",
+    "errorStatus": "SystemDisabled",
+    "evidence": "called by the bungie.net web app; probed with an API key and no user authentication"
+  },
+  {
+    "operation": "Message.ReviewInvitationDirect",
+    "method": "POST",
+    "path": "/Message/Invitations/ReviewDirect/{}/{}/",
+    "queryParams": [],
+    "access": "user-auth",
+    "errorStatus": "WebAuthRequired",
+    "evidence": "called by the bungie.net web app; probed with an API key and no user authentication"
+  },
+  {
+    "operation": "Message.ReviewInvitations",
+    "method": "POST",
+    "path": "/Message/Invitations/ReviewListDirect/{}/",
+    "queryParams": [],
+    "access": "user-auth",
+    "errorStatus": "WebAuthRequired",
+    "evidence": "called by the bungie.net web app; probed with an API key and no user authentication"
+  },
+  {
+    "operation": "Message.SaveMessageV2",
+    "method": "POST",
+    "path": "/Message/SaveMessageV2/",
+    "queryParams": [],
+    "access": "user-auth",
+    "errorStatus": "WebAuthRequired",
+    "evidence": "called by the bungie.net web app; probed with an API key and no user authentication"
+  },
+  {
+    "operation": "Message.SaveMessageV3",
+    "method": "POST",
+    "path": "/Message/SaveMessageV3/",
+    "queryParams": [],
+    "access": "user-auth",
+    "errorStatus": "WebAuthRequired",
+    "evidence": "called by the bungie.net web app; probed with an API key and no user authentication"
+  },
+  {
+    "operation": "Message.SaveMessageV4",
+    "method": "POST",
+    "path": "/Message/SaveMessageV4/",
+    "queryParams": [],
+    "access": "user-auth",
+    "errorStatus": "WebAuthRequired",
+    "evidence": "called by the bungie.net web app; probed with an API key and no user authentication"
+  },
+  {
+    "operation": "Message.SetUserNotifyPreferenceForConversation",
+    "method": "POST",
+    "path": "/Message/SetUserNotifyPreferenceForConversation/{}/{}/",
+    "queryParams": [],
+    "access": "user-auth",
+    "errorStatus": "WebAuthRequired",
+    "evidence": "called by the bungie.net web app; probed with an API key and no user authentication"
+  },
+  {
+    "operation": "Message.UpdateConversationLastViewedTimestamp",
+    "method": "POST",
+    "path": "/Message/Conversations/UpdateLastViewedTimestamp/",
+    "queryParams": [],
+    "access": "user-auth",
+    "errorStatus": "WebAuthRequired",
+    "evidence": "called by the bungie.net web app; probed with an API key and no user authentication"
+  },
+  {
+    "operation": "Message.UserIsTyping",
+    "method": "POST",
+    "path": "/Message/UserIsTyping/",
+    "queryParams": [],
+    "access": "user-auth",
+    "errorStatus": "WebAuthRequired",
+    "evidence": "called by the bungie.net web app; probed with an API key and no user authentication"
+  },
+  {
+    "operation": "Notification.GetRealTimeEvents",
+    "method": "GET",
+    "path": "/Notification/Events/{}/{}/",
+    "queryParams": ["timeout"],
+    "access": "user-auth",
+    "errorStatus": "WebAuthRequired",
+    "evidence": "called by the bungie.net web app; probed with an API key and no user authentication"
+  },
+  {
+    "operation": "Notification.GetRecentNotificationCount",
+    "method": "GET",
+    "path": "/Notification/GetCount/",
+    "queryParams": [],
+    "access": "user-auth",
+    "errorStatus": "WebAuthRequired",
+    "evidence": "called by the bungie.net web app; probed with an API key and no user authentication"
+  },
+  {
+    "operation": "Notification.GetRecentNotifications",
+    "method": "GET",
+    "path": "/Notification/GetRecent/",
+    "queryParams": ["format"],
+    "access": "user-auth",
+    "errorStatus": "WebAuthRequired",
+    "evidence": "called by the bungie.net web app; probed with an API key and no user authentication"
+  },
+  {
+    "operation": "Notification.ResetNotification",
+    "method": "GET",
+    "path": "/Notification/Reset/",
+    "queryParams": [],
+    "access": "user-auth",
+    "errorStatus": "WebAuthRequired",
+    "evidence": "called by the bungie.net web app; probed with an API key and no user authentication"
+  },
+  {
+    "operation": "Notification.SendTestPushNotification",
+    "method": "POST",
+    "path": "/Notification/SendTestPushNotification/",
+    "queryParams": ["allDevices"],
+    "access": "user-auth",
+    "errorStatus": "WebAuthRequired",
+    "evidence": "called by the bungie.net web app; probed with an API key and no user authentication"
+  },
+  {
+    "operation": "PnP.BulkUpdatePermissionsForChild",
+    "method": "POST",
+    "path": "/PnP/Permissions/{}/Update/",
+    "queryParams": [],
+    "access": "user-auth",
+    "errorStatus": "WebAuthRequired",
+    "evidence": "called by the bungie.net web app; probed with an API key and no user authentication"
+  },
+  {
+    "operation": "PnP.BulkUpdatePreferencesForChild",
+    "method": "POST",
+    "path": "/PnP/Preferences/{}/Update/",
+    "queryParams": [],
+    "access": "user-auth",
+    "errorStatus": "WebAuthRequired",
+    "evidence": "called by the bungie.net web app; probed with an API key and no user authentication"
+  },
+  {
+    "operation": "PnP.GenerateKwsVerificationUrl",
+    "method": "POST",
+    "path": "/PnP/KWS/Link/{}/For/{}/",
+    "queryParams": [],
+    "access": "user-auth",
+    "errorStatus": "WebAuthRequired",
+    "evidence": "called by the bungie.net web app; probed with an API key and no user authentication"
+  },
+  {
+    "operation": "PnP.GetEncodedInviteUrlSequence",
+    "method": "GET",
+    "path": "/PnP/Invite/Encode/",
+    "queryParams": [],
+    "access": "user-auth",
+    "errorStatus": "WebAuthRequired",
+    "evidence": "called by the bungie.net web app; probed with an API key and no user authentication"
+  },
+  {
+    "operation": "PnP.GetPlayerContext",
+    "method": "GET",
+    "path": "/PnP/PlayerContext/{}",
+    "queryParams": [],
+    "access": "user-auth",
+    "errorStatus": "WebAuthRequired",
+    "evidence": "called by the bungie.net web app; probed with an API key and no user authentication"
+  },
+  {
+    "operation": "PnP.GetPlayerContextWithEncodedMembershipId",
+    "method": "GET",
+    "path": "/PnP/PlayerContextEncoded/{}",
+    "queryParams": [],
+    "access": "user-auth",
+    "errorStatus": "WebAuthRequired",
+    "evidence": "called by the bungie.net web app; probed with an API key and no user authentication"
+  },
+  {
+    "operation": "PnP.KwsWebhook",
+    "method": "POST",
+    "path": "/PnP/KWS/Webhook/",
+    "queryParams": [],
+    "access": "key-only",
+    "errorStatus": null,
+    "evidence": "called by the bungie.net web app; probed with an API key and no user authentication"
+  },
+  {
+    "operation": "PnP.SendVerificationEmail",
+    "method": "POST",
+    "path": "/PnP/KWS/Email/{}/For/{}/",
+    "queryParams": [],
+    "access": "user-auth",
+    "errorStatus": "WebAuthRequired",
+    "evidence": "called by the bungie.net web app; probed with an API key and no user authentication"
+  },
+  {
+    "operation": "PnP.SetParentOrGuardianAsAssignedForChild",
+    "method": "POST",
+    "path": "/PnP/Assign/",
+    "queryParams": [],
+    "access": "user-auth",
+    "errorStatus": "WebAuthRequired",
+    "evidence": "called by the bungie.net web app; probed with an API key and no user authentication"
+  },
+  {
+    "operation": "PnP.SetParentOrGuardianAsPendingForChild",
+    "method": "POST",
+    "path": "/PnP/Pending/{}/{}/",
+    "queryParams": [],
+    "access": "user-auth",
+    "errorStatus": "WebAuthRequired",
+    "evidence": "called by the bungie.net web app; probed with an API key and no user authentication"
+  },
+  {
+    "operation": "PnP.UnassignParentOrGuardianFromChild",
+    "method": "POST",
+    "path": "/PnP/Unassign/{}/",
+    "queryParams": [],
+    "access": "user-auth",
+    "errorStatus": "WebAuthRequired",
+    "evidence": "called by the bungie.net web app; probed with an API key and no user authentication"
+  },
+  {
+    "operation": "Recaptcha.Verify",
+    "method": "POST",
+    "path": "/Recaptcha/Verify/",
+    "queryParams": [],
+    "access": "user-auth",
+    "errorStatus": "WebAuthRequired",
+    "evidence": "called by the bungie.net web app; probed with an API key and no user authentication"
+  },
+  {
+    "operation": "Renderer.ContentItemRenderableById",
+    "method": "GET",
+    "path": "/Renderer/ContentItemRenderableById/{}/",
+    "queryParams": [],
+    "access": "key-only",
+    "errorStatus": "ContentNotFound",
+    "evidence": "called by the bungie.net web app; probed with an API key and no user authentication"
+  },
+  {
+    "operation": "Renderer.ContentItemRenderableByTagAndType",
+    "method": "GET",
+    "path": "/Renderer/ContentItemRenderableByTagAndType/{}/{}/",
+    "queryParams": [],
+    "access": "key-only",
+    "errorStatus": "ContentNotFound",
+    "evidence": "called by the bungie.net web app; probed with an API key and no user authentication"
+  },
+  {
+    "operation": "Renderer.CrossSaveUserData",
+    "method": "GET",
+    "path": "/Renderer/CrossSaveUserData/{}/",
+    "queryParams": [],
+    "access": "user-auth",
+    "errorStatus": "WebAuthRequired",
+    "evidence": "called by the bungie.net web app; probed with an API key and no user authentication"
+  },
+  {
+    "operation": "Renderer.Destiny2Entitlements",
+    "method": "GET",
+    "path": "/Renderer/Destiny2Entitlements/",
+    "queryParams": [],
+    "access": "user-auth",
+    "errorStatus": "WebAuthRequired",
+    "evidence": "called by the bungie.net web app; probed with an API key and no user authentication"
+  },
+  {
+    "operation": "Renderer.SeasonsUserData",
+    "method": "GET",
+    "path": "/Renderer/SeasonsUserData/",
+    "queryParams": [],
+    "access": "broken",
+    "errorStatus": "UnhandledException",
+    "evidence": "called by the bungie.net web app; probed with an API key and no user authentication"
+  },
+  {
+    "operation": "Renderer.ServerLog",
+    "method": "POST",
+    "path": "/Renderer/ServerLog/",
+    "queryParams": [],
+    "access": "key-only",
+    "errorStatus": "Success",
+    "evidence": "called by the bungie.net web app; probed with an API key and no user authentication"
+  },
+  {
+    "operation": "Social.BungieFriendNetworkSessionInvite",
+    "method": "GET",
+    "path": "/Social/Friends/Invite/{}/{}/{}/",
+    "queryParams": [],
+    "access": "user-auth",
+    "errorStatus": "WebAuthRequired",
+    "evidence": "called by the bungie.net web app; probed with an API key and no user authentication"
+  },
+  {
+    "operation": "Tokens.ApplyOfferToCurrentMembership",
+    "method": "POST",
+    "path": "/Tokens/ApplyOfferToCurrentMembership/{}/{}/",
+    "queryParams": [],
+    "access": "user-auth",
+    "errorStatus": "WebAuthRequired",
+    "evidence": "called by the bungie.net web app; probed with an API key and no user authentication"
+  },
+  {
+    "operation": "Tokens.ApplyVeteranRewards",
+    "method": "POST",
+    "path": "/Tokens/RAF/ApplyVeteranRewards/{}/{}/",
+    "queryParams": [],
+    "access": "user-auth",
+    "errorStatus": "WebAuthRequired",
+    "evidence": "called by the bungie.net web app; probed with an API key and no user authentication"
+  },
+  {
+    "operation": "Tokens.BreakBond",
+    "method": "POST",
+    "path": "/Tokens/RAF/BreakBond/{}/",
+    "queryParams": [],
+    "access": "user-auth",
+    "errorStatus": "WebAuthRequired",
+    "evidence": "called by the bungie.net web app; probed with an API key and no user authentication"
+  },
+  {
+    "operation": "Tokens.ClaimAndApplyOnToken",
+    "method": "POST",
+    "path": "/Tokens/ClaimAndApplyToken/{}/",
+    "queryParams": [],
+    "access": "user-auth",
+    "errorStatus": "WebAuthRequired",
+    "evidence": "called by the bungie.net web app; probed with an API key and no user authentication"
+  },
+  {
+    "operation": "Tokens.ClaimDigitalBungieReward",
+    "method": "POST",
+    "path": "/Tokens/Rewards/ClaimDigitalBungieReward/{}/{}/",
+    "queryParams": [],
+    "access": "user-auth",
+    "errorStatus": "WebAuthRequired",
+    "evidence": "called by the bungie.net web app; probed with an API key and no user authentication"
+  },
+  {
+    "operation": "Tokens.ClaimToken",
+    "method": "POST",
+    "path": "/Tokens/Claim/",
+    "queryParams": [],
+    "access": "user-auth",
+    "errorStatus": "WebAuthRequired",
+    "evidence": "called by the bungie.net web app; probed with an API key and no user authentication"
+  },
+  {
+    "operation": "Tokens.ConsumeMarketplacePlatformCodeOffer",
+    "method": "POST",
+    "path": "/Tokens/ConsumeMarketplacePlatformCodeOffer/{}/{}/{}/",
+    "queryParams": [],
+    "access": "user-auth",
+    "errorStatus": "WebAuthRequired",
+    "evidence": "called by the bungie.net web app; probed with an API key and no user authentication"
+  },
+  {
+    "operation": "Tokens.EmailBungieReward",
+    "method": "POST",
+    "path": "/Tokens/EmailBungieReward/{}/{}/",
+    "queryParams": [],
+    "access": "user-auth",
+    "errorStatus": "WebAuthRequired",
+    "evidence": "called by the bungie.net web app; probed with an API key and no user authentication"
+  },
+  {
+    "operation": "Tokens.EncryptSurveyVariables",
+    "method": "POST",
+    "path": "/Tokens/EncryptSurveyVariables/",
+    "queryParams": [],
+    "access": "user-auth",
+    "errorStatus": "WebAuthRequired",
+    "evidence": "called by the bungie.net web app; probed with an API key and no user authentication"
+  },
+  {
+    "operation": "Tokens.EververseCashoutInfo",
+    "method": "GET",
+    "path": "/Tokens/EververseCashoutInfo/{}/{}/",
+    "queryParams": [],
+    "access": "user-auth",
+    "errorStatus": "WebAuthRequired",
+    "evidence": "called by the bungie.net web app; probed with an API key and no user authentication"
+  },
+  {
+    "operation": "Tokens.EververseChangePurchaseHistory",
+    "method": "GET",
+    "path": "/Tokens/EververseChangePurchaseHistory/{}/{}/{}/",
+    "queryParams": [],
+    "access": "user-auth",
+    "errorStatus": "WebAuthRequired",
+    "evidence": "called by the bungie.net web app; probed with an API key and no user authentication"
+  },
+  {
+    "operation": "Tokens.EververseSilverBalance",
+    "method": "GET",
+    "path": "/Tokens/EververseSilverBalance/{}/{}/",
+    "queryParams": [],
+    "access": "user-auth",
+    "errorStatus": "WebAuthRequired",
+    "evidence": "called by the bungie.net web app; probed with an API key and no user authentication"
+  },
+  {
+    "operation": "Tokens.EververseVendorPurchaseHistory",
+    "method": "GET",
+    "path": "/Tokens/EververseVendorPurchaseHistory/{}/{}/{}/",
+    "queryParams": [],
+    "access": "user-auth",
+    "errorStatus": "WebAuthRequired",
+    "evidence": "called by the bungie.net web app; probed with an API key and no user authentication"
+  },
+  {
+    "operation": "Tokens.GetCohortConfig",
+    "method": "GET",
+    "path": "/Tokens/GetCohortConfig/{}/",
+    "queryParams": [],
+    "access": "broken",
+    "errorStatus": "UnhandledException",
+    "evidence": "called by the bungie.net web app; probed with an API key and no user authentication"
+  },
+  {
+    "operation": "Tokens.GetCurrentUserOfferHistory",
+    "method": "GET",
+    "path": "/Tokens/OfferHistory/",
+    "queryParams": [],
+    "access": "user-auth",
+    "errorStatus": "WebAuthRequired",
+    "evidence": "called by the bungie.net web app; probed with an API key and no user authentication"
+  },
+  {
+    "operation": "Tokens.GetCurrentUserThrottleState",
+    "method": "GET",
+    "path": "/Tokens/ThrottleState/",
+    "queryParams": [],
+    "access": "user-auth",
+    "errorStatus": "WebAuthRequired",
+    "evidence": "called by the bungie.net web app; probed with an API key and no user authentication"
+  },
+  {
+    "operation": "Tokens.GetRAFEligibility",
+    "method": "GET",
+    "path": "/Tokens/RAF/GetEligibility/{}/",
+    "queryParams": [],
+    "access": "user-auth",
+    "errorStatus": "WebAuthRequired",
+    "evidence": "called by the bungie.net web app; probed with an API key and no user authentication"
+  },
+  {
+    "operation": "Tokens.GetRAFQuestProgress",
+    "method": "GET",
+    "path": "/Tokens/RAF/GetQuestProgress/{}/{}/{}/{}/",
+    "queryParams": [],
+    "access": "user-auth",
+    "errorStatus": "WebAuthRequired",
+    "evidence": "called by the bungie.net web app; probed with an API key and no user authentication"
+  },
+  {
+    "operation": "Tokens.GetUserOfferHistory",
+    "method": "GET",
+    "path": "/Tokens/OfferHistory/{}/",
+    "queryParams": [],
+    "access": "user-auth",
+    "errorStatus": "WebAuthRequired",
+    "evidence": "called by the bungie.net web app; probed with an API key and no user authentication"
+  },
+  {
+    "operation": "Tokens.GetVeteranRewardStatus",
+    "method": "GET",
+    "path": "/Tokens/RAF/GetVeteranRewardStatus/{}/{}/",
+    "queryParams": [],
+    "access": "user-auth",
+    "errorStatus": "WebAuthRequired",
+    "evidence": "called by the bungie.net web app; probed with an API key and no user authentication"
+  },
+  {
+    "operation": "Tokens.MarketplacePlatformCodeOfferHistory",
+    "method": "GET",
+    "path": "/Tokens/MarketplacePlatformCodeOfferHistory/",
+    "queryParams": [],
+    "access": "user-auth",
+    "errorStatus": "WebAuthRequired",
+    "evidence": "called by the bungie.net web app; probed with an API key and no user authentication"
+  },
+  {
+    "operation": "Tokens.RAFClaimAsNewPlayer",
+    "method": "POST",
+    "path": "/Tokens/RAF/ClaimAsNewPlayer/{}/",
+    "queryParams": [],
+    "access": "user-auth",
+    "errorStatus": "WebAuthRequired",
+    "evidence": "called by the bungie.net web app; probed with an API key and no user authentication"
+  },
+  {
+    "operation": "Tokens.RAFGenerateReferralCode",
+    "method": "POST",
+    "path": "/Tokens/RAF/GenerateReferralCode/{}/{}/",
+    "queryParams": [],
+    "access": "user-auth",
+    "errorStatus": "WebAuthRequired",
+    "evidence": "called by the bungie.net web app; probed with an API key and no user authentication"
+  },
+  {
+    "operation": "Tokens.RAFGetNewPlayerBondDetails",
+    "method": "GET",
+    "path": "/Tokens/RAF/GetNewPlayerBondDetails/{}/{}/",
+    "queryParams": [],
+    "access": "user-auth",
+    "errorStatus": "WebAuthRequired",
+    "evidence": "called by the bungie.net web app; probed with an API key and no user authentication"
+  },
+  {
+    "operation": "Tokens.RAFGetVeteranBondDetails",
+    "method": "GET",
+    "path": "/Tokens/RAF/GetVeteranBondDetails/{}/{}/",
+    "queryParams": [],
+    "access": "user-auth",
+    "errorStatus": "WebAuthRequired",
+    "evidence": "called by the bungie.net web app; probed with an API key and no user authentication"
+  },
+  {
+    "operation": "Tokens.UpdateNewPlayerBondState",
+    "method": "POST",
+    "path": "/Tokens/RAF/UpdateNewPlayerBondState/{}/{}/{}/",
+    "queryParams": [],
+    "access": "user-auth",
+    "errorStatus": "WebAuthRequired",
+    "evidence": "called by the bungie.net web app; probed with an API key and no user authentication"
+  },
+  {
+    "operation": "Tokens.VerifyAge",
+    "method": "POST",
+    "path": "/Tokens/VerifyAge/",
+    "queryParams": [],
+    "access": "user-auth",
+    "errorStatus": "WebAuthRequired",
+    "evidence": "called by the bungie.net web app; probed with an API key and no user authentication"
+  },
+  {
+    "operation": "User.AddPhoneNumber",
+    "method": "POST",
+    "path": "/User/AddPhoneNumber/{}/",
+    "queryParams": [],
+    "access": "user-auth",
+    "errorStatus": "WebAuthRequired",
+    "evidence": "called by the bungie.net web app; probed with an API key and no user authentication"
+  },
+  {
+    "operation": "User.ChangeBungieName",
+    "method": "POST",
+    "path": "/User/ChangeBungieName/",
+    "queryParams": [],
+    "access": "user-auth",
+    "errorStatus": "WebAuthRequired",
+    "evidence": "called by the bungie.net web app; probed with an API key and no user authentication"
+  },
+  {
+    "operation": "User.CheckPhoneValidation",
+    "method": "POST",
+    "path": "/User/CheckPhoneValidation/{}/",
+    "queryParams": [],
+    "access": "user-auth",
+    "errorStatus": "WebAuthRequired",
+    "evidence": "called by the bungie.net web app; probed with an API key and no user authentication"
+  },
+  {
+    "operation": "User.CloseAllCompanionSessions",
+    "method": "POST",
+    "path": "/User/Companion/CloseAllSessions/",
+    "queryParams": [],
+    "access": "user-auth",
+    "errorStatus": "WebAuthRequired",
+    "evidence": "called by the bungie.net web app; probed with an API key and no user authentication"
+  },
+  {
+    "operation": "User.CreateEmailUser",
+    "method": "POST",
+    "path": "/User/CreateEmailUser/",
+    "queryParams": [],
+    "access": "key-only",
+    "errorStatus": "ValidationMissingFieldError",
+    "evidence": "called by the bungie.net web app; probed with an API key and no user authentication"
+  },
+  {
+    "operation": "User.CreateUser",
+    "method": "POST",
+    "path": "/User/CreateUser/",
+    "queryParams": [],
+    "access": "key-only",
+    "errorStatus": "ValidationMissingFieldError",
+    "evidence": "called by the bungie.net web app; probed with an API key and no user authentication"
+  },
+  {
+    "operation": "User.DecodeInviteToken",
+    "method": "POST",
+    "path": "/User/DecodeInviteToken",
+    "queryParams": [],
+    "access": "user-auth",
+    "errorStatus": "WebAuthRequired",
+    "evidence": "called by the bungie.net web app; probed with an API key and no user authentication"
+  },
+  {
+    "operation": "User.EditBirthdayAndCountry",
+    "method": "POST",
+    "path": "/User/EditBirthdayAndCountry/",
+    "queryParams": [],
+    "access": "user-auth",
+    "errorStatus": "WebAuthRequired",
+    "evidence": "called by the bungie.net web app; probed with an API key and no user authentication"
+  },
+  {
+    "operation": "User.EditBirthdayOrCountryAdmin",
+    "method": "POST",
+    "path": "/User/EditBirthdayOrCountry/{}/",
+    "queryParams": [],
+    "access": "user-auth",
+    "errorStatus": "WebAuthRequired",
+    "evidence": "called by the bungie.net web app; probed with an API key and no user authentication"
+  },
+  {
+    "operation": "User.EditSuccessMessageFlags",
+    "method": "POST",
+    "path": "/User/MessageFlags/Success/Update/{}/",
+    "queryParams": [],
+    "access": "user-auth",
+    "errorStatus": "WebAuthRequired",
+    "evidence": "called by the bungie.net web app; probed with an API key and no user authentication"
+  },
+  {
+    "operation": "User.GenerateKwsAdultVerificationUrl",
+    "method": "GET",
+    "path": "/User/GenerateKwsAdultVerificationUrl/",
+    "queryParams": [],
+    "access": "user-auth",
+    "errorStatus": "WebAuthRequired",
+    "evidence": "called by the bungie.net web app; probed with an API key and no user authentication"
+  },
+  {
+    "operation": "User.GetAvailableAvatars",
+    "method": "GET",
+    "path": "/User/GetAvailableAvatars/",
+    "queryParams": [],
+    "access": "user-auth",
+    "errorStatus": "WebAuthRequired",
+    "evidence": "called by the bungie.net web app; probed with an API key and no user authentication"
+  },
+  {
+    "operation": "User.GetAvailableAvatarsAdmin",
+    "method": "GET",
+    "path": "/User/GetAvailableAvatarsAdmin/{}/",
+    "queryParams": [],
+    "access": "user-auth",
+    "errorStatus": "WebAuthRequired",
+    "evidence": "called by the bungie.net web app; probed with an API key and no user authentication"
+  },
+  {
+    "operation": "User.GetBlizzardToSteamDestinyMigrationStatus",
+    "method": "GET",
+    "path": "/User/GetBlizzardToSteamDestinyMigrationStatus/{}/",
+    "queryParams": [],
+    "access": "user-auth",
+    "errorStatus": "WebAuthRequired",
+    "evidence": "called by the bungie.net web app; probed with an API key and no user authentication"
+  },
+  {
+    "operation": "User.GetCountsForCurrentUser",
+    "method": "GET",
+    "path": "/User/GetCounts/",
+    "queryParams": [],
+    "access": "user-auth",
+    "errorStatus": "WebAuthRequired",
+    "evidence": "called by the bungie.net web app; probed with an API key and no user authentication"
+  },
+  {
+    "operation": "User.GetCredentialTypesForAccount",
+    "method": "GET",
+    "path": "/User/GetCredentialTypesForAccount/",
+    "queryParams": [],
+    "access": "user-auth",
+    "errorStatus": "WebAuthRequired",
+    "evidence": "called by the bungie.net web app; probed with an API key and no user authentication"
+  },
+  {
+    "operation": "User.GetCurrentBungieNetUser",
+    "method": "GET",
+    "path": "/User/GetCurrentBungieNetUser/",
+    "queryParams": [],
+    "access": "user-auth",
+    "errorStatus": "WebAuthRequired",
+    "evidence": "called by the bungie.net web app; probed with an API key and no user authentication"
+  },
+  {
+    "operation": "User.GetCurrentUser",
+    "method": "GET",
+    "path": "/User/GetBungieNetUser/",
+    "queryParams": [],
+    "access": "user-auth",
+    "errorStatus": "WebAuthRequired",
+    "evidence": "called by the bungie.net web app; probed with an API key and no user authentication"
+  },
+  {
+    "operation": "User.GetCurrentUserAuthContextState",
+    "method": "GET",
+    "path": "/User/CurrentAuthContextSessionState/",
+    "queryParams": [],
+    "access": "user-auth",
+    "errorStatus": "WebAuthRequired",
+    "evidence": "called by the bungie.net web app; probed with an API key and no user authentication"
+  },
+  {
+    "operation": "User.GetForumUser",
+    "method": "GET",
+    "path": "/User/GetForumUser/",
+    "queryParams": [],
+    "access": "user-auth",
+    "errorStatus": "WebAuthRequired",
+    "evidence": "called by the bungie.net web app; probed with an API key and no user authentication"
+  },
+  {
+    "operation": "User.GetMarathonFriendInviteUrls",
+    "method": "GET",
+    "path": "/User/GetMarathonFriendInviteUrls/{}",
+    "queryParams": [],
+    "access": "user-auth",
+    "errorStatus": "WebAuthRequired",
+    "evidence": "called by the bungie.net web app; probed with an API key and no user authentication"
+  },
+  {
+    "operation": "User.GetMobileAppPairingsUncached",
+    "method": "GET",
+    "path": "/User/GetMobileAppPairingsUncached/",
+    "queryParams": [],
+    "access": "user-auth",
+    "errorStatus": "WebAuthRequired",
+    "evidence": "called by the bungie.net web app; probed with an API key and no user authentication"
+  },
+  {
+    "operation": "User.GetNotificationSettings",
+    "method": "GET",
+    "path": "/User/GetNotificationSettings/",
+    "queryParams": [],
+    "access": "user-auth",
+    "errorStatus": "WebAuthRequired",
+    "evidence": "called by the bungie.net web app; probed with an API key and no user authentication"
+  },
+  {
+    "operation": "User.GetSmsValidationStatus",
+    "method": "GET",
+    "path": "/User/GetSmsValidationStatus/",
+    "queryParams": [],
+    "access": "user-auth",
+    "errorStatus": "WebAuthRequired",
+    "evidence": "called by the bungie.net web app; probed with an API key and no user authentication"
+  },
+  {
+    "operation": "User.GetSubscriptionStatusForCurrentUser",
+    "method": "GET",
+    "path": "/User/Subscriptions/{}/",
+    "queryParams": [],
+    "access": "user-auth",
+    "errorStatus": "WebAuthRequired",
+    "evidence": "called by the bungie.net web app; probed with an API key and no user authentication"
+  },
+  {
+    "operation": "User.GetUserBirthdayAndCountryAdmin",
+    "method": "GET",
+    "path": "/User/GetUserBirthdayAndCountryAdmin/{}/",
+    "queryParams": [],
+    "access": "user-auth",
+    "errorStatus": "WebAuthRequired",
+    "evidence": "called by the bungie.net web app; probed with an API key and no user authentication"
+  },
+  {
+    "operation": "User.InitiateBlizzardToSteamDestinyMigration",
+    "method": "POST",
+    "path": "/User/InitiateBlizzardToSteamDestinyMigration/",
+    "queryParams": [],
+    "access": "user-auth",
+    "errorStatus": "WebAuthRequired",
+    "evidence": "called by the bungie.net web app; probed with an API key and no user authentication"
+  },
+  {
+    "operation": "User.LinkOverride",
+    "method": "POST",
+    "path": "/User/LinkOverride/",
+    "queryParams": [],
+    "access": "user-auth",
+    "errorStatus": "WebAuthRequired",
+    "evidence": "called by the bungie.net web app; probed with an API key and no user authentication"
+  },
+  {
+    "operation": "User.NameChangesAvailable",
+    "method": "GET",
+    "path": "/User/NameChangesAvailable/",
+    "queryParams": [],
+    "access": "user-auth",
+    "errorStatus": "WebAuthRequired",
+    "evidence": "called by the bungie.net web app; probed with an API key and no user authentication"
+  },
+  {
+    "operation": "User.RegisterMobileAppPair",
+    "method": "POST",
+    "path": "/User/RegisterMobileAppPair/",
+    "queryParams": [],
+    "access": "user-auth",
+    "errorStatus": "WebAuthRequired",
+    "evidence": "called by the bungie.net web app; probed with an API key and no user authentication"
+  },
+  {
+    "operation": "User.RemoveBirthdayAndCountryAdmin",
+    "method": "POST",
+    "path": "/User/RemoveBirthdayAndCountry/{}/",
+    "queryParams": [],
+    "access": "user-auth",
+    "errorStatus": "WebAuthRequired",
+    "evidence": "called by the bungie.net web app; probed with an API key and no user authentication"
+  },
+  {
+    "operation": "User.RemovePhoneNumber",
+    "method": "POST",
+    "path": "/User/RemovePhoneNumber/",
+    "queryParams": [],
+    "access": "user-auth",
+    "errorStatus": "WebAuthRequired",
+    "evidence": "called by the bungie.net web app; probed with an API key and no user authentication"
+  },
+  {
+    "operation": "User.RevalidateEmail",
+    "method": "POST",
+    "path": "/User/RevalidateEmail/",
+    "queryParams": [],
+    "access": "user-auth",
+    "errorStatus": "WebAuthRequired",
+    "evidence": "called by the bungie.net web app; probed with an API key and no user authentication"
+  },
+  {
+    "operation": "User.SearchUsers",
+    "method": "GET",
+    "path": "/User/SearchUsers/",
+    "queryParams": ["q"],
+    "access": "retired",
+    "errorStatus": "ServiceRetired",
+    "evidence": "called by the bungie.net web app; probed with an API key and no user authentication"
+  },
+  {
+    "operation": "User.SearchUsersPagedV2",
+    "method": "GET",
+    "path": "/User/SearchUsersPaged/{}/{}/{}/",
+    "queryParams": [],
+    "access": "retired",
+    "errorStatus": "ServiceRetired",
+    "evidence": "called by the bungie.net web app; probed with an API key and no user authentication"
+  },
+  {
+    "operation": "User.SendPhoneVerificationMessage",
+    "method": "POST",
+    "path": "/User/SendPhoneVerificationMessage/",
+    "queryParams": [],
+    "access": "user-auth",
+    "errorStatus": "WebAuthRequired",
+    "evidence": "called by the bungie.net web app; probed with an API key and no user authentication"
+  },
+  {
+    "operation": "User.SetAcknowledged",
+    "method": "POST",
+    "path": "/User/Acknowledged/{}/",
+    "queryParams": [],
+    "access": "user-auth",
+    "errorStatus": "WebAuthRequired",
+    "evidence": "called by the bungie.net web app; probed with an API key and no user authentication"
+  },
+  {
+    "operation": "User.UnregisterMobileAppPair",
+    "method": "POST",
+    "path": "/User/UnregisterMobileAppPair/{}/",
+    "queryParams": [],
+    "access": "user-auth",
+    "errorStatus": "WebAuthRequired",
+    "evidence": "called by the bungie.net web app; probed with an API key and no user authentication"
+  },
+  {
+    "operation": "User.UnsubscribeEmail",
+    "method": "POST",
+    "path": "/User/UnsubscribeEmail/",
+    "queryParams": [],
+    "access": "key-only",
+    "errorStatus": "EmailUnsubscribeFailNew",
+    "evidence": "called by the bungie.net web app; probed with an API key and no user authentication"
+  },
+  {
+    "operation": "User.UpdateDestinyEmblemAvatar",
+    "method": "POST",
+    "path": "/User/UpdateDestinyEmblemAvatar/",
+    "queryParams": [],
+    "access": "user-auth",
+    "errorStatus": "WebAuthRequired",
+    "evidence": "called by the bungie.net web app; probed with an API key and no user authentication"
+  },
+  {
+    "operation": "User.UpdateNotificationSetting",
+    "method": "POST",
+    "path": "/User/Notification/Update/",
+    "queryParams": [],
+    "access": "user-auth",
+    "errorStatus": "WebAuthRequired",
+    "evidence": "called by the bungie.net web app; probed with an API key and no user authentication"
+  },
+  {
+    "operation": "User.UpdateStateInfoForMobileAppPair",
+    "method": "POST",
+    "path": "/User/UpdateStateInfoForMobileAppPair/",
+    "queryParams": ["pairwithinput"],
+    "access": "user-auth",
+    "errorStatus": "WebAuthRequired",
+    "evidence": "called by the bungie.net web app; probed with an API key and no user authentication"
+  },
+  {
+    "operation": "User.UpdateUser",
+    "method": "POST",
+    "path": "/User/UpdateUser/",
+    "queryParams": [],
+    "access": "user-auth",
+    "errorStatus": "WebAuthRequired",
+    "evidence": "called by the bungie.net web app; probed with an API key and no user authentication"
+  },
+  {
+    "operation": "User.UpdateUserAdmin",
+    "method": "POST",
+    "path": "/User/UpdateUserAdmin/{}/",
+    "queryParams": [],
+    "access": "user-auth",
+    "errorStatus": "WebAuthRequired",
+    "evidence": "called by the bungie.net web app; probed with an API key and no user authentication"
+  },
+  {
+    "operation": "User.UpdateUserAttributes",
+    "method": "POST",
+    "path": "/User/UpdateUserAttributes/",
+    "queryParams": [],
+    "access": "user-auth",
+    "errorStatus": "WebAuthRequired",
+    "evidence": "called by the bungie.net web app; probed with an API key and no user authentication"
+  },
+  {
+    "operation": "User.ValidateBungieName",
+    "method": "POST",
+    "path": "/User/ValidateBungieName/",
+    "queryParams": [],
+    "access": "user-auth",
+    "errorStatus": "WebAuthRequired",
+    "evidence": "called by the bungie.net web app; probed with an API key and no user authentication"
+  },
+  {
+    "operation": "User.ValidateEmail",
+    "method": "POST",
+    "path": "/User/ValidateEmail/",
+    "queryParams": [],
+    "access": "key-only",
+    "errorStatus": "UserEmailValidationUnknown",
+    "evidence": "called by the bungie.net web app; probed with an API key and no user authentication"
+  },
+  {
+    "operation": "User.ZendeskHelpAuthenticate",
+    "method": "GET",
+    "path": "/User/ZendeskHelpAuthenticate/",
+    "queryParams": [],
+    "access": "user-auth",
+    "errorStatus": "WebAuthRequired",
+    "evidence": "called by the bungie.net web app; probed with an API key and no user authentication"
+  }
+]

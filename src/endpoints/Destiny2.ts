@@ -10,57 +10,54 @@
  */
 //
 
-import { BungieHttpProtocol } from './..';
-import { BungieNetResponse } from '../interfaces/BungieNetResponse';
-import { DestinyManifest } from '../models/Destiny/Config/DestinyManifest';
-import { AllManifestComponents } from '../manifest/types';
-import { DestinyDefinition } from '../interfaces/DestinyDefinition';
-import { BungieMembershipType } from '../models/BungieMembershipType';
-import { ExactSearchRequest } from '../models/User/ExactSearchRequest';
-import { UserInfoCard } from '../models/User/UserInfoCard';
-import { DestinyLinkedProfilesResponse } from '../models/Destiny/Responses/DestinyLinkedProfilesResponse';
-import { DestinyComponentType } from '../models/Destiny/DestinyComponentType';
-import { DestinyProfileResponse } from '../models/Destiny/Responses/DestinyProfileResponse';
-import { DestinyCharacterResponse } from '../models/Destiny/Responses/DestinyCharacterResponse';
-import { DestinyMilestone } from '../models/Destiny/Milestones/DestinyMilestone';
-import { ClanBannerSource } from '../models/Config/ClanBanner/ClanBannerSource';
-import { DestinyItemResponse } from '../models/Destiny/Responses/DestinyItemResponse';
-import { DestinyVendorFilter } from '../models/Destiny/DestinyVendorFilter';
-import { DestinyVendorsResponse } from '../models/Destiny/Responses/DestinyVendorsResponse';
-import { DestinyVendorResponse } from '../models/Destiny/Responses/DestinyVendorResponse';
-import { DestinyPublicVendorsResponse } from '../models/Destiny/Responses/DestinyPublicVendorsResponse';
-import { DestinyCollectibleNodeDetailResponse } from '../models/Destiny/Responses/DestinyCollectibleNodeDetailResponse';
-import { DestinyItemTransferRequest } from '../models/Destiny/Requests/DestinyItemTransferRequest';
-import { DestinyPostmasterTransferRequest } from '../models/Destiny/Requests/Actions/DestinyPostmasterTransferRequest';
-import { DestinyItemActionRequest } from '../models/Destiny/Requests/Actions/DestinyItemActionRequest';
-import { DestinyItemSetActionRequest } from '../models/Destiny/Requests/Actions/DestinyItemSetActionRequest';
-import { DestinyEquipItemResults } from '../models/Destiny/DestinyEquipItemResults';
-import { DestinyLoadoutActionRequest } from '../models/Destiny/Requests/Actions/DestinyLoadoutActionRequest';
-import { DestinyLoadoutUpdateActionRequest } from '../models/Destiny/Requests/Actions/DestinyLoadoutUpdateActionRequest';
-import { DestinyItemStateRequest } from '../models/Destiny/Requests/Actions/DestinyItemStateRequest';
-import { DestinyInsertPlugsActionRequest } from '../models/Destiny/Requests/Actions/DestinyInsertPlugsActionRequest';
-import { DestinyItemChangeResponse } from '../models/Destiny/Responses/DestinyItemChangeResponse';
-import { DestinyInsertPlugsFreeActionRequest } from '../models/Destiny/Requests/Actions/DestinyInsertPlugsFreeActionRequest';
-import { DestinyPostGameCarnageReportData } from '../models/Destiny/HistoricalStats/DestinyPostGameCarnageReportData';
-import { DestinyReportOffensePgcrRequest } from '../models/Destiny/Reporting/Requests/DestinyReportOffensePgcrRequest';
-import { DestinyHistoricalStatsDefinition } from '../models/Destiny/HistoricalStats/Definitions/DestinyHistoricalStatsDefinition';
-import { DestinyLeaderboard } from '../models/Destiny/HistoricalStats/DestinyLeaderboard';
-import { DestinyClanAggregateStat } from '../models/Destiny/HistoricalStats/DestinyClanAggregateStat';
-import { DestinyEntitySearchResult } from '../models/Destiny/Definitions/DestinyEntitySearchResult';
-import { DestinyStatsGroupType } from '../models/Destiny/HistoricalStats/Definitions/DestinyStatsGroupType';
-import { DestinyActivityModeType } from '../models/Destiny/HistoricalStats/Definitions/DestinyActivityModeType';
-import { PeriodType } from '../models/Destiny/HistoricalStats/Definitions/PeriodType';
-import { DestinyHistoricalStatsByPeriod } from '../models/Destiny/HistoricalStats/DestinyHistoricalStatsByPeriod';
-import { DestinyHistoricalStatsAccountResult } from '../models/Destiny/HistoricalStats/DestinyHistoricalStatsAccountResult';
-import { DestinyActivityHistoryResults } from '../models/Destiny/HistoricalStats/DestinyActivityHistoryResults';
-import { DestinyHistoricalWeaponStatsData } from '../models/Destiny/HistoricalStats/DestinyHistoricalWeaponStatsData';
-import { DestinyAggregateActivityResults } from '../models/Destiny/HistoricalStats/DestinyAggregateActivityResults';
-import { DestinyMilestoneContent } from '../models/Destiny/Milestones/DestinyMilestoneContent';
-import { DestinyPublicMilestone } from '../models/Destiny/Milestones/DestinyPublicMilestone';
-import { AwaPermissionRequested } from '../models/Destiny/Advanced/AwaPermissionRequested';
-import { AwaInitializeResponse } from '../models/Destiny/Advanced/AwaInitializeResponse';
-import { AwaUserResponse } from '../models/Destiny/Advanced/AwaUserResponse';
-import { AwaAuthorizationResult } from '../models/Destiny/Advanced/AwaAuthorizationResult';
+import { BungieHttpProtocol } from '../index.js';
+import { BungieNetResponse } from '../interfaces/BungieNetResponse.js';
+import { DestinyManifest } from '../models/Destiny/Config/DestinyManifest.js';
+import { AllManifestComponents } from '../manifest/types.js';
+import { DestinyDefinition } from '../interfaces/DestinyDefinition.js';
+import { BungieMembershipType } from '../models/BungieMembershipType.js';
+import { ExactSearchRequest } from '../models/User/ExactSearchRequest.js';
+import { UserInfoCard } from '../models/User/UserInfoCard.js';
+import { DestinyLinkedProfilesResponse } from '../models/Destiny/Responses/DestinyLinkedProfilesResponse.js';
+import { DestinyComponentType } from '../models/Destiny/DestinyComponentType.js';
+import { DestinyProfileResponse } from '../models/Destiny/Responses/DestinyProfileResponse.js';
+import { DestinyCharacterResponse } from '../models/Destiny/Responses/DestinyCharacterResponse.js';
+import { DestinyMilestone } from '../models/Destiny/Milestones/DestinyMilestone.js';
+import { ClanBannerSource } from '../models/Config/ClanBanner/ClanBannerSource.js';
+import { DestinyItemResponse } from '../models/Destiny/Responses/DestinyItemResponse.js';
+import { DestinyVendorFilter } from '../models/Destiny/DestinyVendorFilter.js';
+import { DestinyVendorsResponse } from '../models/Destiny/Responses/DestinyVendorsResponse.js';
+import { DestinyVendorResponse } from '../models/Destiny/Responses/DestinyVendorResponse.js';
+import { DestinyPublicVendorsResponse } from '../models/Destiny/Responses/DestinyPublicVendorsResponse.js';
+import { DestinyCollectibleNodeDetailResponse } from '../models/Destiny/Responses/DestinyCollectibleNodeDetailResponse.js';
+import { DestinyItemTransferRequest } from '../models/Destiny/Requests/DestinyItemTransferRequest.js';
+import { DestinyPostmasterTransferRequest } from '../models/Destiny/Requests/Actions/DestinyPostmasterTransferRequest.js';
+import { DestinyItemActionRequest } from '../models/Destiny/Requests/Actions/DestinyItemActionRequest.js';
+import { DestinyItemSetActionRequest } from '../models/Destiny/Requests/Actions/DestinyItemSetActionRequest.js';
+import { DestinyEquipItemResults } from '../models/Destiny/DestinyEquipItemResults.js';
+import { DestinyLoadoutActionRequest } from '../models/Destiny/Requests/Actions/DestinyLoadoutActionRequest.js';
+import { DestinyLoadoutUpdateActionRequest } from '../models/Destiny/Requests/Actions/DestinyLoadoutUpdateActionRequest.js';
+import { DestinyItemStateRequest } from '../models/Destiny/Requests/Actions/DestinyItemStateRequest.js';
+import { DestinyInsertPlugsFreeActionRequest } from '../models/Destiny/Requests/Actions/DestinyInsertPlugsFreeActionRequest.js';
+import { DestinyItemChangeResponse } from '../models/Destiny/Responses/DestinyItemChangeResponse.js';
+import { DestinyPostGameCarnageReportData } from '../models/Destiny/HistoricalStats/DestinyPostGameCarnageReportData.js';
+import { DestinyHistoricalStatsDefinition } from '../models/Destiny/HistoricalStats/Definitions/DestinyHistoricalStatsDefinition.js';
+import { DestinyLeaderboard } from '../models/Destiny/HistoricalStats/DestinyLeaderboard.js';
+import { DestinyClanAggregateStat } from '../models/Destiny/HistoricalStats/DestinyClanAggregateStat.js';
+import { DestinyEntitySearchResult } from '../models/Destiny/Definitions/DestinyEntitySearchResult.js';
+import { DestinyStatsGroupType } from '../models/Destiny/HistoricalStats/Definitions/DestinyStatsGroupType.js';
+import { DestinyActivityModeType } from '../models/Destiny/HistoricalStats/Definitions/DestinyActivityModeType.js';
+import { PeriodType } from '../models/Destiny/HistoricalStats/Definitions/PeriodType.js';
+import { DestinyHistoricalStatsByPeriod } from '../models/Destiny/HistoricalStats/DestinyHistoricalStatsByPeriod.js';
+import { DestinyHistoricalStatsAccountResult } from '../models/Destiny/HistoricalStats/DestinyHistoricalStatsAccountResult.js';
+import { DestinyActivityHistoryResults } from '../models/Destiny/HistoricalStats/DestinyActivityHistoryResults.js';
+import { DestinyHistoricalWeaponStatsData } from '../models/Destiny/HistoricalStats/DestinyHistoricalWeaponStatsData.js';
+import { DestinyAggregateActivityResults } from '../models/Destiny/HistoricalStats/DestinyAggregateActivityResults.js';
+import { DestinyMilestoneContent } from '../models/Destiny/Milestones/DestinyMilestoneContent.js';
+import { DestinyPublicMilestone } from '../models/Destiny/Milestones/DestinyPublicMilestone.js';
+import { AwaPermissionRequested } from '../models/Destiny/Advanced/AwaPermissionRequested.js';
+import { AwaInitializeResponse } from '../models/Destiny/Advanced/AwaInitializeResponse.js';
+import { AwaAuthorizationResult } from '../models/Destiny/Advanced/AwaAuthorizationResult.js';
 
 /**
  * Returns the current version of the manifest as a json object.
@@ -377,6 +374,7 @@ export async function getVendor<K extends readonly DestinyComponentType[]>(
  * endpoint due to the way that available inventory is computed. As I am often
  * guilty of saying: 'It's a long story...'
  * @see {@link https://bungie-net.github.io/#Destiny2.GetPublicVendors}
+ * @preview This endpoint is in beta and may change without notice.
  */
 export async function getPublicVendors<K extends readonly DestinyComponentType[]>(
   http: BungieHttpProtocol,
@@ -450,6 +448,7 @@ export async function getCollectibleNodeDetails<K extends readonly DestinyCompon
  *
  * Wait at least 0.1s between actions.
  * @see {@link https://bungie-net.github.io/#Destiny2.TransferItem}
+ * @requires OAuth scope: MoveEquipDestinyItems
  */
 export async function transferItem(
   http: BungieHttpProtocol,
@@ -473,6 +472,7 @@ export async function transferItem(
  *
  * Wait at least 0.1s between actions.
  * @see {@link https://bungie-net.github.io/#Destiny2.PullFromPostmaster}
+ * @requires OAuth scope: MoveEquipDestinyItems
  */
 export async function pullFromPostmaster(
   http: BungieHttpProtocol,
@@ -495,6 +495,7 @@ export async function pullFromPostmaster(
  *
  * Wait at least 0.1s between actions.
  * @see {@link https://bungie-net.github.io/#Destiny2.EquipItem}
+ * @requires OAuth scope: MoveEquipDestinyItems
  */
 export async function equipItem(
   http: BungieHttpProtocol,
@@ -518,6 +519,7 @@ export async function equipItem(
  *
  * Wait at least 0.1s between actions.
  * @see {@link https://bungie-net.github.io/#Destiny2.EquipItems}
+ * @requires OAuth scope: MoveEquipDestinyItems
  */
 export async function equipItems(
   http: BungieHttpProtocol,
@@ -540,6 +542,7 @@ export async function equipItems(
  *
  * Wait at least 1s between actions.
  * @see {@link https://bungie-net.github.io/#Destiny2.EquipLoadout}
+ * @requires OAuth scope: MoveEquipDestinyItems
  */
 export async function equipLoadout(
   http: BungieHttpProtocol,
@@ -561,6 +564,7 @@ export async function equipLoadout(
  *
  * Wait at least 1s between actions.
  * @see {@link https://bungie-net.github.io/#Destiny2.SnapshotLoadout}
+ * @requires OAuth scope: MoveEquipDestinyItems
  */
 export async function snapshotLoadout(
   http: BungieHttpProtocol,
@@ -582,6 +586,7 @@ export async function snapshotLoadout(
  *
  * Wait at least 1s between actions.
  * @see {@link https://bungie-net.github.io/#Destiny2.UpdateLoadoutIdentifiers}
+ * @requires OAuth scope: MoveEquipDestinyItems
  */
 export async function updateLoadoutIdentifiers(
   http: BungieHttpProtocol,
@@ -603,6 +608,7 @@ export async function updateLoadoutIdentifiers(
  *
  * Wait at least 1s between actions.
  * @see {@link https://bungie-net.github.io/#Destiny2.ClearLoadout}
+ * @requires OAuth scope: MoveEquipDestinyItems
  */
 export async function clearLoadout(
   http: BungieHttpProtocol,
@@ -624,6 +630,7 @@ export async function clearLoadout(
  *
  * Wait at least 0.1s between actions.
  * @see {@link https://bungie-net.github.io/#Destiny2.SetItemLockState}
+ * @requires OAuth scope: MoveEquipDestinyItems
  */
 export async function setItemLockState(
   http: BungieHttpProtocol,
@@ -646,6 +653,7 @@ export async function setItemLockState(
  *
  * Wait at least 1s between actions.
  * @see {@link https://bungie-net.github.io/#Destiny2.SetQuestTrackedState}
+ * @requires OAuth scope: MoveEquipDestinyItems
  */
 export async function setQuestTrackedState(
   http: BungieHttpProtocol,
@@ -663,33 +671,6 @@ export async function setQuestTrackedState(
 }
 
 /**
- * Insert a plug into a socketed item. I know how it sounds, but I assure you it's
- * much more G-rated than you might be guessing. We haven't decided yet whether
- * this will be able to insert plugs that have side effects, but if we do it will
- * require special scope permission for an application attempting to do so. You
- * must have a valid Destiny Account, and either be in a social space, in orbit, or
- * offline. Request must include proof of permission for 'InsertPlugs' from the
- * account owner.
- *
- * Wait at least 0.5s between actions.
- * @see {@link https://bungie-net.github.io/#Destiny2.InsertSocketPlug}
- */
-export async function insertSocketPlug(
-  http: BungieHttpProtocol,
-  body: DestinyInsertPlugsActionRequest
-): Promise<BungieNetResponse<DestinyItemChangeResponse>> {
-  const baseUrl = `https://www.bungie.net/Platform/Destiny2/Actions/Items/InsertSocketPlug/`;
-  const searchParams = undefined;
-  return await http<BungieNetResponse<DestinyItemChangeResponse>, DestinyInsertPlugsActionRequest>({
-    method: 'POST',
-    baseUrl,
-    searchParams,
-    body,
-    contentType: 'application/json'
-  });
-}
-
-/**
  * Insert a 'free' plug into an item's socket. This does not require 'Advanced
  * Write Action' authorization and is available to 3rd-party apps, but will only
  * work on 'free and reversible' socket actions (Perks, Armor Mods, Shaders,
@@ -698,6 +679,8 @@ export async function insertSocketPlug(
  *
  * Wait at least 0.5s between actions.
  * @see {@link https://bungie-net.github.io/#Destiny2.InsertSocketPlugFree}
+ * @requires OAuth scope: MoveEquipDestinyItems
+ * @preview This endpoint is in beta and may change without notice.
  */
 export async function insertSocketPlugFree(
   http: BungieHttpProtocol,
@@ -736,32 +719,6 @@ export async function getPostGameCarnageReport(
 }
 
 /**
- * Report a player that you met in an activity that was engaging in ToS-violating
- * activities. Both you and the offending player must have played in the activityId
- * passed in. Please use this judiciously and only when you have strong suspicions
- * of violation, pretty please.
- * @see {@link https://bungie-net.github.io/#Destiny2.ReportOffensivePostGameCarnageReportPlayer}
- */
-export async function reportOffensivePostGameCarnageReportPlayer(
-  http: BungieHttpProtocol,
-  params: {
-    /** The ID of the activity where you ran into the brigand that you're reporting. */
-    activityId: string;
-  },
-  body: DestinyReportOffensePgcrRequest
-): Promise<BungieNetResponse<number>> {
-  const baseUrl = `https://stats.bungie.net/Platform/Destiny2/Stats/PostGameCarnageReport/${params.activityId}/Report/`;
-  const searchParams = undefined;
-  return await http<BungieNetResponse<number>, DestinyReportOffensePgcrRequest>({
-    method: 'POST',
-    baseUrl,
-    searchParams,
-    body,
-    contentType: 'application/json'
-  });
-}
-
-/**
  * Gets historical stats definitions.
  * @see {@link https://bungie-net.github.io/#Destiny2.GetHistoricalStatsDefinition}
  */
@@ -784,6 +741,7 @@ export async function getHistoricalStatsDefinition(
  * may experience rough edges. The schema is in final form, but there may be bugs
  * that prevent desirable operation.
  * @see {@link https://bungie-net.github.io/#Destiny2.GetClanLeaderboards}
+ * @preview This endpoint is in beta and may change without notice.
  */
 export async function getClanLeaderboards(
   http: BungieHttpProtocol,
@@ -824,6 +782,7 @@ export async function getClanLeaderboards(
  * edges. The schema is in final form, but there may be bugs that prevent desirable
  * operation.
  * @see {@link https://bungie-net.github.io/#Destiny2.GetClanAggregateStats}
+ * @preview This endpoint is in beta and may change without notice.
  */
 export async function getClanAggregateStats(
   http: BungieHttpProtocol,
@@ -855,6 +814,7 @@ export async function getClanAggregateStats(
  * implemented. It is being returned for a preview of future functionality, and for
  * public comment/suggestion/preparation.
  * @see {@link https://bungie-net.github.io/#Destiny2.GetLeaderboards}
+ * @preview This endpoint is in beta and may change without notice.
  */
 export async function getLeaderboards(
   http: BungieHttpProtocol,
@@ -897,6 +857,7 @@ export async function getLeaderboards(
  * may experience rough edges. The schema is in final form, but there may be bugs
  * that prevent desirable operation.
  * @see {@link https://bungie-net.github.io/#Destiny2.GetLeaderboardsForCharacter}
+ * @preview This endpoint is in beta and may change without notice.
  */
 export async function getLeaderboardsForCharacter(
   http: BungieHttpProtocol,
@@ -1188,6 +1149,7 @@ export async function getPublicMilestones(
 /**
  * Initialize a request to perform an advanced write action.
  * @see {@link https://bungie-net.github.io/#Destiny2.AwaInitializeRequest}
+ * @requires OAuth scope: AdvancedWriteActions
  */
 export async function awaInitializeRequest(
   http: BungieHttpProtocol,
@@ -1205,28 +1167,9 @@ export async function awaInitializeRequest(
 }
 
 /**
- * Provide the result of the user interaction. Called by the Bungie Destiny App to
- * approve or reject a request.
- * @see {@link https://bungie-net.github.io/#Destiny2.AwaProvideAuthorizationResult}
- */
-export async function awaProvideAuthorizationResult(
-  http: BungieHttpProtocol,
-  body: AwaUserResponse
-): Promise<BungieNetResponse<number>> {
-  const baseUrl = `https://www.bungie.net/Platform/Destiny2/Awa/AwaProvideAuthorizationResult/`;
-  const searchParams = undefined;
-  return await http<BungieNetResponse<number>, AwaUserResponse>({
-    method: 'POST',
-    baseUrl,
-    searchParams,
-    body,
-    contentType: 'application/json'
-  });
-}
-
-/**
  * Returns the action token if user approves the request.
  * @see {@link https://bungie-net.github.io/#Destiny2.AwaGetActionToken}
+ * @requires OAuth scope: AdvancedWriteActions
  */
 export async function awaGetActionToken(
   http: BungieHttpProtocol,

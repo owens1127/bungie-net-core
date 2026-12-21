@@ -10,7 +10,7 @@
  */
 //
 
-import { EMailSettingSubscriptionLocalization } from './EMailSettingSubscriptionLocalization';
+import { EMailSettingSubscriptionLocalization } from './EMailSettingSubscriptionLocalization.js';
 
 /**
  * Defines a single subscription: permission to send emails for a specific, focused

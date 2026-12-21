@@ -10,9 +10,9 @@
  */
 //
 
-import { EMailSettingLocalization } from './EMailSettingLocalization';
-import { OptInFlags } from './OptInFlags';
-import { EmailSubscriptionDefinition } from './EmailSubscriptionDefinition';
+import { EMailSettingLocalization } from './EMailSettingLocalization.js';
+import { OptInFlags } from './OptInFlags.js';
+import { EmailSubscriptionDefinition } from './EmailSubscriptionDefinition.js';
 
 /** @see {@link https://bungie-net.github.io/#/components/schemas/User.EmailViewDefinitionSetting} */
 

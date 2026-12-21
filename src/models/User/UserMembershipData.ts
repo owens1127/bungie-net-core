@@ -10,8 +10,8 @@
  */
 //
 
-import { GroupUserInfoCard } from '../GroupsV2/GroupUserInfoCard';
-import { GeneralUser } from './GeneralUser';
+import { GroupUserInfoCard } from '../GroupsV2/GroupUserInfoCard.js';
+import { GeneralUser } from './GeneralUser.js';
 
 /** @see {@link https://bungie-net.github.io/#/components/schemas/User.UserMembershipData} */
 

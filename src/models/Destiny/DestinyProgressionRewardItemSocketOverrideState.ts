@@ -10,8 +10,8 @@
  */
 //
 
-import { DestinyStat } from './DestinyStat';
-import { ItemState } from './ItemState';
+import { DestinyStat } from './DestinyStat.js';
+import { ItemState } from './ItemState.js';
 
 /**
  * Represents the stats and item state if applicable for progression reward items

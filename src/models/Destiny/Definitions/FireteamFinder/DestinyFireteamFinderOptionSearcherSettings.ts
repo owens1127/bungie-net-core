@@ -10,12 +10,12 @@
  */
 //
 
-import { DestinyFireteamFinderOptionSettingsControl } from './DestinyFireteamFinderOptionSettingsControl';
-import { FireteamFinderOptionSearchFilterType } from '../../FireteamFinderOptionSearchFilterType';
+import { DestinyFireteamFinderOptionSettingsControl } from './DestinyFireteamFinderOptionSettingsControl.js';
+import { FireteamFinderOptionSearchFilterType } from '../../FireteamFinderOptionSearchFilterType.js';
 
 /** @see {@link https://bungie-net.github.io/#/components/schemas/Destiny.Definitions.FireteamFinder.DestinyFireteamFinderOptionSearcherSettings} */
 
 export interface DestinyFireteamFinderOptionSearcherSettings {
-  readonly control: DestinyFireteamFinderOptionSettingsControl;
+  readonly control?: DestinyFireteamFinderOptionSettingsControl;
   readonly searchFilterType: FireteamFinderOptionSearchFilterType;
 }

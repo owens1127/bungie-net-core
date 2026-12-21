@@ -10,7 +10,7 @@
  */
 //
 
-import { DestinyVendorCategoryOverlayDefinition } from './DestinyVendorCategoryOverlayDefinition';
+import { DestinyVendorCategoryOverlayDefinition } from './DestinyVendorCategoryOverlayDefinition.js';
 
 /**
  * This is the definition for a single Vendor Category, into which Sale Items are
@@ -52,12 +52,12 @@ export interface DestinyVendorCategoryEntryDefinition {
   /** If the category is disabled, this is the localized description to show. */
   readonly disabledDescription: string;
   /** The localized title of the category. */
-  readonly displayTitle: string;
+  readonly displayTitle?: string;
   /**
    * If this category has an overlay prompt that should appear, this contains the
    * details of that prompt.
    */
-  readonly overlay: DestinyVendorCategoryOverlayDefinition;
+  readonly overlay?: DestinyVendorCategoryOverlayDefinition;
   /**
    * A shortcut for the vendor item indexes sold under this category. Saves us from
    * some expensive reorganization at runtime.

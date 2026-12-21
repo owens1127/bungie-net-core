@@ -24,4 +24,10 @@ export interface SchemaRecordStateBlock {
    * the default obscured display description.
    */
   readonly obscuredDescription: string;
+  /** Not documented in the spec; observed in live Bungie data. */
+  readonly claimedUnlockHash?: number;
+  /** Not documented in the spec; observed in live Bungie data. */
+  readonly completedCounterUnlockValueHash?: number;
+  /** Not documented in the spec; observed in live Bungie data. */
+  readonly completeUnlockHash?: number;
 }

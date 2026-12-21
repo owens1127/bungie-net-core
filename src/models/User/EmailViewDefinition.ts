@@ -10,7 +10,7 @@
  */
 //
 
-import { EmailViewDefinitionSetting } from './EmailViewDefinitionSetting';
+import { EmailViewDefinitionSetting } from './EmailViewDefinitionSetting.js';
 
 /**
  * Represents a data-driven view for Email settings. Web/Mobile UI can use this

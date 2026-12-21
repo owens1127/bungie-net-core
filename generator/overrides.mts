@@ -1,0 +1,136 @@
+/**
+ * The single place that records everything this library does differently from, or knows beyond, the Bungie OpenAPI
+ * spec. The spec is auto-exported from Bungie's internal service definitions and is wrong in places, so every entry
+ * must carry the evidence that justifies it. OUT_OF_SPEC.md is generated from this file; do not edit it by hand.
+ */
+
+import { EndpointMeta } from './types.mjs';
+
+export interface Evidence {
+  evidence: string;
+}
+
+/** Classifies an endpoint, taking precedence over what the spec's scopes and flags imply. Key: `Service.Operation`. */
+export const endpointOverrides: Record<string, Partial<EndpointMeta> & Evidence> = {
+  'Forum.GetRecruitmentThreadSummaries': {
+    status: 'disabled',
+    note: 'Bungie answers SystemDisabled; the route is documented but switched off.',
+    evidence: 'live payload probe with an API key, 2026-12-21'
+  },
+  'CommunityContent.GetCommunityContent': {
+    status: 'disabled',
+    note: 'Bungie answers SystemDisabled; the route is documented but switched off.',
+    evidence: 'live probe with an API key, 2026-12-21'
+  },
+  'Fireteam.GetActivePrivateClanFireteamCount': {
+    status: 'disabled',
+    note: 'Bungie answers SystemDisabled; the route is documented but switched off.',
+    evidence: 'live probe with an API key, 2026-12-21'
+  },
+  'Fireteam.GetAvailableClanFireteams': {
+    status: 'disabled',
+    note: 'Bungie answers SystemDisabled; the route is documented but switched off.',
+    evidence: 'live probe with an API key, 2026-12-21'
+  },
+  'Fireteam.SearchPublicAvailableClanFireteams': {
+    status: 'disabled',
+    note: 'Bungie answers SystemDisabled; the route is documented but switched off.',
+    evidence: 'live probe with an API key, 2026-12-21'
+  },
+  'Destiny2.AwaProvideAuthorizationResult': {
+    status: 'restricted',
+    note: 'Called by the Bungie Destiny app to approve or reject an advanced write action, not by third-party clients.',
+    evidence: 'https://github.com/Bungie-net/api (operation description)'
+  },
+  'App.GetBungieApplications': {
+    status: 'restricted',
+    note: 'Lists Bungie-created applications; it has no use for a third-party client.',
+    evidence: 'https://github.com/Bungie-net/api (operation description)'
+  },
+  'Destiny2.InsertSocketPlug': {
+    status: 'restricted',
+    note: 'Third-party apps cannot spend currencies on socket actions. Use insertSocketPlugFree.',
+    evidence: 'https://github.com/Bungie-net/api#readme'
+  }
+};
+
+/** Routes the spec places on the wrong host. */
+export const hostOverrides: (Evidence & { routeIncludes: string; server: string })[] = [
+  {
+    routeIncludes: '/Stats/PostGameCarnageReport/',
+    server: 'https://stats.bungie.net/Platform',
+    evidence: 'https://github.com/Bungie-net/api/issues/853'
+  }
+];
+
+/** Parameters the spec documents in the wrong location. */
+export const parameterLocationOverrides: (Evidence & { name: string; in: 'query' })[] = [
+  {
+    name: 'currentpage',
+    in: 'query',
+    evidence: 'https://github.com/Bungie-net/api/pull/1718'
+  }
+];
+
+/**
+ * Properties the spec documents as always present but that Bungie omits or nulls in practice. The generator also marks
+ * any property whose spec description contains the word "null" as optional.
+ */
+export const optionalProperties: (Evidence & { property: string })[] = [
+  {
+    property: 'itemCategoryHashes',
+    evidence: 'https://github.com/Bungie-net/api/issues/1096'
+  }
+];
+
+/**
+ * Edits to generated source text, for output the schema walk cannot express. Each patch must match at least one file
+ * on every generation, so a spec change that makes it obsolete fails the build instead of passing silently.
+ */
+export const textPatches: (Evidence & { file: string; find: string; replace: string })[] = [
+  {
+    file: 'src/models/Destiny/Responses/DestinyItemChangeResponse.ts',
+    find: 'readonly item: DestinyItemResponse',
+    replace:
+      'readonly item: DestinyItemResponse<["ItemCommonData", "ItemInstances", "ItemObjectives", "ItemPerks",  "ItemReusablePlugs", "ItemSockets", "ItemPlugObjectives"]>',
+    evidence:
+      'The spec does not say which components this response populates; it matches the item components requested by getItem.'
+  },
+  {
+    file: 'src/endpoints/Destiny2.ts',
+    find: 'entityType: string',
+    replace: 'entityType: T',
+    evidence:
+      'getDestinyEntityDefinition is generic over the manifest table; the spec types the parameter as a plain string.'
+  }
+];
+
+/** Endpoints that exist in practice but are absent from the spec. Documentation only; nothing is generated. */
+export const knownUndocumented: (Evidence & { route: string; note: string })[] = [
+  {
+    route: 'POST /Destiny2/Actions/Items/DismantleItem/',
+    note: 'Not in the spec. Bungie staff said it does not work for any client.',
+    evidence: 'https://github.com/Bungie-net/api/issues/1509'
+  }
+];
+
+/**
+ * Corrections derived from real Bungie responses by `npm run suggest`, stored in overrides.observed.json. They are
+ * applied to the spec in memory before generation.
+ */
+export type ObservedValueType =
+  | 'boolean'
+  | 'number'
+  | 'string'
+  | 'object'
+  | 'array:boolean'
+  | 'array:number'
+  | 'array:string'
+  | 'array:object';
+
+export type ObservedCorrection = Evidence & { component: string } & (
+    | { kind: 'optional'; property: string }
+    | { kind: 'extra'; property: string; valueType: ObservedValueType }
+    | { kind: 'enumValue'; value: number }
+    | { kind: 'subsetTable'; of: string; required: string[]; optional: string[] }
+  );

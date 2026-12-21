@@ -10,7 +10,7 @@
  */
 //
 
-import { FireteamPlatform } from './FireteamPlatform';
+import { FireteamPlatform } from './FireteamPlatform.js';
 
 /** @see {@link https://bungie-net.github.io/#/components/schemas/Fireteam.FireteamSummary} */
 

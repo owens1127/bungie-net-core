@@ -10,7 +10,7 @@
  */
 //
 
-import { BungieCredentialType } from '../../BungieCredentialType';
+import { BungieCredentialType } from '../../BungieCredentialType.js';
 
 /** @see {@link https://bungie-net.github.io/#/components/schemas/User.Models.GetCredentialTypesForAccountResponse} */
 

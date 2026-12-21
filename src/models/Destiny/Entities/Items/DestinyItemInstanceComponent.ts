@@ -10,10 +10,11 @@
  */
 //
 
-import { DamageType } from '../../DamageType';
-import { DestinyStat } from '../../DestinyStat';
-import { EquipFailureReason } from '../../EquipFailureReason';
-import { DestinyItemInstanceEnergy } from './DestinyItemInstanceEnergy';
+import { DamageType } from '../../DamageType.js';
+import { DestinyStat } from '../../DestinyStat.js';
+import { EquipFailureReason } from '../../EquipFailureReason.js';
+import { DestinyBreakerType } from '../../DestinyBreakerType.js';
+import { DestinyItemInstanceEnergy } from './DestinyItemInstanceEnergy.js';
 
 /**
  * If an item is "instanced", this will contain information about the item's
@@ -44,7 +45,7 @@ export interface DestinyItemInstanceComponent {
    * The item stat that we consider to be "primary" for the item. For instance, this
    * would be "Attack" for Weapons or "Defense" for armor.
    */
-  readonly primaryStat: DestinyStat;
+  readonly primaryStat?: DestinyStat;
   /**
    * The Item's "Level" has the most significant bearing on its stats, such as Light
    * and Power.
@@ -90,7 +91,7 @@ export interface DestinyItemInstanceComponent {
    * If populated, this item has a breaker type corresponding to the given value. See
    * DestinyBreakerTypeDefinition for more details.
    */
-  readonly breakerType?: number;
+  readonly breakerType?: DestinyBreakerType;
   /**
    * If populated, this is the hash identifier for the item's breaker type. See
    * DestinyBreakerTypeDefinition for more details. Mapped to
@@ -102,7 +103,7 @@ export interface DestinyItemInstanceComponent {
    * are the current details of its energy type and available capacity to spend
    * energy points.
    */
-  readonly energy: DestinyItemInstanceEnergy;
+  readonly energy?: DestinyItemInstanceEnergy;
   /** Gear Tier, if applicable, fished up from the unlock value items.gear_tier */
   readonly gearTier?: number;
 }

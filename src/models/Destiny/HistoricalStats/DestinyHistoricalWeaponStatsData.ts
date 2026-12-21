@@ -10,7 +10,7 @@
  */
 //
 
-import { DestinyHistoricalWeaponStats } from './DestinyHistoricalWeaponStats';
+import { DestinyHistoricalWeaponStats } from './DestinyHistoricalWeaponStats.js';
 
 /** @see {@link https://bungie-net.github.io/#/components/schemas/Destiny.HistoricalStats.DestinyHistoricalWeaponStatsData} */
 

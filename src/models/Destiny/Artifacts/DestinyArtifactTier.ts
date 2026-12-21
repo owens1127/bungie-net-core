@@ -10,7 +10,7 @@
  */
 //
 
-import { DestinyArtifactTierItem } from './DestinyArtifactTierItem';
+import { DestinyArtifactTierItem } from './DestinyArtifactTierItem.js';
 
 /** @see {@link https://bungie-net.github.io/#/components/schemas/Destiny.Artifacts.DestinyArtifactTier} */
 

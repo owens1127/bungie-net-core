@@ -10,7 +10,7 @@
  */
 //
 
-import { ActivityGraphNodeHighlightType } from '../../ActivityGraphNodeHighlightType';
+import { ActivityGraphNodeHighlightType } from '../../ActivityGraphNodeHighlightType.js';
 
 /**
  * Nodes can have different visual states. This object represents a single visual

@@ -10,8 +10,8 @@
  */
 //
 
-import { DestinyPublicMilestoneActivity } from './DestinyPublicMilestoneActivity';
-import { DestinyPublicMilestoneChallenge } from './DestinyPublicMilestoneChallenge';
+import { DestinyPublicMilestoneActivity } from './DestinyPublicMilestoneActivity.js';
+import { DestinyPublicMilestoneChallenge } from './DestinyPublicMilestoneChallenge.js';
 
 /** @see {@link https://bungie-net.github.io/#/components/schemas/Destiny.Milestones.DestinyPublicMilestoneQuest} */
 
@@ -30,11 +30,11 @@ export interface DestinyPublicMilestoneQuest {
    * A milestone need not have an active activity, but if there is one it will be
    * returned here, along with any variant and additional information.
    */
-  readonly activity: DestinyPublicMilestoneActivity;
+  readonly activity?: DestinyPublicMilestoneActivity;
   /**
    * For the given quest there could be 0-to-Many challenges: mini quests that you
    * can perform in the course of doing this quest, that may grant you rewards and
    * benefits.
    */
-  readonly challenges: DestinyPublicMilestoneChallenge[];
+  readonly challenges?: DestinyPublicMilestoneChallenge[];
 }

@@ -10,7 +10,7 @@
  */
 //
 
-import { DestinyObjectiveProgress } from '../../Quests/DestinyObjectiveProgress';
+import { DestinyObjectiveProgress } from '../../Quests/DestinyObjectiveProgress.js';
 
 /**
  * Items can have objectives and progression. When you request this block, you will
@@ -33,7 +33,7 @@ export interface DestinyItemObjectivesComponent {
    * flavor" or additional information. For instance, when Emblems track specific
    * stats, those stats are represented as Objectives on the item.
    */
-  readonly flavorObjective: DestinyObjectiveProgress;
+  readonly flavorObjective?: DestinyObjectiveProgress;
   /**
    * If we have any information on when these objectives were completed, this will be
    * the date of that completion. This won't be on many items, but could be

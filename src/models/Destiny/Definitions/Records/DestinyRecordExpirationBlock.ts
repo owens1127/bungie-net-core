@@ -19,5 +19,5 @@
 export interface DestinyRecordExpirationBlock {
   readonly hasExpiration: boolean;
   readonly description: string;
-  readonly icon: string;
+  readonly icon?: string;
 }

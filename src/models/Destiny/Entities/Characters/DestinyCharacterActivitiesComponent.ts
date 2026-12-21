@@ -10,9 +10,11 @@
  */
 //
 
-import { DestinyActivity } from '../../DestinyActivity';
-import { DestinyActivityInteractableReference } from '../../Definitions/FireteamFinder/DestinyActivityInteractableReference';
-import { DestinyActivityModeType } from '../../HistoricalStats/Definitions/DestinyActivityModeType';
+import { DestinyActivity } from '../../DestinyActivity.js';
+import { DestinyActivityInteractableReference } from '../../Definitions/FireteamFinder/DestinyActivityInteractableReference.js';
+import { DestinyActivityDifficultyTierCollectionComponent } from '../../DestinyActivityDifficultyTierCollectionComponent.js';
+import { DestinyActivitySelectableSkullCollectionComponent } from '../../DestinyActivitySelectableSkullCollectionComponent.js';
+import { DestinyActivityModeType } from '../../HistoricalStats/Definitions/DestinyActivityModeType.js';
 
 /**
  * This component holds activity data for a character. It will tell you about the
@@ -28,6 +30,10 @@ export interface DestinyCharacterActivitiesComponent {
   readonly availableActivities: DestinyActivity[];
   /** The list of activity interactables that the player can interact with. */
   readonly availableActivityInteractables: DestinyActivityInteractableReference[];
+  /** The activity difficulty tier states for this character. */
+  readonly difficultyTierCollections: { [key: number]: DestinyActivityDifficultyTierCollectionComponent };
+  /** The selectable activity skulls states for this character. */
+  readonly selectableSkullCollections: { [key: number]: DestinyActivitySelectableSkullCollectionComponent };
   /**
    * If the user is in an activity, this will be the hash of the Activity being
    * played. Note that you must combine this info with currentActivityModeHash to get
@@ -43,16 +49,16 @@ export interface DestinyCharacterActivitiesComponent {
    */
   readonly currentActivityModeHash: number;
   /** And the current activity's most specific mode type, if it can be found. */
-  readonly currentActivityModeType?: number;
+  readonly currentActivityModeType?: DestinyActivityModeType;
   /**
    * If the user is in an activity, this will be the hashes of the
    * DestinyActivityModeDefinition being played. Combine with currentActivityHash to
    * give a person a full picture of what they're doing right now. Mapped to
    * DestinyActivityModeDefinition in the manifest.
    */
-  readonly currentActivityModeHashes: number[];
+  readonly currentActivityModeHashes?: number[];
   /** All Activity Modes that apply to the current activity being played, in enum form. */
-  readonly currentActivityModeTypes: DestinyActivityModeType[];
+  readonly currentActivityModeTypes?: DestinyActivityModeType[];
   /**
    * If the user is in a playlist, this is the hash identifier for the playlist that
    * they chose. Mapped to DestinyActivityDefinition in the manifest.

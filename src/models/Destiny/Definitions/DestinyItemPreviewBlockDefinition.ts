@@ -10,7 +10,7 @@
  */
 //
 
-import { DestinyDerivedItemCategoryDefinition } from './Items/DestinyDerivedItemCategoryDefinition';
+import { DestinyDerivedItemCategoryDefinition } from './Items/DestinyDerivedItemCategoryDefinition.js';
 
 /**
  * Items like Sacks or Boxes can have items that it shows in-game when you view
@@ -50,5 +50,5 @@ export interface DestinyItemPreviewBlockDefinition {
    * This is a list of the items being previewed, categorized in the same way as they
    * are in the preview UI.
    */
-  readonly derivedItemCategories: DestinyDerivedItemCategoryDefinition[];
+  readonly derivedItemCategories?: DestinyDerivedItemCategoryDefinition[];
 }

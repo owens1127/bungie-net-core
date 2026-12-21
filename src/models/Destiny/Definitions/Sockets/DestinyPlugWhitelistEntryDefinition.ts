@@ -49,5 +49,5 @@ export interface DestinyPlugWhitelistEntryDefinition {
    * reinitializationPossiblePlugHashes” property.If it does, that means we know what
    * it will roll if you try to insert this plug into this socket.
    */
-  readonly reinitializationPossiblePlugHashes: number[];
+  readonly reinitializationPossiblePlugHashes?: number[];
 }

@@ -10,9 +10,9 @@
  */
 //
 
-import { DestinyDisplayPropertiesDefinition } from '../Common/DestinyDisplayPropertiesDefinition';
-import { DestinyColor } from '../../Misc/DestinyColor';
-import { DestinySeasonPassImages } from './DestinySeasonPassImages';
+import { DestinyDisplayPropertiesDefinition } from '../Common/DestinyDisplayPropertiesDefinition.js';
+import { DestinyColor } from '../../Misc/DestinyColor.js';
+import { DestinySeasonPassImages } from './DestinySeasonPassImages.js';
 
 /** @see {@link https://bungie-net.github.io/#/components/schemas/Destiny.Definitions.Seasons.DestinySeasonPassDefinition} */
 
@@ -36,9 +36,9 @@ export interface DestinySeasonPassDefinition {
    * manifest.
    */
   readonly prestigeProgressionHash: number;
-  readonly linkRedirectPath: string;
-  readonly color: DestinyColor;
-  readonly images: DestinySeasonPassImages;
+  readonly linkRedirectPath?: string;
+  readonly color?: DestinyColor;
+  readonly images?: DestinySeasonPassImages;
   /**
    * The unique identifier for this entity. Guaranteed to be unique for the type of
    * entity, but not globally.
@@ -54,4 +54,6 @@ export interface DestinySeasonPassDefinition {
    * but BNet is not yet allowed to show it. Sorry!
    */
   readonly redacted: boolean;
+  /** Not documented in the spec; observed in live Bungie data. */
+  readonly blacklisted?: boolean;
 }

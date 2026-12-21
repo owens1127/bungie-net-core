@@ -10,7 +10,7 @@
  */
 //
 
-import { DestinyDisplayPropertiesDefinition } from './Common/DestinyDisplayPropertiesDefinition';
+import { DestinyDisplayPropertiesDefinition } from './Common/DestinyDisplayPropertiesDefinition.js';
 
 /**
  * Unlock Flags are small bits (literally, a bit, as in a boolean value) that the
@@ -42,4 +42,10 @@ export interface DestinyUnlockDefinition {
    * but BNet is not yet allowed to show it. Sorry!
    */
   readonly redacted: boolean;
+  /** Not documented in the spec; observed in live Bungie data. */
+  readonly blacklisted?: boolean;
+  /** Not documented in the spec; observed in live Bungie data. */
+  readonly scope?: number;
+  /** Not documented in the spec; observed in live Bungie data. */
+  readonly unlockType?: number;
 }

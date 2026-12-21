@@ -10,7 +10,7 @@
  */
 //
 
-import { BungieMembershipType } from '../BungieMembershipType';
+import { BungieMembershipType } from '../BungieMembershipType.js';
 
 /**
  * Very basic info about a user as returned by the Account server.

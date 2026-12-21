@@ -10,9 +10,9 @@
  */
 //
 
-import { ForumRecruitmentIntensityLabel } from './ForumRecruitmentIntensityLabel';
-import { ForumRecruitmentToneLabel } from './ForumRecruitmentToneLabel';
-import { GeneralUser } from '../User/GeneralUser';
+import { ForumRecruitmentIntensityLabel } from './ForumRecruitmentIntensityLabel.js';
+import { ForumRecruitmentToneLabel } from './ForumRecruitmentToneLabel.js';
+import { GeneralUser } from '../User/GeneralUser.js';
 
 /** @see {@link https://bungie-net.github.io/#/components/schemas/Forum.ForumRecruitmentDetail} */
 

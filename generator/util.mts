@@ -2,6 +2,7 @@ import { OpenAPIObject, PathItemObject, SchemaObject } from 'openapi3-ts';
 import { getRef } from './open-api-3-util.mjs';
 import { ServiceInterfaces } from './types.mjs';
 import _ from 'underscore';
+import { optionalProperties } from './overrides.mjs';
 
 export function combineSets<T>(first: Set<T>, second: Set<T>): Set<T> {
   const newSet = new Set<T>();
@@ -44,4 +45,17 @@ export function getTags(pathItemObject: PathItemObject) {
     tags.add('Core');
   }
   return tags;
+}
+
+/**
+ * Whether a generated property may be absent. The type generator and the JSON schema generator both use this, so the
+ * contract tests check exactly the optionality that ships in the types.
+ */
+export function isPropertyOptional(property: string, schema: SchemaObject): boolean {
+  return (
+    !!schema.nullable ||
+    !!schema['x-optional'] ||
+    optionalProperties.some(override => override.property === property) ||
+    !!schema.description?.toLowerCase().includes('null')
+  );
 }

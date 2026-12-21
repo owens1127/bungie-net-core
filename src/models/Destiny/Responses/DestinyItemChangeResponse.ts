@@ -10,9 +10,9 @@
  */
 //
 
-import { DestinyItemResponse } from './DestinyItemResponse';
-import { DestinyComponentType } from '../DestinyComponentType';
-import { DestinyItemComponent } from '../Entities/Items/DestinyItemComponent';
+import { DestinyItemResponse } from './DestinyItemResponse.js';
+import { DestinyComponentType } from '../DestinyComponentType.js';
+import { DestinyItemComponent } from '../Entities/Items/DestinyItemComponent.js';
 
 /** @see {@link https://bungie-net.github.io/#/components/schemas/Destiny.Responses.DestinyItemChangeResponse} */
 

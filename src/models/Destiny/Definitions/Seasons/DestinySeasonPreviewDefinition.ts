@@ -10,7 +10,7 @@
  */
 //
 
-import { DestinySeasonPreviewImageDefinition } from './DestinySeasonPreviewImageDefinition';
+import { DestinySeasonPreviewImageDefinition } from './DestinySeasonPreviewImageDefinition.js';
 
 /**
  * Defines the promotional text, images, and links to preview this season.
@@ -28,7 +28,7 @@ export interface DestinySeasonPreviewDefinition {
    */
   readonly linkPath: string;
   /** An optional link to a localized video, probably YouTube. */
-  readonly videoLink: string;
+  readonly videoLink?: string;
   /**
    * A list of images to preview the seasonal content. Should have at least three to
    * show.

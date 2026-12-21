@@ -10,7 +10,7 @@
  */
 //
 
-import { AwaUserSelection } from './AwaUserSelection';
+import { AwaUserSelection } from './AwaUserSelection.js';
 
 /** @see {@link https://bungie-net.github.io/#/components/schemas/Destiny.Advanced.AwaUserResponse} */
 

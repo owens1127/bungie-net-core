@@ -10,7 +10,7 @@
  */
 //
 
-import { DestinyCraftableComponent } from './DestinyCraftableComponent';
+import { DestinyCraftableComponent } from './DestinyCraftableComponent.js';
 
 /** @see {@link https://bungie-net.github.io/#/components/schemas/Destiny.Components.Craftables.DestinyCraftablesComponent} */
 

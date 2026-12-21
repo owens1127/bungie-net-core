@@ -21,4 +21,6 @@ export interface DestinyColor {
   readonly green: number;
   readonly blue: number;
   readonly alpha: number;
+  /** Not documented in the spec; observed in live Bungie data. */
+  readonly colorHash?: number;
 }

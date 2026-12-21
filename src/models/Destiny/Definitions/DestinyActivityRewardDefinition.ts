@@ -10,7 +10,7 @@
  */
 //
 
-import { DestinyItemQuantity } from '../DestinyItemQuantity';
+import { DestinyItemQuantity } from '../DestinyItemQuantity.js';
 
 /**
  * Activities can refer to one or more sets of tooltip-friendly reward data. These
@@ -20,7 +20,7 @@ import { DestinyItemQuantity } from '../DestinyItemQuantity';
 
 export interface DestinyActivityRewardDefinition {
   /** The header for the reward set, if any. */
-  readonly rewardText: string;
+  readonly rewardText?: string;
   /**
    * The "Items provided" in the reward. This is almost always a pointer to a
    * DestinyInventoryItemDefintion for an item that you can't actually earn in-game,

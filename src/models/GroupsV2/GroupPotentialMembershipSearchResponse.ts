@@ -10,8 +10,8 @@
  */
 //
 
-import { GroupPotentialMembership } from './GroupPotentialMembership';
-import { PagedQuery } from '../Queries/PagedQuery';
+import { GroupPotentialMembership } from './GroupPotentialMembership.js';
+import { PagedQuery } from '../Queries/PagedQuery.js';
 
 /** @see {@link https://bungie-net.github.io/#/components/schemas/GroupsV2.GroupPotentialMembershipSearchResponse} */
 

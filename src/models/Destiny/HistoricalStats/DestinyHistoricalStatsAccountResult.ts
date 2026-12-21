@@ -10,8 +10,8 @@
  */
 //
 
-import { DestinyHistoricalStatsWithMerged } from './DestinyHistoricalStatsWithMerged';
-import { DestinyHistoricalStatsPerCharacter } from './DestinyHistoricalStatsPerCharacter';
+import { DestinyHistoricalStatsWithMerged } from './DestinyHistoricalStatsWithMerged.js';
+import { DestinyHistoricalStatsPerCharacter } from './DestinyHistoricalStatsPerCharacter.js';
 
 /** @see {@link https://bungie-net.github.io/#/components/schemas/Destiny.HistoricalStats.DestinyHistoricalStatsAccountResult} */
 

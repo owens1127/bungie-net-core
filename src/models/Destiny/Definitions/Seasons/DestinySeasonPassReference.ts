@@ -22,4 +22,8 @@ export interface DestinySeasonPassReference {
   readonly seasonPassStartDate?: string;
   /** The Season Pass End Date */
   readonly seasonPassEndDate?: string;
+  /** Not documented in the spec; observed in live Bungie data. */
+  readonly ownershipUnlockFlagHash?: number;
+  /** Not documented in the spec; observed in live Bungie data. */
+  readonly seasonPassStartTime?: string;
 }

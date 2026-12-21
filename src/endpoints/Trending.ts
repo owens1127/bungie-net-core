@@ -10,12 +10,12 @@
  */
 //
 
-import { BungieHttpProtocol } from './..';
-import { BungieNetResponse } from '../interfaces/BungieNetResponse';
-import { TrendingCategories } from '../models/Trending/TrendingCategories';
-import { SearchResultOfTrendingEntry } from '../models/SearchResultOfTrendingEntry';
-import { TrendingEntryType } from '../models/Trending/TrendingEntryType';
-import { TrendingDetail } from '../models/Trending/TrendingDetail';
+import { BungieHttpProtocol } from '../index.js';
+import { BungieNetResponse } from '../interfaces/BungieNetResponse.js';
+import { TrendingCategories } from '../models/Trending/TrendingCategories.js';
+import { SearchResultOfTrendingEntry } from '../models/SearchResultOfTrendingEntry.js';
+import { TrendingEntryType } from '../models/Trending/TrendingEntryType.js';
+import { TrendingDetail } from '../models/Trending/TrendingDetail.js';
 
 /**
  * Returns trending items for Bungie.net, collapsed into the first page of items

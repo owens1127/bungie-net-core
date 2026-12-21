@@ -18,7 +18,7 @@
 
 export interface DestinyItemFilterDefinition {
   /** The items in this set Mapped to DestinyInventoryItemDefinition in the manifest. */
-  readonly setItems: number[];
+  readonly allowedItems: number[];
   /**
    * The unique identifier for this entity. Guaranteed to be unique for the type of
    * entity, but not globally.
@@ -34,4 +34,6 @@ export interface DestinyItemFilterDefinition {
    * but BNet is not yet allowed to show it. Sorry!
    */
   readonly redacted: boolean;
+  /** Not documented in the spec; observed in live Bungie data. */
+  readonly blacklisted?: boolean;
 }

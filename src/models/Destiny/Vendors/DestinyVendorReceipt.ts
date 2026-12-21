@@ -10,8 +10,8 @@
  */
 //
 
-import { DestinyItemQuantity } from '../DestinyItemQuantity';
-import { DestinyVendorItemRefundPolicy } from '../DestinyVendorItemRefundPolicy';
+import { DestinyItemQuantity } from '../DestinyItemQuantity.js';
+import { DestinyVendorItemRefundPolicy } from '../DestinyVendorItemRefundPolicy.js';
 
 /**
  * If a character purchased an item that is refundable, a Vendor Receipt will be

@@ -86,5 +86,6 @@ export declare enum DestinyVendorItemState {
   ArtifactPerkOwned = 2097152,
   Savings = 4194304,
   Ineligible = 8388608,
-  ArtifactPerkBoosted = 16777216
+  ArtifactPerkBoosted = 16777216,
+  SeasonalArchiveFree = 33554432
 }

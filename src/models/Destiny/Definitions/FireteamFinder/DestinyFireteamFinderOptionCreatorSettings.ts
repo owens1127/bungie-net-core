@@ -10,7 +10,7 @@
  */
 //
 
-import { DestinyFireteamFinderOptionSettingsControl } from './DestinyFireteamFinderOptionSettingsControl';
+import { DestinyFireteamFinderOptionSettingsControl } from './DestinyFireteamFinderOptionSettingsControl.js';
 
 /** @see {@link https://bungie-net.github.io/#/components/schemas/Destiny.Definitions.FireteamFinder.DestinyFireteamFinderOptionCreatorSettings} */
 

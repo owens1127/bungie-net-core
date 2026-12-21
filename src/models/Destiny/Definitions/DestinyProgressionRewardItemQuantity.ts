@@ -10,8 +10,8 @@
  */
 //
 
-import { DestinyProgressionRewardItemAcquisitionBehavior } from '../DestinyProgressionRewardItemAcquisitionBehavior';
-import { DestinyProgressionSocketPlugOverride } from './DestinyProgressionSocketPlugOverride';
+import { DestinyProgressionRewardItemAcquisitionBehavior } from '../DestinyProgressionRewardItemAcquisitionBehavior.js';
+import { DestinyProgressionSocketPlugOverride } from './DestinyProgressionSocketPlugOverride.js';
 
 /** @see {@link https://bungie-net.github.io/#/components/schemas/Destiny.Definitions.DestinyProgressionRewardItemQuantity} */
 
@@ -44,4 +44,6 @@ export interface DestinyProgressionRewardItemQuantity {
    * progress.
    */
   readonly hasConditionalVisibility: boolean;
+  /** Not documented in the spec; observed in live Bungie data. */
+  readonly itemClaimedUnlockHash?: number;
 }
