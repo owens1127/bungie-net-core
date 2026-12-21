@@ -63,6 +63,34 @@
       "require": "./dist/cjs/http.js"
     }
   },
+  "typesVersions": {
+    "*": {
+      "endpoints/*": [
+        "dist/types/endpoints/*.d.ts"
+      ],
+      "restricted/*": [
+        "dist/types/restricted/*.d.ts"
+      ],
+      "models": [
+        "dist/types/models/index.d.ts"
+      ],
+      "enums": [
+        "dist/types/enums/index.d.ts"
+      ],
+      "manifest": [
+        "dist/types/manifest/index.d.ts"
+      ],
+      "auth": [
+        "dist/types/auth.d.ts"
+      ],
+      "meta": [
+        "dist/types/meta.d.ts"
+      ],
+      "http": [
+        "dist/types/http.d.ts"
+      ]
+    }
+  },
   "scripts": {
     "create": "git submodule add https://github.com/Bungie-net/api api-src && git submodule init",
     "build": "rm -rf build && tsc -p generator/tsconfig.generator.json",
