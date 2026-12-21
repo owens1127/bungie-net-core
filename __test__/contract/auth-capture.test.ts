@@ -38,7 +38,7 @@ const configured = !!(BUNGIE_API_KEY && BUNGIE_CLIENT_ID && BUNGIE_CLIENT_SECRET
     const destinyMembership =
       me.destinyMemberships.find(m => m.membershipId === me.primaryMembershipId) ?? me.destinyMemberships[0];
     const context: AuthContext = {
-      bungieMembershipId: me.bungieNetUser.membershipId,
+      bungieMembershipId: me.bungieNetUser!.membershipId,
       destinyMembershipId: destinyMembership.membershipId,
       membershipType: destinyMembership.membershipType,
       applicationId: Number(BUNGIE_CLIENT_ID)

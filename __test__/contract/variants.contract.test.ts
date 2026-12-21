@@ -24,6 +24,7 @@ const endpointNames = fs.existsSync(variantsDir)
 
 describe('every captured variant matches the generated types', () => {
   const ajv = createValidator();
+  if (!endpointNames.length) it.todo('no variants captured; run npm run capture:variants');
 
   endpointNames.forEach(name => {
     it(name, () => {
@@ -55,6 +56,7 @@ describe('every captured variant matches the generated types', () => {
 });
 
 describe('public endpoints never demand authentication', () => {
+  if (!outcomes.length) it.todo('no variants captured; run npm run capture:variants');
   const byEndpoint = new Map<string, Outcome[]>();
   outcomes.forEach(outcome => byEndpoint.set(outcome.name, [...(byEndpoint.get(outcome.name) ?? []), outcome]));
 

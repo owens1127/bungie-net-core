@@ -70,7 +70,7 @@
     "format": "prettier --config .prettierrc '{generator,scripts,__test__}/**/*.{ts,mts,js}' --write",
     "test": "jest",
     "checks": "npm run lint && npm run test:unit && npm run contract && npm run build:lib",
-    "capture": "jest -c jest.contract.config.js capture",
+    "capture": "jest -c jest.contract.config.js 'capture\\.test|auth-capture'",
     "contract": "jest -c jest.contract.config.js contract.test",
     "discover": "node scripts/discover-routes.js && node scripts/probe-routes.js",
     "suggest": "node scripts/suggest-overrides.js",
