@@ -44,6 +44,20 @@ export function generateOutOfSpecReport(
       return `- \`${name}\`${detail ? ` (${detail})` : ''}`;
     });
 
+  const hiddenRoutes: {
+    operation: string;
+    method: string;
+    path: string;
+    access: string;
+    errorStatus: string | null;
+  }[] = JSON.parse(fs.readFileSync('./generator/overrides.hidden-routes.json', 'utf8'));
+  const hiddenByAccess = _.groupBy(hiddenRoutes, route => route.access);
+  const hiddenCountsByService = (access: string) =>
+    Object.entries(_.countBy(hiddenByAccess[access] ?? [], route => route.operation.split('.')[0]))
+      .sort(([a], [b]) => a.localeCompare(b))
+      .map(([service, count]) => `${service} ${count}`)
+      .join(', ');
+
   const section = (title: string, intro: string, rows: string[]) =>
     rows.length ? [`## ${title}`, '', intro, '', ...rows, ''].join('\n') : '';
 
@@ -106,6 +120,22 @@ export function generateOutOfSpecReport(
       'Generated source patches',
       'Text edits applied to generated files.',
       textPatches.map(p => `- \`${p.file}\`: \`${p.find}\` becomes \`${p.replace}\` (${p.evidence})`)
+    ),
+    section(
+      'Routes the bungie.net site calls that the spec does not document',
+      `The bungie.net web app calls ${
+        hiddenRoutes.length
+      } routes that are not in the spec, found by reading its published JavaScript and probing each GET route with only an API key (the full inventory is generator/overrides.hidden-routes.json). None has a generated client. ${
+        (hiddenByAccess['user-auth'] ?? []).length
+      } need a signed-in user (${hiddenCountsByService('user-auth')}). ${
+        (hiddenByAccess['retired'] ?? []).length + (hiddenByAccess['broken'] ?? []).length
+      } are retired or broken. ${(hiddenByAccess['restricted'] ?? []).length} answer as restricted. ${
+        hiddenRoutes.filter(route => route.method === 'POST').length
+      } are POST routes, which are never probed because a POST can write, so their classification is not reliable. These GET routes answered a probe with only an API key, so a third-party application may be able to call them, but nothing guarantees they keep working:`,
+      _.sortBy(
+        (hiddenByAccess['key-only'] ?? []).filter(route => route.method === 'GET'),
+        route => route.operation
+      ).map(route => `- \`${route.operation}\` \`${route.method} ${route.path}\` (${route.errorStatus ?? 'no status'})`)
     ),
     section(
       'Known undocumented endpoints',

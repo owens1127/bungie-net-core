@@ -1973,7 +1973,6 @@
     "isPublic",
     "membershipType",
     "membershipId",
-    "displayName",
     "bungieGlobalDisplayName"
    ],
    "additionalProperties": false,
@@ -9882,9 +9881,7 @@
    },
    "required": [
     "responseMintedTimestamp",
-    "secondaryComponentsMintedTimestamp",
-    "characterUninstancedItemComponents",
-    "itemComponents"
+    "secondaryComponentsMintedTimestamp"
    ],
    "additionalProperties": false,
    "x-component": "schemas:Destiny.Responses.DestinyProfileResponse"
@@ -10035,7 +10032,6 @@
     }
    },
    "required": [
-    "data",
     "privacy"
    ],
    "additionalProperties": false,
@@ -10147,7 +10143,6 @@
     }
    },
    "required": [
-    "data",
     "privacy"
    ],
    "additionalProperties": false,
@@ -10214,7 +10209,6 @@
     }
    },
    "required": [
-    "data",
     "privacy"
    ],
    "additionalProperties": false,
@@ -10298,7 +10292,6 @@
     }
    },
    "required": [
-    "data",
     "privacy"
    ],
    "additionalProperties": false,
@@ -10369,7 +10362,6 @@
     }
    },
    "required": [
-    "data",
     "privacy"
    ],
    "additionalProperties": false,
@@ -10432,7 +10424,6 @@
     }
    },
    "required": [
-    "data",
     "privacy"
    ],
    "additionalProperties": false,
@@ -10533,7 +10524,6 @@
     }
    },
    "required": [
-    "data",
     "privacy"
    ],
    "additionalProperties": false,
@@ -10770,7 +10760,6 @@
     }
    },
    "required": [
-    "data",
     "privacy"
    ],
    "additionalProperties": false,
@@ -10827,7 +10816,6 @@
     }
    },
    "required": [
-    "data",
     "privacy"
    ],
    "additionalProperties": false,
@@ -10863,7 +10851,6 @@
     }
    },
    "required": [
-    "data",
     "privacy"
    ],
    "additionalProperties": false,
@@ -10927,7 +10914,6 @@
     }
    },
    "required": [
-    "data",
     "privacy"
    ],
    "additionalProperties": false,
@@ -11068,7 +11054,6 @@
     }
    },
    "required": [
-    "data",
     "privacy"
    ],
    "additionalProperties": false,
@@ -11091,7 +11076,6 @@
     }
    },
    "required": [
-    "data",
     "privacy"
    ],
    "additionalProperties": false,
@@ -11178,7 +11162,6 @@
     }
    },
    "required": [
-    "data",
     "privacy"
    ],
    "additionalProperties": false,
@@ -11904,7 +11887,6 @@
     }
    },
    "required": [
-    "data",
     "privacy"
    ],
    "additionalProperties": false,
@@ -12050,7 +12032,6 @@
     }
    },
    "required": [
-    "data",
     "privacy"
    ],
    "additionalProperties": false,
@@ -12397,7 +12378,6 @@
     }
    },
    "required": [
-    "data",
     "privacy"
    ],
    "additionalProperties": false,
@@ -12420,7 +12400,6 @@
     }
    },
    "required": [
-    "data",
     "privacy"
    ],
    "additionalProperties": false,
@@ -12457,7 +12436,6 @@
     }
    },
    "required": [
-    "data",
     "privacy"
    ],
    "additionalProperties": false,
@@ -12502,7 +12480,6 @@
     }
    },
    "required": [
-    "data",
     "privacy"
    ],
    "additionalProperties": false,
@@ -12525,7 +12502,6 @@
     }
    },
    "required": [
-    "data",
     "privacy"
    ],
    "additionalProperties": false,
@@ -12548,7 +12524,6 @@
     }
    },
    "required": [
-    "data",
     "privacy"
    ],
    "additionalProperties": false,
@@ -12602,7 +12577,6 @@
     }
    },
    "required": [
-    "data",
     "privacy"
    ],
    "additionalProperties": false,
@@ -12649,7 +12623,6 @@
     }
    },
    "required": [
-    "data",
     "privacy"
    ],
    "additionalProperties": false,
@@ -12672,7 +12645,6 @@
     }
    },
    "required": [
-    "data",
     "privacy"
    ],
    "additionalProperties": false,
@@ -12819,7 +12791,6 @@
     }
    },
    "required": [
-    "data",
     "privacy"
    ],
    "additionalProperties": false,
@@ -12933,7 +12904,6 @@
     }
    },
    "required": [
-    "data",
     "privacy"
    ],
    "additionalProperties": false,
@@ -12976,7 +12946,6 @@
     }
    },
    "required": [
-    "data",
     "privacy"
    ],
    "additionalProperties": false,
@@ -13015,7 +12984,6 @@
     }
    },
    "required": [
-    "data",
     "privacy"
    ],
    "additionalProperties": false,
@@ -13080,7 +13048,6 @@
     }
    },
    "required": [
-    "data",
     "privacy"
    ],
    "additionalProperties": false,
@@ -13161,7 +13128,6 @@
     }
    },
    "required": [
-    "data",
     "privacy"
    ],
    "additionalProperties": false,
@@ -13203,7 +13169,6 @@
     }
    },
    "required": [
-    "data",
     "privacy"
    ],
    "additionalProperties": false,
@@ -13382,7 +13347,6 @@
     }
    },
    "required": [
-    "data",
     "privacy"
    ],
    "additionalProperties": false,
@@ -13450,7 +13414,6 @@
     }
    },
    "required": [
-    "data",
     "privacy"
    ],
    "additionalProperties": false,
@@ -13473,7 +13436,6 @@
     }
    },
    "required": [
-    "data",
     "privacy"
    ],
    "additionalProperties": false,
@@ -13673,7 +13635,6 @@
     }
    },
    "required": [
-    "data",
     "privacy"
    ],
    "additionalProperties": false,
@@ -13693,7 +13654,6 @@
     }
    },
    "required": [
-    "data",
     "privacy"
    ],
    "additionalProperties": false,
@@ -13713,7 +13673,6 @@
     }
    },
    "required": [
-    "data",
     "privacy"
    ],
    "additionalProperties": false,
@@ -13733,7 +13692,6 @@
     }
    },
    "required": [
-    "data",
     "privacy"
    ],
    "additionalProperties": false,
@@ -13753,7 +13711,6 @@
     }
    },
    "required": [
-    "data",
     "privacy"
    ],
    "additionalProperties": false,
@@ -13773,7 +13730,6 @@
     }
    },
    "required": [
-    "data",
     "privacy"
    ],
    "additionalProperties": false,
@@ -13793,7 +13749,6 @@
     }
    },
    "required": [
-    "data",
     "privacy"
    ],
    "additionalProperties": false,
@@ -13813,7 +13768,6 @@
     }
    },
    "required": [
-    "data",
     "privacy"
    ],
    "additionalProperties": false,
@@ -13997,7 +13951,6 @@
     }
    },
    "required": [
-    "data",
     "privacy"
    ],
    "additionalProperties": false,
@@ -14017,7 +13970,6 @@
     }
    },
    "required": [
-    "data",
     "privacy"
    ],
    "additionalProperties": false,
@@ -14037,7 +13989,6 @@
     }
    },
    "required": [
-    "data",
     "privacy"
    ],
    "additionalProperties": false,
@@ -14057,7 +14008,6 @@
     }
    },
    "required": [
-    "data",
     "privacy"
    ],
    "additionalProperties": false,
@@ -14077,7 +14027,6 @@
     }
    },
    "required": [
-    "data",
     "privacy"
    ],
    "additionalProperties": false,
@@ -14097,7 +14046,6 @@
     }
    },
    "required": [
-    "data",
     "privacy"
    ],
    "additionalProperties": false,
@@ -14117,7 +14065,6 @@
     }
    },
    "required": [
-    "data",
     "privacy"
    ],
    "additionalProperties": false,
@@ -14137,7 +14084,6 @@
     }
    },
    "required": [
-    "data",
     "privacy"
    ],
    "additionalProperties": false,
@@ -14157,7 +14103,6 @@
     }
    },
    "required": [
-    "data",
     "privacy"
    ],
    "additionalProperties": false,
@@ -14177,7 +14122,6 @@
     }
    },
    "required": [
-    "data",
     "privacy"
    ],
    "additionalProperties": false,
@@ -14271,7 +14215,6 @@
     }
    },
    "required": [
-    "data",
     "privacy"
    ],
    "additionalProperties": false,
@@ -14330,7 +14273,6 @@
     }
    },
    "required": [
-    "data",
     "privacy"
    ],
    "additionalProperties": false,
@@ -14389,7 +14331,6 @@
     }
    },
    "required": [
-    "data",
     "privacy"
    ],
    "additionalProperties": false,
@@ -14448,7 +14389,6 @@
     }
    },
    "required": [
-    "data",
     "privacy"
    ],
    "additionalProperties": false,
@@ -14618,7 +14558,6 @@
     }
    },
    "required": [
-    "data",
     "privacy"
    ],
    "additionalProperties": false,
@@ -14641,7 +14580,6 @@
     }
    },
    "required": [
-    "data",
     "privacy"
    ],
    "additionalProperties": false,
@@ -14664,7 +14602,6 @@
     }
    },
    "required": [
-    "data",
     "privacy"
    ],
    "additionalProperties": false,
@@ -14687,7 +14624,6 @@
     }
    },
    "required": [
-    "data",
     "privacy"
    ],
    "additionalProperties": false,
@@ -14710,7 +14646,6 @@
     }
    },
    "required": [
-    "data",
     "privacy"
    ],
    "additionalProperties": false,
@@ -14733,7 +14668,6 @@
     }
    },
    "required": [
-    "data",
     "privacy"
    ],
    "additionalProperties": false,
@@ -14756,7 +14690,6 @@
     }
    },
    "required": [
-    "data",
     "privacy"
    ],
    "additionalProperties": false,
@@ -14779,7 +14712,6 @@
     }
    },
    "required": [
-    "data",
     "privacy"
    ],
    "additionalProperties": false,
@@ -14802,7 +14734,6 @@
     }
    },
    "required": [
-    "data",
     "privacy"
    ],
    "additionalProperties": false,
@@ -14825,7 +14756,6 @@
     }
    },
    "required": [
-    "data",
     "privacy"
    ],
    "additionalProperties": false,
@@ -14913,7 +14843,6 @@
     }
    },
    "required": [
-    "data",
     "privacy"
    ],
    "additionalProperties": false,
@@ -14933,7 +14862,6 @@
     }
    },
    "required": [
-    "data",
     "privacy"
    ],
    "additionalProperties": false,
@@ -14956,7 +14884,6 @@
     }
    },
    "required": [
-    "data",
     "privacy"
    ],
    "additionalProperties": false,
@@ -15042,7 +14969,6 @@
     }
    },
    "required": [
-    "data",
     "privacy"
    ],
    "additionalProperties": false,
@@ -15086,7 +15012,6 @@
     }
    },
    "required": [
-    "data",
     "privacy"
    ],
    "additionalProperties": false,
@@ -15256,7 +15181,6 @@
     }
    },
    "required": [
-    "data",
     "privacy"
    ],
    "additionalProperties": false,
@@ -15279,7 +15203,6 @@
     }
    },
    "required": [
-    "data",
     "privacy"
    ],
    "additionalProperties": false,
@@ -15302,7 +15225,6 @@
     }
    },
    "required": [
-    "data",
     "privacy"
    ],
    "additionalProperties": false,
@@ -15325,7 +15247,6 @@
     }
    },
    "required": [
-    "data",
     "privacy"
    ],
    "additionalProperties": false,
@@ -15348,7 +15269,6 @@
     }
    },
    "required": [
-    "data",
     "privacy"
    ],
    "additionalProperties": false,
@@ -15371,7 +15291,6 @@
     }
    },
    "required": [
-    "data",
     "privacy"
    ],
    "additionalProperties": false,
@@ -15394,7 +15313,6 @@
     }
    },
    "required": [
-    "data",
     "privacy"
    ],
    "additionalProperties": false,

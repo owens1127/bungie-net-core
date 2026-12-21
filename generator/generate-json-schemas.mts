@@ -3,6 +3,7 @@ import path from 'path';
 import _ from 'underscore';
 import { isReferenceObject, getRef } from './open-api-3-util.mjs';
 import { camelCase } from './writing-utils.mjs';
+import { DictionaryComponentPattern, SingleComponentPattern } from './types.mjs';
 import { isPropertyOptional } from './util.mjs';
 import fs from 'fs';
 
@@ -24,6 +25,13 @@ export function generateJsonSchemas(doc: OpenAPIObject, pathsByTag: Record<strin
     if (name in definitions) return;
     definitions[name] = {};
     const converted = convert(getRef(doc, ref)!);
+    // The hand-written ResponseComponent type makes data and disabled optional, because Bungie withholds the data of a
+    // private profile, so the schema must agree with it rather than with the spec.
+    if (DictionaryComponentPattern.test(name) || SingleComponentPattern.test(name)) {
+      converted.required = (converted.required as string[] | undefined)?.filter(
+        property => property !== 'data' && property !== 'disabled'
+      );
+    }
     // Annotation only, so a validation failure can be traced back to the spec schema that owns the property.
     definitions[name] = converted.properties || converted.enum ? { ...converted, 'x-component': name } : converted;
   };

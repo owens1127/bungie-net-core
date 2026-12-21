@@ -260,7 +260,7 @@ export interface DestinyProfileResponse<T extends readonly DestinyComponentType[
    * I'm not crying, you're crying Okay we're both crying but it's going to be okay I
    * promise Actually I shouldn't promise that, I don't know if it's going to be okay
    */
-  readonly characterUninstancedItemComponents: { [key: string]: DestinyBaseItemComponentSet<T> };
+  readonly characterUninstancedItemComponents?: { [key: string]: DestinyBaseItemComponentSet<T> };
   /** COMPONENT TYPE: PresentationNodes */
   readonly characterPresentationNodes: DictionaryComponentResponse<
     string,
@@ -288,7 +288,7 @@ export interface DestinyProfileResponse<T extends readonly DestinyComponentType[
    * COMPONENT TYPE: [See inside the DestinyItemComponentSet contract for component
    * types.]
    */
-  readonly itemComponents: DestinyItemComponentSet<string, T>;
+  readonly itemComponents?: DestinyItemComponentSet<string, T>;
   /**
    * A "lookup" convenience component that can be used to quickly check if the
    * character has access to items that can be used for purchasing.

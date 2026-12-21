@@ -252,6 +252,7 @@ Applied to the spec before generation; see overrides.observed.json for the evide
 - `Destiny.Misc.DestinyColor` undocumented: colorHash: number.
 - `Destiny.Progression.DestinyFactionProgression` optional: rewardItemSocketOverrideStates, rewardItemStates, seasonResets.
 - `Destiny.Responses.DestinyCharacterResponse` optional: itemComponents.
+- `Destiny.Responses.DestinyProfileResponse` optional: characterUninstancedItemComponents, itemComponents.
 - `Destiny.Responses.DestinyProfileUserInfoCard` optional: iconPath, platformSilver, supplementalDisplayName.
 - `Destiny.Sockets.DestinyItemPlug` optional: enableFailIndexes, insertFailIndexes, plugObjectives.
 - `Destiny.Sockets.DestinyItemPlugBase` optional: enableFailIndexes, insertFailIndexes.
@@ -290,7 +291,7 @@ Applied to the spec before generation; see overrides.observed.json for the evide
 - `Trending.TrendingEntry` optional: featureImage, items, mp4Video, webmVideo.
 - `User.ExactSearchRequest` optional: displayNameCode.
 - `User.GeneralUser` optional: blizzardDisplayName, context, egsDisplayName, fbDisplayName, normalizedName, profilePictureWidePath, psnDisplayName, stadiaDisplayName, twitchDisplayName, xboxDisplayName.
-- `User.UserInfoCard` optional: applicableMembershipTypes, iconPath, supplementalDisplayName.
+- `User.UserInfoCard` optional: applicableMembershipTypes, displayName, iconPath, supplementalDisplayName.
 - `User.UserSearchPrefixRequest` optional: displayNamePrefix.
 
 ## Endpoint classification overrides
@@ -313,6 +314,35 @@ Text edits applied to generated files.
 
 - `src/models/Destiny/Responses/DestinyItemChangeResponse.ts`: `readonly item: DestinyItemResponse` becomes `readonly item: DestinyItemResponse<["ItemCommonData", "ItemInstances", "ItemObjectives", "ItemPerks",  "ItemReusablePlugs", "ItemSockets", "ItemPlugObjectives"]>` (The spec does not say which components this response populates; it matches the item components requested by getItem.)
 - `src/endpoints/Destiny2.ts`: `entityType: string` becomes `entityType: T` (getDestinyEntityDefinition is generic over the manifest table; the spec types the parameter as a plain string.)
+
+## Routes the bungie.net site calls that the spec does not document
+
+The bungie.net web app calls 295 routes that are not in the spec, found by reading its published JavaScript and probing each GET route with only an API key (the full inventory is generator/overrides.hidden-routes.json). None has a generated client. 249 need a signed-in user (Activity 7, Admin 25, App 9, CommunityContent 4, CompanionPermission 4, CrossSave 5, Destiny2 6, Explore 1, Fireteam 10, FireteamFinder 26, Forum 18, GroupV2 4, Ignore 11, Message 32, Notification 5, PnP 10, Recaptcha 1, Renderer 2, Social 1, Tokens 26, User 42). 6 are retired or broken. 1 answer as restricted. 159 are POST routes, which are never probed because a POST can write, so their classification is not reliable. These GET routes answered a probe with only an API key, so a third-party application may be able to call them, but nothing guarantees they keep working:
+
+- `Activity.GetApplicationActivityForUser` `GET /Activity/User/{}/Activities/Application/{}/` (ParameterNotFound)
+- `Activity.GetEntitiesFollowedByUserV2` `GET /Activity/User/{}/Following/V2/{}/{}/` (Success)
+- `Activity.GetFollowersOfTag` `GET /Activity/Tag/Followers/` (ActivitySearchInvalidParameters)
+- `Activity.GetFollowersOfUser` `GET /Activity/User/{}/Followers/` (Success)
+- `Activity.GetForumActivityForUser` `GET /Activity/User/{}/Activities/Forums/` (ParameterNotFound)
+- `Activity.GetForumActivityForUserV2` `GET /Activity/User/{}/Activities/ForumsV2/` (ParameterNotFound)
+- `Activity.GetLikeAndShareActivityForUser` `GET /Activity/User/{}/Activities/LikesAndShares/` (ParameterNotFound)
+- `Activity.GetLikeAndShareActivityForUserV2` `GET /Activity/User/{}/Activities/LikesAndSharesV2/` (ParameterNotFound)
+- `Activity.GetLikeShareAndForumActivityForUser` `GET /Activity/User/{}/Activities/LikeShareAndForum/` (ParameterNotFound)
+- `Activity.GetUsersFollowedByCurrentUser` `GET /Activity/Following/Users/` (Success)
+- `Admin.AdminUserSearch` `GET /Admin/Member/Search/` (InvalidParameters)
+- `App.AppCloudDump` `GET /App/AppCloudDump/` (Success)
+- `App.GetApplication` `GET /App/Application/{}/` (Success)
+- `App.GetApplicationByApiKeyId` `GET /App/GetApplicationByApiKeyId/{}/` (NotFound)
+- `App.GetApplicationDeviceTypeByApiKey` `GET /App/GetApplicationDeviceTypeByApiKey/{}/` (Success)
+- `Content.GetNews` `GET /Content/Site/News/{}/{}/` (Success)
+- `Destiny2.GetDestinyLiveTileContentItems` `GET /Destiny2/LiveTiles/` (Success)
+- `Destiny2.GetProfileInternal` `GET /Destiny2/{}/ProfileInternal/{}/` (ParameterInvalidRange)
+- `Destiny2.SearchDestinyPlayer` `GET /Destiny2/SearchDestinyPlayer/{}/{}/` (Success)
+- `ExternalSocial.GetAggregatedSocialFeed` `GET /ExternalSocial/GetAggregatedSocialFeed/{}/` (Success)
+- `Forum.GetForumTagCountEstimate` `GET /Forum/GetForumTagCountEstimate/{}/` (TagInvalid)
+- `Forum.GetPopularTags` `GET /Forum/GetPopularTags/` (ParameterNotFound)
+- `Renderer.ContentItemRenderableById` `GET /Renderer/ContentItemRenderableById/{}/` (ContentNotFound)
+- `Renderer.ContentItemRenderableByTagAndType` `GET /Renderer/ContentItemRenderableByTagAndType/{}/{}/` (ContentNotFound)
 
 ## Known undocumented endpoints
 

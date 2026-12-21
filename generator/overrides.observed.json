@@ -2809,6 +2809,18 @@
   },
   {
     "kind": "optional",
+    "component": "Destiny.Responses.DestinyProfileResponse",
+    "property": "characterUninstancedItemComponents",
+    "evidence": "observed in live data (capture endpoint)"
+  },
+  {
+    "kind": "optional",
+    "component": "Destiny.Responses.DestinyProfileResponse",
+    "property": "itemComponents",
+    "evidence": "observed in live data (capture endpoint)"
+  },
+  {
+    "kind": "optional",
     "component": "Destiny.Responses.DestinyProfileUserInfoCard",
     "property": "iconPath",
     "evidence": "observed in live data (capture endpoint)"
@@ -3246,6 +3258,12 @@
     "kind": "optional",
     "component": "User.UserInfoCard",
     "property": "applicableMembershipTypes",
+    "evidence": "observed in live data (capture endpoint)"
+  },
+  {
+    "kind": "optional",
+    "component": "User.UserInfoCard",
+    "property": "displayName",
     "evidence": "observed in live data (capture endpoint)"
   },
   {

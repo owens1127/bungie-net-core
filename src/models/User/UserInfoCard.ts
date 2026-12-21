@@ -54,7 +54,7 @@ export interface UserInfoCard {
    * Display Name the player has chosen for themselves. The display name is optional
    * when the data type is used as input to a platform API.
    */
-  readonly displayName: string;
+  readonly displayName?: string;
   /** The bungie global display name, if set. */
   readonly bungieGlobalDisplayName: string;
   /** The bungie global display name code, if set. */
