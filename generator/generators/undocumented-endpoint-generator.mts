@@ -4,46 +4,10 @@ import { DocComments } from '../emit/doc-comments.mjs';
 import { ImportSet, ImportStatements } from '../emit/import-set.mjs';
 import { SourceFileWriter } from '../emit/source-file-writer.mjs';
 import { ServiceInterfaces } from '../model/definition.mjs';
-import { EndpointMeta, ObservedAccess } from '../model/endpoint-meta.mjs';
-
-export interface HiddenRoute {
-  operation: string;
-  method: 'GET' | 'POST';
-  path: string;
-  queryParams: string[];
-  access: Exclude<ObservedAccess, 'signed-in'>;
-  errorStatus: string | null;
-  /** What the same GET route did when called signed in with every scope the portal offers. */
-  /** What the same route did with a bungie.net session cookie instead of an OAuth token. */
-  webSession?: {
-    errorStatus: string | null;
-    outcome:
-      | 'works'
-      | 'reachable'
-      | 'insufficient-privileges'
-      | 'retired'
-      | 'broken'
-      | 'rejected'
-      | 'scope-not-granted'
-      | 'unknown';
-  };
-  signedIn?: {
-    errorStatus: string | null;
-    outcome: 'accepted' | 'scope-not-granted' | 'needs-web-session' | 'unknown';
-  };
-}
-
-const ACCESS_NOTES: Record<ObservedAccess, string> = {
-  'web-session':
-    'Denied to OAuth applications, but accepted with a bungie.net session cookie, so it can work from a browser extension or the site itself, never from a server application.',
-  'signed-in': 'Accepted a signed-in OAuth token carrying every scope the portal offers.',
-  'user-auth': 'Answered WebAuthRequired to a call with only an API key, so it needs a signed-in user.',
-  'key-only': 'Answered to a call with only an API key.',
-  restricted: 'Answered as restricted.',
-  retired: 'Bungie answers that this route is retired.',
-  broken: 'Bungie answers with an error for every call.',
-  unknown: 'No usable answer was observed.'
-};
+import { EndpointMeta } from '../model/endpoint-meta.mjs';
+import { HiddenRoute, InferredShape, ResponseType } from '../model/hidden-route.mjs';
+import { HiddenRouteAccess } from '../model/hidden-route-access.mjs';
+import { TypeResolver } from '../types/type-resolver.mjs';
 
 /**
  * Writes src/undocumented/<Service>.ts from the inventory of routes the bungie.net web app calls that the
@@ -58,26 +22,32 @@ export class UndocumentedEndpointGenerator {
     private readonly comments: DocComments,
     private readonly imports: ImportStatements,
     private readonly writer: SourceFileWriter,
-    private readonly fileHeader: string
+    private readonly fileHeader: string,
+    private readonly resolver: TypeResolver,
+    private readonly responseTypesFile: string,
+    private readonly access: HiddenRouteAccess
   ) {}
 
   /** Writes the files and returns each route's entry for the endpoint meta table. */
   generate(): Record<string, EndpointMeta> {
     const meta: Record<string, EndpointMeta> = {};
-    const routes: HiddenRoute[] = JSON.parse(fs.readFileSync(this.hiddenRoutesFile, 'utf8'));
+    const routes = (JSON.parse(fs.readFileSync(this.hiddenRoutesFile, 'utf8')) as HiddenRoute[]).filter(
+      route => !this.access.omittedBecause(route)
+    );
+    const responseTypes: Record<string, ResponseType> = JSON.parse(fs.readFileSync(this.responseTypesFile, 'utf8'));
     const byService = _.groupBy(routes, route => route.operation.split('.')[0]);
 
     Object.entries(byService).forEach(([service, serviceRoutes]) => {
       const file = `undocumented/${service}`;
       const imports = new ImportSet().add('./', 'BungieHttpProtocol').addInterface(ServiceInterfaces.BungieResponse);
       const sorted = _.sortBy(serviceRoutes, route => route.operation);
-      const functions = sorted.map(route => this.generateFunction(route));
+      const functions = sorted.map(route => this.generateFunction(route, responseTypes[route.operation], imports));
       sorted.forEach(route => {
         meta[`Undocumented.${service}.${this.functionName(route)}`] = {
           status: 'undocumented',
           scopes: [],
-          access: this.effectiveAccess(route),
-          note: this.noteFor(route),
+          access: this.access.effective(route),
+          note: this.access.note(route),
           evidence: 'called by the bungie.net web app; probed with an API key and no user authentication'
         };
       });
@@ -89,37 +59,12 @@ export class UndocumentedEndpointGenerator {
     return meta;
   }
 
-  /** The key-only probe, refined by the signed-in probe where there was one. */
-  private effectiveAccess(route: HiddenRoute): ObservedAccess {
-    if (route.signedIn?.outcome === 'accepted') return 'signed-in';
-    const session = route.webSession?.outcome;
-    if (session === 'works' || session === 'reachable') return 'web-session';
-    if (session === 'insufficient-privileges') return 'restricted';
-    if (session === 'retired') return 'retired';
-    if (session === 'broken') return 'broken';
-    if (route.signedIn?.outcome === 'scope-not-granted') return 'restricted';
-    return route.access;
-  }
-
-  private noteFor(route: HiddenRoute): string {
-    if (route.webSession?.outcome === 'insufficient-privileges') {
-      return 'Denied to OAuth applications, and a signed-in bungie.net session answers InsufficientPrivileges, so it is for staff or specific accounts only.';
-    }
-    if (
-      route.signedIn?.outcome === 'scope-not-granted' &&
-      !this.effectiveAccess(route).match(/web-session|retired|broken/)
-    ) {
-      return 'Denied with AccessNotPermittedByApplicationScope even when signed in with every scope the portal offers.';
-    }
-    return ACCESS_NOTES[this.effectiveAccess(route)];
-  }
-
   private functionName(route: HiddenRoute): string {
     const name = route.operation.split('.').slice(1).join('');
     return name[0].toLowerCase() + name.substring(1);
   }
 
-  private generateFunction(route: HiddenRoute): string {
+  private generateFunction(route: HiddenRoute, responseType: ResponseType | undefined, imports: ImportSet): string {
     const functionName = this.functionName(route);
 
     let position = 0;
@@ -155,26 +100,74 @@ export class UndocumentedEndpointGenerator {
       ...(route.method === 'POST' ? ['body', 'contentType: "application/json"'] : ['body: undefined'])
     ];
 
+    const name = functionName[0].toUpperCase() + functionName.substring(1) + 'Response';
+    const responseExpression = responseType ? this.responseExpression(responseType, imports) : null;
+    const responseNote = !responseType
+      ? 'The response shape is unknown.'
+      : 'model' in responseType
+      ? 'The response reuses a spec model.'
+      : 'The response type was inferred from one live response, so every property is optional.';
+    const declaresAlias = !!responseType && !('model' in responseType);
+    const returned = !responseExpression ? 'unknown' : declaresAlias ? name : responseExpression;
+
     const docs = this.comments.block(
-      `Not in the published spec: found by reading the bungie.net web app, so it can change or disappear without notice. The path parameters are unnamed and the response shape is unknown.`,
+      `Not in the published spec: found by reading the bungie.net web app, so it can change or disappear without notice. The path parameters are unnamed. ${responseNote}`,
       [
         '@undocumented',
-        `@access ${this.noteFor(route)}${route.errorStatus ? ` Key-only probe answer: ${route.errorStatus}.` : ''}`,
-        ...(this.effectiveAccess(route) === 'restricted'
-          ? ['@restricted A third-party application cannot call this route.']
-          : [])
+        `@access ${this.access.note(route)}${route.errorStatus ? ` Key-only probe answer: ${route.errorStatus}.` : ''}`
       ]
     );
 
     return [
+      ...(responseExpression && declaresAlias ? [`export type ${name} = ${responseExpression};`] : []),
       docs,
-      `export async function ${functionName}(${args.join(', ')}): Promise<BungieNetResponse<unknown>> {`,
+      `export async function ${functionName}(${args.join(', ')}): Promise<BungieNetResponse<${returned}>> {`,
       'const baseUrl = `' + UndocumentedEndpointGenerator.SERVER + urlPath + '`',
       searchParams,
-      `return await http<BungieNetResponse<unknown>${route.method === 'POST' ? ', unknown' : ''}>({${fetchArgs.join(
+      `return await http<BungieNetResponse<${returned}>${route.method === 'POST' ? ', unknown' : ''}>({${fetchArgs.join(
         ',\n'
       )}})`,
       '}'
     ].join('\n');
+  }
+
+  private responseExpression(responseType: ResponseType, imports: ImportSet): string {
+    if ('model' in responseType) {
+      const type = this.resolver.resolve({ $ref: `#/components/schemas/${responseType.model}` }, imports);
+      return responseType.array ? `${type}[]` : type;
+    }
+    return this.shapeExpression(responseType.schema, imports);
+  }
+
+  /** Every property is optional because a single response cannot show which ones are always present. */
+  private shapeExpression(shape: InferredShape, imports: ImportSet): string {
+    if (shape['x-model']) return this.resolver.resolve({ $ref: `#/components/schemas/${shape['x-model']}` }, imports);
+
+    const types = ([] as string[]).concat(shape.type ?? []);
+    const parts = types.map(type => {
+      switch (type) {
+        case 'array':
+          return `(${
+            shape.items?.type || shape.items?.['x-model'] ? this.shapeExpression(shape.items, imports) : 'unknown'
+          })[]`;
+        case 'object':
+          if (shape.additionalProperties) {
+            return `{ readonly [key: string]: ${this.shapeExpression(shape.additionalProperties, imports)} }`;
+          }
+          if (!shape.properties || !Object.keys(shape.properties).length) return 'Record<string, unknown>';
+          return `{ ${Object.entries(shape.properties)
+            .map(
+              ([name, property]) =>
+                `readonly ${/^[A-Za-z_$][\w$]*$/.test(name) ? name : JSON.stringify(name)}?: ${this.shapeExpression(
+                  property,
+                  imports
+                )};`
+            )
+            .join(' ')} }`;
+        default:
+          return type;
+      }
+    });
+    return parts.length ? [...new Set(parts)].join(' | ') : 'unknown';
   }
 }

@@ -15,23 +15,7 @@ import { BungieNetResponse } from '../interfaces/BungieNetResponse.js';
 
 /**
  * Not in the published spec: found by reading the bungie.net web app, so it can
- * change or disappear without notice. The path parameters are unnamed and the
- * response shape is unknown.
- * @undocumented
- * @access Bungie answers that this route is retired. Key-only probe answer: WebAuthRequired.
- */
-export async function checkGroupConversationReadState(
-  http: BungieHttpProtocol,
-  pathParam1: string | number
-): Promise<BungieNetResponse<unknown>> {
-  const baseUrl = `https://www.bungie.net/Platform/Message/CheckGroupConversationReadState/${pathParam1}/`;
-  const searchParams = undefined;
-  return await http<BungieNetResponse<unknown>>({ method: 'GET', baseUrl, searchParams, body: undefined });
-}
-
-/**
- * Not in the published spec: found by reading the bungie.net web app, so it can
- * change or disappear without notice. The path parameters are unnamed and the
+ * change or disappear without notice. The path parameters are unnamed. The
  * response shape is unknown.
  * @undocumented
  * @access Answered WebAuthRequired to a call with only an API key, so it needs a signed-in user. Key-only probe answer: WebAuthRequired.
@@ -53,7 +37,7 @@ export async function createConversation(
 
 /**
  * Not in the published spec: found by reading the bungie.net web app, so it can
- * change or disappear without notice. The path parameters are unnamed and the
+ * change or disappear without notice. The path parameters are unnamed. The
  * response shape is unknown.
  * @undocumented
  * @access Answered WebAuthRequired to a call with only an API key, so it needs a signed-in user. Key-only probe answer: WebAuthRequired.
@@ -75,135 +59,10 @@ export async function createConversationV2(
 
 /**
  * Not in the published spec: found by reading the bungie.net web app, so it can
- * change or disappear without notice. The path parameters are unnamed and the
+ * change or disappear without notice. The path parameters are unnamed. The
  * response shape is unknown.
  * @undocumented
- * @access Accepted a signed-in OAuth token carrying every scope the portal offers. Key-only probe answer: WebAuthRequired.
- */
-export async function getAllianceInvitedToJoinInvitations(
-  http: BungieHttpProtocol,
-  pathParam1: string | number,
-  pathParam2: string | number
-): Promise<BungieNetResponse<unknown>> {
-  const baseUrl = `https://www.bungie.net/Platform/Message/AllianceInvitations/InvitationsToJoinAnotherGroup/${pathParam1}/${pathParam2}/`;
-  const searchParams = undefined;
-  return await http<BungieNetResponse<unknown>>({ method: 'GET', baseUrl, searchParams, body: undefined });
-}
-
-/**
- * Not in the published spec: found by reading the bungie.net web app, so it can
- * change or disappear without notice. The path parameters are unnamed and the
- * response shape is unknown.
- * @undocumented
- * @access Accepted a signed-in OAuth token carrying every scope the portal offers. Key-only probe answer: WebAuthRequired.
- */
-export async function getAllianceJoinInvitations(
-  http: BungieHttpProtocol,
-  pathParam1: string | number,
-  pathParam2: string | number
-): Promise<BungieNetResponse<unknown>> {
-  const baseUrl = `https://www.bungie.net/Platform/Message/AllianceInvitations/RequestsToJoinYourGroup/${pathParam1}/${pathParam2}/`;
-  const searchParams = undefined;
-  return await http<BungieNetResponse<unknown>>({ method: 'GET', baseUrl, searchParams, body: undefined });
-}
-
-/**
- * Not in the published spec: found by reading the bungie.net web app, so it can
- * change or disappear without notice. The path parameters are unnamed and the
- * response shape is unknown.
- * @undocumented
- * @access Bungie answers that this route is retired. Key-only probe answer: WebAuthRequired.
- */
-export async function getConversationById(
-  http: BungieHttpProtocol,
-  pathParam1: string | number
-): Promise<BungieNetResponse<unknown>> {
-  const baseUrl = `https://www.bungie.net/Platform/Message/GetConversationById/${pathParam1}/`;
-  const searchParams = undefined;
-  return await http<BungieNetResponse<unknown>>({ method: 'GET', baseUrl, searchParams, body: undefined });
-}
-
-/**
- * Not in the published spec: found by reading the bungie.net web app, so it can
- * change or disappear without notice. The path parameters are unnamed and the
- * response shape is unknown.
- * @undocumented
- * @access Denied to OAuth applications, and a signed-in bungie.net session answers InsufficientPrivileges, so it is for staff or specific accounts only. Key-only probe answer: WebAuthRequired.
- * @restricted A third-party application cannot call this route.
- */
-export async function getConversationByIdV2(
-  http: BungieHttpProtocol,
-  pathParam1: string | number,
-  query?: { format?: string | number | boolean }
-): Promise<BungieNetResponse<unknown>> {
-  const baseUrl = `https://www.bungie.net/Platform/Message/GetConversationByIdV2/${pathParam1}/`;
-  const searchParams = new URLSearchParams();
-  if (query?.format !== undefined) searchParams.append('format', query.format.toString());
-  return await http<BungieNetResponse<unknown>>({ method: 'GET', baseUrl, searchParams, body: undefined });
-}
-
-/**
- * Not in the published spec: found by reading the bungie.net web app, so it can
- * change or disappear without notice. The path parameters are unnamed and the
- * response shape is unknown.
- * @undocumented
- * @access Bungie answers that this route is retired. Key-only probe answer: WebAuthRequired.
- */
-export async function getConversationThreadV2(
-  http: BungieHttpProtocol,
-  pathParam1: string | number,
-  pathParam2: string | number,
-  pathParam3: string | number
-): Promise<BungieNetResponse<unknown>> {
-  const baseUrl = `https://www.bungie.net/Platform/Message/GetConversationThreadV2/${pathParam1}/${pathParam2}/${pathParam3}/`;
-  const searchParams = undefined;
-  return await http<BungieNetResponse<unknown>>({ method: 'GET', baseUrl, searchParams, body: undefined });
-}
-
-/**
- * Not in the published spec: found by reading the bungie.net web app, so it can
- * change or disappear without notice. The path parameters are unnamed and the
- * response shape is unknown.
- * @undocumented
- * @access Denied to OAuth applications, and a signed-in bungie.net session answers InsufficientPrivileges, so it is for staff or specific accounts only. Key-only probe answer: WebAuthRequired.
- * @restricted A third-party application cannot call this route.
- */
-export async function getConversationThreadV3(
-  http: BungieHttpProtocol,
-  pathParam1: string | number,
-  pathParam2: string | number,
-  query?: { format?: string | number | boolean; before?: string | number | boolean; after?: string | number | boolean }
-): Promise<BungieNetResponse<unknown>> {
-  const baseUrl = `https://www.bungie.net/Platform/Message/GetConversationThreadV3/${pathParam1}/${pathParam2}/`;
-  const searchParams = new URLSearchParams();
-  if (query?.format !== undefined) searchParams.append('format', query.format.toString());
-  if (query?.before !== undefined) searchParams.append('before', query.before.toString());
-  if (query?.after !== undefined) searchParams.append('after', query.after.toString());
-  return await http<BungieNetResponse<unknown>>({ method: 'GET', baseUrl, searchParams, body: undefined });
-}
-
-/**
- * Not in the published spec: found by reading the bungie.net web app, so it can
- * change or disappear without notice. The path parameters are unnamed and the
- * response shape is unknown.
- * @undocumented
- * @access Bungie answers that this route is retired. Key-only probe answer: WebAuthRequired.
- */
-export async function getConversationWithMemberId(
-  http: BungieHttpProtocol,
-  pathParam1: string | number
-): Promise<BungieNetResponse<unknown>> {
-  const baseUrl = `https://www.bungie.net/Platform/Message/GetConversationWithMember/${pathParam1}/`;
-  const searchParams = undefined;
-  return await http<BungieNetResponse<unknown>>({ method: 'GET', baseUrl, searchParams, body: undefined });
-}
-
-/**
- * Not in the published spec: found by reading the bungie.net web app, so it can
- * change or disappear without notice. The path parameters are unnamed and the
- * response shape is unknown.
- * @undocumented
- * @access Denied to OAuth applications, but accepted with a bungie.net session cookie, so it can work from a browser extension or the site itself, never from a server application. Key-only probe answer: WebAuthRequired.
+ * @access Denied to OAuth applications, but accepted with a bungie.net session cookie, so it can work from a browser extension or the site itself, and not with an OAuth token. Key-only probe answer: WebAuthRequired.
  */
 export async function getConversationWithMemberIdV2(
   http: BungieHttpProtocol,
@@ -218,183 +77,10 @@ export async function getConversationWithMemberIdV2(
 
 /**
  * Not in the published spec: found by reading the bungie.net web app, so it can
- * change or disappear without notice. The path parameters are unnamed and the
+ * change or disappear without notice. The path parameters are unnamed. The
  * response shape is unknown.
  * @undocumented
- * @access Bungie answers that this route is retired. Key-only probe answer: WebAuthRequired.
- */
-export async function getConversationsV2(
-  http: BungieHttpProtocol,
-  pathParam1: string | number,
-  pathParam2: string | number
-): Promise<BungieNetResponse<unknown>> {
-  const baseUrl = `https://www.bungie.net/Platform/Message/GetConversationsV2/${pathParam1}/${pathParam2}/`;
-  const searchParams = undefined;
-  return await http<BungieNetResponse<unknown>>({ method: 'GET', baseUrl, searchParams, body: undefined });
-}
-
-/**
- * Not in the published spec: found by reading the bungie.net web app, so it can
- * change or disappear without notice. The path parameters are unnamed and the
- * response shape is unknown.
- * @undocumented
- * @access Bungie answers that this route is retired. Key-only probe answer: WebAuthRequired.
- */
-export async function getConversationsV3(
-  http: BungieHttpProtocol,
-  pathParam1: string | number,
-  pathParam2: string | number
-): Promise<BungieNetResponse<unknown>> {
-  const baseUrl = `https://www.bungie.net/Platform/Message/GetConversationsV3/${pathParam1}/${pathParam2}/`;
-  const searchParams = undefined;
-  return await http<BungieNetResponse<unknown>>({ method: 'GET', baseUrl, searchParams, body: undefined });
-}
-
-/**
- * Not in the published spec: found by reading the bungie.net web app, so it can
- * change or disappear without notice. The path parameters are unnamed and the
- * response shape is unknown.
- * @undocumented
- * @access Bungie answers that this route is retired. Key-only probe answer: WebAuthRequired.
- */
-export async function getConversationsV5(
-  http: BungieHttpProtocol,
-  pathParam1: string | number,
-  query?: { format?: string | number | boolean }
-): Promise<BungieNetResponse<unknown>> {
-  const baseUrl = `https://www.bungie.net/Platform/Message/GetConversationsV5/${pathParam1}/`;
-  const searchParams = new URLSearchParams();
-  if (query?.format !== undefined) searchParams.append('format', query.format.toString());
-  return await http<BungieNetResponse<unknown>>({ method: 'GET', baseUrl, searchParams, body: undefined });
-}
-
-/**
- * Not in the published spec: found by reading the bungie.net web app, so it can
- * change or disappear without notice. The path parameters are unnamed and the
- * response shape is unknown.
- * @undocumented
- * @access Bungie answers that this route is retired. Key-only probe answer: WebAuthRequired.
- */
-export async function getGroupConversations(
-  http: BungieHttpProtocol,
-  pathParam1: string | number,
-  query?: { format?: string | number | boolean }
-): Promise<BungieNetResponse<unknown>> {
-  const baseUrl = `https://www.bungie.net/Platform/Message/GetGroupConversations/${pathParam1}/`;
-  const searchParams = new URLSearchParams();
-  if (query?.format !== undefined) searchParams.append('format', query.format.toString());
-  return await http<BungieNetResponse<unknown>>({ method: 'GET', baseUrl, searchParams, body: undefined });
-}
-
-/**
- * Not in the published spec: found by reading the bungie.net web app, so it can
- * change or disappear without notice. The path parameters are unnamed and the
- * response shape is unknown.
- * @undocumented
- * @access Bungie answers that this route is retired. Key-only probe answer: WebAuthRequired.
- */
-export async function getGroupConversationsV2(
-  http: BungieHttpProtocol,
-  pathParam1: string | number,
-  pathParam2: string | number,
-  query?: { format?: string | number | boolean }
-): Promise<BungieNetResponse<unknown>> {
-  const baseUrl = `https://www.bungie.net/Platform/Message/GetGroupConversationsV2/${pathParam1}/${pathParam2}/`;
-  const searchParams = new URLSearchParams();
-  if (query?.format !== undefined) searchParams.append('format', query.format.toString());
-  return await http<BungieNetResponse<unknown>>({ method: 'GET', baseUrl, searchParams, body: undefined });
-}
-
-/**
- * Not in the published spec: found by reading the bungie.net web app, so it can
- * change or disappear without notice. The path parameters are unnamed and the
- * response shape is unknown.
- * @undocumented
- * @access Accepted a signed-in OAuth token carrying every scope the portal offers. Key-only probe answer: WebAuthRequired.
- */
-export async function getInvitationDetails(
-  http: BungieHttpProtocol,
-  pathParam1: string | number
-): Promise<BungieNetResponse<unknown>> {
-  const baseUrl = `https://www.bungie.net/Platform/Message/Invitations/${pathParam1}/Details/`;
-  const searchParams = undefined;
-  return await http<BungieNetResponse<unknown>>({ method: 'GET', baseUrl, searchParams, body: undefined });
-}
-
-/**
- * Not in the published spec: found by reading the bungie.net web app, so it can
- * change or disappear without notice. The path parameters are unnamed and the
- * response shape is unknown.
- * @undocumented
- * @access Bungie answers that this route is retired. Key-only probe answer: WebAuthRequired.
- */
-export async function getTotalConversationCount(http: BungieHttpProtocol): Promise<BungieNetResponse<unknown>> {
-  const baseUrl = `https://www.bungie.net/Platform/Message/GetTotalConversationCount/`;
-  const searchParams = undefined;
-  return await http<BungieNetResponse<unknown>>({ method: 'GET', baseUrl, searchParams, body: undefined });
-}
-
-/**
- * Not in the published spec: found by reading the bungie.net web app, so it can
- * change or disappear without notice. The path parameters are unnamed and the
- * response shape is unknown.
- * @undocumented
- * @access Bungie answers that this route is retired. Key-only probe answer: WebAuthRequired.
- */
-export async function getUnreadConversationCountV2(http: BungieHttpProtocol): Promise<BungieNetResponse<unknown>> {
-  const baseUrl = `https://www.bungie.net/Platform/Message/GetUnreadPrivateConversationCount/`;
-  const searchParams = undefined;
-  return await http<BungieNetResponse<unknown>>({ method: 'GET', baseUrl, searchParams, body: undefined });
-}
-
-/**
- * Not in the published spec: found by reading the bungie.net web app, so it can
- * change or disappear without notice. The path parameters are unnamed and the
- * response shape is unknown.
- * @undocumented
- * @access Bungie answers that this route is retired. Key-only probe answer: WebAuthRequired.
- */
-export async function getUnreadConversationCountV4(http: BungieHttpProtocol): Promise<BungieNetResponse<unknown>> {
-  const baseUrl = `https://www.bungie.net/Platform/Message/GetUnreadConversationCountV4/`;
-  const searchParams = undefined;
-  return await http<BungieNetResponse<unknown>>({ method: 'GET', baseUrl, searchParams, body: undefined });
-}
-
-/**
- * Not in the published spec: found by reading the bungie.net web app, so it can
- * change or disappear without notice. The path parameters are unnamed and the
- * response shape is unknown.
- * @undocumented
- * @access Bungie answers that this route is retired. Key-only probe answer: WebAuthRequired.
- */
-export async function getUnreadGroupConversationCount(http: BungieHttpProtocol): Promise<BungieNetResponse<unknown>> {
-  const baseUrl = `https://www.bungie.net/Platform/Message/GetUnreadGroupConversationCount/`;
-  const searchParams = undefined;
-  return await http<BungieNetResponse<unknown>>({ method: 'GET', baseUrl, searchParams, body: undefined });
-}
-
-/**
- * Not in the published spec: found by reading the bungie.net web app, so it can
- * change or disappear without notice. The path parameters are unnamed and the
- * response shape is unknown.
- * @undocumented
- * @access Bungie answers that this route is retired. Key-only probe answer: WebAuthRequired.
- */
-export async function leaveConversation(
-  http: BungieHttpProtocol,
-  pathParam1: string | number
-): Promise<BungieNetResponse<unknown>> {
-  const baseUrl = `https://www.bungie.net/Platform/Message/LeaveConversation/${pathParam1}/`;
-  const searchParams = undefined;
-  return await http<BungieNetResponse<unknown>>({ method: 'GET', baseUrl, searchParams, body: undefined });
-}
-
-/**
- * Not in the published spec: found by reading the bungie.net web app, so it can
- * change or disappear without notice. The path parameters are unnamed and the
- * response shape is unknown.
- * @undocumented
- * @access Answered WebAuthRequired to a call with only an API key, so it needs a signed-in user. Key-only probe answer: WebAuthRequired.
+ * @access Denied to OAuth applications, but accepted with a bungie.net session cookie, so it can work from a browser extension or the site itself, and not with an OAuth token. Key-only probe answer: WebAuthRequired.
  */
 export async function moderateGroupWall(
   http: BungieHttpProtocol,
@@ -415,10 +101,10 @@ export async function moderateGroupWall(
 
 /**
  * Not in the published spec: found by reading the bungie.net web app, so it can
- * change or disappear without notice. The path parameters are unnamed and the
+ * change or disappear without notice. The path parameters are unnamed. The
  * response shape is unknown.
  * @undocumented
- * @access Answered WebAuthRequired to a call with only an API key, so it needs a signed-in user. Key-only probe answer: WebAuthRequired.
+ * @access Accepted a signed-in OAuth token carrying every scope the portal offers. Key-only probe answer: WebAuthRequired.
  */
 export async function reviewAllInvitations(
   http: BungieHttpProtocol,
@@ -439,7 +125,7 @@ export async function reviewAllInvitations(
 
 /**
  * Not in the published spec: found by reading the bungie.net web app, so it can
- * change or disappear without notice. The path parameters are unnamed and the
+ * change or disappear without notice. The path parameters are unnamed. The
  * response shape is unknown.
  * @undocumented
  * @access Answered to a call with only an API key. Key-only probe answer: SystemDisabled.
@@ -464,34 +150,10 @@ export async function reviewInvitation(
 
 /**
  * Not in the published spec: found by reading the bungie.net web app, so it can
- * change or disappear without notice. The path parameters are unnamed and the
+ * change or disappear without notice. The path parameters are unnamed. The
  * response shape is unknown.
  * @undocumented
- * @access Answered WebAuthRequired to a call with only an API key, so it needs a signed-in user. Key-only probe answer: WebAuthRequired.
- */
-export async function reviewInvitationDirect(
-  http: BungieHttpProtocol,
-  pathParam1: string | number,
-  pathParam2: string | number,
-  body?: unknown
-): Promise<BungieNetResponse<unknown>> {
-  const baseUrl = `https://www.bungie.net/Platform/Message/Invitations/ReviewDirect/${pathParam1}/${pathParam2}/`;
-  const searchParams = undefined;
-  return await http<BungieNetResponse<unknown>, unknown>({
-    method: 'POST',
-    baseUrl,
-    searchParams,
-    body,
-    contentType: 'application/json'
-  });
-}
-
-/**
- * Not in the published spec: found by reading the bungie.net web app, so it can
- * change or disappear without notice. The path parameters are unnamed and the
- * response shape is unknown.
- * @undocumented
- * @access Answered WebAuthRequired to a call with only an API key, so it needs a signed-in user. Key-only probe answer: WebAuthRequired.
+ * @access Denied to OAuth applications, but accepted with a bungie.net session cookie, so it can work from a browser extension or the site itself, and not with an OAuth token. Key-only probe answer: WebAuthRequired.
  */
 export async function reviewInvitations(
   http: BungieHttpProtocol,
@@ -511,7 +173,7 @@ export async function reviewInvitations(
 
 /**
  * Not in the published spec: found by reading the bungie.net web app, so it can
- * change or disappear without notice. The path parameters are unnamed and the
+ * change or disappear without notice. The path parameters are unnamed. The
  * response shape is unknown.
  * @undocumented
  * @access Answered WebAuthRequired to a call with only an API key, so it needs a signed-in user. Key-only probe answer: WebAuthRequired.
@@ -530,7 +192,7 @@ export async function saveMessageV2(http: BungieHttpProtocol, body?: unknown): P
 
 /**
  * Not in the published spec: found by reading the bungie.net web app, so it can
- * change or disappear without notice. The path parameters are unnamed and the
+ * change or disappear without notice. The path parameters are unnamed. The
  * response shape is unknown.
  * @undocumented
  * @access Answered WebAuthRequired to a call with only an API key, so it needs a signed-in user. Key-only probe answer: WebAuthRequired.
@@ -549,7 +211,7 @@ export async function saveMessageV3(http: BungieHttpProtocol, body?: unknown): P
 
 /**
  * Not in the published spec: found by reading the bungie.net web app, so it can
- * change or disappear without notice. The path parameters are unnamed and the
+ * change or disappear without notice. The path parameters are unnamed. The
  * response shape is unknown.
  * @undocumented
  * @access Answered WebAuthRequired to a call with only an API key, so it needs a signed-in user. Key-only probe answer: WebAuthRequired.
@@ -568,31 +230,7 @@ export async function saveMessageV4(http: BungieHttpProtocol, body?: unknown): P
 
 /**
  * Not in the published spec: found by reading the bungie.net web app, so it can
- * change or disappear without notice. The path parameters are unnamed and the
- * response shape is unknown.
- * @undocumented
- * @access Answered WebAuthRequired to a call with only an API key, so it needs a signed-in user. Key-only probe answer: WebAuthRequired.
- */
-export async function setUserNotifyPreferenceForConversation(
-  http: BungieHttpProtocol,
-  pathParam1: string | number,
-  pathParam2: string | number,
-  body?: unknown
-): Promise<BungieNetResponse<unknown>> {
-  const baseUrl = `https://www.bungie.net/Platform/Message/SetUserNotifyPreferenceForConversation/${pathParam1}/${pathParam2}/`;
-  const searchParams = undefined;
-  return await http<BungieNetResponse<unknown>, unknown>({
-    method: 'POST',
-    baseUrl,
-    searchParams,
-    body,
-    contentType: 'application/json'
-  });
-}
-
-/**
- * Not in the published spec: found by reading the bungie.net web app, so it can
- * change or disappear without notice. The path parameters are unnamed and the
+ * change or disappear without notice. The path parameters are unnamed. The
  * response shape is unknown.
  * @undocumented
  * @access Answered WebAuthRequired to a call with only an API key, so it needs a signed-in user. Key-only probe answer: WebAuthRequired.
@@ -614,7 +252,7 @@ export async function updateConversationLastViewedTimestamp(
 
 /**
  * Not in the published spec: found by reading the bungie.net web app, so it can
- * change or disappear without notice. The path parameters are unnamed and the
+ * change or disappear without notice. The path parameters are unnamed. The
  * response shape is unknown.
  * @undocumented
  * @access Answered WebAuthRequired to a call with only an API key, so it needs a signed-in user. Key-only probe answer: WebAuthRequired.

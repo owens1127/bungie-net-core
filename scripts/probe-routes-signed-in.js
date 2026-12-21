@@ -7,7 +7,7 @@
  */
 const fs = require('fs');
 const path = require('path');
-const { setEnvValue } = require('./env-file');
+const { AUTH_ERRORS, refreshAccessToken } = require('./bungie-session');
 
 const root = path.join(__dirname, '..');
 const envFile = path.join(root, '.env');
@@ -36,32 +36,9 @@ const READ_ONLY_POSTS = new Set([
 ]);
 
 const inventoryFile = path.join(root, 'generator', 'overrides.hidden-routes.json');
-const AUTH_ERRORS = new Set([
-  'WebAuthRequired',
-  'AuthenticationInvalid',
-  'AuthorizationRecordInvalid',
-  'UserNotLoggedIn'
-]);
-
-async function refresh() {
-  const res = await fetch('https://www.bungie.net/platform/app/oauth/token/', {
-    method: 'POST',
-    headers: { 'X-API-KEY': BUNGIE_API_KEY, 'Content-Type': 'application/x-www-form-urlencoded' },
-    body: new URLSearchParams({
-      grant_type: 'refresh_token',
-      refresh_token: BUNGIE_REFRESH_TOKEN,
-      client_id: BUNGIE_CLIENT_ID,
-      client_secret: BUNGIE_CLIENT_SECRET
-    })
-  });
-  const tokens = await res.json();
-  if (!tokens.access_token) throw new Error(`token refresh failed: ${JSON.stringify(tokens).slice(0, 200)}`);
-  setEnvValue(envFile, 'BUNGIE_REFRESH_TOKEN', tokens.refresh_token);
-  return tokens.access_token;
-}
 
 (async () => {
-  const accessToken = await refresh();
+  const accessToken = await refreshAccessToken(process.env, envFile);
   const inventory = JSON.parse(fs.readFileSync(inventoryFile, 'utf8'));
   const queue = inventory.filter(
     route => route.access === 'user-auth' && (route.method === 'GET' || READ_ONLY_POSTS.has(route.operation))

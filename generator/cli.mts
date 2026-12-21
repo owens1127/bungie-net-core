@@ -9,6 +9,7 @@ const pipeline = new GeneratorPipeline({
   observedCorrectionsFile: './generator/overrides.observed.json',
   manifestTablesFile: './generator/manifest-tables.json',
   hiddenRoutesFile: './generator/overrides.hidden-routes.json',
+  undocumentedResponsesFile: './generator/overrides.undocumented-responses.json',
   outOfSpecReportFile: './OUT_OF_SPEC.md',
   jsonSchemaFile: './__test__/contract/schemas.generated.json',
   generatedSourcePaths: [

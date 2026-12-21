@@ -4,6 +4,7 @@ export type ObservedAccess =
   | 'user-auth'
   | 'signed-in'
   | 'web-session'
+  | 'oauth-denied'
   | 'key-only'
   | 'restricted'
   | 'retired'
@@ -633,8 +634,8 @@ export const endpointMeta = {
   'Undocumented.Activity.followUser': {
     status: 'undocumented',
     scopes: [],
-    access: 'user-auth',
-    note: 'Answered WebAuthRequired to a call with only an API key, so it needs a signed-in user.',
+    access: 'web-session',
+    note: 'Denied to OAuth applications, but accepted with a bungie.net session cookie, so it can work from a browser extension or the site itself, and not with an OAuth token.',
     evidence: 'called by the bungie.net web app; probed with an API key and no user authentication'
   },
   'Undocumented.Activity.getApplicationActivityForUser': {
@@ -738,197 +739,8 @@ export const endpointMeta = {
   'Undocumented.Activity.unfollowUser': {
     status: 'undocumented',
     scopes: [],
-    access: 'user-auth',
-    note: 'Answered WebAuthRequired to a call with only an API key, so it needs a signed-in user.',
-    evidence: 'called by the bungie.net web app; probed with an API key and no user authentication'
-  },
-  'Undocumented.Admin.adminUserSearch': {
-    status: 'undocumented',
-    scopes: [],
-    access: 'key-only',
-    note: 'Answered to a call with only an API key.',
-    evidence: 'called by the bungie.net web app; probed with an API key and no user authentication'
-  },
-  'Undocumented.Admin.bulkEditPost': {
-    status: 'undocumented',
-    scopes: [],
-    access: 'user-auth',
-    note: 'Answered WebAuthRequired to a call with only an API key, so it needs a signed-in user.',
-    evidence: 'called by the bungie.net web app; probed with an API key and no user authentication'
-  },
-  'Undocumented.Admin.getAdminHistory': {
-    status: 'undocumented',
-    scopes: [],
-    access: 'restricted',
-    note: 'Denied with AccessNotPermittedByApplicationScope even when signed in with every scope the portal offers.',
-    evidence: 'called by the bungie.net web app; probed with an API key and no user authentication'
-  },
-  'Undocumented.Admin.getAssignedReports': {
-    status: 'undocumented',
-    scopes: [],
-    access: 'user-auth',
-    note: 'Answered WebAuthRequired to a call with only an API key, so it needs a signed-in user.',
-    evidence: 'called by the bungie.net web app; probed with an API key and no user authentication'
-  },
-  'Undocumented.Admin.getAutoTriggerFromId': {
-    status: 'undocumented',
-    scopes: [],
-    access: 'restricted',
-    note: 'Denied with AccessNotPermittedByApplicationScope even when signed in with every scope the portal offers.',
-    evidence: 'called by the bungie.net web app; probed with an API key and no user authentication'
-  },
-  'Undocumented.Admin.getDisciplinedReportsForMember': {
-    status: 'undocumented',
-    scopes: [],
-    access: 'user-auth',
-    note: 'Answered WebAuthRequired to a call with only an API key, so it needs a signed-in user.',
-    evidence: 'called by the bungie.net web app; probed with an API key and no user authentication'
-  },
-  'Undocumented.Admin.getGiftSubscriptionBountyHistory': {
-    status: 'undocumented',
-    scopes: [],
-    access: 'restricted',
-    note: 'Denied with AccessNotPermittedByApplicationScope even when signed in with every scope the portal offers.',
-    evidence: 'called by the bungie.net web app; probed with an API key and no user authentication'
-  },
-  'Undocumented.Admin.getPendingReportCount': {
-    status: 'undocumented',
-    scopes: [],
-    access: 'restricted',
-    note: 'Denied with AccessNotPermittedByApplicationScope even when signed in with every scope the portal offers.',
-    evidence: 'called by the bungie.net web app; probed with an API key and no user authentication'
-  },
-  'Undocumented.Admin.getPostRevisionHistory': {
-    status: 'undocumented',
-    scopes: [],
-    access: 'restricted',
-    note: 'Denied with AccessNotPermittedByApplicationScope even when signed in with every scope the portal offers.',
-    evidence: 'called by the bungie.net web app; probed with an API key and no user authentication'
-  },
-  'Undocumented.Admin.getRecentDisciplineAndFlagHistoryForMember': {
-    status: 'undocumented',
-    scopes: [],
-    access: 'restricted',
-    note: 'Denied with AccessNotPermittedByApplicationScope even when signed in with every scope the portal offers.',
-    evidence: 'called by the bungie.net web app; probed with an API key and no user authentication'
-  },
-  'Undocumented.Admin.getReportFromId': {
-    status: 'undocumented',
-    scopes: [],
-    access: 'restricted',
-    note: 'Denied with AccessNotPermittedByApplicationScope even when signed in with every scope the portal offers.',
-    evidence: 'called by the bungie.net web app; probed with an API key and no user authentication'
-  },
-  'Undocumented.Admin.getResolvedReports': {
-    status: 'undocumented',
-    scopes: [],
-    access: 'user-auth',
-    note: 'Answered WebAuthRequired to a call with only an API key, so it needs a signed-in user.',
-    evidence: 'called by the bungie.net web app; probed with an API key and no user authentication'
-  },
-  'Undocumented.Admin.getTokenDetails': {
-    status: 'undocumented',
-    scopes: [],
-    access: 'restricted',
-    note: 'Answered as restricted.',
-    evidence: 'called by the bungie.net web app; probed with an API key and no user authentication'
-  },
-  'Undocumented.Admin.getUserBanState': {
-    status: 'undocumented',
-    scopes: [],
-    access: 'restricted',
-    note: 'Denied with AccessNotPermittedByApplicationScope even when signed in with every scope the portal offers.',
-    evidence: 'called by the bungie.net web app; probed with an API key and no user authentication'
-  },
-  'Undocumented.Admin.getUserPostHistory': {
-    status: 'undocumented',
-    scopes: [],
-    access: 'restricted',
-    note: 'Denied with AccessNotPermittedByApplicationScope even when signed in with every scope the portal offers.',
-    evidence: 'called by the bungie.net web app; probed with an API key and no user authentication'
-  },
-  'Undocumented.Admin.getUserWebClientIpHistory': {
-    status: 'undocumented',
-    scopes: [],
-    access: 'restricted',
-    note: 'Denied with AccessNotPermittedByApplicationScope even when signed in with every scope the portal offers.',
-    evidence: 'called by the bungie.net web app; probed with an API key and no user authentication'
-  },
-  'Undocumented.Admin.globallyIgnoreItem': {
-    status: 'undocumented',
-    scopes: [],
-    access: 'user-auth',
-    note: 'Answered WebAuthRequired to a call with only an API key, so it needs a signed-in user.',
-    evidence: 'called by the bungie.net web app; probed with an API key and no user authentication'
-  },
-  'Undocumented.Admin.grantGiftSubscription': {
-    status: 'undocumented',
-    scopes: [],
-    access: 'user-auth',
-    note: 'Answered WebAuthRequired to a call with only an API key, so it needs a signed-in user.',
-    evidence: 'called by the bungie.net web app; probed with an API key and no user authentication'
-  },
-  'Undocumented.Admin.overrideBanOnUser': {
-    status: 'undocumented',
-    scopes: [],
-    access: 'user-auth',
-    note: 'Answered WebAuthRequired to a call with only an API key, so it needs a signed-in user.',
-    evidence: 'called by the bungie.net web app; probed with an API key and no user authentication'
-  },
-  'Undocumented.Admin.overrideFireteamBanOnUser': {
-    status: 'undocumented',
-    scopes: [],
-    access: 'user-auth',
-    note: 'Answered WebAuthRequired to a call with only an API key, so it needs a signed-in user.',
-    evidence: 'called by the bungie.net web app; probed with an API key and no user authentication'
-  },
-  'Undocumented.Admin.overrideGlobalIgnore': {
-    status: 'undocumented',
-    scopes: [],
-    access: 'user-auth',
-    note: 'Answered WebAuthRequired to a call with only an API key, so it needs a signed-in user.',
-    evidence: 'called by the bungie.net web app; probed with an API key and no user authentication'
-  },
-  'Undocumented.Admin.overrideGroupWallBanOnUser': {
-    status: 'undocumented',
-    scopes: [],
-    access: 'user-auth',
-    note: 'Answered WebAuthRequired to a call with only an API key, so it needs a signed-in user.',
-    evidence: 'called by the bungie.net web app; probed with an API key and no user authentication'
-  },
-  'Undocumented.Admin.overrideMsgBanOnUser': {
-    status: 'undocumented',
-    scopes: [],
-    access: 'user-auth',
-    note: 'Answered WebAuthRequired to a call with only an API key, so it needs a signed-in user.',
-    evidence: 'called by the bungie.net web app; probed with an API key and no user authentication'
-  },
-  'Undocumented.Admin.overturnReport': {
-    status: 'undocumented',
-    scopes: [],
-    access: 'user-auth',
-    note: 'Answered WebAuthRequired to a call with only an API key, so it needs a signed-in user.',
-    evidence: 'called by the bungie.net web app; probed with an API key and no user authentication'
-  },
-  'Undocumented.Admin.resolveReport': {
-    status: 'undocumented',
-    scopes: [],
-    access: 'user-auth',
-    note: 'Answered WebAuthRequired to a call with only an API key, so it needs a signed-in user.',
-    evidence: 'called by the bungie.net web app; probed with an API key and no user authentication'
-  },
-  'Undocumented.Admin.returnAssignedReports': {
-    status: 'undocumented',
-    scopes: [],
-    access: 'user-auth',
-    note: 'Answered WebAuthRequired to a call with only an API key, so it needs a signed-in user.',
-    evidence: 'called by the bungie.net web app; probed with an API key and no user authentication'
-  },
-  'Undocumented.Admin.sendReportEmail': {
-    status: 'undocumented',
-    scopes: [],
-    access: 'user-auth',
-    note: 'Answered WebAuthRequired to a call with only an API key, so it needs a signed-in user.',
+    access: 'web-session',
+    note: 'Denied to OAuth applications, but accepted with a bungie.net session cookie, so it can work from a browser extension or the site itself, and not with an OAuth token.',
     evidence: 'called by the bungie.net web app; probed with an API key and no user authentication'
   },
   'Undocumented.App.appCloudDump': {
@@ -948,15 +760,15 @@ export const endpointMeta = {
   'Undocumented.App.changeApiKeyStatus': {
     status: 'undocumented',
     scopes: [],
-    access: 'user-auth',
-    note: 'Answered WebAuthRequired to a call with only an API key, so it needs a signed-in user.',
+    access: 'web-session',
+    note: 'Denied to OAuth applications, but accepted with a bungie.net session cookie, so it can work from a browser extension or the site itself, and not with an OAuth token.',
     evidence: 'called by the bungie.net web app; probed with an API key and no user authentication'
   },
   'Undocumented.App.createApiKey': {
     status: 'undocumented',
     scopes: [],
-    access: 'user-auth',
-    note: 'Answered WebAuthRequired to a call with only an API key, so it needs a signed-in user.',
+    access: 'web-session',
+    note: 'Denied to OAuth applications, but accepted with a bungie.net session cookie, so it can work from a browser extension or the site itself, and not with an OAuth token.',
     evidence: 'called by the bungie.net web app; probed with an API key and no user authentication'
   },
   'Undocumented.App.createApplication': {
@@ -969,8 +781,8 @@ export const endpointMeta = {
   'Undocumented.App.editApplication': {
     status: 'undocumented',
     scopes: [],
-    access: 'user-auth',
-    note: 'Answered WebAuthRequired to a call with only an API key, so it needs a signed-in user.',
+    access: 'web-session',
+    note: 'Denied to OAuth applications, but accepted with a bungie.net session cookie, so it can work from a browser extension or the site itself, and not with an OAuth token.',
     evidence: 'called by the bungie.net web app; probed with an API key and no user authentication'
   },
   'Undocumented.App.getAccessTokensFromCode': {
@@ -994,13 +806,6 @@ export const endpointMeta = {
     note: 'Answered to a call with only an API key.',
     evidence: 'called by the bungie.net web app; probed with an API key and no user authentication'
   },
-  'Undocumented.App.getApplicationApiKeys': {
-    status: 'undocumented',
-    scopes: [],
-    access: 'restricted',
-    note: 'Denied to OAuth applications, and a signed-in bungie.net session answers InsufficientPrivileges, so it is for staff or specific accounts only.',
-    evidence: 'called by the bungie.net web app; probed with an API key and no user authentication'
-  },
   'Undocumented.App.getApplicationByApiKeyId': {
     status: 'undocumented',
     scopes: [],
@@ -1015,67 +820,32 @@ export const endpointMeta = {
     note: 'Answered to a call with only an API key.',
     evidence: 'called by the bungie.net web app; probed with an API key and no user authentication'
   },
-  'Undocumented.App.getAuthorizationForUserAndApplication': {
-    status: 'undocumented',
-    scopes: [],
-    access: 'restricted',
-    note: 'Denied to OAuth applications, and a signed-in bungie.net session answers InsufficientPrivileges, so it is for staff or specific accounts only.',
-    evidence: 'called by the bungie.net web app; probed with an API key and no user authentication'
-  },
-  'Undocumented.App.getAuthorizations': {
-    status: 'undocumented',
-    scopes: [],
-    access: 'restricted',
-    note: 'Denied to OAuth applications, and a signed-in bungie.net session answers InsufficientPrivileges, so it is for staff or specific accounts only.',
-    evidence: 'called by the bungie.net web app; probed with an API key and no user authentication'
-  },
-  'Undocumented.App.getOAuthClientCredentialToken': {
-    status: 'undocumented',
-    scopes: [],
-    access: 'unknown',
-    note: 'No usable answer was observed.',
-    evidence: 'called by the bungie.net web app; probed with an API key and no user authentication'
-  },
-  'Undocumented.App.getOAuthTokens': {
-    status: 'undocumented',
-    scopes: [],
-    access: 'unknown',
-    note: 'No usable answer was observed.',
-    evidence: 'called by the bungie.net web app; probed with an API key and no user authentication'
-  },
   'Undocumented.App.privateApplicationSearch': {
     status: 'undocumented',
     scopes: [],
-    access: 'restricted',
-    note: 'Denied with AccessNotPermittedByApplicationScope even when signed in with every scope the portal offers.',
+    access: 'web-session',
+    note: 'Denied to OAuth applications, but accepted with a bungie.net session cookie, so it can work from a browser extension or the site itself, and not with an OAuth token.',
     evidence: 'called by the bungie.net web app; probed with an API key and no user authentication'
   },
   'Undocumented.App.revokeAuthorization': {
     status: 'undocumented',
     scopes: [],
-    access: 'user-auth',
-    note: 'Answered WebAuthRequired to a call with only an API key, so it needs a signed-in user.',
+    access: 'web-session',
+    note: 'Denied to OAuth applications, but accepted with a bungie.net session cookie, so it can work from a browser extension or the site itself, and not with an OAuth token.',
     evidence: 'called by the bungie.net web app; probed with an API key and no user authentication'
   },
   'Undocumented.CommunityContent.alterApprovalState': {
     status: 'undocumented',
     scopes: [],
-    access: 'user-auth',
-    note: 'Answered WebAuthRequired to a call with only an API key, so it needs a signed-in user.',
+    access: 'web-session',
+    note: 'Denied to OAuth applications, but accepted with a bungie.net session cookie, so it can work from a browser extension or the site itself, and not with an OAuth token.',
     evidence: 'called by the bungie.net web app; probed with an API key and no user authentication'
   },
   'Undocumented.CommunityContent.editContent': {
     status: 'undocumented',
     scopes: [],
-    access: 'user-auth',
-    note: 'Answered WebAuthRequired to a call with only an API key, so it needs a signed-in user.',
-    evidence: 'called by the bungie.net web app; probed with an API key and no user authentication'
-  },
-  'Undocumented.CommunityContent.getApprovalQueue': {
-    status: 'undocumented',
-    scopes: [],
-    access: 'retired',
-    note: 'Bungie answers that this route is retired.',
+    access: 'web-session',
+    note: 'Denied to OAuth applications, but accepted with a bungie.net session cookie, so it can work from a browser extension or the site itself, and not with an OAuth token.',
     evidence: 'called by the bungie.net web app; probed with an API key and no user authentication'
   },
   'Undocumented.CommunityContent.submitContent': {
@@ -1085,32 +855,18 @@ export const endpointMeta = {
     note: 'Answered WebAuthRequired to a call with only an API key, so it needs a signed-in user.',
     evidence: 'called by the bungie.net web app; probed with an API key and no user authentication'
   },
-  'Undocumented.CompanionPermission.getDirectAcls': {
-    status: 'undocumented',
-    scopes: [],
-    access: 'broken',
-    note: 'Bungie answers with an error for every call.',
-    evidence: 'called by the bungie.net web app; probed with an API key and no user authentication'
-  },
-  'Undocumented.CompanionPermission.getFireteamPermission': {
-    status: 'undocumented',
-    scopes: [],
-    access: 'retired',
-    note: 'Bungie answers that this route is retired.',
-    evidence: 'called by the bungie.net web app; probed with an API key and no user authentication'
-  },
   'Undocumented.CompanionPermission.getGroupPermission': {
     status: 'undocumented',
     scopes: [],
     access: 'web-session',
-    note: 'Denied to OAuth applications, but accepted with a bungie.net session cookie, so it can work from a browser extension or the site itself, never from a server application.',
+    note: 'Denied to OAuth applications, but accepted with a bungie.net session cookie, so it can work from a browser extension or the site itself, and not with an OAuth token.',
     evidence: 'called by the bungie.net web app; probed with an API key and no user authentication'
   },
   'Undocumented.CompanionPermission.getPermission': {
     status: 'undocumented',
     scopes: [],
     access: 'web-session',
-    note: 'Denied to OAuth applications, but accepted with a bungie.net session cookie, so it can work from a browser extension or the site itself, never from a server application.',
+    note: 'Denied to OAuth applications, but accepted with a bungie.net session cookie, so it can work from a browser extension or the site itself, and not with an OAuth token.',
     evidence: 'called by the bungie.net web app; probed with an API key and no user authentication'
   },
   'Undocumented.Content.getNews': {
@@ -1131,21 +887,21 @@ export const endpointMeta = {
     status: 'undocumented',
     scopes: [],
     access: 'web-session',
-    note: 'Denied to OAuth applications, but accepted with a bungie.net session cookie, so it can work from a browser extension or the site itself, never from a server application.',
+    note: 'Denied to OAuth applications, but accepted with a bungie.net session cookie, so it can work from a browser extension or the site itself, and not with an OAuth token.',
     evidence: 'called by the bungie.net web app; probed with an API key and no user authentication'
   },
   'Undocumented.CrossSave.getCrossSavePairingStatus': {
     status: 'undocumented',
     scopes: [],
     access: 'web-session',
-    note: 'Denied to OAuth applications, but accepted with a bungie.net session cookie, so it can work from a browser extension or the site itself, never from a server application.',
+    note: 'Denied to OAuth applications, but accepted with a bungie.net session cookie, so it can work from a browser extension or the site itself, and not with an OAuth token.',
     evidence: 'called by the bungie.net web app; probed with an API key and no user authentication'
   },
   'Undocumented.CrossSave.getCrossSaveUnpairValidationStatus': {
     status: 'undocumented',
     scopes: [],
     access: 'web-session',
-    note: 'Denied to OAuth applications, but accepted with a bungie.net session cookie, so it can work from a browser extension or the site itself, never from a server application.',
+    note: 'Denied to OAuth applications, but accepted with a bungie.net session cookie, so it can work from a browser extension or the site itself, and not with an OAuth token.',
     evidence: 'called by the bungie.net web app; probed with an API key and no user authentication'
   },
   'Undocumented.CrossSave.setCrossSavePairing': {
@@ -1165,22 +921,8 @@ export const endpointMeta = {
   'Undocumented.Destiny2.copyCharactersInPreview': {
     status: 'undocumented',
     scopes: [],
-    access: 'user-auth',
-    note: 'Answered WebAuthRequired to a call with only an API key, so it needs a signed-in user.',
-    evidence: 'called by the bungie.net web app; probed with an API key and no user authentication'
-  },
-  'Undocumented.Destiny2.getActivityBlob': {
-    status: 'undocumented',
-    scopes: [],
-    access: 'unknown',
-    note: 'No usable answer was observed.',
-    evidence: 'called by the bungie.net web app; probed with an API key and no user authentication'
-  },
-  'Undocumented.Destiny2.getArmoryItems': {
-    status: 'undocumented',
-    scopes: [],
-    access: 'broken',
-    note: 'Bungie answers with an error for every call.',
+    access: 'web-session',
+    note: 'Denied to OAuth applications, but accepted with a bungie.net session cookie, so it can work from a browser extension or the site itself, and not with an OAuth token.',
     evidence: 'called by the bungie.net web app; probed with an API key and no user authentication'
   },
   'Undocumented.Destiny2.getDestinyLiveTileContentItems': {
@@ -1194,14 +936,14 @@ export const endpointMeta = {
     status: 'undocumented',
     scopes: [],
     access: 'web-session',
-    note: 'Denied to OAuth applications, but accepted with a bungie.net session cookie, so it can work from a browser extension or the site itself, never from a server application.',
+    note: 'Denied to OAuth applications, but accepted with a bungie.net session cookie, so it can work from a browser extension or the site itself, and not with an OAuth token.',
     evidence: 'called by the bungie.net web app; probed with an API key and no user authentication'
   },
   'Undocumented.Destiny2.getOriginalProfileSummaryForMembershipType': {
     status: 'undocumented',
     scopes: [],
     access: 'web-session',
-    note: 'Denied to OAuth applications, but accepted with a bungie.net session cookie, so it can work from a browser extension or the site itself, never from a server application.',
+    note: 'Denied to OAuth applications, but accepted with a bungie.net session cookie, so it can work from a browser extension or the site itself, and not with an OAuth token.',
     evidence: 'called by the bungie.net web app; probed with an API key and no user authentication'
   },
   'Undocumented.Destiny2.getProfileInternal': {
@@ -1214,22 +956,15 @@ export const endpointMeta = {
   'Undocumented.Destiny2.getTriumphsDiscountThrowaway': {
     status: 'undocumented',
     scopes: [],
-    access: 'user-auth',
-    note: 'Answered WebAuthRequired to a call with only an API key, so it needs a signed-in user.',
-    evidence: 'called by the bungie.net web app; probed with an API key and no user authentication'
-  },
-  'Undocumented.Destiny2.getTriumphsThrowaway': {
-    status: 'undocumented',
-    scopes: [],
-    access: 'retired',
-    note: 'Bungie answers that this route is retired.',
+    access: 'web-session',
+    note: 'Denied to OAuth applications, but accepted with a bungie.net session cookie, so it can work from a browser extension or the site itself, and not with an OAuth token.',
     evidence: 'called by the bungie.net web app; probed with an API key and no user authentication'
   },
   'Undocumented.Destiny2.queryUnlocks': {
     status: 'undocumented',
     scopes: [],
-    access: 'restricted',
-    note: 'Denied with AccessNotPermittedByApplicationScope even when signed in with every scope the portal offers.',
+    access: 'web-session',
+    note: 'Denied to OAuth applications, but accepted with a bungie.net session cookie, so it can work from a browser extension or the site itself, and not with an OAuth token.',
     evidence: 'called by the bungie.net web app; probed with an API key and no user authentication'
   },
   'Undocumented.Destiny2.searchDestinyPlayer': {
@@ -1237,13 +972,6 @@ export const endpointMeta = {
     scopes: [],
     access: 'key-only',
     note: 'Answered to a call with only an API key.',
-    evidence: 'called by the bungie.net web app; probed with an API key and no user authentication'
-  },
-  'Undocumented.Explore.getExploreSections': {
-    status: 'undocumented',
-    scopes: [],
-    access: 'retired',
-    note: 'Bungie answers that this route is retired.',
     evidence: 'called by the bungie.net web app; probed with an API key and no user authentication'
   },
   'Undocumented.ExternalSocial.getAggregatedSocialFeed': {
@@ -1256,274 +984,197 @@ export const endpointMeta = {
   'Undocumented.Fireteam.closeFireteam': {
     status: 'undocumented',
     scopes: [],
-    access: 'user-auth',
-    note: 'Answered WebAuthRequired to a call with only an API key, so it needs a signed-in user.',
+    access: 'web-session',
+    note: 'Denied to OAuth applications, but accepted with a bungie.net session cookie, so it can work from a browser extension or the site itself, and not with an OAuth token.',
     evidence: 'called by the bungie.net web app; probed with an API key and no user authentication'
   },
   'Undocumented.Fireteam.createClanFireteam': {
     status: 'undocumented',
     scopes: [],
-    access: 'user-auth',
-    note: 'Answered WebAuthRequired to a call with only an API key, so it needs a signed-in user.',
+    access: 'web-session',
+    note: 'Denied to OAuth applications, but accepted with a bungie.net session cookie, so it can work from a browser extension or the site itself, and not with an OAuth token.',
     evidence: 'called by the bungie.net web app; probed with an API key and no user authentication'
   },
   'Undocumented.Fireteam.editClanFireteam': {
     status: 'undocumented',
     scopes: [],
-    access: 'user-auth',
-    note: 'Answered WebAuthRequired to a call with only an API key, so it needs a signed-in user.',
+    access: 'web-session',
+    note: 'Denied to OAuth applications, but accepted with a bungie.net session cookie, so it can work from a browser extension or the site itself, and not with an OAuth token.',
     evidence: 'called by the bungie.net web app; probed with an API key and no user authentication'
   },
   'Undocumented.Fireteam.individualInviteToDestiny2Fireteam': {
     status: 'undocumented',
     scopes: [],
-    access: 'user-auth',
-    note: 'Answered WebAuthRequired to a call with only an API key, so it needs a signed-in user.',
+    access: 'web-session',
+    note: 'Denied to OAuth applications, but accepted with a bungie.net session cookie, so it can work from a browser extension or the site itself, and not with an OAuth token.',
     evidence: 'called by the bungie.net web app; probed with an API key and no user authentication'
   },
   'Undocumented.Fireteam.inviteToDestiny2Fireteam': {
     status: 'undocumented',
     scopes: [],
-    access: 'user-auth',
-    note: 'Answered WebAuthRequired to a call with only an API key, so it needs a signed-in user.',
+    access: 'web-session',
+    note: 'Denied to OAuth applications, but accepted with a bungie.net session cookie, so it can work from a browser extension or the site itself, and not with an OAuth token.',
     evidence: 'called by the bungie.net web app; probed with an API key and no user authentication'
   },
   'Undocumented.Fireteam.joinClanFireteam': {
     status: 'undocumented',
     scopes: [],
-    access: 'user-auth',
-    note: 'Answered WebAuthRequired to a call with only an API key, so it needs a signed-in user.',
+    access: 'web-session',
+    note: 'Denied to OAuth applications, but accepted with a bungie.net session cookie, so it can work from a browser extension or the site itself, and not with an OAuth token.',
     evidence: 'called by the bungie.net web app; probed with an API key and no user authentication'
   },
   'Undocumented.Fireteam.joinClanFireteamAsAlternate': {
     status: 'undocumented',
     scopes: [],
-    access: 'user-auth',
-    note: 'Answered WebAuthRequired to a call with only an API key, so it needs a signed-in user.',
+    access: 'web-session',
+    note: 'Denied to OAuth applications, but accepted with a bungie.net session cookie, so it can work from a browser extension or the site itself, and not with an OAuth token.',
     evidence: 'called by the bungie.net web app; probed with an API key and no user authentication'
   },
   'Undocumented.Fireteam.kickFromClanFireteam': {
     status: 'undocumented',
     scopes: [],
-    access: 'user-auth',
-    note: 'Answered WebAuthRequired to a call with only an API key, so it needs a signed-in user.',
+    access: 'web-session',
+    note: 'Denied to OAuth applications, but accepted with a bungie.net session cookie, so it can work from a browser extension or the site itself, and not with an OAuth token.',
     evidence: 'called by the bungie.net web app; probed with an API key and no user authentication'
   },
   'Undocumented.Fireteam.leaveClanFireteam': {
     status: 'undocumented',
     scopes: [],
-    access: 'user-auth',
-    note: 'Answered WebAuthRequired to a call with only an API key, so it needs a signed-in user.',
+    access: 'web-session',
+    note: 'Denied to OAuth applications, but accepted with a bungie.net session cookie, so it can work from a browser extension or the site itself, and not with an OAuth token.',
     evidence: 'called by the bungie.net web app; probed with an API key and no user authentication'
   },
   'Undocumented.Fireteam.reopenFireteam': {
     status: 'undocumented',
     scopes: [],
-    access: 'user-auth',
-    note: 'Answered WebAuthRequired to a call with only an API key, so it needs a signed-in user.',
+    access: 'web-session',
+    note: 'Denied to OAuth applications, but accepted with a bungie.net session cookie, so it can work from a browser extension or the site itself, and not with an OAuth token.',
     evidence: 'called by the bungie.net web app; probed with an API key and no user authentication'
   },
   'Undocumented.FireteamFinder.activateLobby': {
     status: 'undocumented',
     scopes: [],
-    access: 'user-auth',
-    note: 'Answered WebAuthRequired to a call with only an API key, so it needs a signed-in user.',
+    access: 'web-session',
+    note: 'Denied to OAuth applications, but accepted with a bungie.net session cookie, so it can work from a browser extension or the site itself, and not with an OAuth token.',
     evidence: 'called by the bungie.net web app; probed with an API key and no user authentication'
   },
   'Undocumented.FireteamFinder.activateLobbyForNewListingId': {
     status: 'undocumented',
     scopes: [],
-    access: 'user-auth',
-    note: 'Answered WebAuthRequired to a call with only an API key, so it needs a signed-in user.',
-    evidence: 'called by the bungie.net web app; probed with an API key and no user authentication'
-  },
-  'Undocumented.FireteamFinder.applyToListing': {
-    status: 'undocumented',
-    scopes: [],
-    access: 'user-auth',
-    note: 'Answered WebAuthRequired to a call with only an API key, so it needs a signed-in user.',
+    access: 'web-session',
+    note: 'Denied to OAuth applications, but accepted with a bungie.net session cookie, so it can work from a browser extension or the site itself, and not with an OAuth token.',
     evidence: 'called by the bungie.net web app; probed with an API key and no user authentication'
   },
   'Undocumented.FireteamFinder.bulkGetListingStatus': {
     status: 'undocumented',
     scopes: [],
-    access: 'restricted',
-    note: 'Denied with AccessNotPermittedByApplicationScope even when signed in with every scope the portal offers.',
+    access: 'web-session',
+    note: 'Denied to OAuth applications, but accepted with a bungie.net session cookie, so it can work from a browser extension or the site itself, and not with an OAuth token.',
     evidence: 'called by the bungie.net web app; probed with an API key and no user authentication'
   },
   'Undocumented.FireteamFinder.fireteamFinderNetworkSessionInvite': {
     status: 'undocumented',
     scopes: [],
-    access: 'user-auth',
-    note: 'Answered WebAuthRequired to a call with only an API key, so it needs a signed-in user.',
-    evidence: 'called by the bungie.net web app; probed with an API key and no user authentication'
-  },
-  'Undocumented.FireteamFinder.getApplication': {
-    status: 'undocumented',
-    scopes: [],
-    access: 'restricted',
-    note: 'Denied to OAuth applications, and a signed-in bungie.net session answers InsufficientPrivileges, so it is for staff or specific accounts only.',
-    evidence: 'called by the bungie.net web app; probed with an API key and no user authentication'
-  },
-  'Undocumented.FireteamFinder.getCharacterActivityAccess': {
-    status: 'undocumented',
-    scopes: [],
-    access: 'restricted',
-    note: 'Denied to OAuth applications, and a signed-in bungie.net session answers InsufficientPrivileges, so it is for staff or specific accounts only.',
+    access: 'web-session',
+    note: 'Denied to OAuth applications, but accepted with a bungie.net session cookie, so it can work from a browser extension or the site itself, and not with an OAuth token.',
     evidence: 'called by the bungie.net web app; probed with an API key and no user authentication'
   },
   'Undocumented.FireteamFinder.getListing': {
     status: 'undocumented',
     scopes: [],
     access: 'web-session',
-    note: 'Denied to OAuth applications, but accepted with a bungie.net session cookie, so it can work from a browser extension or the site itself, never from a server application.',
-    evidence: 'called by the bungie.net web app; probed with an API key and no user authentication'
-  },
-  'Undocumented.FireteamFinder.getListingApplications': {
-    status: 'undocumented',
-    scopes: [],
-    access: 'restricted',
-    note: 'Denied to OAuth applications, and a signed-in bungie.net session answers InsufficientPrivileges, so it is for staff or specific accounts only.',
-    evidence: 'called by the bungie.net web app; probed with an API key and no user authentication'
-  },
-  'Undocumented.FireteamFinder.getLobby': {
-    status: 'undocumented',
-    scopes: [],
-    access: 'restricted',
-    note: 'Denied to OAuth applications, and a signed-in bungie.net session answers InsufficientPrivileges, so it is for staff or specific accounts only.',
-    evidence: 'called by the bungie.net web app; probed with an API key and no user authentication'
-  },
-  'Undocumented.FireteamFinder.getLobbyOffers': {
-    status: 'undocumented',
-    scopes: [],
-    access: 'restricted',
-    note: 'Denied to OAuth applications, and a signed-in bungie.net session answers InsufficientPrivileges, so it is for staff or specific accounts only.',
-    evidence: 'called by the bungie.net web app; probed with an API key and no user authentication'
-  },
-  'Undocumented.FireteamFinder.getOffer': {
-    status: 'undocumented',
-    scopes: [],
-    access: 'restricted',
-    note: 'Denied to OAuth applications, and a signed-in bungie.net session answers InsufficientPrivileges, so it is for staff or specific accounts only.',
-    evidence: 'called by the bungie.net web app; probed with an API key and no user authentication'
-  },
-  'Undocumented.FireteamFinder.getPlayerApplications': {
-    status: 'undocumented',
-    scopes: [],
-    access: 'restricted',
-    note: 'Denied to OAuth applications, and a signed-in bungie.net session answers InsufficientPrivileges, so it is for staff or specific accounts only.',
-    evidence: 'called by the bungie.net web app; probed with an API key and no user authentication'
-  },
-  'Undocumented.FireteamFinder.getPlayerLobbies': {
-    status: 'undocumented',
-    scopes: [],
-    access: 'restricted',
-    note: 'Denied to OAuth applications, and a signed-in bungie.net session answers InsufficientPrivileges, so it is for staff or specific accounts only.',
-    evidence: 'called by the bungie.net web app; probed with an API key and no user authentication'
-  },
-  'Undocumented.FireteamFinder.getPlayerOffers': {
-    status: 'undocumented',
-    scopes: [],
-    access: 'restricted',
-    note: 'Denied to OAuth applications, and a signed-in bungie.net session answers InsufficientPrivileges, so it is for staff or specific accounts only.',
+    note: 'Denied to OAuth applications, but accepted with a bungie.net session cookie, so it can work from a browser extension or the site itself, and not with an OAuth token.',
     evidence: 'called by the bungie.net web app; probed with an API key and no user authentication'
   },
   'Undocumented.FireteamFinder.hostLobby': {
     status: 'undocumented',
     scopes: [],
-    access: 'user-auth',
-    note: 'Answered WebAuthRequired to a call with only an API key, so it needs a signed-in user.',
+    access: 'web-session',
+    note: 'Denied to OAuth applications, but accepted with a bungie.net session cookie, so it can work from a browser extension or the site itself, and not with an OAuth token.',
     evidence: 'called by the bungie.net web app; probed with an API key and no user authentication'
   },
   'Undocumented.FireteamFinder.joinLobby': {
     status: 'undocumented',
     scopes: [],
-    access: 'user-auth',
-    note: 'Answered WebAuthRequired to a call with only an API key, so it needs a signed-in user.',
+    access: 'web-session',
+    note: 'Denied to OAuth applications, but accepted with a bungie.net session cookie, so it can work from a browser extension or the site itself, and not with an OAuth token.',
     evidence: 'called by the bungie.net web app; probed with an API key and no user authentication'
   },
   'Undocumented.FireteamFinder.kickPlayer': {
     status: 'undocumented',
     scopes: [],
-    access: 'user-auth',
-    note: 'Answered WebAuthRequired to a call with only an API key, so it needs a signed-in user.',
+    access: 'web-session',
+    note: 'Denied to OAuth applications, but accepted with a bungie.net session cookie, so it can work from a browser extension or the site itself, and not with an OAuth token.',
     evidence: 'called by the bungie.net web app; probed with an API key and no user authentication'
   },
   'Undocumented.FireteamFinder.leaveApplication': {
     status: 'undocumented',
     scopes: [],
-    access: 'user-auth',
-    note: 'Answered WebAuthRequired to a call with only an API key, so it needs a signed-in user.',
+    access: 'web-session',
+    note: 'Denied to OAuth applications, but accepted with a bungie.net session cookie, so it can work from a browser extension or the site itself, and not with an OAuth token.',
     evidence: 'called by the bungie.net web app; probed with an API key and no user authentication'
   },
   'Undocumented.FireteamFinder.leaveLobby': {
     status: 'undocumented',
     scopes: [],
-    access: 'user-auth',
-    note: 'Answered WebAuthRequired to a call with only an API key, so it needs a signed-in user.',
+    access: 'web-session',
+    note: 'Denied to OAuth applications, but accepted with a bungie.net session cookie, so it can work from a browser extension or the site itself, and not with an OAuth token.',
     evidence: 'called by the bungie.net web app; probed with an API key and no user authentication'
   },
   'Undocumented.FireteamFinder.respondToApplication': {
     status: 'undocumented',
     scopes: [],
-    access: 'user-auth',
-    note: 'Answered WebAuthRequired to a call with only an API key, so it needs a signed-in user.',
+    access: 'web-session',
+    note: 'Denied to OAuth applications, but accepted with a bungie.net session cookie, so it can work from a browser extension or the site itself, and not with an OAuth token.',
     evidence: 'called by the bungie.net web app; probed with an API key and no user authentication'
   },
   'Undocumented.FireteamFinder.respondToAuthentication': {
     status: 'undocumented',
     scopes: [],
-    access: 'user-auth',
-    note: 'Answered WebAuthRequired to a call with only an API key, so it needs a signed-in user.',
+    access: 'web-session',
+    note: 'Denied to OAuth applications, but accepted with a bungie.net session cookie, so it can work from a browser extension or the site itself, and not with an OAuth token.',
     evidence: 'called by the bungie.net web app; probed with an API key and no user authentication'
   },
   'Undocumented.FireteamFinder.respondToOffer': {
     status: 'undocumented',
     scopes: [],
-    access: 'user-auth',
-    note: 'Answered WebAuthRequired to a call with only an API key, so it needs a signed-in user.',
+    access: 'web-session',
+    note: 'Denied to OAuth applications, but accepted with a bungie.net session cookie, so it can work from a browser extension or the site itself, and not with an OAuth token.',
     evidence: 'called by the bungie.net web app; probed with an API key and no user authentication'
   },
   'Undocumented.FireteamFinder.searchListingsByClan': {
     status: 'undocumented',
     scopes: [],
-    access: 'restricted',
-    note: 'Denied with AccessNotPermittedByApplicationScope even when signed in with every scope the portal offers.',
+    access: 'web-session',
+    note: 'Denied to OAuth applications, but accepted with a bungie.net session cookie, so it can work from a browser extension or the site itself, and not with an OAuth token.',
     evidence: 'called by the bungie.net web app; probed with an API key and no user authentication'
   },
   'Undocumented.FireteamFinder.searchListingsByFilters': {
     status: 'undocumented',
     scopes: [],
-    access: 'restricted',
-    note: 'Denied with AccessNotPermittedByApplicationScope even when signed in with every scope the portal offers.',
+    access: 'web-session',
+    note: 'Denied to OAuth applications, but accepted with a bungie.net session cookie, so it can work from a browser extension or the site itself, and not with an OAuth token.',
     evidence: 'called by the bungie.net web app; probed with an API key and no user authentication'
   },
   'Undocumented.FireteamFinder.updateLobbySettings': {
     status: 'undocumented',
     scopes: [],
-    access: 'user-auth',
-    note: 'Answered WebAuthRequired to a call with only an API key, so it needs a signed-in user.',
-    evidence: 'called by the bungie.net web app; probed with an API key and no user authentication'
-  },
-  'Undocumented.Forum.approveFireteamThread': {
-    status: 'undocumented',
-    scopes: [],
-    access: 'user-auth',
-    note: 'Answered WebAuthRequired to a call with only an API key, so it needs a signed-in user.',
+    access: 'web-session',
+    note: 'Denied to OAuth applications, but accepted with a bungie.net session cookie, so it can work from a browser extension or the site itself, and not with an OAuth token.',
     evidence: 'called by the bungie.net web app; probed with an API key and no user authentication'
   },
   'Undocumented.Forum.changeLockState': {
     status: 'undocumented',
     scopes: [],
-    access: 'user-auth',
-    note: 'Answered WebAuthRequired to a call with only an API key, so it needs a signed-in user.',
+    access: 'web-session',
+    note: 'Denied to OAuth applications, but accepted with a bungie.net session cookie, so it can work from a browser extension or the site itself, and not with an OAuth token.',
     evidence: 'called by the bungie.net web app; probed with an API key and no user authentication'
   },
   'Undocumented.Forum.changePinState': {
     status: 'undocumented',
     scopes: [],
-    access: 'user-auth',
-    note: 'Answered WebAuthRequired to a call with only an API key, so it needs a signed-in user.',
+    access: 'web-session',
+    note: 'Denied to OAuth applications, but accepted with a bungie.net session cookie, so it can work from a browser extension or the site itself, and not with an OAuth token.',
     evidence: 'called by the bungie.net web app; probed with an API key and no user authentication'
   },
   'Undocumented.Forum.createContentComment': {
@@ -1543,15 +1194,15 @@ export const endpointMeta = {
   'Undocumented.Forum.deletePost': {
     status: 'undocumented',
     scopes: [],
-    access: 'user-auth',
-    note: 'Answered WebAuthRequired to a call with only an API key, so it needs a signed-in user.',
+    access: 'web-session',
+    note: 'Denied to OAuth applications, but accepted with a bungie.net session cookie, so it can work from a browser extension or the site itself, and not with an OAuth token.',
     evidence: 'called by the bungie.net web app; probed with an API key and no user authentication'
   },
   'Undocumented.Forum.editPost': {
     status: 'undocumented',
     scopes: [],
-    access: 'user-auth',
-    note: 'Answered WebAuthRequired to a call with only an API key, so it needs a signed-in user.',
+    access: 'web-session',
+    note: 'Denied to OAuth applications, but accepted with a bungie.net session cookie, so it can work from a browser extension or the site itself, and not with an OAuth token.',
     evidence: 'called by the bungie.net web app; probed with an API key and no user authentication'
   },
   'Undocumented.Forum.getForumTagCountEstimate': {
@@ -1568,81 +1219,60 @@ export const endpointMeta = {
     note: 'Answered to a call with only an API key.',
     evidence: 'called by the bungie.net web app; probed with an API key and no user authentication'
   },
-  'Undocumented.Forum.joinFireteamThread': {
-    status: 'undocumented',
-    scopes: [],
-    access: 'user-auth',
-    note: 'Answered WebAuthRequired to a call with only an API key, so it needs a signed-in user.',
-    evidence: 'called by the bungie.net web app; probed with an API key and no user authentication'
-  },
-  'Undocumented.Forum.kickBanFireteamApplicant': {
-    status: 'undocumented',
-    scopes: [],
-    access: 'user-auth',
-    note: 'Answered WebAuthRequired to a call with only an API key, so it needs a signed-in user.',
-    evidence: 'called by the bungie.net web app; probed with an API key and no user authentication'
-  },
-  'Undocumented.Forum.leaveFireteamThread': {
-    status: 'undocumented',
-    scopes: [],
-    access: 'user-auth',
-    note: 'Answered WebAuthRequired to a call with only an API key, so it needs a signed-in user.',
-    evidence: 'called by the bungie.net web app; probed with an API key and no user authentication'
-  },
   'Undocumented.Forum.markReplyAsAnswer': {
     status: 'undocumented',
     scopes: [],
-    access: 'user-auth',
-    note: 'Answered WebAuthRequired to a call with only an API key, so it needs a signed-in user.',
+    access: 'web-session',
+    note: 'Denied to OAuth applications, but accepted with a bungie.net session cookie, so it can work from a browser extension or the site itself, and not with an OAuth token.',
     evidence: 'called by the bungie.net web app; probed with an API key and no user authentication'
   },
   'Undocumented.Forum.moderateGroupPost': {
     status: 'undocumented',
     scopes: [],
-    access: 'user-auth',
-    note: 'Answered WebAuthRequired to a call with only an API key, so it needs a signed-in user.',
+    access: 'signed-in',
+    note: 'Accepted a signed-in OAuth token carrying every scope the portal offers.',
     evidence: 'called by the bungie.net web app; probed with an API key and no user authentication'
   },
   'Undocumented.Forum.moderatePost': {
     status: 'undocumented',
     scopes: [],
-    access: 'user-auth',
-    note: 'Answered WebAuthRequired to a call with only an API key, so it needs a signed-in user.',
+    access: 'web-session',
+    note: 'Denied to OAuth applications, but accepted with a bungie.net session cookie, so it can work from a browser extension or the site itself, and not with an OAuth token.',
     evidence: 'called by the bungie.net web app; probed with an API key and no user authentication'
   },
   'Undocumented.Forum.moderateTag': {
     status: 'undocumented',
     scopes: [],
-    access: 'user-auth',
-    note: 'Answered WebAuthRequired to a call with only an API key, so it needs a signed-in user.',
+    access: 'web-session',
+    note: 'Denied to OAuth applications, but accepted with a bungie.net session cookie, so it can work from a browser extension or the site itself, and not with an OAuth token.',
     evidence: 'called by the bungie.net web app; probed with an API key and no user authentication'
   },
   'Undocumented.Forum.pollVote': {
     status: 'undocumented',
     scopes: [],
-    access: 'user-auth',
-    note: 'Answered WebAuthRequired to a call with only an API key, so it needs a signed-in user.',
+    access: 'web-session',
+    note: 'Denied to OAuth applications, but accepted with a bungie.net session cookie, so it can work from a browser extension or the site itself, and not with an OAuth token.',
     evidence: 'called by the bungie.net web app; probed with an API key and no user authentication'
   },
   'Undocumented.Forum.ratePost': {
     status: 'undocumented',
     scopes: [],
-    access: 'user-auth',
-    note: 'Answered WebAuthRequired to a call with only an API key, so it needs a signed-in user.',
+    access: 'web-session',
+    note: 'Denied to OAuth applications, but accepted with a bungie.net session cookie, so it can work from a browser extension or the site itself, and not with an OAuth token.',
     evidence: 'called by the bungie.net web app; probed with an API key and no user authentication'
   },
   'Undocumented.Forum.unmarkReplyAsAnswer': {
     status: 'undocumented',
     scopes: [],
-    access: 'user-auth',
-    note: 'Answered WebAuthRequired to a call with only an API key, so it needs a signed-in user.',
+    access: 'web-session',
+    note: 'Denied to OAuth applications, but accepted with a bungie.net session cookie, so it can work from a browser extension or the site itself, and not with an OAuth token.',
     evidence: 'called by the bungie.net web app; probed with an API key and no user authentication'
   },
   'Undocumented.Forum.verifyCreatePostAvailability': {
     status: 'undocumented',
     scopes: [],
-    access: 'restricted',
-    note: 'Denied with AccessNotPermittedByApplicationScope even when signed in with every scope the portal offers.',
+    access: 'web-session',
+    note: 'Denied to OAuth applications, but accepted with a bungie.net session cookie, so it can work from a browser extension or the site itself, and not with an OAuth token.',
     evidence: 'called by the bungie.net web app; probed with an API key and no user authentication'
   },
   'Undocumented.GroupV2.createGroup': {
@@ -1655,22 +1285,22 @@ export const endpointMeta = {
   'Undocumented.GroupV2.requestGroupMembership': {
     status: 'undocumented',
     scopes: [],
-    access: 'user-auth',
-    note: 'Answered WebAuthRequired to a call with only an API key, so it needs a signed-in user.',
+    access: 'web-session',
+    note: 'Denied to OAuth applications, but accepted with a bungie.net session cookie, so it can work from a browser extension or the site itself, and not with an OAuth token.',
     evidence: 'called by the bungie.net web app; probed with an API key and no user authentication'
   },
   'Undocumented.GroupV2.rescindGroupMembership': {
     status: 'undocumented',
     scopes: [],
-    access: 'user-auth',
-    note: 'Answered WebAuthRequired to a call with only an API key, so it needs a signed-in user.',
+    access: 'web-session',
+    note: 'Denied to OAuth applications, but accepted with a bungie.net session cookie, so it can work from a browser extension or the site itself, and not with an OAuth token.',
     evidence: 'called by the bungie.net web app; probed with an API key and no user authentication'
   },
   'Undocumented.GroupV2.setUserClanInviteSetting': {
     status: 'undocumented',
     scopes: [],
-    access: 'user-auth',
-    note: 'Answered WebAuthRequired to a call with only an API key, so it needs a signed-in user.',
+    access: 'web-session',
+    note: 'Denied to OAuth applications, but accepted with a bungie.net session cookie, so it can work from a browser extension or the site itself, and not with an OAuth token.',
     evidence: 'called by the bungie.net web app; probed with an API key and no user authentication'
   },
   'Undocumented.Ignore.flagItem': {
@@ -1684,35 +1314,28 @@ export const endpointMeta = {
     status: 'undocumented',
     scopes: [],
     access: 'web-session',
-    note: 'Denied to OAuth applications, but accepted with a bungie.net session cookie, so it can work from a browser extension or the site itself, never from a server application.',
+    note: 'Denied to OAuth applications, but accepted with a bungie.net session cookie, so it can work from a browser extension or the site itself, and not with an OAuth token.',
     evidence: 'called by the bungie.net web app; probed with an API key and no user authentication'
   },
   'Undocumented.Ignore.getIgnoreStatusForUser': {
     status: 'undocumented',
     scopes: [],
     access: 'web-session',
-    note: 'Denied to OAuth applications, but accepted with a bungie.net session cookie, so it can work from a browser extension or the site itself, never from a server application.',
+    note: 'Denied to OAuth applications, but accepted with a bungie.net session cookie, so it can work from a browser extension or the site itself, and not with an OAuth token.',
     evidence: 'called by the bungie.net web app; probed with an API key and no user authentication'
   },
   'Undocumented.Ignore.getIgnoresForUser': {
     status: 'undocumented',
     scopes: [],
-    access: 'restricted',
-    note: 'Denied with AccessNotPermittedByApplicationScope even when signed in with every scope the portal offers.',
-    evidence: 'called by the bungie.net web app; probed with an API key and no user authentication'
-  },
-  'Undocumented.Ignore.getReportContext': {
-    status: 'undocumented',
-    scopes: [],
-    access: 'restricted',
-    note: 'Denied to OAuth applications, and a signed-in bungie.net session answers InsufficientPrivileges, so it is for staff or specific accounts only.',
+    access: 'web-session',
+    note: 'Denied to OAuth applications, but accepted with a bungie.net session cookie, so it can work from a browser extension or the site itself, and not with an OAuth token.',
     evidence: 'called by the bungie.net web app; probed with an API key and no user authentication'
   },
   'Undocumented.Ignore.globalIgnoreImportsAvailable': {
     status: 'undocumented',
     scopes: [],
     access: 'web-session',
-    note: 'Denied to OAuth applications, but accepted with a bungie.net session cookie, so it can work from a browser extension or the site itself, never from a server application.',
+    note: 'Denied to OAuth applications, but accepted with a bungie.net session cookie, so it can work from a browser extension or the site itself, and not with an OAuth token.',
     evidence: 'called by the bungie.net web app; probed with an API key and no user authentication'
   },
   'Undocumented.Ignore.ignoreItem': {
@@ -1729,18 +1352,11 @@ export const endpointMeta = {
     note: 'Answered WebAuthRequired to a call with only an API key, so it needs a signed-in user.',
     evidence: 'called by the bungie.net web app; probed with an API key and no user authentication'
   },
-  'Undocumented.Ignore.manageIgnoresForUser': {
-    status: 'undocumented',
-    scopes: [],
-    access: 'restricted',
-    note: 'Denied to OAuth applications, and a signed-in bungie.net session answers InsufficientPrivileges, so it is for staff or specific accounts only.',
-    evidence: 'called by the bungie.net web app; probed with an API key and no user authentication'
-  },
   'Undocumented.Ignore.myLastReport': {
     status: 'undocumented',
     scopes: [],
     access: 'web-session',
-    note: 'Denied to OAuth applications, but accepted with a bungie.net session cookie, so it can work from a browser extension or the site itself, never from a server application.',
+    note: 'Denied to OAuth applications, but accepted with a bungie.net session cookie, so it can work from a browser extension or the site itself, and not with an OAuth token.',
     evidence: 'called by the bungie.net web app; probed with an API key and no user authentication'
   },
   'Undocumented.Ignore.unignoreItem': {
@@ -1748,20 +1364,6 @@ export const endpointMeta = {
     scopes: [],
     access: 'user-auth',
     note: 'Answered WebAuthRequired to a call with only an API key, so it needs a signed-in user.',
-    evidence: 'called by the bungie.net web app; probed with an API key and no user authentication'
-  },
-  'Undocumented.JSONP.getCurrentUser': {
-    status: 'undocumented',
-    scopes: [],
-    access: 'unknown',
-    note: 'No usable answer was observed.',
-    evidence: 'called by the bungie.net web app; probed with an API key and no user authentication'
-  },
-  'Undocumented.Message.checkGroupConversationReadState': {
-    status: 'undocumented',
-    scopes: [],
-    access: 'retired',
-    note: 'Bungie answers that this route is retired.',
     evidence: 'called by the bungie.net web app; probed with an API key and no user authentication'
   },
   'Undocumented.Message.createConversation': {
@@ -1778,151 +1380,25 @@ export const endpointMeta = {
     note: 'Answered WebAuthRequired to a call with only an API key, so it needs a signed-in user.',
     evidence: 'called by the bungie.net web app; probed with an API key and no user authentication'
   },
-  'Undocumented.Message.getAllianceInvitedToJoinInvitations': {
-    status: 'undocumented',
-    scopes: [],
-    access: 'signed-in',
-    note: 'Accepted a signed-in OAuth token carrying every scope the portal offers.',
-    evidence: 'called by the bungie.net web app; probed with an API key and no user authentication'
-  },
-  'Undocumented.Message.getAllianceJoinInvitations': {
-    status: 'undocumented',
-    scopes: [],
-    access: 'signed-in',
-    note: 'Accepted a signed-in OAuth token carrying every scope the portal offers.',
-    evidence: 'called by the bungie.net web app; probed with an API key and no user authentication'
-  },
-  'Undocumented.Message.getConversationById': {
-    status: 'undocumented',
-    scopes: [],
-    access: 'retired',
-    note: 'Bungie answers that this route is retired.',
-    evidence: 'called by the bungie.net web app; probed with an API key and no user authentication'
-  },
-  'Undocumented.Message.getConversationByIdV2': {
-    status: 'undocumented',
-    scopes: [],
-    access: 'restricted',
-    note: 'Denied to OAuth applications, and a signed-in bungie.net session answers InsufficientPrivileges, so it is for staff or specific accounts only.',
-    evidence: 'called by the bungie.net web app; probed with an API key and no user authentication'
-  },
-  'Undocumented.Message.getConversationThreadV2': {
-    status: 'undocumented',
-    scopes: [],
-    access: 'retired',
-    note: 'Bungie answers that this route is retired.',
-    evidence: 'called by the bungie.net web app; probed with an API key and no user authentication'
-  },
-  'Undocumented.Message.getConversationThreadV3': {
-    status: 'undocumented',
-    scopes: [],
-    access: 'restricted',
-    note: 'Denied to OAuth applications, and a signed-in bungie.net session answers InsufficientPrivileges, so it is for staff or specific accounts only.',
-    evidence: 'called by the bungie.net web app; probed with an API key and no user authentication'
-  },
-  'Undocumented.Message.getConversationWithMemberId': {
-    status: 'undocumented',
-    scopes: [],
-    access: 'retired',
-    note: 'Bungie answers that this route is retired.',
-    evidence: 'called by the bungie.net web app; probed with an API key and no user authentication'
-  },
   'Undocumented.Message.getConversationWithMemberIdV2': {
     status: 'undocumented',
     scopes: [],
     access: 'web-session',
-    note: 'Denied to OAuth applications, but accepted with a bungie.net session cookie, so it can work from a browser extension or the site itself, never from a server application.',
-    evidence: 'called by the bungie.net web app; probed with an API key and no user authentication'
-  },
-  'Undocumented.Message.getConversationsV2': {
-    status: 'undocumented',
-    scopes: [],
-    access: 'retired',
-    note: 'Bungie answers that this route is retired.',
-    evidence: 'called by the bungie.net web app; probed with an API key and no user authentication'
-  },
-  'Undocumented.Message.getConversationsV3': {
-    status: 'undocumented',
-    scopes: [],
-    access: 'retired',
-    note: 'Bungie answers that this route is retired.',
-    evidence: 'called by the bungie.net web app; probed with an API key and no user authentication'
-  },
-  'Undocumented.Message.getConversationsV5': {
-    status: 'undocumented',
-    scopes: [],
-    access: 'retired',
-    note: 'Bungie answers that this route is retired.',
-    evidence: 'called by the bungie.net web app; probed with an API key and no user authentication'
-  },
-  'Undocumented.Message.getGroupConversations': {
-    status: 'undocumented',
-    scopes: [],
-    access: 'retired',
-    note: 'Bungie answers that this route is retired.',
-    evidence: 'called by the bungie.net web app; probed with an API key and no user authentication'
-  },
-  'Undocumented.Message.getGroupConversationsV2': {
-    status: 'undocumented',
-    scopes: [],
-    access: 'retired',
-    note: 'Bungie answers that this route is retired.',
-    evidence: 'called by the bungie.net web app; probed with an API key and no user authentication'
-  },
-  'Undocumented.Message.getInvitationDetails': {
-    status: 'undocumented',
-    scopes: [],
-    access: 'signed-in',
-    note: 'Accepted a signed-in OAuth token carrying every scope the portal offers.',
-    evidence: 'called by the bungie.net web app; probed with an API key and no user authentication'
-  },
-  'Undocumented.Message.getTotalConversationCount': {
-    status: 'undocumented',
-    scopes: [],
-    access: 'retired',
-    note: 'Bungie answers that this route is retired.',
-    evidence: 'called by the bungie.net web app; probed with an API key and no user authentication'
-  },
-  'Undocumented.Message.getUnreadConversationCountV2': {
-    status: 'undocumented',
-    scopes: [],
-    access: 'retired',
-    note: 'Bungie answers that this route is retired.',
-    evidence: 'called by the bungie.net web app; probed with an API key and no user authentication'
-  },
-  'Undocumented.Message.getUnreadConversationCountV4': {
-    status: 'undocumented',
-    scopes: [],
-    access: 'retired',
-    note: 'Bungie answers that this route is retired.',
-    evidence: 'called by the bungie.net web app; probed with an API key and no user authentication'
-  },
-  'Undocumented.Message.getUnreadGroupConversationCount': {
-    status: 'undocumented',
-    scopes: [],
-    access: 'retired',
-    note: 'Bungie answers that this route is retired.',
-    evidence: 'called by the bungie.net web app; probed with an API key and no user authentication'
-  },
-  'Undocumented.Message.leaveConversation': {
-    status: 'undocumented',
-    scopes: [],
-    access: 'retired',
-    note: 'Bungie answers that this route is retired.',
+    note: 'Denied to OAuth applications, but accepted with a bungie.net session cookie, so it can work from a browser extension or the site itself, and not with an OAuth token.',
     evidence: 'called by the bungie.net web app; probed with an API key and no user authentication'
   },
   'Undocumented.Message.moderateGroupWall': {
     status: 'undocumented',
     scopes: [],
-    access: 'user-auth',
-    note: 'Answered WebAuthRequired to a call with only an API key, so it needs a signed-in user.',
+    access: 'web-session',
+    note: 'Denied to OAuth applications, but accepted with a bungie.net session cookie, so it can work from a browser extension or the site itself, and not with an OAuth token.',
     evidence: 'called by the bungie.net web app; probed with an API key and no user authentication'
   },
   'Undocumented.Message.reviewAllInvitations': {
     status: 'undocumented',
     scopes: [],
-    access: 'user-auth',
-    note: 'Answered WebAuthRequired to a call with only an API key, so it needs a signed-in user.',
+    access: 'signed-in',
+    note: 'Accepted a signed-in OAuth token carrying every scope the portal offers.',
     evidence: 'called by the bungie.net web app; probed with an API key and no user authentication'
   },
   'Undocumented.Message.reviewInvitation': {
@@ -1932,18 +1408,11 @@ export const endpointMeta = {
     note: 'Answered to a call with only an API key.',
     evidence: 'called by the bungie.net web app; probed with an API key and no user authentication'
   },
-  'Undocumented.Message.reviewInvitationDirect': {
-    status: 'undocumented',
-    scopes: [],
-    access: 'user-auth',
-    note: 'Answered WebAuthRequired to a call with only an API key, so it needs a signed-in user.',
-    evidence: 'called by the bungie.net web app; probed with an API key and no user authentication'
-  },
   'Undocumented.Message.reviewInvitations': {
     status: 'undocumented',
     scopes: [],
-    access: 'user-auth',
-    note: 'Answered WebAuthRequired to a call with only an API key, so it needs a signed-in user.',
+    access: 'web-session',
+    note: 'Denied to OAuth applications, but accepted with a bungie.net session cookie, so it can work from a browser extension or the site itself, and not with an OAuth token.',
     evidence: 'called by the bungie.net web app; probed with an API key and no user authentication'
   },
   'Undocumented.Message.saveMessageV2': {
@@ -1961,13 +1430,6 @@ export const endpointMeta = {
     evidence: 'called by the bungie.net web app; probed with an API key and no user authentication'
   },
   'Undocumented.Message.saveMessageV4': {
-    status: 'undocumented',
-    scopes: [],
-    access: 'user-auth',
-    note: 'Answered WebAuthRequired to a call with only an API key, so it needs a signed-in user.',
-    evidence: 'called by the bungie.net web app; probed with an API key and no user authentication'
-  },
-  'Undocumented.Message.setUserNotifyPreferenceForConversation': {
     status: 'undocumented',
     scopes: [],
     access: 'user-auth',
@@ -1992,14 +1454,7 @@ export const endpointMeta = {
     status: 'undocumented',
     scopes: [],
     access: 'web-session',
-    note: 'Denied to OAuth applications, but accepted with a bungie.net session cookie, so it can work from a browser extension or the site itself, never from a server application.',
-    evidence: 'called by the bungie.net web app; probed with an API key and no user authentication'
-  },
-  'Undocumented.Notification.getRecentNotificationCount': {
-    status: 'undocumented',
-    scopes: [],
-    access: 'retired',
-    note: 'Bungie answers that this route is retired.',
+    note: 'Denied to OAuth applications, but accepted with a bungie.net session cookie, so it can work from a browser extension or the site itself, and not with an OAuth token.',
     evidence: 'called by the bungie.net web app; probed with an API key and no user authentication'
   },
   'Undocumented.Notification.getRecentNotifications': {
@@ -2013,7 +1468,7 @@ export const endpointMeta = {
     status: 'undocumented',
     scopes: [],
     access: 'web-session',
-    note: 'Denied to OAuth applications, but accepted with a bungie.net session cookie, so it can work from a browser extension or the site itself, never from a server application.',
+    note: 'Denied to OAuth applications, but accepted with a bungie.net session cookie, so it can work from a browser extension or the site itself, and not with an OAuth token.',
     evidence: 'called by the bungie.net web app; probed with an API key and no user authentication'
   },
   'Undocumented.Notification.sendTestPushNotification': {
@@ -2026,43 +1481,43 @@ export const endpointMeta = {
   'Undocumented.PnP.bulkUpdatePermissionsForChild': {
     status: 'undocumented',
     scopes: [],
-    access: 'user-auth',
-    note: 'Answered WebAuthRequired to a call with only an API key, so it needs a signed-in user.',
+    access: 'web-session',
+    note: 'Denied to OAuth applications, but accepted with a bungie.net session cookie, so it can work from a browser extension or the site itself, and not with an OAuth token.',
     evidence: 'called by the bungie.net web app; probed with an API key and no user authentication'
   },
   'Undocumented.PnP.bulkUpdatePreferencesForChild': {
     status: 'undocumented',
     scopes: [],
-    access: 'user-auth',
-    note: 'Answered WebAuthRequired to a call with only an API key, so it needs a signed-in user.',
+    access: 'web-session',
+    note: 'Denied to OAuth applications, but accepted with a bungie.net session cookie, so it can work from a browser extension or the site itself, and not with an OAuth token.',
     evidence: 'called by the bungie.net web app; probed with an API key and no user authentication'
   },
   'Undocumented.PnP.generateKwsVerificationUrl': {
     status: 'undocumented',
     scopes: [],
-    access: 'user-auth',
-    note: 'Answered WebAuthRequired to a call with only an API key, so it needs a signed-in user.',
+    access: 'web-session',
+    note: 'Denied to OAuth applications, but accepted with a bungie.net session cookie, so it can work from a browser extension or the site itself, and not with an OAuth token.',
     evidence: 'called by the bungie.net web app; probed with an API key and no user authentication'
   },
   'Undocumented.PnP.getEncodedInviteUrlSequence': {
     status: 'undocumented',
     scopes: [],
     access: 'web-session',
-    note: 'Denied to OAuth applications, but accepted with a bungie.net session cookie, so it can work from a browser extension or the site itself, never from a server application.',
+    note: 'Denied to OAuth applications, but accepted with a bungie.net session cookie, so it can work from a browser extension or the site itself, and not with an OAuth token.',
     evidence: 'called by the bungie.net web app; probed with an API key and no user authentication'
   },
   'Undocumented.PnP.getPlayerContext': {
     status: 'undocumented',
     scopes: [],
     access: 'web-session',
-    note: 'Denied to OAuth applications, but accepted with a bungie.net session cookie, so it can work from a browser extension or the site itself, never from a server application.',
+    note: 'Denied to OAuth applications, but accepted with a bungie.net session cookie, so it can work from a browser extension or the site itself, and not with an OAuth token.',
     evidence: 'called by the bungie.net web app; probed with an API key and no user authentication'
   },
   'Undocumented.PnP.getPlayerContextWithEncodedMembershipId': {
     status: 'undocumented',
     scopes: [],
     access: 'web-session',
-    note: 'Denied to OAuth applications, but accepted with a bungie.net session cookie, so it can work from a browser extension or the site itself, never from a server application.',
+    note: 'Denied to OAuth applications, but accepted with a bungie.net session cookie, so it can work from a browser extension or the site itself, and not with an OAuth token.',
     evidence: 'called by the bungie.net web app; probed with an API key and no user authentication'
   },
   'Undocumented.PnP.kwsWebhook': {
@@ -2075,8 +1530,8 @@ export const endpointMeta = {
   'Undocumented.PnP.sendVerificationEmail': {
     status: 'undocumented',
     scopes: [],
-    access: 'user-auth',
-    note: 'Answered WebAuthRequired to a call with only an API key, so it needs a signed-in user.',
+    access: 'web-session',
+    note: 'Denied to OAuth applications, but accepted with a bungie.net session cookie, so it can work from a browser extension or the site itself, and not with an OAuth token.',
     evidence: 'called by the bungie.net web app; probed with an API key and no user authentication'
   },
   'Undocumented.PnP.setParentOrGuardianAsAssignedForChild': {
@@ -2089,15 +1544,15 @@ export const endpointMeta = {
   'Undocumented.PnP.setParentOrGuardianAsPendingForChild': {
     status: 'undocumented',
     scopes: [],
-    access: 'user-auth',
-    note: 'Answered WebAuthRequired to a call with only an API key, so it needs a signed-in user.',
+    access: 'web-session',
+    note: 'Denied to OAuth applications, but accepted with a bungie.net session cookie, so it can work from a browser extension or the site itself, and not with an OAuth token.',
     evidence: 'called by the bungie.net web app; probed with an API key and no user authentication'
   },
   'Undocumented.PnP.unassignParentOrGuardianFromChild': {
     status: 'undocumented',
     scopes: [],
-    access: 'user-auth',
-    note: 'Answered WebAuthRequired to a call with only an API key, so it needs a signed-in user.',
+    access: 'web-session',
+    note: 'Denied to OAuth applications, but accepted with a bungie.net session cookie, so it can work from a browser extension or the site itself, and not with an OAuth token.',
     evidence: 'called by the bungie.net web app; probed with an API key and no user authentication'
   },
   'Undocumented.Recaptcha.verify': {
@@ -2135,13 +1590,6 @@ export const endpointMeta = {
     note: 'Accepted a signed-in OAuth token carrying every scope the portal offers.',
     evidence: 'called by the bungie.net web app; probed with an API key and no user authentication'
   },
-  'Undocumented.Renderer.seasonsUserData': {
-    status: 'undocumented',
-    scopes: [],
-    access: 'broken',
-    note: 'Bungie answers with an error for every call.',
-    evidence: 'called by the bungie.net web app; probed with an API key and no user authentication'
-  },
   'Undocumented.Renderer.serverLog': {
     status: 'undocumented',
     scopes: [],
@@ -2149,46 +1597,39 @@ export const endpointMeta = {
     note: 'Answered to a call with only an API key.',
     evidence: 'called by the bungie.net web app; probed with an API key and no user authentication'
   },
-  'Undocumented.Social.bungieFriendNetworkSessionInvite': {
-    status: 'undocumented',
-    scopes: [],
-    access: 'broken',
-    note: 'Bungie answers with an error for every call.',
-    evidence: 'called by the bungie.net web app; probed with an API key and no user authentication'
-  },
   'Undocumented.Tokens.applyOfferToCurrentMembership': {
     status: 'undocumented',
     scopes: [],
-    access: 'user-auth',
-    note: 'Answered WebAuthRequired to a call with only an API key, so it needs a signed-in user.',
+    access: 'web-session',
+    note: 'Denied to OAuth applications, but accepted with a bungie.net session cookie, so it can work from a browser extension or the site itself, and not with an OAuth token.',
     evidence: 'called by the bungie.net web app; probed with an API key and no user authentication'
   },
   'Undocumented.Tokens.applyVeteranRewards': {
     status: 'undocumented',
     scopes: [],
-    access: 'user-auth',
-    note: 'Answered WebAuthRequired to a call with only an API key, so it needs a signed-in user.',
+    access: 'web-session',
+    note: 'Denied to OAuth applications, but accepted with a bungie.net session cookie, so it can work from a browser extension or the site itself, and not with an OAuth token.',
     evidence: 'called by the bungie.net web app; probed with an API key and no user authentication'
   },
   'Undocumented.Tokens.breakBond': {
     status: 'undocumented',
     scopes: [],
-    access: 'user-auth',
-    note: 'Answered WebAuthRequired to a call with only an API key, so it needs a signed-in user.',
+    access: 'web-session',
+    note: 'Denied to OAuth applications, but accepted with a bungie.net session cookie, so it can work from a browser extension or the site itself, and not with an OAuth token.',
     evidence: 'called by the bungie.net web app; probed with an API key and no user authentication'
   },
   'Undocumented.Tokens.claimAndApplyOnToken': {
     status: 'undocumented',
     scopes: [],
-    access: 'user-auth',
-    note: 'Answered WebAuthRequired to a call with only an API key, so it needs a signed-in user.',
+    access: 'web-session',
+    note: 'Denied to OAuth applications, but accepted with a bungie.net session cookie, so it can work from a browser extension or the site itself, and not with an OAuth token.',
     evidence: 'called by the bungie.net web app; probed with an API key and no user authentication'
   },
   'Undocumented.Tokens.claimDigitalBungieReward': {
     status: 'undocumented',
     scopes: [],
-    access: 'user-auth',
-    note: 'Answered WebAuthRequired to a call with only an API key, so it needs a signed-in user.',
+    access: 'web-session',
+    note: 'Denied to OAuth applications, but accepted with a bungie.net session cookie, so it can work from a browser extension or the site itself, and not with an OAuth token.',
     evidence: 'called by the bungie.net web app; probed with an API key and no user authentication'
   },
   'Undocumented.Tokens.claimToken': {
@@ -2198,18 +1639,11 @@ export const endpointMeta = {
     note: 'Answered WebAuthRequired to a call with only an API key, so it needs a signed-in user.',
     evidence: 'called by the bungie.net web app; probed with an API key and no user authentication'
   },
-  'Undocumented.Tokens.consumeMarketplacePlatformCodeOffer': {
-    status: 'undocumented',
-    scopes: [],
-    access: 'user-auth',
-    note: 'Answered WebAuthRequired to a call with only an API key, so it needs a signed-in user.',
-    evidence: 'called by the bungie.net web app; probed with an API key and no user authentication'
-  },
   'Undocumented.Tokens.emailBungieReward': {
     status: 'undocumented',
     scopes: [],
-    access: 'user-auth',
-    note: 'Answered WebAuthRequired to a call with only an API key, so it needs a signed-in user.',
+    access: 'web-session',
+    note: 'Denied to OAuth applications, but accepted with a bungie.net session cookie, so it can work from a browser extension or the site itself, and not with an OAuth token.',
     evidence: 'called by the bungie.net web app; probed with an API key and no user authentication'
   },
   'Undocumented.Tokens.encryptSurveyVariables': {
@@ -2219,123 +1653,53 @@ export const endpointMeta = {
     note: 'Answered WebAuthRequired to a call with only an API key, so it needs a signed-in user.',
     evidence: 'called by the bungie.net web app; probed with an API key and no user authentication'
   },
-  'Undocumented.Tokens.eververseCashoutInfo': {
-    status: 'undocumented',
-    scopes: [],
-    access: 'restricted',
-    note: 'Denied to OAuth applications, and a signed-in bungie.net session answers InsufficientPrivileges, so it is for staff or specific accounts only.',
-    evidence: 'called by the bungie.net web app; probed with an API key and no user authentication'
-  },
   'Undocumented.Tokens.eververseChangePurchaseHistory': {
     status: 'undocumented',
     scopes: [],
     access: 'web-session',
-    note: 'Denied to OAuth applications, but accepted with a bungie.net session cookie, so it can work from a browser extension or the site itself, never from a server application.',
-    evidence: 'called by the bungie.net web app; probed with an API key and no user authentication'
-  },
-  'Undocumented.Tokens.eververseSilverBalance': {
-    status: 'undocumented',
-    scopes: [],
-    access: 'restricted',
-    note: 'Denied to OAuth applications, and a signed-in bungie.net session answers InsufficientPrivileges, so it is for staff or specific accounts only.',
-    evidence: 'called by the bungie.net web app; probed with an API key and no user authentication'
-  },
-  'Undocumented.Tokens.eververseVendorPurchaseHistory': {
-    status: 'undocumented',
-    scopes: [],
-    access: 'restricted',
-    note: 'Denied to OAuth applications, and a signed-in bungie.net session answers InsufficientPrivileges, so it is for staff or specific accounts only.',
-    evidence: 'called by the bungie.net web app; probed with an API key and no user authentication'
-  },
-  'Undocumented.Tokens.getCohortConfig': {
-    status: 'undocumented',
-    scopes: [],
-    access: 'broken',
-    note: 'Bungie answers with an error for every call.',
+    note: 'Denied to OAuth applications, but accepted with a bungie.net session cookie, so it can work from a browser extension or the site itself, and not with an OAuth token.',
     evidence: 'called by the bungie.net web app; probed with an API key and no user authentication'
   },
   'Undocumented.Tokens.getCurrentUserOfferHistory': {
     status: 'undocumented',
     scopes: [],
     access: 'web-session',
-    note: 'Denied to OAuth applications, but accepted with a bungie.net session cookie, so it can work from a browser extension or the site itself, never from a server application.',
+    note: 'Denied to OAuth applications, but accepted with a bungie.net session cookie, so it can work from a browser extension or the site itself, and not with an OAuth token.',
     evidence: 'called by the bungie.net web app; probed with an API key and no user authentication'
   },
   'Undocumented.Tokens.getCurrentUserThrottleState': {
     status: 'undocumented',
     scopes: [],
     access: 'web-session',
-    note: 'Denied to OAuth applications, but accepted with a bungie.net session cookie, so it can work from a browser extension or the site itself, never from a server application.',
-    evidence: 'called by the bungie.net web app; probed with an API key and no user authentication'
-  },
-  'Undocumented.Tokens.getRAFEligibility': {
-    status: 'undocumented',
-    scopes: [],
-    access: 'retired',
-    note: 'Bungie answers that this route is retired.',
-    evidence: 'called by the bungie.net web app; probed with an API key and no user authentication'
-  },
-  'Undocumented.Tokens.getRAFQuestProgress': {
-    status: 'undocumented',
-    scopes: [],
-    access: 'retired',
-    note: 'Bungie answers that this route is retired.',
-    evidence: 'called by the bungie.net web app; probed with an API key and no user authentication'
-  },
-  'Undocumented.Tokens.getUserOfferHistory': {
-    status: 'undocumented',
-    scopes: [],
-    access: 'restricted',
-    note: 'Denied to OAuth applications, and a signed-in bungie.net session answers InsufficientPrivileges, so it is for staff or specific accounts only.',
-    evidence: 'called by the bungie.net web app; probed with an API key and no user authentication'
-  },
-  'Undocumented.Tokens.getVeteranRewardStatus': {
-    status: 'undocumented',
-    scopes: [],
-    access: 'retired',
-    note: 'Bungie answers that this route is retired.',
+    note: 'Denied to OAuth applications, but accepted with a bungie.net session cookie, so it can work from a browser extension or the site itself, and not with an OAuth token.',
     evidence: 'called by the bungie.net web app; probed with an API key and no user authentication'
   },
   'Undocumented.Tokens.marketplacePlatformCodeOfferHistory': {
     status: 'undocumented',
     scopes: [],
     access: 'web-session',
-    note: 'Denied to OAuth applications, but accepted with a bungie.net session cookie, so it can work from a browser extension or the site itself, never from a server application.',
+    note: 'Denied to OAuth applications, but accepted with a bungie.net session cookie, so it can work from a browser extension or the site itself, and not with an OAuth token.',
     evidence: 'called by the bungie.net web app; probed with an API key and no user authentication'
   },
   'Undocumented.Tokens.rAFClaimAsNewPlayer': {
     status: 'undocumented',
     scopes: [],
-    access: 'user-auth',
-    note: 'Answered WebAuthRequired to a call with only an API key, so it needs a signed-in user.',
+    access: 'web-session',
+    note: 'Denied to OAuth applications, but accepted with a bungie.net session cookie, so it can work from a browser extension or the site itself, and not with an OAuth token.',
     evidence: 'called by the bungie.net web app; probed with an API key and no user authentication'
   },
   'Undocumented.Tokens.rAFGenerateReferralCode': {
     status: 'undocumented',
     scopes: [],
-    access: 'user-auth',
-    note: 'Answered WebAuthRequired to a call with only an API key, so it needs a signed-in user.',
-    evidence: 'called by the bungie.net web app; probed with an API key and no user authentication'
-  },
-  'Undocumented.Tokens.rAFGetNewPlayerBondDetails': {
-    status: 'undocumented',
-    scopes: [],
-    access: 'retired',
-    note: 'Bungie answers that this route is retired.',
-    evidence: 'called by the bungie.net web app; probed with an API key and no user authentication'
-  },
-  'Undocumented.Tokens.rAFGetVeteranBondDetails': {
-    status: 'undocumented',
-    scopes: [],
-    access: 'retired',
-    note: 'Bungie answers that this route is retired.',
+    access: 'web-session',
+    note: 'Denied to OAuth applications, but accepted with a bungie.net session cookie, so it can work from a browser extension or the site itself, and not with an OAuth token.',
     evidence: 'called by the bungie.net web app; probed with an API key and no user authentication'
   },
   'Undocumented.Tokens.updateNewPlayerBondState': {
     status: 'undocumented',
     scopes: [],
-    access: 'user-auth',
-    note: 'Answered WebAuthRequired to a call with only an API key, so it needs a signed-in user.',
+    access: 'web-session',
+    note: 'Denied to OAuth applications, but accepted with a bungie.net session cookie, so it can work from a browser extension or the site itself, and not with an OAuth token.',
     evidence: 'called by the bungie.net web app; probed with an API key and no user authentication'
   },
   'Undocumented.Tokens.verifyAge': {
@@ -2348,8 +1712,8 @@ export const endpointMeta = {
   'Undocumented.User.addPhoneNumber': {
     status: 'undocumented',
     scopes: [],
-    access: 'user-auth',
-    note: 'Answered WebAuthRequired to a call with only an API key, so it needs a signed-in user.',
+    access: 'web-session',
+    note: 'Denied to OAuth applications, but accepted with a bungie.net session cookie, so it can work from a browser extension or the site itself, and not with an OAuth token.',
     evidence: 'called by the bungie.net web app; probed with an API key and no user authentication'
   },
   'Undocumented.User.changeBungieName': {
@@ -2362,8 +1726,8 @@ export const endpointMeta = {
   'Undocumented.User.checkPhoneValidation': {
     status: 'undocumented',
     scopes: [],
-    access: 'restricted',
-    note: 'Denied with AccessNotPermittedByApplicationScope even when signed in with every scope the portal offers.',
+    access: 'web-session',
+    note: 'Denied to OAuth applications, but accepted with a bungie.net session cookie, so it can work from a browser extension or the site itself, and not with an OAuth token.',
     evidence: 'called by the bungie.net web app; probed with an API key and no user authentication'
   },
   'Undocumented.User.closeAllCompanionSessions': {
@@ -2390,8 +1754,8 @@ export const endpointMeta = {
   'Undocumented.User.decodeInviteToken': {
     status: 'undocumented',
     scopes: [],
-    access: 'restricted',
-    note: 'Denied with AccessNotPermittedByApplicationScope even when signed in with every scope the portal offers.',
+    access: 'web-session',
+    note: 'Denied to OAuth applications, but accepted with a bungie.net session cookie, so it can work from a browser extension or the site itself, and not with an OAuth token.',
     evidence: 'called by the bungie.net web app; probed with an API key and no user authentication'
   },
   'Undocumented.User.editBirthdayAndCountry': {
@@ -2404,22 +1768,22 @@ export const endpointMeta = {
   'Undocumented.User.editBirthdayOrCountryAdmin': {
     status: 'undocumented',
     scopes: [],
-    access: 'user-auth',
-    note: 'Answered WebAuthRequired to a call with only an API key, so it needs a signed-in user.',
+    access: 'web-session',
+    note: 'Denied to OAuth applications, but accepted with a bungie.net session cookie, so it can work from a browser extension or the site itself, and not with an OAuth token.',
     evidence: 'called by the bungie.net web app; probed with an API key and no user authentication'
   },
   'Undocumented.User.editSuccessMessageFlags': {
     status: 'undocumented',
     scopes: [],
-    access: 'user-auth',
-    note: 'Answered WebAuthRequired to a call with only an API key, so it needs a signed-in user.',
+    access: 'web-session',
+    note: 'Denied to OAuth applications, but accepted with a bungie.net session cookie, so it can work from a browser extension or the site itself, and not with an OAuth token.',
     evidence: 'called by the bungie.net web app; probed with an API key and no user authentication'
   },
   'Undocumented.User.generateKwsAdultVerificationUrl': {
     status: 'undocumented',
     scopes: [],
     access: 'web-session',
-    note: 'Denied to OAuth applications, but accepted with a bungie.net session cookie, so it can work from a browser extension or the site itself, never from a server application.',
+    note: 'Denied to OAuth applications, but accepted with a bungie.net session cookie, so it can work from a browser extension or the site itself, and not with an OAuth token.',
     evidence: 'called by the bungie.net web app; probed with an API key and no user authentication'
   },
   'Undocumented.User.getAvailableAvatars': {
@@ -2432,29 +1796,15 @@ export const endpointMeta = {
   'Undocumented.User.getAvailableAvatarsAdmin': {
     status: 'undocumented',
     scopes: [],
-    access: 'restricted',
-    note: 'Denied with AccessNotPermittedByApplicationScope even when signed in with every scope the portal offers.',
-    evidence: 'called by the bungie.net web app; probed with an API key and no user authentication'
-  },
-  'Undocumented.User.getBlizzardToSteamDestinyMigrationStatus': {
-    status: 'undocumented',
-    scopes: [],
-    access: 'retired',
-    note: 'Bungie answers that this route is retired.',
-    evidence: 'called by the bungie.net web app; probed with an API key and no user authentication'
-  },
-  'Undocumented.User.getCountsForCurrentUser': {
-    status: 'undocumented',
-    scopes: [],
-    access: 'retired',
-    note: 'Bungie answers that this route is retired.',
+    access: 'oauth-denied',
+    note: 'Denied to OAuth applications even with every scope the portal offers. Whether a bungie.net session cookie can call it has not been tested.',
     evidence: 'called by the bungie.net web app; probed with an API key and no user authentication'
   },
   'Undocumented.User.getCredentialTypesForAccount': {
     status: 'undocumented',
     scopes: [],
     access: 'web-session',
-    note: 'Denied to OAuth applications, but accepted with a bungie.net session cookie, so it can work from a browser extension or the site itself, never from a server application.',
+    note: 'Denied to OAuth applications, but accepted with a bungie.net session cookie, so it can work from a browser extension or the site itself, and not with an OAuth token.',
     evidence: 'called by the bungie.net web app; probed with an API key and no user authentication'
   },
   'Undocumented.User.getCurrentBungieNetUser': {
@@ -2475,28 +1825,21 @@ export const endpointMeta = {
     status: 'undocumented',
     scopes: [],
     access: 'web-session',
-    note: 'Denied to OAuth applications, but accepted with a bungie.net session cookie, so it can work from a browser extension or the site itself, never from a server application.',
+    note: 'Denied to OAuth applications, but accepted with a bungie.net session cookie, so it can work from a browser extension or the site itself, and not with an OAuth token.',
     evidence: 'called by the bungie.net web app; probed with an API key and no user authentication'
   },
   'Undocumented.User.getForumUser': {
     status: 'undocumented',
     scopes: [],
     access: 'web-session',
-    note: 'Denied to OAuth applications, but accepted with a bungie.net session cookie, so it can work from a browser extension or the site itself, never from a server application.',
-    evidence: 'called by the bungie.net web app; probed with an API key and no user authentication'
-  },
-  'Undocumented.User.getMarathonFriendInviteUrls': {
-    status: 'undocumented',
-    scopes: [],
-    access: 'broken',
-    note: 'Bungie answers with an error for every call.',
+    note: 'Denied to OAuth applications, but accepted with a bungie.net session cookie, so it can work from a browser extension or the site itself, and not with an OAuth token.',
     evidence: 'called by the bungie.net web app; probed with an API key and no user authentication'
   },
   'Undocumented.User.getMobileAppPairingsUncached': {
     status: 'undocumented',
     scopes: [],
     access: 'web-session',
-    note: 'Denied to OAuth applications, but accepted with a bungie.net session cookie, so it can work from a browser extension or the site itself, never from a server application.',
+    note: 'Denied to OAuth applications, but accepted with a bungie.net session cookie, so it can work from a browser extension or the site itself, and not with an OAuth token.',
     evidence: 'called by the bungie.net web app; probed with an API key and no user authentication'
   },
   'Undocumented.User.getNotificationSettings': {
@@ -2510,14 +1853,14 @@ export const endpointMeta = {
     status: 'undocumented',
     scopes: [],
     access: 'web-session',
-    note: 'Denied to OAuth applications, but accepted with a bungie.net session cookie, so it can work from a browser extension or the site itself, never from a server application.',
+    note: 'Denied to OAuth applications, but accepted with a bungie.net session cookie, so it can work from a browser extension or the site itself, and not with an OAuth token.',
     evidence: 'called by the bungie.net web app; probed with an API key and no user authentication'
   },
   'Undocumented.User.getSubscriptionStatusForCurrentUser': {
     status: 'undocumented',
     scopes: [],
     access: 'web-session',
-    note: 'Denied to OAuth applications, but accepted with a bungie.net session cookie, so it can work from a browser extension or the site itself, never from a server application.',
+    note: 'Denied to OAuth applications, but accepted with a bungie.net session cookie, so it can work from a browser extension or the site itself, and not with an OAuth token.',
     evidence: 'called by the bungie.net web app; probed with an API key and no user authentication'
   },
   'Undocumented.User.getUserBirthdayAndCountryAdmin': {
@@ -2545,7 +1888,7 @@ export const endpointMeta = {
     status: 'undocumented',
     scopes: [],
     access: 'web-session',
-    note: 'Denied to OAuth applications, but accepted with a bungie.net session cookie, so it can work from a browser extension or the site itself, never from a server application.',
+    note: 'Denied to OAuth applications, but accepted with a bungie.net session cookie, so it can work from a browser extension or the site itself, and not with an OAuth token.',
     evidence: 'called by the bungie.net web app; probed with an API key and no user authentication'
   },
   'Undocumented.User.registerMobileAppPair': {
@@ -2558,8 +1901,8 @@ export const endpointMeta = {
   'Undocumented.User.removeBirthdayAndCountryAdmin': {
     status: 'undocumented',
     scopes: [],
-    access: 'user-auth',
-    note: 'Answered WebAuthRequired to a call with only an API key, so it needs a signed-in user.',
+    access: 'web-session',
+    note: 'Denied to OAuth applications, but accepted with a bungie.net session cookie, so it can work from a browser extension or the site itself, and not with an OAuth token.',
     evidence: 'called by the bungie.net web app; probed with an API key and no user authentication'
   },
   'Undocumented.User.removePhoneNumber': {
@@ -2576,20 +1919,6 @@ export const endpointMeta = {
     note: 'Answered WebAuthRequired to a call with only an API key, so it needs a signed-in user.',
     evidence: 'called by the bungie.net web app; probed with an API key and no user authentication'
   },
-  'Undocumented.User.searchUsers': {
-    status: 'undocumented',
-    scopes: [],
-    access: 'retired',
-    note: 'Bungie answers that this route is retired.',
-    evidence: 'called by the bungie.net web app; probed with an API key and no user authentication'
-  },
-  'Undocumented.User.searchUsersPagedV2': {
-    status: 'undocumented',
-    scopes: [],
-    access: 'retired',
-    note: 'Bungie answers that this route is retired.',
-    evidence: 'called by the bungie.net web app; probed with an API key and no user authentication'
-  },
   'Undocumented.User.sendPhoneVerificationMessage': {
     status: 'undocumented',
     scopes: [],
@@ -2600,15 +1929,15 @@ export const endpointMeta = {
   'Undocumented.User.setAcknowledged': {
     status: 'undocumented',
     scopes: [],
-    access: 'user-auth',
-    note: 'Answered WebAuthRequired to a call with only an API key, so it needs a signed-in user.',
+    access: 'web-session',
+    note: 'Denied to OAuth applications, but accepted with a bungie.net session cookie, so it can work from a browser extension or the site itself, and not with an OAuth token.',
     evidence: 'called by the bungie.net web app; probed with an API key and no user authentication'
   },
   'Undocumented.User.unregisterMobileAppPair': {
     status: 'undocumented',
     scopes: [],
-    access: 'user-auth',
-    note: 'Answered WebAuthRequired to a call with only an API key, so it needs a signed-in user.',
+    access: 'web-session',
+    note: 'Denied to OAuth applications, but accepted with a bungie.net session cookie, so it can work from a browser extension or the site itself, and not with an OAuth token.',
     evidence: 'called by the bungie.net web app; probed with an API key and no user authentication'
   },
   'Undocumented.User.unsubscribeEmail': {
@@ -2649,8 +1978,8 @@ export const endpointMeta = {
   'Undocumented.User.updateUserAdmin': {
     status: 'undocumented',
     scopes: [],
-    access: 'user-auth',
-    note: 'Answered WebAuthRequired to a call with only an API key, so it needs a signed-in user.',
+    access: 'web-session',
+    note: 'Denied to OAuth applications, but accepted with a bungie.net session cookie, so it can work from a browser extension or the site itself, and not with an OAuth token.',
     evidence: 'called by the bungie.net web app; probed with an API key and no user authentication'
   },
   'Undocumented.User.updateUserAttributes': {
@@ -2663,8 +1992,8 @@ export const endpointMeta = {
   'Undocumented.User.validateBungieName': {
     status: 'undocumented',
     scopes: [],
-    access: 'restricted',
-    note: 'Denied with AccessNotPermittedByApplicationScope even when signed in with every scope the portal offers.',
+    access: 'web-session',
+    note: 'Denied to OAuth applications, but accepted with a bungie.net session cookie, so it can work from a browser extension or the site itself, and not with an OAuth token.',
     evidence: 'called by the bungie.net web app; probed with an API key and no user authentication'
   },
   'Undocumented.User.validateEmail': {
@@ -2678,7 +2007,7 @@ export const endpointMeta = {
     status: 'undocumented',
     scopes: [],
     access: 'web-session',
-    note: 'Denied to OAuth applications, but accepted with a bungie.net session cookie, so it can work from a browser extension or the site itself, never from a server application.',
+    note: 'Denied to OAuth applications, but accepted with a bungie.net session cookie, so it can work from a browser extension or the site itself, and not with an OAuth token.',
     evidence: 'called by the bungie.net web app; probed with an API key and no user authentication'
   }
 } as const satisfies Record<string, EndpointMeta>;

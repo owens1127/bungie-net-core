@@ -15,7 +15,7 @@ import { BungieNetResponse } from '../interfaces/BungieNetResponse.js';
 
 /**
  * Not in the published spec: found by reading the bungie.net web app, so it can
- * change or disappear without notice. The path parameters are unnamed and the
+ * change or disappear without notice. The path parameters are unnamed. The
  * response shape is unknown.
  * @undocumented
  * @access Answered to a call with only an API key. Key-only probe answer: Success.
@@ -28,7 +28,7 @@ export async function appCloudDump(http: BungieHttpProtocol): Promise<BungieNetR
 
 /**
  * Not in the published spec: found by reading the bungie.net web app, so it can
- * change or disappear without notice. The path parameters are unnamed and the
+ * change or disappear without notice. The path parameters are unnamed. The
  * response shape is unknown.
  * @undocumented
  * @access Answered to a call with only an API key. Key-only probe answer: Success.
@@ -47,10 +47,10 @@ export async function applicationSearch(http: BungieHttpProtocol, body?: unknown
 
 /**
  * Not in the published spec: found by reading the bungie.net web app, so it can
- * change or disappear without notice. The path parameters are unnamed and the
+ * change or disappear without notice. The path parameters are unnamed. The
  * response shape is unknown.
  * @undocumented
- * @access Answered WebAuthRequired to a call with only an API key, so it needs a signed-in user. Key-only probe answer: WebAuthRequired.
+ * @access Denied to OAuth applications, but accepted with a bungie.net session cookie, so it can work from a browser extension or the site itself, and not with an OAuth token. Key-only probe answer: WebAuthRequired.
  */
 export async function changeApiKeyStatus(
   http: BungieHttpProtocol,
@@ -71,10 +71,10 @@ export async function changeApiKeyStatus(
 
 /**
  * Not in the published spec: found by reading the bungie.net web app, so it can
- * change or disappear without notice. The path parameters are unnamed and the
+ * change or disappear without notice. The path parameters are unnamed. The
  * response shape is unknown.
  * @undocumented
- * @access Answered WebAuthRequired to a call with only an API key, so it needs a signed-in user. Key-only probe answer: WebAuthRequired.
+ * @access Denied to OAuth applications, but accepted with a bungie.net session cookie, so it can work from a browser extension or the site itself, and not with an OAuth token. Key-only probe answer: WebAuthRequired.
  */
 export async function createApiKey(
   http: BungieHttpProtocol,
@@ -94,7 +94,7 @@ export async function createApiKey(
 
 /**
  * Not in the published spec: found by reading the bungie.net web app, so it can
- * change or disappear without notice. The path parameters are unnamed and the
+ * change or disappear without notice. The path parameters are unnamed. The
  * response shape is unknown.
  * @undocumented
  * @access Answered WebAuthRequired to a call with only an API key, so it needs a signed-in user. Key-only probe answer: WebAuthRequired.
@@ -113,10 +113,10 @@ export async function createApplication(http: BungieHttpProtocol, body?: unknown
 
 /**
  * Not in the published spec: found by reading the bungie.net web app, so it can
- * change or disappear without notice. The path parameters are unnamed and the
+ * change or disappear without notice. The path parameters are unnamed. The
  * response shape is unknown.
  * @undocumented
- * @access Answered WebAuthRequired to a call with only an API key, so it needs a signed-in user. Key-only probe answer: WebAuthRequired.
+ * @access Denied to OAuth applications, but accepted with a bungie.net session cookie, so it can work from a browser extension or the site itself, and not with an OAuth token. Key-only probe answer: WebAuthRequired.
  */
 export async function editApplication(
   http: BungieHttpProtocol,
@@ -136,7 +136,7 @@ export async function editApplication(
 
 /**
  * Not in the published spec: found by reading the bungie.net web app, so it can
- * change or disappear without notice. The path parameters are unnamed and the
+ * change or disappear without notice. The path parameters are unnamed. The
  * response shape is unknown.
  * @undocumented
  * @access Answered to a call with only an API key. Key-only probe answer: ParameterNotFound.
@@ -158,7 +158,7 @@ export async function getAccessTokensFromCode(
 
 /**
  * Not in the published spec: found by reading the bungie.net web app, so it can
- * change or disappear without notice. The path parameters are unnamed and the
+ * change or disappear without notice. The path parameters are unnamed. The
  * response shape is unknown.
  * @undocumented
  * @access Answered to a call with only an API key. Key-only probe answer: ParameterNotFound.
@@ -180,7 +180,7 @@ export async function getAccessTokensFromRefreshToken(
 
 /**
  * Not in the published spec: found by reading the bungie.net web app, so it can
- * change or disappear without notice. The path parameters are unnamed and the
+ * change or disappear without notice. The path parameters are unnamed. The
  * response shape is unknown.
  * @undocumented
  * @access Answered to a call with only an API key. Key-only probe answer: Success.
@@ -196,24 +196,7 @@ export async function getApplication(
 
 /**
  * Not in the published spec: found by reading the bungie.net web app, so it can
- * change or disappear without notice. The path parameters are unnamed and the
- * response shape is unknown.
- * @undocumented
- * @access Denied to OAuth applications, and a signed-in bungie.net session answers InsufficientPrivileges, so it is for staff or specific accounts only. Key-only probe answer: WebAuthRequired.
- * @restricted A third-party application cannot call this route.
- */
-export async function getApplicationApiKeys(
-  http: BungieHttpProtocol,
-  pathParam1: string | number
-): Promise<BungieNetResponse<unknown>> {
-  const baseUrl = `https://www.bungie.net/Platform/App/ApplicationApiKeys/${pathParam1}/`;
-  const searchParams = undefined;
-  return await http<BungieNetResponse<unknown>>({ method: 'GET', baseUrl, searchParams, body: undefined });
-}
-
-/**
- * Not in the published spec: found by reading the bungie.net web app, so it can
- * change or disappear without notice. The path parameters are unnamed and the
+ * change or disappear without notice. The path parameters are unnamed. The
  * response shape is unknown.
  * @undocumented
  * @access Answered to a call with only an API key. Key-only probe answer: NotFound.
@@ -229,7 +212,7 @@ export async function getApplicationByApiKeyId(
 
 /**
  * Not in the published spec: found by reading the bungie.net web app, so it can
- * change or disappear without notice. The path parameters are unnamed and the
+ * change or disappear without notice. The path parameters are unnamed. The
  * response shape is unknown.
  * @undocumented
  * @access Answered to a call with only an API key. Key-only probe answer: Success.
@@ -245,89 +228,10 @@ export async function getApplicationDeviceTypeByApiKey(
 
 /**
  * Not in the published spec: found by reading the bungie.net web app, so it can
- * change or disappear without notice. The path parameters are unnamed and the
+ * change or disappear without notice. The path parameters are unnamed. The
  * response shape is unknown.
  * @undocumented
- * @access Denied to OAuth applications, and a signed-in bungie.net session answers InsufficientPrivileges, so it is for staff or specific accounts only. Key-only probe answer: WebAuthRequired.
- * @restricted A third-party application cannot call this route.
- */
-export async function getAuthorizationForUserAndApplication(
-  http: BungieHttpProtocol,
-  pathParam1: string | number,
-  pathParam2: string | number
-): Promise<BungieNetResponse<unknown>> {
-  const baseUrl = `https://www.bungie.net/Platform/App/Authorization/${pathParam1}/${pathParam2}/`;
-  const searchParams = undefined;
-  return await http<BungieNetResponse<unknown>>({ method: 'GET', baseUrl, searchParams, body: undefined });
-}
-
-/**
- * Not in the published spec: found by reading the bungie.net web app, so it can
- * change or disappear without notice. The path parameters are unnamed and the
- * response shape is unknown.
- * @undocumented
- * @access Denied to OAuth applications, and a signed-in bungie.net session answers InsufficientPrivileges, so it is for staff or specific accounts only. Key-only probe answer: WebAuthRequired.
- * @restricted A third-party application cannot call this route.
- */
-export async function getAuthorizations(
-  http: BungieHttpProtocol,
-  pathParam1: string | number,
-  query?: { currentPage?: string | number | boolean }
-): Promise<BungieNetResponse<unknown>> {
-  const baseUrl = `https://www.bungie.net/Platform/App/Authorizations/${pathParam1}/`;
-  const searchParams = new URLSearchParams();
-  if (query?.currentPage !== undefined) searchParams.append('currentPage', query.currentPage.toString());
-  return await http<BungieNetResponse<unknown>>({ method: 'GET', baseUrl, searchParams, body: undefined });
-}
-
-/**
- * Not in the published spec: found by reading the bungie.net web app, so it can
- * change or disappear without notice. The path parameters are unnamed and the
- * response shape is unknown.
- * @undocumented
- * @access No usable answer was observed.
- */
-export async function getOAuthClientCredentialToken(
-  http: BungieHttpProtocol,
-  body?: unknown
-): Promise<BungieNetResponse<unknown>> {
-  const baseUrl = `https://www.bungie.net/Platform/App/oauth/service/token/`;
-  const searchParams = undefined;
-  return await http<BungieNetResponse<unknown>, unknown>({
-    method: 'POST',
-    baseUrl,
-    searchParams,
-    body,
-    contentType: 'application/json'
-  });
-}
-
-/**
- * Not in the published spec: found by reading the bungie.net web app, so it can
- * change or disappear without notice. The path parameters are unnamed and the
- * response shape is unknown.
- * @undocumented
- * @access No usable answer was observed.
- */
-export async function getOAuthTokens(http: BungieHttpProtocol, body?: unknown): Promise<BungieNetResponse<unknown>> {
-  const baseUrl = `https://www.bungie.net/Platform/App/oauth/token/`;
-  const searchParams = undefined;
-  return await http<BungieNetResponse<unknown>, unknown>({
-    method: 'POST',
-    baseUrl,
-    searchParams,
-    body,
-    contentType: 'application/json'
-  });
-}
-
-/**
- * Not in the published spec: found by reading the bungie.net web app, so it can
- * change or disappear without notice. The path parameters are unnamed and the
- * response shape is unknown.
- * @undocumented
- * @access Denied with AccessNotPermittedByApplicationScope even when signed in with every scope the portal offers. Key-only probe answer: WebAuthRequired.
- * @restricted A third-party application cannot call this route.
+ * @access Denied to OAuth applications, but accepted with a bungie.net session cookie, so it can work from a browser extension or the site itself, and not with an OAuth token. Key-only probe answer: WebAuthRequired.
  */
 export async function privateApplicationSearch(
   http: BungieHttpProtocol,
@@ -346,10 +250,10 @@ export async function privateApplicationSearch(
 
 /**
  * Not in the published spec: found by reading the bungie.net web app, so it can
- * change or disappear without notice. The path parameters are unnamed and the
+ * change or disappear without notice. The path parameters are unnamed. The
  * response shape is unknown.
  * @undocumented
- * @access Answered WebAuthRequired to a call with only an API key, so it needs a signed-in user. Key-only probe answer: WebAuthRequired.
+ * @access Denied to OAuth applications, but accepted with a bungie.net session cookie, so it can work from a browser extension or the site itself, and not with an OAuth token. Key-only probe answer: WebAuthRequired.
  */
 export async function revokeAuthorization(
   http: BungieHttpProtocol,

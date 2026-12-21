@@ -2308,8 +2308,7 @@
    "required": [
     "credentialType",
     "credentialDisplayName",
-    "isPublic",
-    "credentialAsString"
+    "isPublic"
    ],
    "additionalProperties": false,
    "x-component": "schemas:User.Models.GetCredentialTypesForAccountResponse"

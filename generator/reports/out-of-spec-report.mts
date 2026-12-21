@@ -10,11 +10,17 @@ import {
   textPatches
 } from '../overrides.mjs';
 import { EndpointMeta } from '../model/endpoint-meta.mjs';
-import { ObservedCorrection, scopesOfferedToApplications } from '../overrides.mjs';
+import { HiddenRoute } from '../model/hidden-route.mjs';
+import { HiddenRouteAccess } from '../model/hidden-route-access.mjs';
+import { ObservedCorrection, scopesOfferedToApplications, undocumentedRoutePolicy } from '../overrides.mjs';
 
 /** Writes OUT_OF_SPEC.md, the human-readable record of everything this library knows beyond the published spec. */
 export class OutOfSpecReport {
-  constructor(private readonly hiddenRoutesFile: string, private readonly outputFile: string) {}
+  constructor(
+    private readonly hiddenRoutesFile: string,
+    private readonly outputFile: string,
+    private readonly access: HiddenRouteAccess
+  ) {}
 
   write(
     specVersion: string,
@@ -49,20 +55,16 @@ export class OutOfSpecReport {
         return `- \`${name}\`${detail ? ` (${detail})` : ''}`;
       });
 
-    const hiddenRoutes: {
-      operation: string;
-      method: string;
-      path: string;
-      access: string;
-      errorStatus: string | null;
-    }[] = JSON.parse(fs.readFileSync(this.hiddenRoutesFile, 'utf8'));
-    const hiddenByAccess = _.groupBy(hiddenRoutes, route => route.access);
-    const hiddenCountsByService = (access: string) =>
-      Object.entries(_.countBy(hiddenByAccess[access] ?? [], route => route.operation.split('.')[0]))
-        .sort(([a], [b]) => a.localeCompare(b))
-        .map(([service, count]) => `${service} ${count}`)
+    const hiddenRoutes: HiddenRoute[] = JSON.parse(fs.readFileSync(this.hiddenRoutesFile, 'utf8'));
+    const generated = hiddenRoutes.filter(route => !this.access.omittedBecause(route));
+    const omitted = hiddenRoutes.filter(route => this.access.omittedBecause(route));
+    const countByAccess = (routes: HiddenRoute[]) =>
+      Object.entries(_.countBy(routes, route => this.access.effective(route)))
+        .sort(([, a], [, b]) => b - a)
+        .map(([access, count]) => `${access} ${count}`)
         .join(', ');
 
+    const paragraph = (title: string, text: string) => [`## ${title}`, '', text, ''].join('\n');
     const section = (title: string, intro: string, rows: string[]) =>
       rows.length ? [`## ${title}`, '', intro, '', ...rows, ''].join('\n') : '';
 
@@ -135,19 +137,25 @@ export class OutOfSpecReport {
         'Routes the bungie.net site calls that the spec does not document',
         `The bungie.net web app calls ${
           hiddenRoutes.length
-        } routes that are not in the spec, found by reading its published JavaScript and probing each GET route with only an API key (the full inventory is generator/overrides.hidden-routes.json). Every one has a generated client under \`bungie-net-core/undocumented/<Service>\` with unnamed positional path parameters and an unknown response. ${
-          (hiddenByAccess['user-auth'] ?? []).length
-        } need a signed-in user (${hiddenCountsByService('user-auth')}). ${
-          (hiddenByAccess['retired'] ?? []).length + (hiddenByAccess['broken'] ?? []).length
-        } are retired or broken. ${(hiddenByAccess['restricted'] ?? []).length} answer as restricted. ${
-          hiddenRoutes.filter(route => route.method === 'POST').length
-        } are POST routes, which are never probed because a POST can write, so their classification is not reliable. These GET routes answered a probe with only an API key, so a third-party application may be able to call them, but nothing guarantees they keep working:`,
+        } routes that are not in the spec, found by reading its published JavaScript (the full inventory, with every probe answer, is generator/overrides.hidden-routes.json). ${
+          generated.length
+        } have a generated client under \`bungie-net-core/undocumented/<Service>\` with unnamed positional path parameters; where a live response was captured the response is typed, and otherwise it is unknown. What they need: ${countByAccess(
+          generated
+        )}. Each function's JSDoc and \`endpointMeta\` say which. None is supported, and Bungie can change or remove any of them without notice. Routes that need only an API key:`,
         _.sortBy(
-          (hiddenByAccess['key-only'] ?? []).filter(route => route.method === 'GET'),
+          generated.filter(route => this.access.effective(route) === 'key-only'),
           route => route.operation
         ).map(
           route => `- \`${route.operation}\` \`${route.method} ${route.path}\` (${route.errorStatus ?? 'no status'})`
         )
+      ),
+      paragraph(
+        'Undocumented routes with no generated client',
+        `Left out by undocumentedRoutePolicy in generator/overrides.mts (${undocumentedRoutePolicy.evidence}). ${
+          omitted.length
+        } routes: ${Object.entries(_.countBy(omitted, route => this.access.omittedBecause(route) ?? ''))
+          .map(([reason, count]) => `${count} ${reason}`)
+          .join(', ')}.`
       ),
       section(
         'Known undocumented endpoints',

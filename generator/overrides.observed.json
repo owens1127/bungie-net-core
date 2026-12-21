@@ -3993,5 +3993,11 @@
     "property": "cTypes",
     "valueType": "array:string",
     "evidence": "observed as an empty array in Content.searchContentWithText responses (variants capture); typed string[] because it echoes the content types the caller filters by"
+  },
+  {
+    "kind": "optional",
+    "component": "User.Models.GetCredentialTypesForAccountResponse",
+    "property": "credentialAsString",
+    "evidence": "absent from a live response of an undocumented route that otherwise matches this model (2026-12-21)"
   }
 ]

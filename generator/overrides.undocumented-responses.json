@@ -1,0 +1,874 @@
+{
+  "Activity.GetEntitiesFollowedByCurrentUserV2": {
+    "schema": {
+      "type": "object",
+      "properties": {
+        "results": {
+          "type": "array",
+          "items": {}
+        },
+        "totalResults": {
+          "type": "number"
+        },
+        "hasMore": {
+          "type": "boolean"
+        },
+        "query": {
+          "type": "object",
+          "properties": {
+            "itemsPerPage": {
+              "type": "number"
+            },
+            "currentPage": {
+              "type": "number"
+            }
+          }
+        },
+        "useTotalResults": {
+          "type": "boolean"
+        }
+      }
+    },
+    "evidence": "inferred from one live response while signed in, 2026-12-21"
+  },
+  "CompanionPermission.GetGroupPermission": {
+    "schema": {
+      "type": "boolean"
+    },
+    "evidence": "inferred from one live response while signed in, 2026-12-21"
+  },
+  "CompanionPermission.GetPermission": {
+    "schema": {
+      "type": "boolean"
+    },
+    "evidence": "inferred from one live response while signed in, 2026-12-21"
+  },
+  "CrossSave.GetCrossSavePairingStatus": {
+    "schema": {
+      "type": "object",
+      "properties": {
+        "primaryMembershipId": {
+          "type": "string"
+        },
+        "primaryMembershipType": {
+          "type": "number"
+        },
+        "overriddenProfiles": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "membershipTypeOverridden": {
+                "type": "number"
+              },
+              "membershipIdOverridden": {
+                "type": "string"
+              }
+            }
+          }
+        },
+        "profiles": {
+          "type": "object",
+          "properties": {
+            "TigerSteam": {
+              "type": "object",
+              "properties": {
+                "platformDisplayName": {
+                  "type": "string"
+                },
+                "membershipId": {
+                  "type": "string"
+                },
+                "linkedCredentialType": {
+                  "type": "number"
+                },
+                "platformMembershipType": {
+                  "type": "number"
+                },
+                "roleMappings": {
+                  "type": "number"
+                },
+                "pairabilityStatus": {
+                  "type": "object",
+                  "properties": {
+                    "canBePrimary": {
+                      "type": "boolean"
+                    },
+                    "isDestiny2Playable": {
+                      "type": "boolean"
+                    },
+                    "canCrossSave": {
+                      "type": "boolean"
+                    }
+                  }
+                }
+              }
+            },
+            "TigerStadia": {
+              "type": "object",
+              "properties": {
+                "platformDisplayName": {
+                  "type": "string"
+                },
+                "membershipId": {
+                  "type": "string"
+                },
+                "linkedCredentialType": {
+                  "type": "number"
+                },
+                "platformMembershipType": {
+                  "type": "number"
+                },
+                "roleMappings": {
+                  "type": "number"
+                },
+                "pairabilityStatus": {
+                  "type": "object",
+                  "properties": {
+                    "canBePrimary": {
+                      "type": "boolean"
+                    },
+                    "isDestiny2Playable": {
+                      "type": "boolean"
+                    },
+                    "canCrossSave": {
+                      "type": "boolean"
+                    }
+                  }
+                }
+              }
+            },
+            "TigerEgs": {
+              "type": "object",
+              "properties": {
+                "platformDisplayName": {
+                  "type": "string"
+                },
+                "membershipId": {
+                  "type": "string"
+                },
+                "linkedCredentialType": {
+                  "type": "number"
+                },
+                "platformMembershipType": {
+                  "type": "number"
+                },
+                "roleMappings": {
+                  "type": "number"
+                },
+                "pairabilityStatus": {
+                  "type": "object",
+                  "properties": {
+                    "canBePrimary": {
+                      "type": "boolean"
+                    },
+                    "isDestiny2Playable": {
+                      "type": "boolean"
+                    },
+                    "canCrossSave": {
+                      "type": "boolean"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "membershipsMissingOverrides": {
+          "type": "object",
+          "properties": {
+            "TigerStadia": {
+              "type": "string"
+            },
+            "TigerEgs": {
+              "type": "string"
+            }
+          }
+        }
+      }
+    },
+    "evidence": "inferred from one live response while signed in, 2026-12-21"
+  },
+  "Ignore.GetIgnoreStatusForPost": {
+    "schema": {
+      "type": "number"
+    },
+    "evidence": "inferred from one live response while signed in, 2026-12-21"
+  },
+  "Ignore.GetIgnoreStatusForUser": {
+    "schema": {
+      "type": "number"
+    },
+    "evidence": "inferred from one live response while signed in, 2026-12-21"
+  },
+  "Ignore.GlobalIgnoreImportsAvailable": {
+    "schema": {
+      "type": "number"
+    },
+    "evidence": "inferred from one live response while signed in, 2026-12-21"
+  },
+  "Ignore.MyLastReport": {
+    "schema": {
+      "type": "object",
+      "properties": {
+        "membershipId": {
+          "type": "string"
+        },
+        "banSourceType": {
+          "type": "number"
+        }
+      }
+    },
+    "evidence": "inferred from one live response while signed in, 2026-12-21"
+  },
+  "Notification.GetRealTimeEvents": {
+    "schema": {
+      "type": "object",
+      "properties": {
+        "seq": {
+          "type": "number"
+        },
+        "tab": {
+          "type": "number"
+        },
+        "replaced": {
+          "type": "boolean"
+        },
+        "events": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "eventType": {
+                "type": "number"
+              },
+              "notificationCount": {
+                "type": "number"
+              }
+            }
+          }
+        }
+      }
+    },
+    "evidence": "inferred from one live response while signed in, 2026-12-21"
+  },
+  "Notification.GetRecentNotifications": {
+    "schema": {
+      "type": "object",
+      "properties": {
+        "notifications": {
+          "type": "array",
+          "items": {}
+        },
+        "invitations": {
+          "type": "object",
+          "properties": {}
+        },
+        "tagActivityCount": {
+          "type": "number"
+        },
+        "groupActivityCount": {
+          "type": "number"
+        }
+      }
+    },
+    "evidence": "inferred from one live response while signed in, 2026-12-21"
+  },
+  "PnP.GetEncodedInviteUrlSequence": {
+    "schema": {
+      "type": "object",
+      "properties": {
+        "responseStatus": {
+          "type": "number"
+        },
+        "encodedSequence": {
+          "type": "string"
+        }
+      }
+    },
+    "evidence": "inferred from one live response while signed in, 2026-12-21"
+  },
+  "PnP.GetPlayerContext": {
+    "schema": {
+      "type": "object",
+      "properties": {
+        "responseStatus": {
+          "type": "number"
+        }
+      }
+    },
+    "evidence": "inferred from one live response while signed in, 2026-12-21"
+  },
+  "PnP.GetPlayerContextWithEncodedMembershipId": {
+    "schema": {
+      "type": "object",
+      "properties": {
+        "responseStatus": {
+          "type": "number"
+        }
+      }
+    },
+    "evidence": "inferred from one live response while signed in, 2026-12-21"
+  },
+  "Renderer.Destiny2Entitlements": {
+    "schema": {
+      "type": "object",
+      "properties": {
+        "Entitlements": {
+          "type": "object",
+          "properties": {
+            "platformEntitlements": {
+              "type": "object",
+              "properties": {
+                "TigerEgs": {
+                  "type": "object",
+                  "properties": {
+                    "dateEntitlementsRefreshed": {
+                      "type": "string"
+                    },
+                    "gameVersions": {
+                      "type": "number"
+                    },
+                    "subscriptions": {
+                      "type": "number"
+                    }
+                  }
+                },
+                "TigerSteam": {
+                  "type": "object",
+                  "properties": {
+                    "dateEntitlementsRefreshed": {
+                      "type": "string"
+                    },
+                    "gameVersions": {
+                      "type": "number"
+                    },
+                    "subscriptions": {
+                      "type": "number"
+                    }
+                  }
+                },
+                "TigerStadia": {
+                  "type": "object",
+                  "properties": {
+                    "dateEntitlementsRefreshed": {
+                      "type": "string"
+                    },
+                    "gameVersions": {
+                      "type": "number"
+                    },
+                    "subscriptions": {
+                      "type": "number"
+                    }
+                  }
+                }
+              }
+            },
+            "platformEntitlementsByMarketplace": {
+              "type": "object",
+              "properties": {
+                "Bungie": {
+                  "type": "object",
+                  "properties": {
+                    "dateEntitlementsRefreshed": {
+                      "type": "string"
+                    },
+                    "gameVersions": {
+                      "type": "number"
+                    },
+                    "subscriptions": {
+                      "type": "number"
+                    }
+                  }
+                },
+                "PC_Egs": {
+                  "type": "object",
+                  "properties": {
+                    "dateEntitlementsRefreshed": {
+                      "type": "string"
+                    },
+                    "gameVersions": {
+                      "type": "number"
+                    },
+                    "subscriptions": {
+                      "type": "number"
+                    }
+                  }
+                },
+                "PC_Steam": {
+                  "type": "object",
+                  "properties": {
+                    "dateEntitlementsRefreshed": {
+                      "type": "string"
+                    },
+                    "gameVersions": {
+                      "type": "number"
+                    },
+                    "subscriptions": {
+                      "type": "number"
+                    }
+                  }
+                },
+                "PC_Stadia": {
+                  "type": "object",
+                  "properties": {
+                    "dateEntitlementsRefreshed": {
+                      "type": "string"
+                    },
+                    "gameVersions": {
+                      "type": "number"
+                    },
+                    "subscriptions": {
+                      "type": "number"
+                    }
+                  }
+                },
+                "PC_MicrosoftStore": {
+                  "type": "object",
+                  "properties": {
+                    "dateEntitlementsRefreshed": {
+                      "type": "string"
+                    },
+                    "gameVersions": {
+                      "type": "number"
+                    },
+                    "subscriptions": {
+                      "type": "number"
+                    }
+                  }
+                }
+              }
+            },
+            "profileSeasons": {
+              "type": "object",
+              "additionalProperties": {
+                "type": "object",
+                "properties": {
+                  "dateRefreshed": {
+                    "type": "string"
+                  },
+                  "lastPlatformRefreshed": {
+                    "type": "number"
+                  },
+                  "seasons": {
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "properties": {
+                        "seasonHash": {
+                          "type": "number"
+                        },
+                        "purchased": {
+                          "type": "boolean"
+                        },
+                        "usableOnPlatforms": {
+                          "type": "array",
+                          "items": {
+                            "type": "number"
+                          }
+                        },
+                        "grantedBySubscriptions": {
+                          "type": "number"
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "evidence": "inferred from one live response while signed in, 2026-12-21"
+  },
+  "Tokens.EververseChangePurchaseHistory": {
+    "schema": {
+      "type": "object",
+      "properties": {
+        "results": {
+          "type": "array",
+          "items": {}
+        },
+        "totalResults": {
+          "type": "number"
+        },
+        "hasMore": {
+          "type": "boolean"
+        },
+        "query": {
+          "type": "object",
+          "properties": {
+            "itemsPerPage": {
+              "type": "number"
+            },
+            "currentPage": {
+              "type": "number"
+            }
+          }
+        },
+        "useTotalResults": {
+          "type": "boolean"
+        }
+      }
+    },
+    "evidence": "inferred from one live response while signed in, 2026-12-21"
+  },
+  "Tokens.GetCurrentUserOfferHistory": {
+    "schema": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "OfferKey": {
+            "type": "string"
+          },
+          "OfferDisplayName": {
+            "type": "string"
+          },
+          "OfferDisplayDetail": {
+            "type": "string"
+          },
+          "OfferImagePath": {
+            "type": "string"
+          },
+          "OfferPurchaseDate": {
+            "type": "string"
+          },
+          "OfferQuantity": {
+            "type": "number"
+          },
+          "ConsumableQuantity": {
+            "type": "number"
+          },
+          "RedeemType": {
+            "type": "number"
+          },
+          "GrantedPlatformCode": {
+            "type": "boolean"
+          },
+          "TitleKey": {
+            "type": "number"
+          }
+        }
+      }
+    },
+    "evidence": "inferred from one live response while signed in, 2026-12-21"
+  },
+  "Tokens.GetCurrentUserThrottleState": {
+    "schema": {
+      "type": "object",
+      "properties": {
+        "IsThrottled": {
+          "type": "boolean"
+        },
+        "ThrottleExpires": {
+          "type": "string"
+        },
+        "NumberOfFailedAttemptsToday": {
+          "type": "number"
+        },
+        "MaximumFailedAttemptsPerDay": {
+          "type": "number"
+        },
+        "AgeVerificationState": {
+          "type": "boolean"
+        }
+      }
+    },
+    "evidence": "inferred from one live response while signed in, 2026-12-21"
+  },
+  "Tokens.MarketplacePlatformCodeOfferHistory": {
+    "schema": {
+      "type": "array",
+      "items": {}
+    },
+    "evidence": "inferred from one live response while signed in, 2026-12-21"
+  },
+  "User.GetAvailableAvatars": {
+    "schema": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "string"
+      }
+    },
+    "evidence": "inferred from one live response while signed in, 2026-12-21"
+  },
+  "User.GetCredentialTypesForAccount": {
+    "model": "User.Models.GetCredentialTypesForAccountResponse",
+    "array": true,
+    "evidence": "inferred from one live response while signed in, 2026-12-21"
+  },
+  "User.GetCurrentBungieNetUser": {
+    "model": "User.GeneralUser",
+    "array": false,
+    "evidence": "inferred from one live response while signed in, 2026-12-21"
+  },
+  "User.GetCurrentUser": {
+    "schema": {
+      "type": "object",
+      "properties": {
+        "user": {
+          "x-model": "User.GeneralUser"
+        },
+        "email": {
+          "type": "string"
+        },
+        "emailStatus": {
+          "type": "number"
+        },
+        "emailUsage": {
+          "type": "string"
+        },
+        "emailSubscriptions": {
+          "type": "string"
+        },
+        "blizzardDisplayName": {
+          "type": "string"
+        },
+        "steamDisplayName": {
+          "type": "string"
+        },
+        "stadiaDisplayName": {
+          "type": "string"
+        },
+        "twitchDisplayName": {
+          "type": "string"
+        },
+        "egsDisplayName": {
+          "type": "string"
+        },
+        "userAcls": {
+          "type": "array",
+          "items": {
+            "type": "number"
+          }
+        },
+        "showGamertagPublic": {
+          "type": "boolean"
+        },
+        "showFacebookPublic": {
+          "type": "boolean"
+        },
+        "showPsnPublic": {
+          "type": "boolean"
+        },
+        "showBlizzardPublic": {
+          "type": "boolean"
+        },
+        "showSteamPublic": {
+          "type": "boolean"
+        },
+        "showStadiaPublic": {
+          "type": "boolean"
+        },
+        "showTwitchPublic": {
+          "type": "boolean"
+        },
+        "showEgsPublic": {
+          "type": "boolean"
+        },
+        "publicCredentialTypes": {
+          "type": "array",
+          "items": {
+            "type": "number"
+          }
+        },
+        "crossSaveCredentialTypes": {
+          "type": "array",
+          "items": {
+            "type": "number"
+          }
+        },
+        "isThemeLight": {
+          "type": "boolean"
+        },
+        "adultMode": {
+          "type": "boolean"
+        },
+        "userResearchStatusFlags": {
+          "type": "string"
+        },
+        "privacy": {
+          "type": "number"
+        },
+        "hideDestinyData": {
+          "type": "boolean"
+        },
+        "pmToastsEnabled": {
+          "type": "boolean"
+        },
+        "privacyVersion": {
+          "type": "number"
+        },
+        "rejectAllFriendRequests": {
+          "type": "boolean"
+        },
+        "birthDate": {
+          "type": "string"
+        },
+        "countryOfResidence": {
+          "type": "string"
+        },
+        "adminBirthDateChanges": {
+          "type": "number"
+        },
+        "adminCountryChanges": {
+          "type": "number"
+        },
+        "userBirthDateChanges": {
+          "type": "number"
+        },
+        "userCountryChanges": {
+          "type": "number"
+        }
+      }
+    },
+    "evidence": "inferred from one live response while signed in, 2026-12-21"
+  },
+  "User.GetCurrentUserAuthContextState": {
+    "schema": {
+      "type": "object",
+      "properties": {
+        "MembershipId": {
+          "type": "string"
+        },
+        "DeviceType": {
+          "type": "number"
+        },
+        "AuthProvider": {
+          "type": "number"
+        },
+        "Scope": {
+          "type": "number"
+        },
+        "IsOAuth": {
+          "type": "boolean"
+        }
+      }
+    },
+    "evidence": "inferred from one live response while signed in, 2026-12-21"
+  },
+  "User.GetForumUser": {
+    "schema": {
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string"
+        },
+        "email": {
+          "type": "string"
+        },
+        "displayName": {
+          "type": "string"
+        },
+        "uniqueName": {
+          "type": "string"
+        },
+        "profilePicturePath": {
+          "type": "string"
+        }
+      }
+    },
+    "evidence": "inferred from one live response while signed in, 2026-12-21"
+  },
+  "User.GetMobileAppPairingsUncached": {
+    "schema": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "AppInstallationId": {
+            "type": "string"
+          },
+          "AppType": {
+            "type": "string"
+          },
+          "DeviceName": {
+            "type": "string"
+          },
+          "DeviceType": {
+            "type": "number"
+          },
+          "MembershipId": {
+            "type": "string"
+          },
+          "MembershipType": {
+            "type": "number"
+          },
+          "PairId": {
+            "type": "string"
+          },
+          "PairingDate": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "evidence": "inferred from one live response while signed in, 2026-12-21"
+  },
+  "User.GetNotificationSettings": {
+    "schema": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "notificationSettingId": {
+            "type": "string"
+          },
+          "membershipId": {
+            "type": "string"
+          },
+          "optInFlags": {
+            "type": "string"
+          },
+          "scheduleFlags": {
+            "type": "number"
+          },
+          "notificationMethod": {
+            "type": "string"
+          },
+          "notificationType": {
+            "type": "string"
+          },
+          "displayName": {
+            "type": "string"
+          },
+          "settingDescription": {
+            "type": "string"
+          },
+          "possibleMethods": {
+            "type": "number"
+          },
+          "grouping": {
+            "type": "number"
+          }
+        }
+      }
+    },
+    "evidence": "inferred from one live response while signed in, 2026-12-21"
+  },
+  "User.GetSmsValidationStatus": {
+    "schema": {
+      "type": "object",
+      "properties": {
+        "phoneStatus": {
+          "type": "number"
+        }
+      }
+    },
+    "evidence": "inferred from one live response while signed in, 2026-12-21"
+  },
+  "User.GetSubscriptionStatusForCurrentUser": {
+    "schema": {
+      "type": "boolean"
+    },
+    "evidence": "inferred from one live response while signed in, 2026-12-21"
+  },
+  "User.NameChangesAvailable": {
+    "schema": {
+      "type": "number"
+    },
+    "evidence": "inferred from one live response while signed in, 2026-12-21"
+  }
+}

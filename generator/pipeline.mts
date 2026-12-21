@@ -12,7 +12,8 @@ import { MetaFileGenerator } from './generators/meta-file-generator.mjs';
 import { UndocumentedEndpointGenerator } from './generators/undocumented-endpoint-generator.mjs';
 import { ModelGenerator } from './generators/model-generator.mjs';
 import { EndpointMeta } from './model/endpoint-meta.mjs';
-import { ObservedCorrection, optionalProperties, textPatches } from './overrides.mjs';
+import { HiddenRouteAccess } from './model/hidden-route-access.mjs';
+import { ObservedCorrection, optionalProperties, textPatches, undocumentedRoutePolicy } from './overrides.mjs';
 import { OutOfSpecReport } from './reports/out-of-spec-report.mjs';
 import { ComponentTree } from './spec/component-tree.mjs';
 import { OperationCatalog } from './spec/operation-catalog.mjs';
@@ -26,6 +27,7 @@ export interface GeneratorPaths {
   observedCorrectionsFile: string;
   manifestTablesFile: string;
   hiddenRoutesFile: string;
+  undocumentedResponsesFile: string;
   outOfSpecReportFile: string;
   jsonSchemaFile: string;
   /** Everything the generator writes under src, removed before each run. */
@@ -89,17 +91,19 @@ export class GeneratorPipeline {
       comments,
       imports,
       writer,
-      fileHeader
+      fileHeader,
+      resolver,
+      this.paths.undocumentedResponsesFile,
+      new HiddenRouteAccess(undocumentedRoutePolicy)
     ).generate();
     new MetaFileGenerator(writer).generate({ ...endpointMeta, ...undocumentedMeta });
 
     new JsonSchemaGenerator(reader, optionality).generate(operationsByTag, this.paths.jsonSchemaFile);
-    new OutOfSpecReport(this.paths.hiddenRoutesFile, this.paths.outOfSpecReportFile).write(
-      doc.info.version,
-      endpointMeta,
-      observed,
-      stale
-    );
+    new OutOfSpecReport(
+      this.paths.hiddenRoutesFile,
+      this.paths.outOfSpecReportFile,
+      new HiddenRouteAccess(undocumentedRoutePolicy)
+    ).write(doc.info.version, endpointMeta, observed, stale);
     new ManifestTypesGenerator(imports, writer, fileHeader, this.paths.manifestTablesFile).generate(
       tree.withManifestTable(),
       observed

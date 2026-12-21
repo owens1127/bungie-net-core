@@ -15,10 +15,10 @@ import { BungieNetResponse } from '../interfaces/BungieNetResponse.js';
 
 /**
  * Not in the published spec: found by reading the bungie.net web app, so it can
- * change or disappear without notice. The path parameters are unnamed and the
+ * change or disappear without notice. The path parameters are unnamed. The
  * response shape is unknown.
  * @undocumented
- * @access Answered WebAuthRequired to a call with only an API key, so it needs a signed-in user. Key-only probe answer: WebAuthRequired.
+ * @access Denied to OAuth applications, but accepted with a bungie.net session cookie, so it can work from a browser extension or the site itself, and not with an OAuth token. Key-only probe answer: WebAuthRequired.
  */
 export async function alterApprovalState(
   http: BungieHttpProtocol,
@@ -38,10 +38,10 @@ export async function alterApprovalState(
 
 /**
  * Not in the published spec: found by reading the bungie.net web app, so it can
- * change or disappear without notice. The path parameters are unnamed and the
+ * change or disappear without notice. The path parameters are unnamed. The
  * response shape is unknown.
  * @undocumented
- * @access Answered WebAuthRequired to a call with only an API key, so it needs a signed-in user. Key-only probe answer: WebAuthRequired.
+ * @access Denied to OAuth applications, but accepted with a bungie.net session cookie, so it can work from a browser extension or the site itself, and not with an OAuth token. Key-only probe answer: WebAuthRequired.
  */
 export async function editContent(
   http: BungieHttpProtocol,
@@ -61,25 +61,7 @@ export async function editContent(
 
 /**
  * Not in the published spec: found by reading the bungie.net web app, so it can
- * change or disappear without notice. The path parameters are unnamed and the
- * response shape is unknown.
- * @undocumented
- * @access Bungie answers that this route is retired. Key-only probe answer: WebAuthRequired.
- */
-export async function getApprovalQueue(
-  http: BungieHttpProtocol,
-  pathParam1: string | number,
-  pathParam2: string | number,
-  pathParam3: string | number
-): Promise<BungieNetResponse<unknown>> {
-  const baseUrl = `https://www.bungie.net/Platform/CommunityContent/Queue/${pathParam1}/${pathParam2}/${pathParam3}/`;
-  const searchParams = undefined;
-  return await http<BungieNetResponse<unknown>>({ method: 'GET', baseUrl, searchParams, body: undefined });
-}
-
-/**
- * Not in the published spec: found by reading the bungie.net web app, so it can
- * change or disappear without notice. The path parameters are unnamed and the
+ * change or disappear without notice. The path parameters are unnamed. The
  * response shape is unknown.
  * @undocumented
  * @access Answered WebAuthRequired to a call with only an API key, so it needs a signed-in user. Key-only probe answer: WebAuthRequired.

@@ -15,7 +15,7 @@ import { BungieNetResponse } from '../interfaces/BungieNetResponse.js';
 
 /**
  * Not in the published spec: found by reading the bungie.net web app, so it can
- * change or disappear without notice. The path parameters are unnamed and the
+ * change or disappear without notice. The path parameters are unnamed. The
  * response shape is unknown.
  * @undocumented
  * @access Answered to a call with only an API key. Key-only probe answer: Success.

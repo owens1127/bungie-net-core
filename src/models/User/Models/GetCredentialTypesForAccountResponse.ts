@@ -18,5 +18,5 @@ export interface GetCredentialTypesForAccountResponse {
   readonly credentialType: BungieCredentialType;
   readonly credentialDisplayName: string;
   readonly isPublic: boolean;
-  readonly credentialAsString: string;
+  readonly credentialAsString?: string;
 }

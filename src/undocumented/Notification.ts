@@ -13,61 +13,70 @@
 import { BungieHttpProtocol } from '../index.js';
 import { BungieNetResponse } from '../interfaces/BungieNetResponse.js';
 
+export type GetRealTimeEventsResponse = {
+  readonly seq?: number;
+  readonly tab?: number;
+  readonly replaced?: boolean;
+  readonly events?: { readonly eventType?: number; readonly notificationCount?: number }[];
+};
 /**
  * Not in the published spec: found by reading the bungie.net web app, so it can
- * change or disappear without notice. The path parameters are unnamed and the
- * response shape is unknown.
+ * change or disappear without notice. The path parameters are unnamed. The
+ * response type was inferred from one live response, so every property is optional.
  * @undocumented
- * @access Denied to OAuth applications, but accepted with a bungie.net session cookie, so it can work from a browser extension or the site itself, never from a server application. Key-only probe answer: WebAuthRequired.
+ * @access Denied to OAuth applications, but accepted with a bungie.net session cookie, so it can work from a browser extension or the site itself, and not with an OAuth token. Key-only probe answer: WebAuthRequired.
  */
 export async function getRealTimeEvents(
   http: BungieHttpProtocol,
   pathParam1: string | number,
   pathParam2: string | number,
   query?: { timeout?: string | number | boolean }
-): Promise<BungieNetResponse<unknown>> {
+): Promise<BungieNetResponse<GetRealTimeEventsResponse>> {
   const baseUrl = `https://www.bungie.net/Platform/Notification/Events/${pathParam1}/${pathParam2}/`;
   const searchParams = new URLSearchParams();
   if (query?.timeout !== undefined) searchParams.append('timeout', query.timeout.toString());
-  return await http<BungieNetResponse<unknown>>({ method: 'GET', baseUrl, searchParams, body: undefined });
+  return await http<BungieNetResponse<GetRealTimeEventsResponse>>({
+    method: 'GET',
+    baseUrl,
+    searchParams,
+    body: undefined
+  });
 }
 
+export type GetRecentNotificationsResponse = {
+  readonly notifications?: unknown[];
+  readonly invitations?: Record<string, unknown>;
+  readonly tagActivityCount?: number;
+  readonly groupActivityCount?: number;
+};
 /**
  * Not in the published spec: found by reading the bungie.net web app, so it can
- * change or disappear without notice. The path parameters are unnamed and the
- * response shape is unknown.
- * @undocumented
- * @access Bungie answers that this route is retired. Key-only probe answer: WebAuthRequired.
- */
-export async function getRecentNotificationCount(http: BungieHttpProtocol): Promise<BungieNetResponse<unknown>> {
-  const baseUrl = `https://www.bungie.net/Platform/Notification/GetCount/`;
-  const searchParams = undefined;
-  return await http<BungieNetResponse<unknown>>({ method: 'GET', baseUrl, searchParams, body: undefined });
-}
-
-/**
- * Not in the published spec: found by reading the bungie.net web app, so it can
- * change or disappear without notice. The path parameters are unnamed and the
- * response shape is unknown.
+ * change or disappear without notice. The path parameters are unnamed. The
+ * response type was inferred from one live response, so every property is optional.
  * @undocumented
  * @access Accepted a signed-in OAuth token carrying every scope the portal offers. Key-only probe answer: WebAuthRequired.
  */
 export async function getRecentNotifications(
   http: BungieHttpProtocol,
   query?: { format?: string | number | boolean }
-): Promise<BungieNetResponse<unknown>> {
+): Promise<BungieNetResponse<GetRecentNotificationsResponse>> {
   const baseUrl = `https://www.bungie.net/Platform/Notification/GetRecent/`;
   const searchParams = new URLSearchParams();
   if (query?.format !== undefined) searchParams.append('format', query.format.toString());
-  return await http<BungieNetResponse<unknown>>({ method: 'GET', baseUrl, searchParams, body: undefined });
+  return await http<BungieNetResponse<GetRecentNotificationsResponse>>({
+    method: 'GET',
+    baseUrl,
+    searchParams,
+    body: undefined
+  });
 }
 
 /**
  * Not in the published spec: found by reading the bungie.net web app, so it can
- * change or disappear without notice. The path parameters are unnamed and the
+ * change or disappear without notice. The path parameters are unnamed. The
  * response shape is unknown.
  * @undocumented
- * @access Denied to OAuth applications, but accepted with a bungie.net session cookie, so it can work from a browser extension or the site itself, never from a server application. Key-only probe answer: WebAuthRequired.
+ * @access Denied to OAuth applications, but accepted with a bungie.net session cookie, so it can work from a browser extension or the site itself, and not with an OAuth token. Key-only probe answer: WebAuthRequired.
  */
 export async function resetNotification(http: BungieHttpProtocol): Promise<BungieNetResponse<unknown>> {
   const baseUrl = `https://www.bungie.net/Platform/Notification/Reset/`;
@@ -77,7 +86,7 @@ export async function resetNotification(http: BungieHttpProtocol): Promise<Bungi
 
 /**
  * Not in the published spec: found by reading the bungie.net web app, so it can
- * change or disappear without notice. The path parameters are unnamed and the
+ * change or disappear without notice. The path parameters are unnamed. The
  * response shape is unknown.
  * @undocumented
  * @access Answered WebAuthRequired to a call with only an API key, so it needs a signed-in user. Key-only probe answer: WebAuthRequired.

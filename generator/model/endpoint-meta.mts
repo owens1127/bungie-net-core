@@ -5,6 +5,7 @@ export type ObservedAccess =
   | 'user-auth'
   | 'signed-in'
   | 'web-session'
+  | 'oauth-denied'
   | 'key-only'
   | 'restricted'
   | 'retired'

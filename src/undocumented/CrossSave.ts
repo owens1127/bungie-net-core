@@ -15,7 +15,7 @@ import { BungieNetResponse } from '../interfaces/BungieNetResponse.js';
 
 /**
  * Not in the published spec: found by reading the bungie.net web app, so it can
- * change or disappear without notice. The path parameters are unnamed and the
+ * change or disappear without notice. The path parameters are unnamed. The
  * response shape is unknown.
  * @undocumented
  * @access Answered WebAuthRequired to a call with only an API key, so it needs a signed-in user. Key-only probe answer: WebAuthRequired.
@@ -39,10 +39,10 @@ export async function clearCrossSavePairing(
 
 /**
  * Not in the published spec: found by reading the bungie.net web app, so it can
- * change or disappear without notice. The path parameters are unnamed and the
+ * change or disappear without notice. The path parameters are unnamed. The
  * response shape is unknown.
  * @undocumented
- * @access Denied to OAuth applications, but accepted with a bungie.net session cookie, so it can work from a browser extension or the site itself, never from a server application. Key-only probe answer: WebAuthRequired.
+ * @access Denied to OAuth applications, but accepted with a bungie.net session cookie, so it can work from a browser extension or the site itself, and not with an OAuth token. Key-only probe answer: WebAuthRequired.
  */
 export async function getCrossSavePairValidationStatus(
   http: BungieHttpProtocol,
@@ -54,25 +54,79 @@ export async function getCrossSavePairValidationStatus(
   return await http<BungieNetResponse<unknown>>({ method: 'GET', baseUrl, searchParams, body: undefined });
 }
 
+export type GetCrossSavePairingStatusResponse = {
+  readonly primaryMembershipId?: string;
+  readonly primaryMembershipType?: number;
+  readonly overriddenProfiles?: {
+    readonly membershipTypeOverridden?: number;
+    readonly membershipIdOverridden?: string;
+  }[];
+  readonly profiles?: {
+    readonly TigerSteam?: {
+      readonly platformDisplayName?: string;
+      readonly membershipId?: string;
+      readonly linkedCredentialType?: number;
+      readonly platformMembershipType?: number;
+      readonly roleMappings?: number;
+      readonly pairabilityStatus?: {
+        readonly canBePrimary?: boolean;
+        readonly isDestiny2Playable?: boolean;
+        readonly canCrossSave?: boolean;
+      };
+    };
+    readonly TigerStadia?: {
+      readonly platformDisplayName?: string;
+      readonly membershipId?: string;
+      readonly linkedCredentialType?: number;
+      readonly platformMembershipType?: number;
+      readonly roleMappings?: number;
+      readonly pairabilityStatus?: {
+        readonly canBePrimary?: boolean;
+        readonly isDestiny2Playable?: boolean;
+        readonly canCrossSave?: boolean;
+      };
+    };
+    readonly TigerEgs?: {
+      readonly platformDisplayName?: string;
+      readonly membershipId?: string;
+      readonly linkedCredentialType?: number;
+      readonly platformMembershipType?: number;
+      readonly roleMappings?: number;
+      readonly pairabilityStatus?: {
+        readonly canBePrimary?: boolean;
+        readonly isDestiny2Playable?: boolean;
+        readonly canCrossSave?: boolean;
+      };
+    };
+  };
+  readonly membershipsMissingOverrides?: { readonly TigerStadia?: string; readonly TigerEgs?: string };
+};
 /**
  * Not in the published spec: found by reading the bungie.net web app, so it can
- * change or disappear without notice. The path parameters are unnamed and the
- * response shape is unknown.
+ * change or disappear without notice. The path parameters are unnamed. The
+ * response type was inferred from one live response, so every property is optional.
  * @undocumented
- * @access Denied to OAuth applications, but accepted with a bungie.net session cookie, so it can work from a browser extension or the site itself, never from a server application. Key-only probe answer: WebAuthRequired.
+ * @access Denied to OAuth applications, but accepted with a bungie.net session cookie, so it can work from a browser extension or the site itself, and not with an OAuth token. Key-only probe answer: WebAuthRequired.
  */
-export async function getCrossSavePairingStatus(http: BungieHttpProtocol): Promise<BungieNetResponse<unknown>> {
+export async function getCrossSavePairingStatus(
+  http: BungieHttpProtocol
+): Promise<BungieNetResponse<GetCrossSavePairingStatusResponse>> {
   const baseUrl = `https://www.bungie.net/Platform/CrossSave/`;
   const searchParams = undefined;
-  return await http<BungieNetResponse<unknown>>({ method: 'GET', baseUrl, searchParams, body: undefined });
+  return await http<BungieNetResponse<GetCrossSavePairingStatusResponse>>({
+    method: 'GET',
+    baseUrl,
+    searchParams,
+    body: undefined
+  });
 }
 
 /**
  * Not in the published spec: found by reading the bungie.net web app, so it can
- * change or disappear without notice. The path parameters are unnamed and the
+ * change or disappear without notice. The path parameters are unnamed. The
  * response shape is unknown.
  * @undocumented
- * @access Denied to OAuth applications, but accepted with a bungie.net session cookie, so it can work from a browser extension or the site itself, never from a server application. Key-only probe answer: WebAuthRequired.
+ * @access Denied to OAuth applications, but accepted with a bungie.net session cookie, so it can work from a browser extension or the site itself, and not with an OAuth token. Key-only probe answer: WebAuthRequired.
  */
 export async function getCrossSaveUnpairValidationStatus(
   http: BungieHttpProtocol,
@@ -86,7 +140,7 @@ export async function getCrossSaveUnpairValidationStatus(
 
 /**
  * Not in the published spec: found by reading the bungie.net web app, so it can
- * change or disappear without notice. The path parameters are unnamed and the
+ * change or disappear without notice. The path parameters are unnamed. The
  * response shape is unknown.
  * @undocumented
  * @access Answered WebAuthRequired to a call with only an API key, so it needs a signed-in user. Key-only probe answer: WebAuthRequired.

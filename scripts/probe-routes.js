@@ -100,9 +100,12 @@ async function probe(route) {
           queryParams: route.queryParams,
           access: known?.access ?? 'unprobed',
           errorStatus: known?.errorStatus ?? null,
-          evidence: known?.evidence ?? 'called by the bungie.net web app; not probed because it is a POST'
+          evidence: known?.evidence ?? 'called by the bungie.net web app; not probed because it is a POST',
+          ...(known?.signedIn && { signedIn: known.signedIn }),
+          ...(known?.webSession && { webSession: known.webSession })
         };
       }
+      const known = previousAccess.get(`${route.method} ${route.path}`);
       return {
         operation: `${route.service}.${route.operation}`,
         method: route.method,
@@ -110,7 +113,10 @@ async function probe(route) {
         queryParams: route.queryParams,
         access: classify(result),
         errorStatus: result.errorStatus,
-        evidence: 'called by the bungie.net web app; probed with an API key and no user authentication'
+        evidence: 'called by the bungie.net web app; probed with an API key and no user authentication',
+        // Answers from the signed-in and session-cookie probes cannot be reproduced without those credentials.
+        ...(known?.signedIn && { signedIn: known.signedIn }),
+        ...(known?.webSession && { webSession: known.webSession })
       };
     });
   fs.mkdirSync(path.join(root, '__fixtures__', 'site'), { recursive: true });

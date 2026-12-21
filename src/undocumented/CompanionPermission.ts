@@ -13,69 +13,47 @@
 import { BungieHttpProtocol } from '../index.js';
 import { BungieNetResponse } from '../interfaces/BungieNetResponse.js';
 
+export type GetGroupPermissionResponse = boolean;
 /**
  * Not in the published spec: found by reading the bungie.net web app, so it can
- * change or disappear without notice. The path parameters are unnamed and the
- * response shape is unknown.
+ * change or disappear without notice. The path parameters are unnamed. The
+ * response type was inferred from one live response, so every property is optional.
  * @undocumented
- * @access Bungie answers with an error for every call. Key-only probe answer: WebAuthRequired.
- */
-export async function getDirectAcls(
-  http: BungieHttpProtocol,
-  pathParam1: string | number
-): Promise<BungieNetResponse<unknown>> {
-  const baseUrl = `https://www.bungie.net/Platform/CompanionPermission/DirectAcls/${pathParam1}/`;
-  const searchParams = undefined;
-  return await http<BungieNetResponse<unknown>>({ method: 'GET', baseUrl, searchParams, body: undefined });
-}
-
-/**
- * Not in the published spec: found by reading the bungie.net web app, so it can
- * change or disappear without notice. The path parameters are unnamed and the
- * response shape is unknown.
- * @undocumented
- * @access Bungie answers that this route is retired. Key-only probe answer: WebAuthRequired.
- */
-export async function getFireteamPermission(
-  http: BungieHttpProtocol,
-  pathParam1: string | number,
-  pathParam2: string | number,
-  pathParam3: string | number
-): Promise<BungieNetResponse<unknown>> {
-  const baseUrl = `https://www.bungie.net/Platform/CompanionPermission/${pathParam1}/Group/${pathParam2}/Fireteam/${pathParam3}/`;
-  const searchParams = undefined;
-  return await http<BungieNetResponse<unknown>>({ method: 'GET', baseUrl, searchParams, body: undefined });
-}
-
-/**
- * Not in the published spec: found by reading the bungie.net web app, so it can
- * change or disappear without notice. The path parameters are unnamed and the
- * response shape is unknown.
- * @undocumented
- * @access Denied to OAuth applications, but accepted with a bungie.net session cookie, so it can work from a browser extension or the site itself, never from a server application. Key-only probe answer: WebAuthRequired.
+ * @access Denied to OAuth applications, but accepted with a bungie.net session cookie, so it can work from a browser extension or the site itself, and not with an OAuth token. Key-only probe answer: WebAuthRequired.
  */
 export async function getGroupPermission(
   http: BungieHttpProtocol,
   pathParam1: string | number,
   pathParam2: string | number
-): Promise<BungieNetResponse<unknown>> {
+): Promise<BungieNetResponse<GetGroupPermissionResponse>> {
   const baseUrl = `https://www.bungie.net/Platform/CompanionPermission/${pathParam1}/Group/${pathParam2}/`;
   const searchParams = undefined;
-  return await http<BungieNetResponse<unknown>>({ method: 'GET', baseUrl, searchParams, body: undefined });
+  return await http<BungieNetResponse<GetGroupPermissionResponse>>({
+    method: 'GET',
+    baseUrl,
+    searchParams,
+    body: undefined
+  });
 }
 
+export type GetPermissionResponse = boolean;
 /**
  * Not in the published spec: found by reading the bungie.net web app, so it can
- * change or disappear without notice. The path parameters are unnamed and the
- * response shape is unknown.
+ * change or disappear without notice. The path parameters are unnamed. The
+ * response type was inferred from one live response, so every property is optional.
  * @undocumented
- * @access Denied to OAuth applications, but accepted with a bungie.net session cookie, so it can work from a browser extension or the site itself, never from a server application. Key-only probe answer: WebAuthRequired.
+ * @access Denied to OAuth applications, but accepted with a bungie.net session cookie, so it can work from a browser extension or the site itself, and not with an OAuth token. Key-only probe answer: WebAuthRequired.
  */
 export async function getPermission(
   http: BungieHttpProtocol,
   pathParam1: string | number
-): Promise<BungieNetResponse<unknown>> {
+): Promise<BungieNetResponse<GetPermissionResponse>> {
   const baseUrl = `https://www.bungie.net/Platform/CompanionPermission/${pathParam1}/`;
   const searchParams = undefined;
-  return await http<BungieNetResponse<unknown>>({ method: 'GET', baseUrl, searchParams, body: undefined });
+  return await http<BungieNetResponse<GetPermissionResponse>>({
+    method: 'GET',
+    baseUrl,
+    searchParams,
+    body: undefined
+  });
 }

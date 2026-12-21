@@ -5,7 +5,7 @@
  */
 
 import { SchemaObject } from 'openapi3-ts';
-import { EndpointMeta } from './model/endpoint-meta.mjs';
+import { EndpointMeta, ObservedAccess } from './model/endpoint-meta.mjs';
 
 export interface Evidence {
   evidence: string;
@@ -117,6 +117,21 @@ export const propertyRetypes: (Evidence & { component: string; property: string;
     evidence: 'Content.searchHelpArticles answers an array of content items; the spec says object.'
   }
 ];
+
+/**
+ * Which of the routes the bungie.net web app calls but the spec lacks get a generated client. Routes that no third party
+ * can use only add noise to autocomplete, so they stay in generator/overrides.hidden-routes.json and OUT_OF_SPEC.md
+ * and get no function. Change this list and regenerate to bring any of them back.
+ */
+export const undocumentedRoutePolicy: Evidence & {
+  omitAccess: readonly ObservedAccess[];
+  omitServices: readonly string[];
+} = {
+  omitAccess: ['retired', 'broken', 'unknown', 'restricted'],
+  omitServices: ['Admin'],
+  evidence:
+    'retired and broken routes answer an error to everyone; restricted routes answer InsufficientPrivileges to a signed-in session; unknown routes never answered; Admin routes are for Bungie staff.'
+};
 
 /** Routes the spec places on the wrong host. */
 export const hostOverrides: (Evidence & { routeIncludes: string; server: string })[] = [

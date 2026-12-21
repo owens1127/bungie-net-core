@@ -15,7 +15,7 @@ import { BungieNetResponse } from '../interfaces/BungieNetResponse.js';
 
 /**
  * Not in the published spec: found by reading the bungie.net web app, so it can
- * change or disappear without notice. The path parameters are unnamed and the
+ * change or disappear without notice. The path parameters are unnamed. The
  * response shape is unknown.
  * @undocumented
  * @access Answered WebAuthRequired to a call with only an API key, so it needs a signed-in user. Key-only probe answer: WebAuthRequired.
@@ -37,10 +37,10 @@ export async function claimSeasonPassReward(
 
 /**
  * Not in the published spec: found by reading the bungie.net web app, so it can
- * change or disappear without notice. The path parameters are unnamed and the
+ * change or disappear without notice. The path parameters are unnamed. The
  * response shape is unknown.
  * @undocumented
- * @access Answered WebAuthRequired to a call with only an API key, so it needs a signed-in user. Key-only probe answer: WebAuthRequired.
+ * @access Denied to OAuth applications, but accepted with a bungie.net session cookie, so it can work from a browser extension or the site itself, and not with an OAuth token. Key-only probe answer: WebAuthRequired.
  */
 export async function copyCharactersInPreview(
   http: BungieHttpProtocol,
@@ -60,76 +60,7 @@ export async function copyCharactersInPreview(
 
 /**
  * Not in the published spec: found by reading the bungie.net web app, so it can
- * change or disappear without notice. The path parameters are unnamed and the
- * response shape is unknown.
- * @undocumented
- * @access No usable answer was observed.
- */
-export async function getActivityBlob(
-  http: BungieHttpProtocol,
-  pathParam1: string | number
-): Promise<BungieNetResponse<unknown>> {
-  const baseUrl = `https://www.bungie.net/Platform/Destiny2/Stats/ActivityBlob/${pathParam1}/`;
-  const searchParams = undefined;
-  return await http<BungieNetResponse<unknown>>({ method: 'GET', baseUrl, searchParams, body: undefined });
-}
-
-/**
- * Not in the published spec: found by reading the bungie.net web app, so it can
- * change or disappear without notice. The path parameters are unnamed and the
- * response shape is unknown.
- * @undocumented
- * @access Bungie answers with an error for every call. Key-only probe answer: UnhandledException.
- */
-export async function getArmoryItems(
-  http: BungieHttpProtocol,
-  query?: {
-    page?: string | number | boolean;
-    count?: string | number | boolean;
-    name?: string | number | boolean;
-    order?: string | number | boolean;
-    orderstathash?: string | number | boolean;
-    direction?: string | number | boolean;
-    rarity?: string | number | boolean;
-    step?: string | number | boolean;
-    categories?: string | number | boolean;
-    weaponPerformance?: string | number | boolean;
-    impactEffects?: string | number | boolean;
-    guardianAttributes?: string | number | boolean;
-    lightAbilities?: string | number | boolean;
-    damageTypes?: string | number | boolean;
-    matchrandomsteps?: string | number | boolean;
-    sourcecat?: string | number | boolean;
-    sourcehash?: string | number | boolean;
-  }
-): Promise<BungieNetResponse<unknown>> {
-  const baseUrl = `https://www.bungie.net/Platform/Destiny2/Armory/Items/`;
-  const searchParams = new URLSearchParams();
-  if (query?.page !== undefined) searchParams.append('page', query.page.toString());
-  if (query?.count !== undefined) searchParams.append('count', query.count.toString());
-  if (query?.name !== undefined) searchParams.append('name', query.name.toString());
-  if (query?.order !== undefined) searchParams.append('order', query.order.toString());
-  if (query?.orderstathash !== undefined) searchParams.append('orderstathash', query.orderstathash.toString());
-  if (query?.direction !== undefined) searchParams.append('direction', query.direction.toString());
-  if (query?.rarity !== undefined) searchParams.append('rarity', query.rarity.toString());
-  if (query?.step !== undefined) searchParams.append('step', query.step.toString());
-  if (query?.categories !== undefined) searchParams.append('categories', query.categories.toString());
-  if (query?.weaponPerformance !== undefined)
-    searchParams.append('weaponPerformance', query.weaponPerformance.toString());
-  if (query?.impactEffects !== undefined) searchParams.append('impactEffects', query.impactEffects.toString());
-  if (query?.guardianAttributes !== undefined)
-    searchParams.append('guardianAttributes', query.guardianAttributes.toString());
-  if (query?.lightAbilities !== undefined) searchParams.append('lightAbilities', query.lightAbilities.toString());
-  if (query?.damageTypes !== undefined) searchParams.append('damageTypes', query.damageTypes.toString());
-  if (query?.matchrandomsteps !== undefined) searchParams.append('matchrandomsteps', query.matchrandomsteps.toString());
-  if (query?.sourcecat !== undefined) searchParams.append('sourcecat', query.sourcecat.toString());
-  if (query?.sourcehash !== undefined) searchParams.append('sourcehash', query.sourcehash.toString());
-  return await http<BungieNetResponse<unknown>>({ method: 'GET', baseUrl, searchParams, body: undefined });
-}
-
-/**
- * Not in the published spec: found by reading the bungie.net web app, so it can
- * change or disappear without notice. The path parameters are unnamed and the
+ * change or disappear without notice. The path parameters are unnamed. The
  * response shape is unknown.
  * @undocumented
  * @access Answered to a call with only an API key. Key-only probe answer: Success.
@@ -142,10 +73,10 @@ export async function getDestinyLiveTileContentItems(http: BungieHttpProtocol): 
 
 /**
  * Not in the published spec: found by reading the bungie.net web app, so it can
- * change or disappear without notice. The path parameters are unnamed and the
+ * change or disappear without notice. The path parameters are unnamed. The
  * response shape is unknown.
  * @undocumented
- * @access Denied to OAuth applications, but accepted with a bungie.net session cookie, so it can work from a browser extension or the site itself, never from a server application. Key-only probe answer: WebAuthRequired.
+ * @access Denied to OAuth applications, but accepted with a bungie.net session cookie, so it can work from a browser extension or the site itself, and not with an OAuth token. Key-only probe answer: WebAuthRequired.
  */
 export async function getLeaderboardsForPsn(
   http: BungieHttpProtocol,
@@ -160,10 +91,10 @@ export async function getLeaderboardsForPsn(
 
 /**
  * Not in the published spec: found by reading the bungie.net web app, so it can
- * change or disappear without notice. The path parameters are unnamed and the
+ * change or disappear without notice. The path parameters are unnamed. The
  * response shape is unknown.
  * @undocumented
- * @access Denied to OAuth applications, but accepted with a bungie.net session cookie, so it can work from a browser extension or the site itself, never from a server application. Key-only probe answer: WebAuthRequired.
+ * @access Denied to OAuth applications, but accepted with a bungie.net session cookie, so it can work from a browser extension or the site itself, and not with an OAuth token. Key-only probe answer: WebAuthRequired.
  */
 export async function getOriginalProfileSummaryForMembershipType(
   http: BungieHttpProtocol,
@@ -176,7 +107,7 @@ export async function getOriginalProfileSummaryForMembershipType(
 
 /**
  * Not in the published spec: found by reading the bungie.net web app, so it can
- * change or disappear without notice. The path parameters are unnamed and the
+ * change or disappear without notice. The path parameters are unnamed. The
  * response shape is unknown.
  * @undocumented
  * @access Answered to a call with only an API key. Key-only probe answer: ParameterInvalidRange.
@@ -193,10 +124,10 @@ export async function getProfileInternal(
 
 /**
  * Not in the published spec: found by reading the bungie.net web app, so it can
- * change or disappear without notice. The path parameters are unnamed and the
+ * change or disappear without notice. The path parameters are unnamed. The
  * response shape is unknown.
  * @undocumented
- * @access Answered WebAuthRequired to a call with only an API key, so it needs a signed-in user. Key-only probe answer: WebAuthRequired.
+ * @access Denied to OAuth applications, but accepted with a bungie.net session cookie, so it can work from a browser extension or the site itself, and not with an OAuth token. Key-only probe answer: WebAuthRequired.
  */
 export async function getTriumphsDiscountThrowaway(
   http: BungieHttpProtocol,
@@ -216,28 +147,10 @@ export async function getTriumphsDiscountThrowaway(
 
 /**
  * Not in the published spec: found by reading the bungie.net web app, so it can
- * change or disappear without notice. The path parameters are unnamed and the
+ * change or disappear without notice. The path parameters are unnamed. The
  * response shape is unknown.
  * @undocumented
- * @access Bungie answers that this route is retired. Key-only probe answer: SystemDisabled.
- */
-export async function getTriumphsThrowaway(
-  http: BungieHttpProtocol,
-  pathParam1: string | number,
-  pathParam2: string | number
-): Promise<BungieNetResponse<unknown>> {
-  const baseUrl = `https://www.bungie.net/Platform/Destiny2/${pathParam1}/Triumphs/${pathParam2}/`;
-  const searchParams = undefined;
-  return await http<BungieNetResponse<unknown>>({ method: 'GET', baseUrl, searchParams, body: undefined });
-}
-
-/**
- * Not in the published spec: found by reading the bungie.net web app, so it can
- * change or disappear without notice. The path parameters are unnamed and the
- * response shape is unknown.
- * @undocumented
- * @access Denied with AccessNotPermittedByApplicationScope even when signed in with every scope the portal offers. Key-only probe answer: WebAuthRequired.
- * @restricted A third-party application cannot call this route.
+ * @access Denied to OAuth applications, but accepted with a bungie.net session cookie, so it can work from a browser extension or the site itself, and not with an OAuth token. Key-only probe answer: WebAuthRequired.
  */
 export async function queryUnlocks(
   http: BungieHttpProtocol,
@@ -258,7 +171,7 @@ export async function queryUnlocks(
 
 /**
  * Not in the published spec: found by reading the bungie.net web app, so it can
- * change or disappear without notice. The path parameters are unnamed and the
+ * change or disappear without notice. The path parameters are unnamed. The
  * response shape is unknown.
  * @undocumented
  * @access Answered to a call with only an API key. Key-only probe answer: Success.

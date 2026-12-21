@@ -15,7 +15,7 @@ import { BungieNetResponse } from '../interfaces/BungieNetResponse.js';
 
 /**
  * Not in the published spec: found by reading the bungie.net web app, so it can
- * change or disappear without notice. The path parameters are unnamed and the
+ * change or disappear without notice. The path parameters are unnamed. The
  * response shape is unknown.
  * @undocumented
  * @access Answered to a call with only an API key. Key-only probe answer: ContentNotFound.
@@ -31,7 +31,7 @@ export async function contentItemRenderableById(
 
 /**
  * Not in the published spec: found by reading the bungie.net web app, so it can
- * change or disappear without notice. The path parameters are unnamed and the
+ * change or disappear without notice. The path parameters are unnamed. The
  * response shape is unknown.
  * @undocumented
  * @access Answered to a call with only an API key. Key-only probe answer: ContentNotFound.
@@ -48,7 +48,7 @@ export async function contentItemRenderableByTagAndType(
 
 /**
  * Not in the published spec: found by reading the bungie.net web app, so it can
- * change or disappear without notice. The path parameters are unnamed and the
+ * change or disappear without notice. The path parameters are unnamed. The
  * response shape is unknown.
  * @undocumented
  * @access Accepted a signed-in OAuth token carrying every scope the portal offers. Key-only probe answer: WebAuthRequired.
@@ -62,35 +62,89 @@ export async function crossSaveUserData(
   return await http<BungieNetResponse<unknown>>({ method: 'GET', baseUrl, searchParams, body: undefined });
 }
 
+export type Destiny2EntitlementsResponse = {
+  readonly Entitlements?: {
+    readonly platformEntitlements?: {
+      readonly TigerEgs?: {
+        readonly dateEntitlementsRefreshed?: string;
+        readonly gameVersions?: number;
+        readonly subscriptions?: number;
+      };
+      readonly TigerSteam?: {
+        readonly dateEntitlementsRefreshed?: string;
+        readonly gameVersions?: number;
+        readonly subscriptions?: number;
+      };
+      readonly TigerStadia?: {
+        readonly dateEntitlementsRefreshed?: string;
+        readonly gameVersions?: number;
+        readonly subscriptions?: number;
+      };
+    };
+    readonly platformEntitlementsByMarketplace?: {
+      readonly Bungie?: {
+        readonly dateEntitlementsRefreshed?: string;
+        readonly gameVersions?: number;
+        readonly subscriptions?: number;
+      };
+      readonly PC_Egs?: {
+        readonly dateEntitlementsRefreshed?: string;
+        readonly gameVersions?: number;
+        readonly subscriptions?: number;
+      };
+      readonly PC_Steam?: {
+        readonly dateEntitlementsRefreshed?: string;
+        readonly gameVersions?: number;
+        readonly subscriptions?: number;
+      };
+      readonly PC_Stadia?: {
+        readonly dateEntitlementsRefreshed?: string;
+        readonly gameVersions?: number;
+        readonly subscriptions?: number;
+      };
+      readonly PC_MicrosoftStore?: {
+        readonly dateEntitlementsRefreshed?: string;
+        readonly gameVersions?: number;
+        readonly subscriptions?: number;
+      };
+    };
+    readonly profileSeasons?: {
+      readonly [key: string]: {
+        readonly dateRefreshed?: string;
+        readonly lastPlatformRefreshed?: number;
+        readonly seasons?: {
+          readonly seasonHash?: number;
+          readonly purchased?: boolean;
+          readonly usableOnPlatforms?: number[];
+          readonly grantedBySubscriptions?: number;
+        }[];
+      };
+    };
+  };
+};
 /**
  * Not in the published spec: found by reading the bungie.net web app, so it can
- * change or disappear without notice. The path parameters are unnamed and the
- * response shape is unknown.
+ * change or disappear without notice. The path parameters are unnamed. The
+ * response type was inferred from one live response, so every property is optional.
  * @undocumented
  * @access Accepted a signed-in OAuth token carrying every scope the portal offers. Key-only probe answer: WebAuthRequired.
  */
-export async function destiny2Entitlements(http: BungieHttpProtocol): Promise<BungieNetResponse<unknown>> {
+export async function destiny2Entitlements(
+  http: BungieHttpProtocol
+): Promise<BungieNetResponse<Destiny2EntitlementsResponse>> {
   const baseUrl = `https://www.bungie.net/Platform/Renderer/Destiny2Entitlements/`;
   const searchParams = undefined;
-  return await http<BungieNetResponse<unknown>>({ method: 'GET', baseUrl, searchParams, body: undefined });
+  return await http<BungieNetResponse<Destiny2EntitlementsResponse>>({
+    method: 'GET',
+    baseUrl,
+    searchParams,
+    body: undefined
+  });
 }
 
 /**
  * Not in the published spec: found by reading the bungie.net web app, so it can
- * change or disappear without notice. The path parameters are unnamed and the
- * response shape is unknown.
- * @undocumented
- * @access Bungie answers with an error for every call. Key-only probe answer: UnhandledException.
- */
-export async function seasonsUserData(http: BungieHttpProtocol): Promise<BungieNetResponse<unknown>> {
-  const baseUrl = `https://www.bungie.net/Platform/Renderer/SeasonsUserData/`;
-  const searchParams = undefined;
-  return await http<BungieNetResponse<unknown>>({ method: 'GET', baseUrl, searchParams, body: undefined });
-}
-
-/**
- * Not in the published spec: found by reading the bungie.net web app, so it can
- * change or disappear without notice. The path parameters are unnamed and the
+ * change or disappear without notice. The path parameters are unnamed. The
  * response shape is unknown.
  * @undocumented
  * @access Answered to a call with only an API key. Key-only probe answer: Success.

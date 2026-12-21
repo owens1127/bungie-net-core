@@ -352,6 +352,7 @@ Applied to the spec before generation; see overrides.observed.json for the evide
 - `User.UserInfoCard` optional: applicableMembershipTypes, bungieGlobalDisplayName, displayName, iconPath, supplementalDisplayName.
 - `User.UserMembershipData` optional: bungieNetUser.
 - `User.UserSearchPrefixRequest` optional: displayNamePrefix.
+- `User.Models.GetCredentialTypesForAccountResponse` optional: credentialAsString.
 
 ## Endpoint classification overrides
 
@@ -379,8 +380,9 @@ Text edits applied to generated files.
 
 ## Routes the bungie.net site calls that the spec does not document
 
-The bungie.net web app calls 295 routes that are not in the spec, found by reading its published JavaScript and probing each GET route with only an API key (the full inventory is generator/overrides.hidden-routes.json). Every one has a generated client under `bungie-net-core/undocumented/<Service>` with unnamed positional path parameters and an unknown response. 249 need a signed-in user (Activity 7, Admin 25, App 9, CommunityContent 4, CompanionPermission 4, CrossSave 5, Destiny2 6, Explore 1, Fireteam 10, FireteamFinder 26, Forum 18, GroupV2 4, Ignore 11, Message 32, Notification 5, PnP 10, Recaptcha 1, Renderer 2, Social 1, Tokens 26, User 42). 6 are retired or broken. 1 answer as restricted. 159 are POST routes, which are never probed because a POST can write, so their classification is not reliable. These GET routes answered a probe with only an API key, so a third-party application may be able to call them, but nothing guarantees they keep working:
+The bungie.net web app calls 295 routes that are not in the spec, found by reading its published JavaScript (the full inventory, with every probe answer, is generator/overrides.hidden-routes.json). 199 have a generated client under `bungie-net-core/undocumented/<Service>` with unnamed positional path parameters; where a live response was captured the response is typed, and otherwise it is unknown. What they need: web-session 110, user-auth 42, key-only 34, signed-in 12, oauth-denied 1. Each function's JSDoc and `endpointMeta` say which. None is supported, and Bungie can change or remove any of them without notice. Routes that need only an API key:
 
+- `Activity.CaptureActivity` `POST /Activity/Capture/Activity/{}/` (Success)
 - `Activity.GetApplicationActivityForUser` `GET /Activity/User/{}/Activities/Application/{}/` (ParameterNotFound)
 - `Activity.GetEntitiesFollowedByUserV2` `GET /Activity/User/{}/Following/V2/{}/{}/` (Success)
 - `Activity.GetFollowersOfTag` `GET /Activity/Tag/Followers/` (ActivitySearchInvalidParameters)
@@ -391,8 +393,10 @@ The bungie.net web app calls 295 routes that are not in the spec, found by readi
 - `Activity.GetLikeAndShareActivityForUserV2` `GET /Activity/User/{}/Activities/LikesAndSharesV2/` (ParameterNotFound)
 - `Activity.GetLikeShareAndForumActivityForUser` `GET /Activity/User/{}/Activities/LikeShareAndForum/` (ParameterNotFound)
 - `Activity.GetUsersFollowedByCurrentUser` `GET /Activity/Following/Users/` (Success)
-- `Admin.AdminUserSearch` `GET /Admin/Member/Search/` (InvalidParameters)
 - `App.AppCloudDump` `GET /App/AppCloudDump/` (Success)
+- `App.ApplicationSearch` `POST /App/Search/` (Success)
+- `App.GetAccessTokensFromCode` `POST /App/GetAccessTokensFromCode/` (ParameterNotFound)
+- `App.GetAccessTokensFromRefreshToken` `POST /App/GetAccessTokensFromRefreshToken/` (ParameterNotFound)
 - `App.GetApplication` `GET /App/Application/{}/` (Success)
 - `App.GetApplicationByApiKeyId` `GET /App/GetApplicationByApiKeyId/{}/` (NotFound)
 - `App.GetApplicationDeviceTypeByApiKey` `GET /App/GetApplicationDeviceTypeByApiKey/{}/` (Success)
@@ -403,8 +407,19 @@ The bungie.net web app calls 295 routes that are not in the spec, found by readi
 - `ExternalSocial.GetAggregatedSocialFeed` `GET /ExternalSocial/GetAggregatedSocialFeed/{}/` (Success)
 - `Forum.GetForumTagCountEstimate` `GET /Forum/GetForumTagCountEstimate/{}/` (TagInvalid)
 - `Forum.GetPopularTags` `GET /Forum/GetPopularTags/` (ParameterNotFound)
+- `Message.ReviewInvitation` `POST /Message/Invitations/{}/{}/{}/` (SystemDisabled)
+- `PnP.KwsWebhook` `POST /PnP/KWS/Webhook/` (no status)
 - `Renderer.ContentItemRenderableById` `GET /Renderer/ContentItemRenderableById/{}/` (ContentNotFound)
 - `Renderer.ContentItemRenderableByTagAndType` `GET /Renderer/ContentItemRenderableByTagAndType/{}/{}/` (ContentNotFound)
+- `Renderer.ServerLog` `POST /Renderer/ServerLog/` (Success)
+- `User.CreateEmailUser` `POST /User/CreateEmailUser/` (ValidationMissingFieldError)
+- `User.CreateUser` `POST /User/CreateUser/` (ValidationMissingFieldError)
+- `User.UnsubscribeEmail` `POST /User/UnsubscribeEmail/` (EmailUnsubscribeFailNew)
+- `User.ValidateEmail` `POST /User/ValidateEmail/` (UserEmailValidationUnknown)
+
+## Undocumented routes with no generated client
+
+Left out by undocumentedRoutePolicy in generator/overrides.mts (retired and broken routes answer an error to everyone; restricted routes answer InsufficientPrivileges to a signed-in session; unknown routes never answered; Admin routes are for Bungie staff.). 96 routes: 27 Admin routes are for Bungie staff, 20 answers as restricted, 4 answers as unknown, 37 answers as retired, 8 answers as broken.
 
 ## Known undocumented endpoints
 
