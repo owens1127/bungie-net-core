@@ -25,6 +25,24 @@ describe('BungieHttpClient', () => {
     expect(headers.get('Authorization')).toEqual('Bearer token');
   });
 
+  it('sends the csrf header and cookie credentials that a bungie.net session needs', async () => {
+    const calls: { url: string; init: RequestInit }[] = [];
+    const client = new BungieHttpClient({
+      apiKey: 'test-key',
+      userAgent: 'test-agent',
+      csrfToken: 'csrf-value',
+      credentials: 'include',
+      fetch: (async (url: string, init: RequestInit) => {
+        calls.push({ url, init });
+        return new Response(JSON.stringify({ ErrorCode: 1, Response: {} }), { status: 200 });
+      }) as typeof fetch
+    });
+    await client.http(config);
+
+    expect((calls[0].init.headers as Headers).get('x-csrf')).toEqual('csrf-value');
+    expect(calls[0].init.credentials).toEqual('include');
+  });
+
   it('throws a typed error carrying the status when Bungie returns an HTML block page', async () => {
     const client = clientReturning(403, '<html>Attention Required! | Cloudflare</html>');
     const error: any = await client.http(config).catch(e => e);

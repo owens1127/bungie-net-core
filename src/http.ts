@@ -7,6 +7,13 @@ export interface BungieHttpClientOptions {
   /** Identifies your application to Bungie, for example `my-app/1.2 (contact@example.com)`. */
   userAgent: string;
   accessToken?: string;
+  /**
+   * The value of the bungleatk cookie, sent as the x-csrf header. Routes that only accept a bungie.net session cookie
+   * (for example from a browser extension running on bungie.net) also need it.
+   */
+  csrfToken?: string;
+  /** Pass 'include' to send the browser's bungie.net cookies, for code running inside a bungie.net session. */
+  credentials?: RequestCredentials;
   fetch?: typeof fetch;
 }
 
@@ -45,10 +52,12 @@ export class BungieApiError extends Error implements Omit<BungieNetResponse<unkn
  */
 export class BungieHttpClient {
   accessToken?: string;
+  csrfToken?: string;
   private readonly fetchImplementation: typeof fetch;
 
   constructor(private readonly options: BungieHttpClientOptions) {
     this.accessToken = options.accessToken;
+    this.csrfToken = options.csrfToken;
     this.fetchImplementation = options.fetch ?? fetch;
   }
 
@@ -61,13 +70,20 @@ export class BungieHttpClient {
 
     const headers = new Headers({ 'X-API-KEY': this.options.apiKey, 'User-Agent': this.options.userAgent });
     if (this.accessToken) headers.set('Authorization', `Bearer ${this.accessToken}`);
+    if (this.csrfToken) headers.set('x-csrf', this.csrfToken);
 
     let body: string | URLSearchParams | undefined;
     if (config.contentType) headers.set('Content-Type', config.contentType);
     if (config.contentType === 'application/json') body = JSON.stringify(config.body);
     else if (config.contentType === 'application/x-www-form-urlencoded') body = config.body as URLSearchParams;
 
-    const res = await this.fetchImplementation(url, { method: config.method, headers, body, redirect: 'error' });
+    const res = await this.fetchImplementation(url, {
+      method: config.method,
+      headers,
+      body,
+      redirect: 'error',
+      ...(this.options.credentials && { credentials: this.options.credentials })
+    });
     const text = await res.text();
 
     let parsed: BungieNetResponse<unknown>;
