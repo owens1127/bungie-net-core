@@ -1,22 +1,12 @@
-import { execFileSync } from 'child_process';
-import fs from 'fs';
-import os from 'os';
-import path from 'path';
-import { consumerSource } from './consumer-source';
+import { ConsumerProject, ConsumerOptions } from './consumer-project';
 
-const repoRoot = path.join(__dirname, '..', '..');
-const tsc = path.join(repoRoot, 'node_modules', 'typescript', 'bin', 'tsc');
-
-interface ConsumerConfig {
+interface Scenario extends ConsumerOptions {
   name: string;
-  packageType: 'module' | 'commonjs';
-  compilerOptions: Record<string, unknown>;
   /** Whether tsc emits JavaScript that can be run under Node. */
   emits: boolean;
 }
 
-const base = { target: 'es2022', strict: true, skipLibCheck: false };
-const configs: ConsumerConfig[] = [
+const scenarios: Scenario[] = [
   {
     name: 'nodenext, ESM package',
     packageType: 'module',
@@ -73,40 +63,15 @@ const configs: ConsumerConfig[] = [
   }
 ];
 
-describe('the packed library works from consumers with different TypeScript configs', () => {
-  let workDir: string;
-  let tarball: string;
-
-  beforeAll(() => {
-    workDir = fs.mkdtempSync(path.join(os.tmpdir(), 'bungie-consumers-'));
-    const packed = execFileSync('npm', ['pack', '--json', '--ignore-scripts', '--pack-destination', workDir], {
-      cwd: repoRoot,
-      encoding: 'utf8'
-    });
-    tarball = path.join(workDir, JSON.parse(packed)[0].filename);
-  });
-
-  afterAll(() => fs.rmSync(workDir, { recursive: true, force: true }));
-
-  configs.forEach(config => {
-    it(config.name, () => {
-      const dir = path.join(workDir, config.name.replace(/\W+/g, '-'));
-      fs.mkdirSync(path.join(dir, 'src'), { recursive: true });
-      fs.writeFileSync(path.join(dir, 'src', 'index.ts'), consumerSource);
-      fs.writeFileSync(
-        path.join(dir, 'package.json'),
-        JSON.stringify({ name: 'consumer', private: true, type: config.packageType })
-      );
-      fs.writeFileSync(
-        path.join(dir, 'tsconfig.json'),
-        JSON.stringify({ compilerOptions: { ...base, ...config.compilerOptions }, include: ['src'] })
-      );
-      execFileSync('npm', ['install', '--no-audit', '--no-fund', '--ignore-scripts', tarball], { cwd: dir });
-
-      expect(() => execFileSync('node', [tsc, '-p', dir], { encoding: 'utf8', stdio: 'pipe' })).not.toThrow();
-      if (config.emits) {
-        const output = execFileSync('node', [path.join(dir, 'out', 'index.js')], { cwd: dir, encoding: 'utf8' });
-        expect(output).toContain('consumer ok public function');
+describe('module resolution modes', () => {
+  scenarios.forEach(({ name, emits, ...options }) => {
+    it(name, () => {
+      const project = new ConsumerProject(name, options).install();
+      try {
+        project.typecheck();
+        if (emits) expect(project.runNode('out/index.js')).toContain('consumer ok public function');
+      } finally {
+        project.remove();
       }
     });
   });

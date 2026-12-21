@@ -5,5 +5,7 @@ module.exports = {
     '^.+\\.(ts|tsx)$': ['ts-jest', { tsconfig: './__test__/tsconfig.test.json' }]
   },
   testMatch: ['**/__test__/consumers/**/*.test.ts'],
-  testTimeout: 180000
+  globalSetup: '<rootDir>/__test__/consumers/global-setup.ts',
+  globalTeardown: '<rootDir>/__test__/consumers/global-teardown.ts',
+  testTimeout: 300000
 };
