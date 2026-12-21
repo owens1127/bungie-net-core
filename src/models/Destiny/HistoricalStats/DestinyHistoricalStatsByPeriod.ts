@@ -16,7 +16,7 @@ import { DestinyHistoricalStatsPeriodGroup } from './DestinyHistoricalStatsPerio
 /** @see {@link https://bungie-net.github.io/#/components/schemas/Destiny.HistoricalStats.DestinyHistoricalStatsByPeriod} */
 
 export interface DestinyHistoricalStatsByPeriod {
-  readonly allTime: { [key: string]: DestinyHistoricalStatsValue };
+  readonly allTime?: { [key: string]: DestinyHistoricalStatsValue };
   readonly allTimeTier1?: { [key: string]: DestinyHistoricalStatsValue };
   readonly allTimeTier2?: { [key: string]: DestinyHistoricalStatsValue };
   readonly allTimeTier3?: { [key: string]: DestinyHistoricalStatsValue };

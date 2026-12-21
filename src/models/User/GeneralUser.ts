@@ -45,10 +45,10 @@ export interface GeneralUser {
   readonly statusDate: string;
   readonly profileBanExpire?: string;
   readonly blizzardDisplayName?: string;
-  readonly steamDisplayName: string;
+  readonly steamDisplayName?: string;
   readonly stadiaDisplayName?: string;
   readonly twitchDisplayName?: string;
-  readonly cachedBungieGlobalDisplayName: string;
+  readonly cachedBungieGlobalDisplayName?: string;
   readonly cachedBungieGlobalDisplayNameCode?: number;
   readonly egsDisplayName?: string;
 }

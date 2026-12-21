@@ -16,5 +16,5 @@ import { DestinyAggregateActivityStats } from './DestinyAggregateActivityStats.j
 
 export interface DestinyAggregateActivityResults {
   /** List of all activities the player has participated in. */
-  readonly activities: DestinyAggregateActivityStats[];
+  readonly activities?: DestinyAggregateActivityStats[];
 }

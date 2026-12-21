@@ -22,7 +22,7 @@ export interface RewardAvailabilityModel {
   readonly IsOffer: boolean;
   readonly HasOffer: boolean;
   readonly OfferApplied: boolean;
-  readonly DecryptedToken: string;
+  readonly DecryptedToken?: string;
   readonly IsLoyaltyReward: boolean;
   readonly ShopifyEndDate?: string;
   readonly GameEarnByDate: string;

@@ -16,5 +16,5 @@ import { DestinyHistoricalStatsPeriodGroup } from './DestinyHistoricalStatsPerio
 
 export interface DestinyActivityHistoryResults {
   /** List of activities, the most recent activity first. */
-  readonly activities: DestinyHistoricalStatsPeriodGroup[];
+  readonly activities?: DestinyHistoricalStatsPeriodGroup[];
 }

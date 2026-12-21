@@ -24,9 +24,9 @@ export interface TrendingDetail {
   readonly identifier: string;
   readonly entityType: TrendingEntryType;
   readonly news: TrendingEntryNews;
-  readonly support: TrendingEntrySupportArticle;
-  readonly destinyItem: TrendingEntryDestinyItem;
-  readonly destinyActivity: TrendingEntryDestinyActivity;
-  readonly destinyRitual: TrendingEntryDestinyRitual;
-  readonly creation: TrendingEntryCommunityCreation;
+  readonly support?: TrendingEntrySupportArticle;
+  readonly destinyItem?: TrendingEntryDestinyItem;
+  readonly destinyActivity?: TrendingEntryDestinyActivity;
+  readonly destinyRitual?: TrendingEntryDestinyRitual;
+  readonly creation?: TrendingEntryCommunityCreation;
 }

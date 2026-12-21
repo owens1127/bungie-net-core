@@ -4,6 +4,7 @@
  * must carry the evidence that justifies it. OUT_OF_SPEC.md is generated from this file; do not edit it by hand.
  */
 
+import { SchemaObject } from 'openapi3-ts';
 import { EndpointMeta } from './types.mjs';
 
 export interface Evidence {
@@ -59,6 +60,12 @@ export const endpointOverrides: Record<string, Partial<EndpointMeta> & Evidence>
     note: 'Bungie answers SystemDisabled; the route is documented but switched off.',
     evidence: 'live probe with an API key, 2026-12-21'
   },
+  'User.GetCredentialTypesForTargetAccount': {
+    status: 'scoped',
+    scopes: ['ReadBasicUserProfile'],
+    note: 'The spec lists no scope, but Bungie answers WebAuthRequired to a call made with only an API key.',
+    evidence: 'live capture of 11 accounts with an API key, 2026-12-21'
+  },
   'Destiny2.AwaProvideAuthorizationResult': {
     status: 'restricted',
     note: 'Called by the Bungie Destiny app to approve or reject an advanced write action, not by third-party clients.',
@@ -75,6 +82,31 @@ export const endpointOverrides: Record<string, Partial<EndpointMeta> & Evidence>
     evidence: 'https://github.com/Bungie-net/api#readme'
   }
 };
+
+/**
+ * Properties whose type the spec states wrongly, replaced wholesale before generation. Use this only when the observed
+ * value has a different type, not just a missing or extra field. A component prefixed with `responses:` names the
+ * wrapper schema of a documented response.
+ */
+export const propertyRetypes: (Evidence & { component: string; property: string; schema: SchemaObject })[] = [
+  {
+    component: 'Content.ContentItemPublicContract',
+    property: 'properties',
+    schema: {
+      type: 'object',
+      additionalProperties: {},
+      'x-dictionary-key': { type: 'string' }
+    },
+    evidence:
+      'The spec types every value as object; live content items carry strings, and the spec description itself says "Anything Goes" (Content.getContentById, Trending.getTrendingEntryDetail).'
+  },
+  {
+    component: 'responses:IReadOnlyCollectionOfContentItemPublicContract',
+    property: 'Response',
+    schema: { type: 'array', items: { $ref: '#/components/schemas/Content.ContentItemPublicContract' } },
+    evidence: 'Content.searchHelpArticles answers an array of content items; the spec says object.'
+  }
+];
 
 /** Routes the spec places on the wrong host. */
 export const hostOverrides: (Evidence & { routeIncludes: string; server: string })[] = [

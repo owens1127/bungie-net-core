@@ -16,5 +16,5 @@ import { DestinyHistoricalWeaponStats } from './DestinyHistoricalWeaponStats.js'
 
 export interface DestinyHistoricalWeaponStatsData {
   /** List of weapons and their perspective values. */
-  readonly weapons: DestinyHistoricalWeaponStats[];
+  readonly weapons?: DestinyHistoricalWeaponStats[];
 }

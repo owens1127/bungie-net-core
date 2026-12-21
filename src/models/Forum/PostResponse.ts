@@ -20,7 +20,7 @@ export interface PostResponse {
   readonly lastReplyTimestamp: string;
   readonly IsPinned: boolean;
   readonly urlMediaType: ForumMediaType;
-  readonly thumbnail: string;
+  readonly thumbnail?: string;
   readonly popularity: ForumPostPopularity;
   readonly isActive: boolean;
   readonly isAnnouncement: boolean;
@@ -31,4 +31,76 @@ export interface PostResponse {
   readonly latestReplyAuthorId: string;
   readonly ignoreStatus: IgnoreResponse;
   readonly locale: string;
+  /** Not documented in the spec; observed in live Bungie data. */
+  readonly actualParentPostId?: string;
+  /** Not documented in the spec; observed in live Bungie data. */
+  readonly archivedLastReplyDate?: string;
+  /** Not documented in the spec; observed in live Bungie data. */
+  readonly authorMembershipId?: string;
+  /** Not documented in the spec; observed in live Bungie data. */
+  readonly awaitingApproval?: boolean;
+  /** Not documented in the spec; observed in live Bungie data. */
+  readonly body?: string;
+  /** Not documented in the spec; observed in live Bungie data. */
+  readonly category?: number;
+  /** Not documented in the spec; observed in live Bungie data. */
+  readonly creationDate?: string;
+  /** Not documented in the spec; observed in live Bungie data. */
+  readonly downvotes?: number;
+  /** Not documented in the spec; observed in live Bungie data. */
+  readonly editCount?: number;
+  /** Not documented in the spec; observed in live Bungie data. */
+  readonly editorMembershipId?: string;
+  /** Not documented in the spec; observed in live Bungie data. */
+  readonly flags?: number;
+  /** Not documented in the spec; observed in live Bungie data. */
+  readonly forumId?: number;
+  /** Not documented in the spec; observed in live Bungie data. */
+  readonly isGroupPrivate?: boolean;
+  /** Not documented in the spec; observed in live Bungie data. */
+  readonly isTopicBanned?: boolean;
+  /** Not documented in the spec; observed in live Bungie data. */
+  readonly lastModified?: string;
+  /** Not documented in the spec; observed in live Bungie data. */
+  readonly lastReplyDate?: string;
+  /** Not documented in the spec; observed in live Bungie data. */
+  readonly lastReplyId?: string;
+  /** Not documented in the spec; observed in live Bungie data. */
+  readonly lockedForReplies?: boolean;
+  /** Not documented in the spec; observed in live Bungie data. */
+  readonly metadata?: string;
+  /** Not documented in the spec; observed in live Bungie data. */
+  readonly parentAuthorId?: string;
+  /** Not documented in the spec; observed in live Bungie data. */
+  readonly parentPostId?: string;
+  /** Not documented in the spec; observed in live Bungie data. */
+  readonly pinned?: number;
+  /** Not documented in the spec; observed in live Bungie data. */
+  readonly playerSupportFlags?: number;
+  /** Not documented in the spec; observed in live Bungie data. */
+  readonly postId?: string;
+  /** Not documented in the spec; observed in live Bungie data. */
+  readonly rating?: number;
+  /** Not documented in the spec; observed in live Bungie data. */
+  readonly ratingCount?: number;
+  /** Not documented in the spec; observed in live Bungie data. */
+  readonly ratingScore?: number;
+  /** Not documented in the spec; observed in live Bungie data. */
+  readonly replyCount?: number;
+  /** Not documented in the spec; observed in live Bungie data. */
+  readonly subject?: string;
+  /** Not documented in the spec; observed in live Bungie data. */
+  readonly tags?: string[];
+  /** Not documented in the spec; observed in live Bungie data. */
+  readonly threadDepth?: number;
+  /** Not documented in the spec; observed in live Bungie data. */
+  readonly topicAuthorId?: string;
+  /** Not documented in the spec; observed in live Bungie data. */
+  readonly topicId?: string;
+  /** Not documented in the spec; observed in live Bungie data. */
+  readonly topicReplyCount?: number;
+  /** Not documented in the spec; observed in live Bungie data. */
+  readonly upvotes?: number;
+  /** Not documented in the spec; observed in live Bungie data. */
+  readonly urlLinkOrImage?: string;
 }

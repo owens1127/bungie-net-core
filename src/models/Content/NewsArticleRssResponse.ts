@@ -19,6 +19,6 @@ export interface NewsArticleRssResponse {
   readonly NextPaginationToken?: number;
   readonly ResultCountThisPage: number;
   readonly NewsArticles: NewsArticleRssItem[];
-  readonly CategoryFilter: string;
+  readonly CategoryFilter?: string;
   readonly PagerAction: string;
 }

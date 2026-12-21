@@ -16,7 +16,7 @@ import { DestinyHistoricalStatsValuePair } from './DestinyHistoricalStatsValuePa
 
 export interface DestinyHistoricalStatsValue {
   /** Unique ID for this stat */
-  readonly statId: string;
+  readonly statId?: string;
   /** Basic stat value. */
   readonly basic: DestinyHistoricalStatsValuePair;
   /** Per game average for the statistic, if applicable */

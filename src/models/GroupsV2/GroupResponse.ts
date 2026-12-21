@@ -22,7 +22,7 @@ export interface GroupResponse {
   readonly detail: GroupV2;
   readonly founder: GroupMember;
   readonly alliedIds: string[];
-  readonly parentGroup: GroupV2;
+  readonly parentGroup?: GroupV2;
   readonly allianceStatus: GroupAllianceStatus;
   readonly groupJoinInviteCount: number;
   /**

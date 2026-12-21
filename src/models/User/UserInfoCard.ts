@@ -56,7 +56,7 @@ export interface UserInfoCard {
    */
   readonly displayName?: string;
   /** The bungie global display name, if set. */
-  readonly bungieGlobalDisplayName: string;
+  readonly bungieGlobalDisplayName?: string;
   /** The bungie global display name code, if set. */
   readonly bungieGlobalDisplayNameCode?: number;
 }

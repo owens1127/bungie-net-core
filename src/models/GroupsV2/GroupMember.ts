@@ -22,6 +22,6 @@ export interface GroupMember {
   readonly lastOnlineStatusChange: string;
   readonly groupId: string;
   readonly destinyUserInfo: GroupUserInfoCard;
-  readonly bungieNetUserInfo: UserInfoCard;
+  readonly bungieNetUserInfo?: UserInfoCard;
   readonly joinDate: string;
 }

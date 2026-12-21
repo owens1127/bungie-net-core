@@ -35,5 +35,5 @@ export interface UserMembershipData {
    * If null, this user has no Marathon (i.e. "GoliathGame") membership.
    */
   readonly marathonMembershipId?: string;
-  readonly bungieNetUser: GeneralUser;
+  readonly bungieNetUser?: GeneralUser;
 }

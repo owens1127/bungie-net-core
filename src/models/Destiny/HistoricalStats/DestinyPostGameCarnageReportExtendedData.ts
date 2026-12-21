@@ -17,7 +17,7 @@ import { DestinyHistoricalStatsValue } from './DestinyHistoricalStatsValue.js';
 
 export interface DestinyPostGameCarnageReportExtendedData {
   /** List of weapons and their perspective values. */
-  readonly weapons: DestinyHistoricalWeaponStats[];
+  readonly weapons?: DestinyHistoricalWeaponStats[];
   /** Collection of stats for the player in this activity. */
   readonly values: { [key: string]: DestinyHistoricalStatsValue };
   /** Collection of stats from the player scoreboard in this activity. */

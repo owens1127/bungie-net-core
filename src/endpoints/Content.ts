@@ -166,10 +166,15 @@ export async function searchHelpArticles(
     searchtext: string;
     size: string;
   }
-): Promise<BungieNetResponse<object>> {
+): Promise<BungieNetResponse<ContentItemPublicContract[]>> {
   const baseUrl = `https://www.bungie.net/Platform/Content/SearchHelpArticles/${params.searchtext}/${params.size}/`;
   const searchParams = undefined;
-  return await http<BungieNetResponse<object>>({ method: 'GET', baseUrl, searchParams, body: undefined });
+  return await http<BungieNetResponse<ContentItemPublicContract[]>>({
+    method: 'GET',
+    baseUrl,
+    searchParams,
+    body: undefined
+  });
 }
 
 /**

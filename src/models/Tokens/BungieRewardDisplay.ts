@@ -17,6 +17,6 @@ import { RewardDisplayProperties } from './RewardDisplayProperties.js';
 
 export interface BungieRewardDisplay {
   readonly UserRewardAvailabilityModel: UserRewardAvailabilityModel;
-  readonly ObjectiveDisplayProperties: RewardDisplayProperties;
+  readonly ObjectiveDisplayProperties?: RewardDisplayProperties;
   readonly RewardDisplayProperties: RewardDisplayProperties;
 }

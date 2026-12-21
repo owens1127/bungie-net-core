@@ -20,7 +20,7 @@ export interface GroupUserInfoCard {
    * account is an active cross save override, this will be the display name to use.
    * Otherwise, this will match the displayName property.
    */
-  readonly LastSeenDisplayName: string;
+  readonly LastSeenDisplayName?: string;
   /** The platform of the LastSeenDisplayName */
   readonly LastSeenDisplayNameType: BungieMembershipType;
   /**
@@ -54,7 +54,7 @@ export interface GroupUserInfoCard {
    * Display Name the player has chosen for themselves. The display name is optional
    * when the data type is used as input to a platform API.
    */
-  readonly displayName: string;
+  readonly displayName?: string;
   /** The bungie global display name, if set. */
   readonly bungieGlobalDisplayName: string;
   /** The bungie global display name code, if set. */

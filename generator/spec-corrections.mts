@@ -1,6 +1,6 @@
 import fs from 'fs';
 import { OpenAPIObject, SchemaObject } from 'openapi3-ts';
-import { ObservedCorrection, ObservedValueType } from './overrides.mjs';
+import { ObservedCorrection, ObservedValueType, propertyRetypes } from './overrides.mjs';
 
 const toSchema = (valueType: ObservedValueType): SchemaObject =>
   valueType.startsWith('array:')
@@ -21,6 +21,14 @@ function findSchema(doc: OpenAPIObject, component: string): SchemaObject | undef
  */
 export function applySpecCorrections(doc: OpenAPIObject, corrections: ObservedCorrection[]): ObservedCorrection[] {
   const stale: ObservedCorrection[] = [];
+  for (const retype of propertyRetypes) {
+    const target = findSchema(doc, retype.component);
+    if (!target?.properties?.[retype.property]) {
+      throw new Error(`propertyRetypes: ${retype.component}.${retype.property} no longer exists in the spec`);
+    }
+    const existing = target.properties[retype.property] as SchemaObject;
+    target.properties[retype.property] = { description: existing.description, ...structuredClone(retype.schema) };
+  }
   for (const correction of corrections) {
     // Manifest subset tables change the manifest types, not the spec schemas.
     if (correction.kind === 'subsetTable') continue;

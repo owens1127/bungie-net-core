@@ -31,8 +31,10 @@ export const endpointMeta = {
     scopes: []
   },
   'User.getCredentialTypesForTargetAccount': {
-    status: 'public',
-    scopes: []
+    status: 'scoped',
+    scopes: [],
+    evidence: 'live capture of 11 accounts with an API key, 2026-12-21',
+    note: 'The spec lists no scope, but Bungie answers WebAuthRequired to a call made with only an API key.'
   },
   'User.getAvailableThemes': {
     status: 'public',

@@ -37,7 +37,7 @@ export interface DestinyPlayer {
    * if the player has marked their credential private, or does not have a BungieNet
    * account.
    */
-  readonly bungieNetUserInfo: UserInfoCard;
+  readonly bungieNetUserInfo?: UserInfoCard;
   /**
    * Current clan name for the player. This value may be null or an empty string if
    * the user does not have a clan.

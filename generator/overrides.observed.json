@@ -25,6 +25,12 @@
   },
   {
     "kind": "optional",
+    "component": "Content.ContentItemPublicContract",
+    "property": "commentSummary",
+    "evidence": "observed in live data (capture endpoint)"
+  },
+  {
+    "kind": "optional",
     "component": "Content.Models.ContentPreview",
     "property": "setTag",
     "evidence": "observed in live data (capture endpoint)"
@@ -81,6 +87,18 @@
     "kind": "optional",
     "component": "Content.Models.ContentTypeProperty",
     "property": "value",
+    "evidence": "observed in live data (capture endpoint)"
+  },
+  {
+    "kind": "optional",
+    "component": "Content.NewsArticleRssItem",
+    "property": "HtmlContent",
+    "evidence": "observed in live data (capture endpoint)"
+  },
+  {
+    "kind": "optional",
+    "component": "Content.NewsArticleRssResponse",
+    "property": "CategoryFilter",
     "evidence": "observed in live data (capture endpoint)"
   },
   {
@@ -2640,6 +2658,24 @@
   },
   {
     "kind": "optional",
+    "component": "Destiny.HistoricalStats.DestinyActivityHistoryResults",
+    "property": "activities",
+    "evidence": "observed in live data (capture endpoint)"
+  },
+  {
+    "kind": "optional",
+    "component": "Destiny.HistoricalStats.DestinyAggregateActivityResults",
+    "property": "activities",
+    "evidence": "observed in live data (capture endpoint)"
+  },
+  {
+    "kind": "optional",
+    "component": "Destiny.HistoricalStats.DestinyHistoricalStatsByPeriod",
+    "property": "allTime",
+    "evidence": "observed in live data (capture endpoint)"
+  },
+  {
+    "kind": "optional",
     "component": "Destiny.HistoricalStats.DestinyHistoricalStatsByPeriod",
     "property": "allTimeTier1",
     "evidence": "observed in live data (capture endpoint)"
@@ -2677,7 +2713,37 @@
   {
     "kind": "optional",
     "component": "Destiny.HistoricalStats.DestinyHistoricalStatsValue",
+    "property": "statId",
+    "evidence": "observed in live data (capture endpoint)"
+  },
+  {
+    "kind": "optional",
+    "component": "Destiny.HistoricalStats.DestinyHistoricalStatsValue",
     "property": "weighted",
+    "evidence": "observed in live data (capture endpoint)"
+  },
+  {
+    "kind": "optional",
+    "component": "Destiny.HistoricalStats.DestinyHistoricalWeaponStatsData",
+    "property": "weapons",
+    "evidence": "observed in live data (capture endpoint)"
+  },
+  {
+    "kind": "optional",
+    "component": "Destiny.HistoricalStats.DestinyPlayer",
+    "property": "bungieNetUserInfo",
+    "evidence": "observed in live data (capture endpoint)"
+  },
+  {
+    "kind": "optional",
+    "component": "Destiny.HistoricalStats.DestinyPostGameCarnageReportData",
+    "property": "selectedSkullHashes",
+    "evidence": "observed in live data (capture endpoint)"
+  },
+  {
+    "kind": "optional",
+    "component": "Destiny.HistoricalStats.DestinyPostGameCarnageReportExtendedData",
+    "property": "weapons",
     "evidence": "observed in live data (capture endpoint)"
   },
   {
@@ -2809,6 +2875,12 @@
   },
   {
     "kind": "optional",
+    "component": "Destiny.Responses.DestinyLinkedProfilesResponse",
+    "property": "bnetMembership",
+    "evidence": "observed in live data (capture endpoint)"
+  },
+  {
+    "kind": "optional",
     "component": "Destiny.Responses.DestinyProfileResponse",
     "property": "characterUninstancedItemComponents",
     "evidence": "observed in live data (capture endpoint)"
@@ -2817,6 +2889,12 @@
     "kind": "optional",
     "component": "Destiny.Responses.DestinyProfileResponse",
     "property": "itemComponents",
+    "evidence": "observed in live data (capture endpoint)"
+  },
+  {
+    "kind": "optional",
+    "component": "Destiny.Responses.DestinyProfileUserInfoCard",
+    "property": "displayName",
     "evidence": "observed in live data (capture endpoint)"
   },
   {
@@ -2923,10 +3001,292 @@
     "evidence": "observed in live data (capture endpoint)"
   },
   {
+    "kind": "extra",
+    "component": "Forum.PostResponse",
+    "property": "actualParentPostId",
+    "valueType": "string",
+    "evidence": "observed in live data (capture endpoint)"
+  },
+  {
+    "kind": "extra",
+    "component": "Forum.PostResponse",
+    "property": "archivedLastReplyDate",
+    "valueType": "string",
+    "evidence": "observed in live data (capture endpoint)"
+  },
+  {
+    "kind": "extra",
+    "component": "Forum.PostResponse",
+    "property": "authorMembershipId",
+    "valueType": "string",
+    "evidence": "observed in live data (capture endpoint)"
+  },
+  {
+    "kind": "extra",
+    "component": "Forum.PostResponse",
+    "property": "awaitingApproval",
+    "valueType": "boolean",
+    "evidence": "observed in live data (capture endpoint)"
+  },
+  {
+    "kind": "extra",
+    "component": "Forum.PostResponse",
+    "property": "body",
+    "valueType": "string",
+    "evidence": "observed in live data (capture endpoint)"
+  },
+  {
+    "kind": "extra",
+    "component": "Forum.PostResponse",
+    "property": "category",
+    "valueType": "number",
+    "evidence": "observed in live data (capture endpoint)"
+  },
+  {
+    "kind": "extra",
+    "component": "Forum.PostResponse",
+    "property": "creationDate",
+    "valueType": "string",
+    "evidence": "observed in live data (capture endpoint)"
+  },
+  {
+    "kind": "extra",
+    "component": "Forum.PostResponse",
+    "property": "downvotes",
+    "valueType": "number",
+    "evidence": "observed in live data (capture endpoint)"
+  },
+  {
+    "kind": "extra",
+    "component": "Forum.PostResponse",
+    "property": "editCount",
+    "valueType": "number",
+    "evidence": "observed in live data (capture endpoint)"
+  },
+  {
+    "kind": "extra",
+    "component": "Forum.PostResponse",
+    "property": "editorMembershipId",
+    "valueType": "string",
+    "evidence": "observed in live data (capture endpoint)"
+  },
+  {
+    "kind": "extra",
+    "component": "Forum.PostResponse",
+    "property": "flags",
+    "valueType": "number",
+    "evidence": "observed in live data (capture endpoint)"
+  },
+  {
+    "kind": "extra",
+    "component": "Forum.PostResponse",
+    "property": "forumId",
+    "valueType": "number",
+    "evidence": "observed in live data (capture endpoint)"
+  },
+  {
+    "kind": "extra",
+    "component": "Forum.PostResponse",
+    "property": "isGroupPrivate",
+    "valueType": "boolean",
+    "evidence": "observed in live data (capture endpoint)"
+  },
+  {
+    "kind": "extra",
+    "component": "Forum.PostResponse",
+    "property": "isTopicBanned",
+    "valueType": "boolean",
+    "evidence": "observed in live data (capture endpoint)"
+  },
+  {
+    "kind": "extra",
+    "component": "Forum.PostResponse",
+    "property": "lastModified",
+    "valueType": "string",
+    "evidence": "observed in live data (capture endpoint)"
+  },
+  {
+    "kind": "extra",
+    "component": "Forum.PostResponse",
+    "property": "lastReplyDate",
+    "valueType": "string",
+    "evidence": "observed in live data (capture endpoint)"
+  },
+  {
+    "kind": "extra",
+    "component": "Forum.PostResponse",
+    "property": "lastReplyId",
+    "valueType": "string",
+    "evidence": "observed in live data (capture endpoint)"
+  },
+  {
+    "kind": "extra",
+    "component": "Forum.PostResponse",
+    "property": "lockedForReplies",
+    "valueType": "boolean",
+    "evidence": "observed in live data (capture endpoint)"
+  },
+  {
+    "kind": "extra",
+    "component": "Forum.PostResponse",
+    "property": "metadata",
+    "valueType": "string",
+    "evidence": "observed in live data (capture endpoint)"
+  },
+  {
+    "kind": "extra",
+    "component": "Forum.PostResponse",
+    "property": "parentAuthorId",
+    "valueType": "string",
+    "evidence": "observed in live data (capture endpoint)"
+  },
+  {
+    "kind": "extra",
+    "component": "Forum.PostResponse",
+    "property": "parentPostId",
+    "valueType": "string",
+    "evidence": "observed in live data (capture endpoint)"
+  },
+  {
+    "kind": "extra",
+    "component": "Forum.PostResponse",
+    "property": "pinned",
+    "valueType": "number",
+    "evidence": "observed in live data (capture endpoint)"
+  },
+  {
+    "kind": "extra",
+    "component": "Forum.PostResponse",
+    "property": "playerSupportFlags",
+    "valueType": "number",
+    "evidence": "observed in live data (capture endpoint)"
+  },
+  {
+    "kind": "extra",
+    "component": "Forum.PostResponse",
+    "property": "postId",
+    "valueType": "string",
+    "evidence": "observed in live data (capture endpoint)"
+  },
+  {
+    "kind": "extra",
+    "component": "Forum.PostResponse",
+    "property": "rating",
+    "valueType": "number",
+    "evidence": "observed in live data (capture endpoint)"
+  },
+  {
+    "kind": "extra",
+    "component": "Forum.PostResponse",
+    "property": "ratingCount",
+    "valueType": "number",
+    "evidence": "observed in live data (capture endpoint)"
+  },
+  {
+    "kind": "extra",
+    "component": "Forum.PostResponse",
+    "property": "ratingScore",
+    "valueType": "number",
+    "evidence": "observed in live data (capture endpoint)"
+  },
+  {
+    "kind": "extra",
+    "component": "Forum.PostResponse",
+    "property": "replyCount",
+    "valueType": "number",
+    "evidence": "observed in live data (capture endpoint)"
+  },
+  {
+    "kind": "extra",
+    "component": "Forum.PostResponse",
+    "property": "subject",
+    "valueType": "string",
+    "evidence": "observed in live data (capture endpoint)"
+  },
+  {
+    "kind": "extra",
+    "component": "Forum.PostResponse",
+    "property": "tags",
+    "valueType": "array:string",
+    "evidence": "observed in live data (capture endpoint)"
+  },
+  {
+    "kind": "extra",
+    "component": "Forum.PostResponse",
+    "property": "threadDepth",
+    "valueType": "number",
+    "evidence": "observed in live data (capture endpoint)"
+  },
+  {
+    "kind": "optional",
+    "component": "Forum.PostResponse",
+    "property": "thumbnail",
+    "evidence": "observed in live data (capture endpoint)"
+  },
+  {
+    "kind": "extra",
+    "component": "Forum.PostResponse",
+    "property": "topicAuthorId",
+    "valueType": "string",
+    "evidence": "observed in live data (capture endpoint)"
+  },
+  {
+    "kind": "extra",
+    "component": "Forum.PostResponse",
+    "property": "topicId",
+    "valueType": "string",
+    "evidence": "observed in live data (capture endpoint)"
+  },
+  {
+    "kind": "extra",
+    "component": "Forum.PostResponse",
+    "property": "topicReplyCount",
+    "valueType": "number",
+    "evidence": "observed in live data (capture endpoint)"
+  },
+  {
+    "kind": "extra",
+    "component": "Forum.PostResponse",
+    "property": "upvotes",
+    "valueType": "number",
+    "evidence": "observed in live data (capture endpoint)"
+  },
+  {
+    "kind": "extra",
+    "component": "Forum.PostResponse",
+    "property": "urlLinkOrImage",
+    "valueType": "string",
+    "evidence": "observed in live data (capture endpoint)"
+  },
+  {
+    "kind": "optional",
+    "component": "Forum.PostSearchResponse",
+    "property": "replacementContinuationToken",
+    "evidence": "observed in live data (capture endpoint)"
+  },
+  {
+    "kind": "optional",
+    "component": "GroupsV2.GetGroupsForMemberResponse",
+    "property": "replacementContinuationToken",
+    "evidence": "observed in live data (capture endpoint)"
+  },
+  {
+    "kind": "optional",
+    "component": "GroupsV2.GroupMember",
+    "property": "bungieNetUserInfo",
+    "evidence": "observed in live data (capture endpoint)"
+  },
+  {
     "kind": "optional",
     "component": "GroupsV2.GroupNameSearchRequest",
     "property": "groupType",
     "evidence": "observed in live data (payload probe, server accepted the property omitted)"
+  },
+  {
+    "kind": "optional",
+    "component": "GroupsV2.GroupPotentialMembershipSearchResponse",
+    "property": "replacementContinuationToken",
+    "evidence": "observed in live data (capture endpoint)"
   },
   {
     "kind": "optional",
@@ -2984,8 +3344,44 @@
   },
   {
     "kind": "optional",
+    "component": "GroupsV2.GroupResponse",
+    "property": "parentGroup",
+    "evidence": "observed in live data (capture endpoint)"
+  },
+  {
+    "kind": "optional",
+    "component": "GroupsV2.GroupSearchResponse",
+    "property": "replacementContinuationToken",
+    "evidence": "observed in live data (capture endpoint)"
+  },
+  {
+    "kind": "optional",
+    "component": "GroupsV2.GroupUserInfoCard",
+    "property": "displayName",
+    "evidence": "observed in live data (capture endpoint)"
+  },
+  {
+    "kind": "optional",
+    "component": "GroupsV2.GroupUserInfoCard",
+    "property": "LastSeenDisplayName",
+    "evidence": "observed in live data (capture endpoint)"
+  },
+  {
+    "kind": "optional",
     "component": "GroupsV2.GroupUserInfoCard",
     "property": "supplementalDisplayName",
+    "evidence": "observed in live data (capture endpoint)"
+  },
+  {
+    "kind": "optional",
+    "component": "GroupsV2.GroupV2Card",
+    "property": "clanInfo",
+    "evidence": "observed in live data (capture endpoint)"
+  },
+  {
+    "kind": "optional",
+    "component": "GroupsV2.GroupV2Card",
+    "property": "motto",
     "evidence": "observed in live data (capture endpoint)"
   },
   {
@@ -2996,9 +3392,58 @@
     "evidence": "observed in live data (capture endpoint)"
   },
   {
+    "kind": "extra",
+    "component": "Queries.PagedQuery",
+    "property": "creationDate",
+    "valueType": "number",
+    "evidence": "observed in live data (capture endpoint)"
+  },
+  {
+    "kind": "extra",
+    "component": "Queries.PagedQuery",
+    "property": "groupType",
+    "valueType": "number",
+    "evidence": "observed in live data (capture endpoint)"
+  },
+  {
+    "kind": "extra",
+    "component": "Queries.PagedQuery",
+    "property": "localeFilter",
+    "valueType": "string",
+    "evidence": "observed in live data (capture endpoint)"
+  },
+  {
+    "kind": "extra",
+    "component": "Queries.PagedQuery",
+    "property": "name",
+    "valueType": "string",
+    "evidence": "observed in live data (capture endpoint)"
+  },
+  {
     "kind": "optional",
     "component": "Queries.PagedQuery",
     "property": "requestContinuationToken",
+    "evidence": "observed in live data (capture endpoint)"
+  },
+  {
+    "kind": "extra",
+    "component": "Queries.PagedQuery",
+    "property": "searchText",
+    "valueType": "string",
+    "evidence": "observed in live data (capture endpoint)"
+  },
+  {
+    "kind": "extra",
+    "component": "Queries.PagedQuery",
+    "property": "sortBy",
+    "valueType": "number",
+    "evidence": "observed in live data (capture endpoint)"
+  },
+  {
+    "kind": "extra",
+    "component": "Queries.PagedQuery",
+    "property": "tag",
+    "valueType": "string",
     "evidence": "observed in live data (capture endpoint)"
   },
   {
@@ -3016,6 +3461,12 @@
   },
   {
     "kind": "optional",
+    "component": "responses:CEDictionaryOfBungieCredentialTypeAndstring",
+    "property": "DetailedErrorTrace",
+    "evidence": "observed in live data (capture endpoint)"
+  },
+  {
+    "kind": "optional",
     "component": "responses:CEDictionaryOfstringAndstring",
     "property": "DetailedErrorTrace",
     "evidence": "observed in live data (capture endpoint)"
@@ -3028,13 +3479,43 @@
   },
   {
     "kind": "optional",
+    "component": "responses:CEListOfGroupOptionalConversation",
+    "property": "DetailedErrorTrace",
+    "evidence": "observed in live data (capture endpoint)"
+  },
+  {
+    "kind": "optional",
     "component": "responses:Common.Models.CoreSettingsConfiguration",
     "property": "DetailedErrorTrace",
     "evidence": "observed in live data (capture endpoint)"
   },
   {
     "kind": "optional",
+    "component": "responses:Config.ClanBanner.ClanBannerSource",
+    "property": "DetailedErrorTrace",
+    "evidence": "observed in live data (capture endpoint)"
+  },
+  {
+    "kind": "optional",
+    "component": "responses:Content.ContentItemPublicContract",
+    "property": "DetailedErrorTrace",
+    "evidence": "observed in live data (capture endpoint)"
+  },
+  {
+    "kind": "optional",
     "component": "responses:Content.Models.ContentTypeDescription",
+    "property": "DetailedErrorTrace",
+    "evidence": "observed in live data (capture endpoint)"
+  },
+  {
+    "kind": "optional",
+    "component": "responses:Content.Models.ContentTypeDescription",
+    "property": "Response",
+    "evidence": "observed in live data (capture endpoint)"
+  },
+  {
+    "kind": "optional",
+    "component": "responses:Content.NewsArticleRssResponse",
     "property": "DetailedErrorTrace",
     "evidence": "observed in live data (capture endpoint)"
   },
@@ -3052,13 +3533,67 @@
   },
   {
     "kind": "optional",
+    "component": "responses:Destiny.HistoricalStats.DestinyAggregateActivityResults",
+    "property": "DetailedErrorTrace",
+    "evidence": "observed in live data (capture endpoint)"
+  },
+  {
+    "kind": "optional",
     "component": "responses:Destiny.HistoricalStats.DestinyHistoricalStatsAccountResult",
     "property": "DetailedErrorTrace",
     "evidence": "observed in live data (capture endpoint)"
   },
   {
     "kind": "optional",
+    "component": "responses:Destiny.HistoricalStats.DestinyHistoricalStatsResults",
+    "property": "DetailedErrorTrace",
+    "evidence": "observed in live data (capture endpoint)"
+  },
+  {
+    "kind": "optional",
+    "component": "responses:Destiny.HistoricalStats.DestinyHistoricalWeaponStatsData",
+    "property": "DetailedErrorTrace",
+    "evidence": "observed in live data (capture endpoint)"
+  },
+  {
+    "kind": "optional",
+    "component": "responses:Destiny.HistoricalStats.DestinyLeaderboardResults",
+    "property": "DetailedErrorTrace",
+    "evidence": "observed in live data (capture endpoint)"
+  },
+  {
+    "kind": "optional",
+    "component": "responses:Destiny.HistoricalStats.DestinyPostGameCarnageReportData",
+    "property": "DetailedErrorTrace",
+    "evidence": "observed in live data (capture endpoint)"
+  },
+  {
+    "kind": "optional",
+    "component": "responses:Destiny.Milestones.DestinyMilestone",
+    "property": "DetailedErrorTrace",
+    "evidence": "observed in live data (capture endpoint)"
+  },
+  {
+    "kind": "optional",
+    "component": "responses:Destiny.Milestones.DestinyMilestoneContent",
+    "property": "DetailedErrorTrace",
+    "evidence": "observed in live data (capture endpoint)"
+  },
+  {
+    "kind": "optional",
+    "component": "responses:Destiny.Milestones.DestinyMilestoneContent",
+    "property": "Response",
+    "evidence": "observed in live data (capture endpoint)"
+  },
+  {
+    "kind": "optional",
     "component": "responses:Destiny.Responses.DestinyCharacterResponse",
+    "property": "DetailedErrorTrace",
+    "evidence": "observed in live data (capture endpoint)"
+  },
+  {
+    "kind": "optional",
+    "component": "responses:Destiny.Responses.DestinyItemResponse",
     "property": "DetailedErrorTrace",
     "evidence": "observed in live data (capture endpoint)"
   },
@@ -3076,13 +3611,73 @@
   },
   {
     "kind": "optional",
+    "component": "responses:Destiny.Responses.DestinyPublicVendorsResponse",
+    "property": "DetailedErrorTrace",
+    "evidence": "observed in live data (capture endpoint)"
+  },
+  {
+    "kind": "optional",
     "component": "responses:DictionaryOfint32Andstring",
     "property": "DetailedErrorTrace",
     "evidence": "observed in live data (capture endpoint)"
   },
   {
     "kind": "optional",
+    "component": "responses:DictionaryOfstringAndBungieRewardDisplay",
+    "property": "DetailedErrorTrace",
+    "evidence": "observed in live data (capture endpoint)"
+  },
+  {
+    "kind": "optional",
+    "component": "responses:DictionaryOfstringAndCoreSystem",
+    "property": "DetailedErrorTrace",
+    "evidence": "observed in live data (capture endpoint)"
+  },
+  {
+    "kind": "optional",
     "component": "responses:DictionaryOfuint32AndDestinyPublicMilestone",
+    "property": "DetailedErrorTrace",
+    "evidence": "observed in live data (capture endpoint)"
+  },
+  {
+    "kind": "optional",
+    "component": "responses:Forum.PostSearchResponse",
+    "property": "DetailedErrorTrace",
+    "evidence": "observed in live data (capture endpoint)"
+  },
+  {
+    "kind": "optional",
+    "component": "responses:GroupsV2.GetGroupsForMemberResponse",
+    "property": "DetailedErrorTrace",
+    "evidence": "observed in live data (capture endpoint)"
+  },
+  {
+    "kind": "optional",
+    "component": "responses:GroupsV2.GroupPotentialMembershipSearchResponse",
+    "property": "DetailedErrorTrace",
+    "evidence": "observed in live data (capture endpoint)"
+  },
+  {
+    "kind": "optional",
+    "component": "responses:GroupsV2.GroupResponse",
+    "property": "DetailedErrorTrace",
+    "evidence": "observed in live data (capture endpoint)"
+  },
+  {
+    "kind": "optional",
+    "component": "responses:GroupsV2.GroupSearchResponse",
+    "property": "DetailedErrorTrace",
+    "evidence": "observed in live data (capture endpoint)"
+  },
+  {
+    "kind": "optional",
+    "component": "responses:IReadOnlyCollectionOfContentItemPublicContract",
+    "property": "DetailedErrorTrace",
+    "evidence": "observed in live data (capture endpoint)"
+  },
+  {
+    "kind": "optional",
+    "component": "responses:ListOfDestinyClanAggregateStat",
     "property": "DetailedErrorTrace",
     "evidence": "observed in live data (capture endpoint)"
   },
@@ -3106,6 +3701,24 @@
   },
   {
     "kind": "optional",
+    "component": "responses:SearchResultOfContentItemPublicContract",
+    "property": "DetailedErrorTrace",
+    "evidence": "observed in live data (capture endpoint)"
+  },
+  {
+    "kind": "optional",
+    "component": "responses:SearchResultOfGroupMember",
+    "property": "DetailedErrorTrace",
+    "evidence": "observed in live data (capture endpoint)"
+  },
+  {
+    "kind": "optional",
+    "component": "responses:SearchResultOfTrendingEntry",
+    "property": "DetailedErrorTrace",
+    "evidence": "observed in live data (capture endpoint)"
+  },
+  {
+    "kind": "optional",
     "component": "responses:Social.Friends.BungieFriendListResponse",
     "property": "DetailedErrorTrace",
     "evidence": "observed in live data (capture authenticated)"
@@ -3124,6 +3737,18 @@
   },
   {
     "kind": "optional",
+    "component": "responses:Trending.TrendingDetail",
+    "property": "DetailedErrorTrace",
+    "evidence": "observed in live data (capture endpoint)"
+  },
+  {
+    "kind": "optional",
+    "component": "responses:User.GeneralUser",
+    "property": "DetailedErrorTrace",
+    "evidence": "observed in live data (capture endpoint)"
+  },
+  {
+    "kind": "optional",
     "component": "responses:User.UserMembershipData",
     "property": "DetailedErrorTrace",
     "evidence": "observed in live data (capture endpoint)"
@@ -3132,6 +3757,18 @@
     "kind": "optional",
     "component": "responses:User.UserSearchResponse",
     "property": "DetailedErrorTrace",
+    "evidence": "observed in live data (capture endpoint)"
+  },
+  {
+    "kind": "optional",
+    "component": "SearchResultOfContentItemPublicContract",
+    "property": "replacementContinuationToken",
+    "evidence": "observed in live data (capture endpoint)"
+  },
+  {
+    "kind": "optional",
+    "component": "SearchResultOfGroupMember",
+    "property": "replacementContinuationToken",
     "evidence": "observed in live data (capture endpoint)"
   },
   {
@@ -3162,6 +3799,48 @@
     "kind": "optional",
     "component": "SingleComponentResponseOfDestinyVendorReceiptsComponent",
     "property": "data",
+    "evidence": "observed in live data (capture endpoint)"
+  },
+  {
+    "kind": "optional",
+    "component": "Tokens.BungieRewardDisplay",
+    "property": "ObjectiveDisplayProperties",
+    "evidence": "observed in live data (capture endpoint)"
+  },
+  {
+    "kind": "optional",
+    "component": "Tokens.RewardAvailabilityModel",
+    "property": "DecryptedToken",
+    "evidence": "observed in live data (capture endpoint)"
+  },
+  {
+    "kind": "optional",
+    "component": "Trending.TrendingDetail",
+    "property": "creation",
+    "evidence": "observed in live data (capture endpoint)"
+  },
+  {
+    "kind": "optional",
+    "component": "Trending.TrendingDetail",
+    "property": "destinyActivity",
+    "evidence": "observed in live data (capture endpoint)"
+  },
+  {
+    "kind": "optional",
+    "component": "Trending.TrendingDetail",
+    "property": "destinyItem",
+    "evidence": "observed in live data (capture endpoint)"
+  },
+  {
+    "kind": "optional",
+    "component": "Trending.TrendingDetail",
+    "property": "destinyRitual",
+    "evidence": "observed in live data (capture endpoint)"
+  },
+  {
+    "kind": "optional",
+    "component": "Trending.TrendingDetail",
+    "property": "support",
     "evidence": "observed in live data (capture endpoint)"
   },
   {
@@ -3199,6 +3878,12 @@
     "component": "User.GeneralUser",
     "property": "blizzardDisplayName",
     "evidence": "observed in live data (capture authenticated)"
+  },
+  {
+    "kind": "optional",
+    "component": "User.GeneralUser",
+    "property": "cachedBungieGlobalDisplayName",
+    "evidence": "observed in live data (capture endpoint)"
   },
   {
     "kind": "optional",
@@ -3245,6 +3930,12 @@
   {
     "kind": "optional",
     "component": "User.GeneralUser",
+    "property": "steamDisplayName",
+    "evidence": "observed in live data (capture endpoint)"
+  },
+  {
+    "kind": "optional",
+    "component": "User.GeneralUser",
     "property": "twitchDisplayName",
     "evidence": "observed in live data (capture authenticated)"
   },
@@ -3258,6 +3949,12 @@
     "kind": "optional",
     "component": "User.UserInfoCard",
     "property": "applicableMembershipTypes",
+    "evidence": "observed in live data (capture endpoint)"
+  },
+  {
+    "kind": "optional",
+    "component": "User.UserInfoCard",
+    "property": "bungieGlobalDisplayName",
     "evidence": "observed in live data (capture endpoint)"
   },
   {
@@ -3280,8 +3977,21 @@
   },
   {
     "kind": "optional",
+    "component": "User.UserMembershipData",
+    "property": "bungieNetUser",
+    "evidence": "observed in live data (capture endpoint)"
+  },
+  {
+    "kind": "optional",
     "component": "User.UserSearchPrefixRequest",
     "property": "displayNamePrefix",
     "evidence": "observed in live data (payload probe, server accepted the property omitted)"
+  },
+  {
+    "kind": "extra",
+    "component": "Queries.PagedQuery",
+    "property": "cTypes",
+    "valueType": "array:string",
+    "evidence": "observed as an empty array in Content.searchContentWithText responses (variants capture); typed string[] because it echoes the content types the caller filters by"
   }
 ]

@@ -76,6 +76,13 @@ Parameters the spec documents in the wrong location.
 
 - `currentpage` is a query parameter (https://github.com/Bungie-net/api/pull/1718)
 
+## Property type overrides
+
+Properties whose type the spec states wrongly.
+
+- `Content.ContentItemPublicContract.properties` (The spec types every value as object; live content items carry strings, and the spec description itself says "Anything Goes" (Content.getContentById, Trending.getTrendingEntryDetail).)
+- `responses:IReadOnlyCollectionOfContentItemPublicContract.Response` (Content.searchHelpArticles answers an array of content items; the spec says object.)
+
 ## Optional properties
 
 Documented as always present, but Bungie omits or nulls them. Any property whose spec description contains the word "null" is also generated as optional.
@@ -87,8 +94,11 @@ Documented as always present, but Bungie omits or nulls them. Any property whose
 Applied to the spec before generation; see overrides.observed.json for the evidence behind each. 
 
 - `Common.Models.CoreSetting` optional: childSettings, displayName, imagePath, summary.
+- `Content.ContentItemPublicContract` optional: commentSummary.
 - `Content.Models.ContentPreview` optional: setTag.
 - `Content.Models.ContentTypeProperty` optional: childProperties, isImage, isVideo, maxHeight, maxWidth, minHeight, minWidth, propertySection, value.
+- `Content.NewsArticleRssItem` optional: HtmlContent.
+- `Content.NewsArticleRssResponse` optional: CategoryFilter.
 - `Destiny.Artifacts.DestinyArtifactProfileScoped` optional: powerBonusProgression.
 - `Destiny.Components.Collectibles.DestinyProfileCollectiblesComponent` optional: newnessFlaggedCollectibleHashes.
 - `Destiny.Components.Craftables.DestinyCraftableSocketComponent` optional: plugs.
@@ -241,8 +251,14 @@ Applied to the spec before generation; see overrides.observed.json for the evide
 - `Destiny.Entities.Items.DestinyItemSocketState` optional: enableFailIndexes.
 - `Destiny.HistoricalStats.Definitions.DestinyActivityModeType` unlisted enum values: 94.
 - `Destiny.HistoricalStats.Definitions.DestinyHistoricalStatsDefinition` optional: iconImage, statDescription, statNameAbbr. undocumented: bestActivityIdPropertyName: string, contentIconOverrideId: string, hash: number, hashSigned: number, medalTierIdentifier: string.
-- `Destiny.HistoricalStats.DestinyHistoricalStatsByPeriod` optional: allTimeTier1, allTimeTier2, allTimeTier3, daily, monthly.
-- `Destiny.HistoricalStats.DestinyHistoricalStatsValue` optional: pga, weighted.
+- `Destiny.HistoricalStats.DestinyActivityHistoryResults` optional: activities.
+- `Destiny.HistoricalStats.DestinyAggregateActivityResults` optional: activities.
+- `Destiny.HistoricalStats.DestinyHistoricalStatsByPeriod` optional: allTime, allTimeTier1, allTimeTier2, allTimeTier3, daily, monthly.
+- `Destiny.HistoricalStats.DestinyHistoricalStatsValue` optional: pga, statId, weighted.
+- `Destiny.HistoricalStats.DestinyHistoricalWeaponStatsData` optional: weapons.
+- `Destiny.HistoricalStats.DestinyPlayer` optional: bungieNetUserInfo.
+- `Destiny.HistoricalStats.DestinyPostGameCarnageReportData` optional: selectedSkullHashes.
+- `Destiny.HistoricalStats.DestinyPostGameCarnageReportExtendedData` optional: weapons.
 - `Destiny.Milestones.DestinyMilestone` optional: activities, availableQuests, rewards, values, vendorHashes, vendors.
 - `Destiny.Milestones.DestinyMilestoneChallengeActivity` optional: booleanActivityOptions.
 - `Destiny.Milestones.DestinyMilestoneQuest` optional: activity, challenges.
@@ -252,46 +268,89 @@ Applied to the spec before generation; see overrides.observed.json for the evide
 - `Destiny.Misc.DestinyColor` undocumented: colorHash: number.
 - `Destiny.Progression.DestinyFactionProgression` optional: rewardItemSocketOverrideStates, rewardItemStates, seasonResets.
 - `Destiny.Responses.DestinyCharacterResponse` optional: itemComponents.
+- `Destiny.Responses.DestinyLinkedProfilesResponse` optional: bnetMembership.
 - `Destiny.Responses.DestinyProfileResponse` optional: characterUninstancedItemComponents, itemComponents.
-- `Destiny.Responses.DestinyProfileUserInfoCard` optional: iconPath, platformSilver, supplementalDisplayName.
+- `Destiny.Responses.DestinyProfileUserInfoCard` optional: displayName, iconPath, platformSilver, supplementalDisplayName.
 - `Destiny.Sockets.DestinyItemPlug` optional: enableFailIndexes, insertFailIndexes, plugObjectives.
 - `Destiny.Sockets.DestinyItemPlugBase` optional: enableFailIndexes, insertFailIndexes.
 - `DestinyInventoryItemLiteDefinition` manifest table typed as a subset of DestinyInventoryItemDefinition (15 required, 24 optional properties).
 - `DictionaryComponentResponseOfint64AndDestinyCurrenciesComponent` optional: data.
+- `Forum.PostResponse` optional: thumbnail. undocumented: actualParentPostId: string, archivedLastReplyDate: string, authorMembershipId: string, awaitingApproval: boolean, body: string, category: number, creationDate: string, downvotes: number, editCount: number, editorMembershipId: string, flags: number, forumId: number, isGroupPrivate: boolean, isTopicBanned: boolean, lastModified: string, lastReplyDate: string, lastReplyId: string, lockedForReplies: boolean, metadata: string, parentAuthorId: string, parentPostId: string, pinned: number, playerSupportFlags: number, postId: string, rating: number, ratingCount: number, ratingScore: number, replyCount: number, subject: string, tags: array:string, threadDepth: number, topicAuthorId: string, topicId: string, topicReplyCount: number, upvotes: number, urlLinkOrImage: string.
+- `Forum.PostSearchResponse` optional: replacementContinuationToken.
+- `GroupsV2.GetGroupsForMemberResponse` optional: replacementContinuationToken.
+- `GroupsV2.GroupMember` optional: bungieNetUserInfo.
 - `GroupsV2.GroupNameSearchRequest` optional: groupType.
+- `GroupsV2.GroupPotentialMembershipSearchResponse` optional: replacementContinuationToken.
 - `GroupsV2.GroupQuery` optional: creationDate, currentPage, groupType, itemsPerPage, localeFilter, name, requestContinuationToken, sortBy, tagText.
-- `GroupsV2.GroupUserInfoCard` optional: supplementalDisplayName.
-- `Queries.PagedQuery` optional: requestContinuationToken. undocumented: contentType: string, tags: array:string.
+- `GroupsV2.GroupResponse` optional: parentGroup.
+- `GroupsV2.GroupSearchResponse` optional: replacementContinuationToken.
+- `GroupsV2.GroupUserInfoCard` optional: displayName, LastSeenDisplayName, supplementalDisplayName.
+- `GroupsV2.GroupV2Card` optional: clanInfo, motto.
+- `Queries.PagedQuery` optional: requestContinuationToken. undocumented: contentType: string, creationDate: number, groupType: number, localeFilter: string, name: string, searchText: string, sortBy: number, tag: string, tags: array:string, cTypes: array:string.
 - `responses:boolean` optional: DetailedErrorTrace.
+- `responses:CEDictionaryOfBungieCredentialTypeAndstring` optional: DetailedErrorTrace.
 - `responses:CEDictionaryOfstringAndstring` optional: DetailedErrorTrace.
 - `responses:CEListOfGlobalAlert` optional: DetailedErrorTrace.
+- `responses:CEListOfGroupOptionalConversation` optional: DetailedErrorTrace.
 - `responses:Common.Models.CoreSettingsConfiguration` optional: DetailedErrorTrace.
-- `responses:Content.Models.ContentTypeDescription` optional: DetailedErrorTrace.
+- `responses:Config.ClanBanner.ClanBannerSource` optional: DetailedErrorTrace.
+- `responses:Content.ContentItemPublicContract` optional: DetailedErrorTrace.
+- `responses:Content.Models.ContentTypeDescription` optional: DetailedErrorTrace, Response.
+- `responses:Content.NewsArticleRssResponse` optional: DetailedErrorTrace.
 - `responses:Destiny.Config.DestinyManifest` optional: DetailedErrorTrace.
 - `responses:Destiny.HistoricalStats.DestinyActivityHistoryResults` optional: DetailedErrorTrace.
+- `responses:Destiny.HistoricalStats.DestinyAggregateActivityResults` optional: DetailedErrorTrace.
 - `responses:Destiny.HistoricalStats.DestinyHistoricalStatsAccountResult` optional: DetailedErrorTrace.
+- `responses:Destiny.HistoricalStats.DestinyHistoricalStatsResults` optional: DetailedErrorTrace.
+- `responses:Destiny.HistoricalStats.DestinyHistoricalWeaponStatsData` optional: DetailedErrorTrace.
+- `responses:Destiny.HistoricalStats.DestinyLeaderboardResults` optional: DetailedErrorTrace.
+- `responses:Destiny.HistoricalStats.DestinyPostGameCarnageReportData` optional: DetailedErrorTrace.
+- `responses:Destiny.Milestones.DestinyMilestone` optional: DetailedErrorTrace.
+- `responses:Destiny.Milestones.DestinyMilestoneContent` optional: DetailedErrorTrace, Response.
 - `responses:Destiny.Responses.DestinyCharacterResponse` optional: DetailedErrorTrace.
+- `responses:Destiny.Responses.DestinyItemResponse` optional: DetailedErrorTrace.
 - `responses:Destiny.Responses.DestinyLinkedProfilesResponse` optional: DetailedErrorTrace.
 - `responses:Destiny.Responses.DestinyProfileResponse` optional: DetailedErrorTrace.
+- `responses:Destiny.Responses.DestinyPublicVendorsResponse` optional: DetailedErrorTrace.
 - `responses:DictionaryOfint32Andstring` optional: DetailedErrorTrace.
+- `responses:DictionaryOfstringAndBungieRewardDisplay` optional: DetailedErrorTrace.
+- `responses:DictionaryOfstringAndCoreSystem` optional: DetailedErrorTrace.
 - `responses:DictionaryOfuint32AndDestinyPublicMilestone` optional: DetailedErrorTrace.
+- `responses:Forum.PostSearchResponse` optional: DetailedErrorTrace.
+- `responses:GroupsV2.GetGroupsForMemberResponse` optional: DetailedErrorTrace.
+- `responses:GroupsV2.GroupPotentialMembershipSearchResponse` optional: DetailedErrorTrace.
+- `responses:GroupsV2.GroupResponse` optional: DetailedErrorTrace.
+- `responses:GroupsV2.GroupSearchResponse` optional: DetailedErrorTrace.
+- `responses:IReadOnlyCollectionOfContentItemPublicContract` optional: DetailedErrorTrace.
+- `responses:ListOfDestinyClanAggregateStat` optional: DetailedErrorTrace.
 - `responses:ListOfGroupTheme` optional: DetailedErrorTrace.
 - `responses:ListOfUserTheme` optional: DetailedErrorTrace.
 - `responses:ReadOnlyDictionaryOfstringAndDestinyHistoricalStatsDefinition` optional: DetailedErrorTrace.
+- `responses:SearchResultOfContentItemPublicContract` optional: DetailedErrorTrace.
+- `responses:SearchResultOfGroupMember` optional: DetailedErrorTrace.
+- `responses:SearchResultOfTrendingEntry` optional: DetailedErrorTrace.
 - `responses:Social.Friends.BungieFriendListResponse` optional: DetailedErrorTrace.
 - `responses:Social.Friends.BungieFriendRequestListResponse` optional: DetailedErrorTrace.
 - `responses:Trending.TrendingCategories` optional: DetailedErrorTrace.
+- `responses:Trending.TrendingDetail` optional: DetailedErrorTrace.
+- `responses:User.GeneralUser` optional: DetailedErrorTrace.
 - `responses:User.UserMembershipData` optional: DetailedErrorTrace.
 - `responses:User.UserSearchResponse` optional: DetailedErrorTrace.
+- `SearchResultOfContentItemPublicContract` optional: replacementContinuationToken.
+- `SearchResultOfGroupMember` optional: replacementContinuationToken.
 - `SearchResultOfTrendingEntry` optional: replacementContinuationToken.
 - `SingleComponentResponseOfDestinyInventoryComponent` optional: data.
 - `SingleComponentResponseOfDestinyPlatformSilverComponent` optional: data.
 - `SingleComponentResponseOfDestinyProfileTransitoryComponent` optional: data.
 - `SingleComponentResponseOfDestinyVendorReceiptsComponent` optional: data.
+- `Tokens.BungieRewardDisplay` optional: ObjectiveDisplayProperties.
+- `Tokens.RewardAvailabilityModel` optional: DecryptedToken.
+- `Trending.TrendingDetail` optional: creation, destinyActivity, destinyItem, destinyRitual, support.
 - `Trending.TrendingEntry` optional: featureImage, items, mp4Video, webmVideo.
 - `User.ExactSearchRequest` optional: displayNameCode.
-- `User.GeneralUser` optional: blizzardDisplayName, context, egsDisplayName, fbDisplayName, normalizedName, profilePictureWidePath, psnDisplayName, stadiaDisplayName, twitchDisplayName, xboxDisplayName.
-- `User.UserInfoCard` optional: applicableMembershipTypes, displayName, iconPath, supplementalDisplayName.
+- `User.GeneralUser` optional: blizzardDisplayName, cachedBungieGlobalDisplayName, context, egsDisplayName, fbDisplayName, normalizedName, profilePictureWidePath, psnDisplayName, stadiaDisplayName, steamDisplayName, twitchDisplayName, xboxDisplayName.
+- `User.UserInfoCard` optional: applicableMembershipTypes, bungieGlobalDisplayName, displayName, iconPath, supplementalDisplayName.
+- `User.UserMembershipData` optional: bungieNetUser.
 - `User.UserSearchPrefixRequest` optional: displayNamePrefix.
 
 ## Endpoint classification overrides
@@ -304,6 +363,7 @@ Classified differently from what the spec scopes imply.
 - `Fireteam.GetActivePrivateClanFireteamCount`: disabled. Bungie answers SystemDisabled; the route is documented but switched off. (live probe with an API key, 2026-12-21)
 - `Fireteam.GetAvailableClanFireteams`: disabled. Bungie answers SystemDisabled; the route is documented but switched off. (live probe with an API key, 2026-12-21)
 - `Fireteam.SearchPublicAvailableClanFireteams`: disabled. Bungie answers SystemDisabled; the route is documented but switched off. (live probe with an API key, 2026-12-21)
+- `User.GetCredentialTypesForTargetAccount`: scoped. The spec lists no scope, but Bungie answers WebAuthRequired to a call made with only an API key. (live capture of 11 accounts with an API key, 2026-12-21)
 - `Destiny2.AwaProvideAuthorizationResult`: restricted. Called by the Bungie Destiny app to approve or reject an advanced write action, not by third-party clients. (https://github.com/Bungie-net/api (operation description))
 - `App.GetBungieApplications`: restricted. Lists Bungie-created applications; it has no use for a third-party client. (https://github.com/Bungie-net/api (operation description))
 - `Destiny2.InsertSocketPlug`: restricted. Third-party apps cannot spend currencies on socket actions. Use insertSocketPlugFree. (https://github.com/Bungie-net/api#readme)

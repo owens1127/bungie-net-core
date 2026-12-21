@@ -1972,8 +1972,7 @@
     "crossSaveOverride",
     "isPublic",
     "membershipType",
-    "membershipId",
-    "bungieGlobalDisplayName"
+    "membershipId"
    ],
    "additionalProperties": false,
    "x-component": "schemas:User.UserInfoCard"
@@ -2029,8 +2028,7 @@
     "ThrottleSeconds",
     "ErrorStatus",
     "Message",
-    "MessageData",
-    "DetailedErrorTrace"
+    "MessageData"
    ],
    "additionalProperties": false,
    "x-component": "responses:User.GeneralUser"
@@ -2164,9 +2162,7 @@
     "profileThemeName",
     "userTitleDisplay",
     "statusText",
-    "statusDate",
-    "steamDisplayName",
-    "cachedBungieGlobalDisplayName"
+    "statusDate"
    ],
    "additionalProperties": false,
    "x-component": "schemas:User.GeneralUser"
@@ -2245,8 +2241,7 @@
     "ThrottleSeconds",
     "ErrorStatus",
     "Message",
-    "MessageData",
-    "DetailedErrorTrace"
+    "MessageData"
    ],
    "additionalProperties": false,
    "x-component": "responses:CEDictionaryOfBungieCredentialTypeAndstring"
@@ -2461,8 +2456,7 @@
     }
    },
    "required": [
-    "destinyMemberships",
-    "bungieNetUser"
+    "destinyMemberships"
    ],
    "additionalProperties": false,
    "x-component": "schemas:User.UserMembershipData"
@@ -2511,7 +2505,6 @@
     }
    },
    "required": [
-    "LastSeenDisplayName",
     "LastSeenDisplayNameType",
     "iconPath",
     "crossSaveOverride",
@@ -2519,7 +2512,6 @@
     "isPublic",
     "membershipType",
     "membershipId",
-    "displayName",
     "bungieGlobalDisplayName"
    ],
    "additionalProperties": false,
@@ -2718,7 +2710,6 @@
     }
    },
    "required": [
-    "Response",
     "ErrorCode",
     "ThrottleSeconds",
     "ErrorStatus",
@@ -3219,8 +3210,7 @@
     "ThrottleSeconds",
     "ErrorStatus",
     "Message",
-    "MessageData",
-    "DetailedErrorTrace"
+    "MessageData"
    ],
    "additionalProperties": false,
    "x-component": "responses:Content.ContentItemPublicContract"
@@ -3263,9 +3253,7 @@
     },
     "properties": {
      "type": "object",
-     "additionalProperties": {
-      "type": "object"
-     }
+     "additionalProperties": {}
     },
     "representations": {
      "type": "array",
@@ -3297,8 +3285,7 @@
     "autoEnglishPropertyFallback",
     "properties",
     "representations",
-    "tags",
-    "commentSummary"
+    "tags"
    ],
    "additionalProperties": false,
    "x-component": "schemas:Content.ContentItemPublicContract"
@@ -3375,8 +3362,7 @@
     "ThrottleSeconds",
     "ErrorStatus",
     "Message",
-    "MessageData",
-    "DetailedErrorTrace"
+    "MessageData"
    ],
    "additionalProperties": false,
    "x-component": "responses:SearchResultOfContentItemPublicContract"
@@ -3411,7 +3397,6 @@
     "totalResults",
     "hasMore",
     "query",
-    "replacementContinuationToken",
     "useTotalResults"
    ],
    "additionalProperties": false,
@@ -3432,7 +3417,34 @@
     "contentType": {
      "type": "string"
     },
+    "creationDate": {
+     "type": "number"
+    },
+    "groupType": {
+     "type": "number"
+    },
+    "localeFilter": {
+     "type": "string"
+    },
+    "name": {
+     "type": "string"
+    },
+    "searchText": {
+     "type": "string"
+    },
+    "sortBy": {
+     "type": "number"
+    },
+    "tag": {
+     "type": "string"
+    },
     "tags": {
+     "type": "array",
+     "items": {
+      "type": "string"
+     }
+    },
+    "cTypes": {
      "type": "array",
      "items": {
       "type": "string"
@@ -3450,7 +3462,10 @@
    "type": "object",
    "properties": {
     "Response": {
-     "type": "object"
+     "type": "array",
+     "items": {
+      "$ref": "#/definitions/schemas:Content.ContentItemPublicContract"
+     }
     },
     "ErrorCode": {
      "$ref": "#/definitions/schemas:Exceptions.PlatformErrorCodes"
@@ -3480,8 +3495,7 @@
     "ThrottleSeconds",
     "ErrorStatus",
     "Message",
-    "MessageData",
-    "DetailedErrorTrace"
+    "MessageData"
    ],
    "additionalProperties": false,
    "x-component": "responses:IReadOnlyCollectionOfContentItemPublicContract"
@@ -3520,8 +3534,7 @@
     "ThrottleSeconds",
     "ErrorStatus",
     "Message",
-    "MessageData",
-    "DetailedErrorTrace"
+    "MessageData"
    ],
    "additionalProperties": false,
    "x-component": "responses:Content.NewsArticleRssResponse"
@@ -3555,7 +3568,6 @@
     "CurrentPaginationToken",
     "ResultCountThisPage",
     "NewsArticles",
-    "CategoryFilter",
     "PagerAction"
    ],
    "additionalProperties": false,
@@ -3595,7 +3607,6 @@
     "PubDate",
     "UniqueIdentifier",
     "Description",
-    "HtmlContent",
     "ImagePath",
     "OptionalMobileImagePath"
    ],
@@ -3636,8 +3647,7 @@
     "ThrottleSeconds",
     "ErrorStatus",
     "Message",
-    "MessageData",
-    "DetailedErrorTrace"
+    "MessageData"
    ],
    "additionalProperties": false,
    "x-component": "responses:Forum.PostSearchResponse"
@@ -3717,7 +3727,6 @@
     "totalResults",
     "hasMore",
     "query",
-    "replacementContinuationToken",
     "useTotalResults"
    ],
    "additionalProperties": false,
@@ -3767,13 +3776,123 @@
     },
     "locale": {
      "type": "string"
+    },
+    "actualParentPostId": {
+     "type": "string"
+    },
+    "archivedLastReplyDate": {
+     "type": "string"
+    },
+    "authorMembershipId": {
+     "type": "string"
+    },
+    "awaitingApproval": {
+     "type": "boolean"
+    },
+    "body": {
+     "type": "string"
+    },
+    "category": {
+     "type": "number"
+    },
+    "creationDate": {
+     "type": "string"
+    },
+    "downvotes": {
+     "type": "number"
+    },
+    "editCount": {
+     "type": "number"
+    },
+    "editorMembershipId": {
+     "type": "string"
+    },
+    "flags": {
+     "type": "number"
+    },
+    "forumId": {
+     "type": "number"
+    },
+    "isGroupPrivate": {
+     "type": "boolean"
+    },
+    "isTopicBanned": {
+     "type": "boolean"
+    },
+    "lastModified": {
+     "type": "string"
+    },
+    "lastReplyDate": {
+     "type": "string"
+    },
+    "lastReplyId": {
+     "type": "string"
+    },
+    "lockedForReplies": {
+     "type": "boolean"
+    },
+    "metadata": {
+     "type": "string"
+    },
+    "parentAuthorId": {
+     "type": "string"
+    },
+    "parentPostId": {
+     "type": "string"
+    },
+    "pinned": {
+     "type": "number"
+    },
+    "playerSupportFlags": {
+     "type": "number"
+    },
+    "postId": {
+     "type": "string"
+    },
+    "rating": {
+     "type": "number"
+    },
+    "ratingCount": {
+     "type": "number"
+    },
+    "ratingScore": {
+     "type": "number"
+    },
+    "replyCount": {
+     "type": "number"
+    },
+    "subject": {
+     "type": "string"
+    },
+    "tags": {
+     "type": "array",
+     "items": {
+      "type": "string"
+     }
+    },
+    "threadDepth": {
+     "type": "number"
+    },
+    "topicAuthorId": {
+     "type": "string"
+    },
+    "topicId": {
+     "type": "string"
+    },
+    "topicReplyCount": {
+     "type": "number"
+    },
+    "upvotes": {
+     "type": "number"
+    },
+    "urlLinkOrImage": {
+     "type": "string"
     }
    },
    "required": [
     "lastReplyTimestamp",
     "IsPinned",
     "urlMediaType",
-    "thumbnail",
     "popularity",
     "isActive",
     "isAnnouncement",
@@ -3854,7 +3973,6 @@
     "detail",
     "founder",
     "alliedIds",
-    "parentGroup",
     "allianceStatus",
     "groupJoinInviteCount",
     "currentUserMembershipsInactiveForDestiny",
@@ -4322,7 +4440,6 @@
     "lastOnlineStatusChange",
     "groupId",
     "destinyUserInfo",
-    "bungieNetUserInfo",
     "joinDate"
    ],
    "additionalProperties": false,
@@ -4882,12 +4999,10 @@
     "groupType",
     "creationDate",
     "about",
-    "motto",
     "memberCount",
     "locale",
     "membershipOption",
     "capabilities",
-    "clanInfo",
     "avatarPath",
     "theme"
    ],
@@ -4945,8 +5060,7 @@
     "ThrottleSeconds",
     "ErrorStatus",
     "Message",
-    "MessageData",
-    "DetailedErrorTrace"
+    "MessageData"
    ],
    "additionalProperties": false,
    "x-component": "responses:GroupsV2.GroupSearchResponse"
@@ -4981,7 +5095,6 @@
     "totalResults",
     "hasMore",
     "query",
-    "replacementContinuationToken",
     "useTotalResults"
    ],
    "additionalProperties": false,
@@ -5090,8 +5203,7 @@
     "ThrottleSeconds",
     "ErrorStatus",
     "Message",
-    "MessageData",
-    "DetailedErrorTrace"
+    "MessageData"
    ],
    "additionalProperties": false,
    "x-component": "responses:GroupsV2.GroupResponse"
@@ -5149,8 +5261,7 @@
     "ThrottleSeconds",
     "ErrorStatus",
     "Message",
-    "MessageData",
-    "DetailedErrorTrace"
+    "MessageData"
    ],
    "additionalProperties": false,
    "x-component": "responses:CEListOfGroupOptionalConversation"
@@ -5381,8 +5492,7 @@
     "ThrottleSeconds",
     "ErrorStatus",
     "Message",
-    "MessageData",
-    "DetailedErrorTrace"
+    "MessageData"
    ],
    "additionalProperties": false,
    "x-component": "responses:SearchResultOfGroupMember"
@@ -5417,7 +5527,6 @@
     "totalResults",
     "hasMore",
     "query",
-    "replacementContinuationToken",
     "useTotalResults"
    ],
    "additionalProperties": false,
@@ -6043,8 +6152,7 @@
     "ThrottleSeconds",
     "ErrorStatus",
     "Message",
-    "MessageData",
-    "DetailedErrorTrace"
+    "MessageData"
    ],
    "additionalProperties": false,
    "x-component": "responses:GroupsV2.GetGroupsForMemberResponse"
@@ -6086,7 +6194,6 @@
     "totalResults",
     "hasMore",
     "query",
-    "replacementContinuationToken",
     "useTotalResults"
    ],
    "additionalProperties": false,
@@ -6219,8 +6326,7 @@
     "ThrottleSeconds",
     "ErrorStatus",
     "Message",
-    "MessageData",
-    "DetailedErrorTrace"
+    "MessageData"
    ],
    "additionalProperties": false,
    "x-component": "responses:GroupsV2.GroupPotentialMembershipSearchResponse"
@@ -6255,7 +6361,6 @@
     "totalResults",
     "hasMore",
     "query",
-    "replacementContinuationToken",
     "useTotalResults"
    ],
    "additionalProperties": false,
@@ -6605,8 +6710,7 @@
     "ThrottleSeconds",
     "ErrorStatus",
     "Message",
-    "MessageData",
-    "DetailedErrorTrace"
+    "MessageData"
    ],
    "additionalProperties": false,
    "x-component": "responses:DictionaryOfstringAndBungieRewardDisplay"
@@ -6626,7 +6730,6 @@
    },
    "required": [
     "UserRewardAvailabilityModel",
-    "ObjectiveDisplayProperties",
     "RewardDisplayProperties"
    ],
    "additionalProperties": false,
@@ -6703,7 +6806,6 @@
     "IsOffer",
     "HasOffer",
     "OfferApplied",
-    "DecryptedToken",
     "IsLoyaltyReward",
     "GameEarnByDate",
     "RedemptionEndDate"
@@ -9492,7 +9594,6 @@
    },
    "required": [
     "profiles",
-    "bnetMembership",
     "profilesWithErrors"
    ],
    "additionalProperties": false,
@@ -9559,7 +9660,6 @@
     "isPublic",
     "membershipType",
     "membershipId",
-    "displayName",
     "bungieGlobalDisplayName"
    ],
    "additionalProperties": false,
@@ -13807,8 +13907,7 @@
     "ThrottleSeconds",
     "ErrorStatus",
     "Message",
-    "MessageData",
-    "DetailedErrorTrace"
+    "MessageData"
    ],
    "additionalProperties": false,
    "x-component": "responses:Destiny.Milestones.DestinyMilestone"
@@ -13847,8 +13946,7 @@
     "ThrottleSeconds",
     "ErrorStatus",
     "Message",
-    "MessageData",
-    "DetailedErrorTrace"
+    "MessageData"
    ],
    "additionalProperties": false,
    "x-component": "responses:Config.ClanBanner.ClanBannerSource"
@@ -13890,8 +13988,7 @@
     "ThrottleSeconds",
     "ErrorStatus",
     "Message",
-    "MessageData",
-    "DetailedErrorTrace"
+    "MessageData"
    ],
    "additionalProperties": false,
    "x-component": "responses:Destiny.Responses.DestinyItemResponse"
@@ -14923,8 +15020,7 @@
     "ThrottleSeconds",
     "ErrorStatus",
     "Message",
-    "MessageData",
-    "DetailedErrorTrace"
+    "MessageData"
    ],
    "additionalProperties": false,
    "x-component": "responses:Destiny.Responses.DestinyPublicVendorsResponse"
@@ -15758,8 +15854,7 @@
     "ThrottleSeconds",
     "ErrorStatus",
     "Message",
-    "MessageData",
-    "DetailedErrorTrace"
+    "MessageData"
    ],
    "additionalProperties": false,
    "x-component": "responses:Destiny.HistoricalStats.DestinyPostGameCarnageReportData"
@@ -15803,7 +15898,6 @@
    },
    "required": [
     "period",
-    "selectedSkullHashes",
     "activityDetails",
     "entries",
     "teams"
@@ -15907,7 +16001,6 @@
     }
    },
    "required": [
-    "statId",
     "basic"
    ],
    "additionalProperties": false,
@@ -15975,7 +16068,6 @@
     "genderHash",
     "characterLevel",
     "lightLevel",
-    "bungieNetUserInfo",
     "emblemHash"
    ],
    "additionalProperties": false,
@@ -16004,7 +16096,6 @@
     }
    },
    "required": [
-    "weapons",
     "values",
     "scoreboardValues"
    ],
@@ -16322,8 +16413,7 @@
     "ThrottleSeconds",
     "ErrorStatus",
     "Message",
-    "MessageData",
-    "DetailedErrorTrace"
+    "MessageData"
    ],
    "additionalProperties": false,
    "x-component": "responses:Destiny.HistoricalStats.DestinyLeaderboardResults"
@@ -16410,8 +16500,7 @@
     "ThrottleSeconds",
     "ErrorStatus",
     "Message",
-    "MessageData",
-    "DetailedErrorTrace"
+    "MessageData"
    ],
    "additionalProperties": false,
    "x-component": "responses:ListOfDestinyClanAggregateStat"
@@ -16595,8 +16684,7 @@
     "ThrottleSeconds",
     "ErrorStatus",
     "Message",
-    "MessageData",
-    "DetailedErrorTrace"
+    "MessageData"
    ],
    "additionalProperties": false,
    "x-component": "responses:Destiny.HistoricalStats.DestinyHistoricalStatsResults"
@@ -16641,9 +16729,7 @@
      }
     }
    },
-   "required": [
-    "allTime"
-   ],
+   "required": [],
    "additionalProperties": false,
    "x-component": "schemas:Destiny.HistoricalStats.DestinyHistoricalStatsByPeriod"
   },
@@ -16831,9 +16917,7 @@
      }
     }
    },
-   "required": [
-    "activities"
-   ],
+   "required": [],
    "additionalProperties": false,
    "x-component": "schemas:Destiny.HistoricalStats.DestinyActivityHistoryResults"
   },
@@ -16871,8 +16955,7 @@
     "ThrottleSeconds",
     "ErrorStatus",
     "Message",
-    "MessageData",
-    "DetailedErrorTrace"
+    "MessageData"
    ],
    "additionalProperties": false,
    "x-component": "responses:Destiny.HistoricalStats.DestinyHistoricalWeaponStatsData"
@@ -16887,9 +16970,7 @@
      }
     }
    },
-   "required": [
-    "weapons"
-   ],
+   "required": [],
    "additionalProperties": false,
    "x-component": "schemas:Destiny.HistoricalStats.DestinyHistoricalWeaponStatsData"
   },
@@ -16927,8 +17008,7 @@
     "ThrottleSeconds",
     "ErrorStatus",
     "Message",
-    "MessageData",
-    "DetailedErrorTrace"
+    "MessageData"
    ],
    "additionalProperties": false,
    "x-component": "responses:Destiny.HistoricalStats.DestinyAggregateActivityResults"
@@ -16943,9 +17023,7 @@
      }
     }
    },
-   "required": [
-    "activities"
-   ],
+   "required": [],
    "additionalProperties": false,
    "x-component": "schemas:Destiny.HistoricalStats.DestinyAggregateActivityResults"
   },
@@ -16998,13 +17076,11 @@
     }
    },
    "required": [
-    "Response",
     "ErrorCode",
     "ThrottleSeconds",
     "ErrorStatus",
     "Message",
-    "MessageData",
-    "DetailedErrorTrace"
+    "MessageData"
    ],
    "additionalProperties": false,
    "x-component": "responses:Destiny.Milestones.DestinyMilestoneContent"
@@ -17737,8 +17813,7 @@
     "ThrottleSeconds",
     "ErrorStatus",
     "Message",
-    "MessageData",
-    "DetailedErrorTrace"
+    "MessageData"
    ],
    "additionalProperties": false,
    "x-component": "responses:SearchResultOfTrendingEntry"
@@ -17777,8 +17852,7 @@
     "ThrottleSeconds",
     "ErrorStatus",
     "Message",
-    "MessageData",
-    "DetailedErrorTrace"
+    "MessageData"
    ],
    "additionalProperties": false,
    "x-component": "responses:Trending.TrendingDetail"
@@ -17814,12 +17888,7 @@
    "required": [
     "identifier",
     "entityType",
-    "news",
-    "support",
-    "destinyItem",
-    "destinyActivity",
-    "destinyRitual",
-    "creation"
+    "news"
    ],
    "additionalProperties": false,
    "x-component": "schemas:Trending.TrendingDetail"
@@ -19386,8 +19455,7 @@
     "ThrottleSeconds",
     "ErrorStatus",
     "Message",
-    "MessageData",
-    "DetailedErrorTrace"
+    "MessageData"
    ],
    "additionalProperties": false,
    "x-component": "responses:DictionaryOfstringAndCoreSystem"

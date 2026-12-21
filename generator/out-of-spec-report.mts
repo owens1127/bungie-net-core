@@ -6,6 +6,7 @@ import {
   knownUndocumented,
   optionalProperties,
   parameterLocationOverrides,
+  propertyRetypes,
   textPatches
 } from './overrides.mjs';
 import { EndpointMeta } from './types.mjs';
@@ -96,6 +97,11 @@ export function generateOutOfSpecReport(
       'Parameter location overrides',
       'Parameters the spec documents in the wrong location.',
       parameterLocationOverrides.map(o => `- \`${o.name}\` is a ${o.in} parameter (${o.evidence})`)
+    ),
+    section(
+      'Property type overrides',
+      'Properties whose type the spec states wrongly.',
+      propertyRetypes.map(o => `- \`${o.component}.${o.property}\` (${o.evidence})`)
     ),
     section(
       'Optional properties',

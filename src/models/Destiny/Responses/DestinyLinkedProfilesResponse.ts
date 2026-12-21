@@ -39,7 +39,7 @@ export interface DestinyLinkedProfilesResponse {
    * concerns. But it's so damn convenient! https://www.youtube.com/watch?v=X5R-bB-
    * gKVI
    */
-  readonly bnetMembership: UserInfoCard;
+  readonly bnetMembership?: UserInfoCard;
   /**
    * This is brief summary info for profiles that we believe have valid Destiny info,
    * but who failed to return data for some other reason and thus we know that

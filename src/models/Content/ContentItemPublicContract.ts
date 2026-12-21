@@ -39,9 +39,9 @@ export interface ContentItemPublicContract {
    * Content Type of the item (cType) will describe the properties, and thus how they
    * ought to be deserialized.
    */
-  readonly properties: { [key: string]: object };
+  readonly properties: { [key: string]: undefined };
   readonly representations: ContentRepresentation[];
   /** NOTE: Tags will always be lower case. */
   readonly tags: string[];
-  readonly commentSummary: CommentSummary;
+  readonly commentSummary?: CommentSummary;
 }

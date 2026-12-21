@@ -87,7 +87,9 @@
     "payloads": "jest -c jest.contract.config.js payloads.probe",
     "auth:login": "node scripts/auth-login.js",
     "capture:auth": "jest -c jest.contract.config.js auth-capture",
-    "infer-tables": "node scripts/infer-tables.js"
+    "infer-tables": "node scripts/infer-tables.js",
+    "coverage": "node scripts/coverage.js",
+    "capture:variants": "jest -c jest.contract.config.js capture-variants"
   },
   "files": [
     "dist",
