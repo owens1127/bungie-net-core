@@ -226,7 +226,7 @@ export async function encryptSurveyVariables(
  * change or disappear without notice. The path parameters are unnamed and the
  * response shape is unknown.
  * @undocumented
- * @access Denied with AccessNotPermittedByApplicationScope even when signed in with every scope the portal offers. Key-only probe answer: WebAuthRequired.
+ * @access Denied to OAuth applications, and a signed-in bungie.net session answers InsufficientPrivileges, so it is for staff or specific accounts only. Key-only probe answer: WebAuthRequired.
  * @restricted A third-party application cannot call this route.
  */
 export async function eververseCashoutInfo(
@@ -244,8 +244,7 @@ export async function eververseCashoutInfo(
  * change or disappear without notice. The path parameters are unnamed and the
  * response shape is unknown.
  * @undocumented
- * @access Denied with AccessNotPermittedByApplicationScope even when signed in with every scope the portal offers. Key-only probe answer: WebAuthRequired.
- * @restricted A third-party application cannot call this route.
+ * @access Denied to OAuth applications, but accepted with a bungie.net session cookie, so it can work from a browser extension or the site itself, never from a server application. Key-only probe answer: WebAuthRequired.
  */
 export async function eververseChangePurchaseHistory(
   http: BungieHttpProtocol,
@@ -263,7 +262,7 @@ export async function eververseChangePurchaseHistory(
  * change or disappear without notice. The path parameters are unnamed and the
  * response shape is unknown.
  * @undocumented
- * @access Denied with AccessNotPermittedByApplicationScope even when signed in with every scope the portal offers. Key-only probe answer: WebAuthRequired.
+ * @access Denied to OAuth applications, and a signed-in bungie.net session answers InsufficientPrivileges, so it is for staff or specific accounts only. Key-only probe answer: WebAuthRequired.
  * @restricted A third-party application cannot call this route.
  */
 export async function eververseSilverBalance(
@@ -281,7 +280,7 @@ export async function eververseSilverBalance(
  * change or disappear without notice. The path parameters are unnamed and the
  * response shape is unknown.
  * @undocumented
- * @access Denied with AccessNotPermittedByApplicationScope even when signed in with every scope the portal offers. Key-only probe answer: WebAuthRequired.
+ * @access Denied to OAuth applications, and a signed-in bungie.net session answers InsufficientPrivileges, so it is for staff or specific accounts only. Key-only probe answer: WebAuthRequired.
  * @restricted A third-party application cannot call this route.
  */
 export async function eververseVendorPurchaseHistory(
@@ -316,8 +315,7 @@ export async function getCohortConfig(
  * change or disappear without notice. The path parameters are unnamed and the
  * response shape is unknown.
  * @undocumented
- * @access Denied with AccessNotPermittedByApplicationScope even when signed in with every scope the portal offers. Key-only probe answer: WebAuthRequired.
- * @restricted A third-party application cannot call this route.
+ * @access Denied to OAuth applications, but accepted with a bungie.net session cookie, so it can work from a browser extension or the site itself, never from a server application. Key-only probe answer: WebAuthRequired.
  */
 export async function getCurrentUserOfferHistory(http: BungieHttpProtocol): Promise<BungieNetResponse<unknown>> {
   const baseUrl = `https://www.bungie.net/Platform/Tokens/OfferHistory/`;
@@ -330,8 +328,7 @@ export async function getCurrentUserOfferHistory(http: BungieHttpProtocol): Prom
  * change or disappear without notice. The path parameters are unnamed and the
  * response shape is unknown.
  * @undocumented
- * @access Denied with AccessNotPermittedByApplicationScope even when signed in with every scope the portal offers. Key-only probe answer: WebAuthRequired.
- * @restricted A third-party application cannot call this route.
+ * @access Denied to OAuth applications, but accepted with a bungie.net session cookie, so it can work from a browser extension or the site itself, never from a server application. Key-only probe answer: WebAuthRequired.
  */
 export async function getCurrentUserThrottleState(http: BungieHttpProtocol): Promise<BungieNetResponse<unknown>> {
   const baseUrl = `https://www.bungie.net/Platform/Tokens/ThrottleState/`;
@@ -344,8 +341,7 @@ export async function getCurrentUserThrottleState(http: BungieHttpProtocol): Pro
  * change or disappear without notice. The path parameters are unnamed and the
  * response shape is unknown.
  * @undocumented
- * @access Denied with AccessNotPermittedByApplicationScope even when signed in with every scope the portal offers. Key-only probe answer: WebAuthRequired.
- * @restricted A third-party application cannot call this route.
+ * @access Bungie answers that this route is retired. Key-only probe answer: WebAuthRequired.
  */
 export async function getRAFEligibility(
   http: BungieHttpProtocol,
@@ -361,8 +357,7 @@ export async function getRAFEligibility(
  * change or disappear without notice. The path parameters are unnamed and the
  * response shape is unknown.
  * @undocumented
- * @access Denied with AccessNotPermittedByApplicationScope even when signed in with every scope the portal offers. Key-only probe answer: WebAuthRequired.
- * @restricted A third-party application cannot call this route.
+ * @access Bungie answers that this route is retired. Key-only probe answer: WebAuthRequired.
  */
 export async function getRAFQuestProgress(
   http: BungieHttpProtocol,
@@ -381,7 +376,7 @@ export async function getRAFQuestProgress(
  * change or disappear without notice. The path parameters are unnamed and the
  * response shape is unknown.
  * @undocumented
- * @access Denied with AccessNotPermittedByApplicationScope even when signed in with every scope the portal offers. Key-only probe answer: WebAuthRequired.
+ * @access Denied to OAuth applications, and a signed-in bungie.net session answers InsufficientPrivileges, so it is for staff or specific accounts only. Key-only probe answer: WebAuthRequired.
  * @restricted A third-party application cannot call this route.
  */
 export async function getUserOfferHistory(
@@ -398,8 +393,7 @@ export async function getUserOfferHistory(
  * change or disappear without notice. The path parameters are unnamed and the
  * response shape is unknown.
  * @undocumented
- * @access Denied with AccessNotPermittedByApplicationScope even when signed in with every scope the portal offers. Key-only probe answer: WebAuthRequired.
- * @restricted A third-party application cannot call this route.
+ * @access Bungie answers that this route is retired. Key-only probe answer: WebAuthRequired.
  */
 export async function getVeteranRewardStatus(
   http: BungieHttpProtocol,
@@ -416,8 +410,7 @@ export async function getVeteranRewardStatus(
  * change or disappear without notice. The path parameters are unnamed and the
  * response shape is unknown.
  * @undocumented
- * @access Denied with AccessNotPermittedByApplicationScope even when signed in with every scope the portal offers. Key-only probe answer: WebAuthRequired.
- * @restricted A third-party application cannot call this route.
+ * @access Denied to OAuth applications, but accepted with a bungie.net session cookie, so it can work from a browser extension or the site itself, never from a server application. Key-only probe answer: WebAuthRequired.
  */
 export async function marketplacePlatformCodeOfferHistory(
   http: BungieHttpProtocol
@@ -479,8 +472,7 @@ export async function rAFGenerateReferralCode(
  * change or disappear without notice. The path parameters are unnamed and the
  * response shape is unknown.
  * @undocumented
- * @access Denied with AccessNotPermittedByApplicationScope even when signed in with every scope the portal offers. Key-only probe answer: WebAuthRequired.
- * @restricted A third-party application cannot call this route.
+ * @access Bungie answers that this route is retired. Key-only probe answer: WebAuthRequired.
  */
 export async function rAFGetNewPlayerBondDetails(
   http: BungieHttpProtocol,
@@ -497,8 +489,7 @@ export async function rAFGetNewPlayerBondDetails(
  * change or disappear without notice. The path parameters are unnamed and the
  * response shape is unknown.
  * @undocumented
- * @access Denied with AccessNotPermittedByApplicationScope even when signed in with every scope the portal offers. Key-only probe answer: WebAuthRequired.
- * @restricted A third-party application cannot call this route.
+ * @access Bungie answers that this route is retired. Key-only probe answer: WebAuthRequired.
  */
 export async function rAFGetVeteranBondDetails(
   http: BungieHttpProtocol,

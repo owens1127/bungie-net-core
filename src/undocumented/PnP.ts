@@ -88,8 +88,7 @@ export async function generateKwsVerificationUrl(
  * change or disappear without notice. The path parameters are unnamed and the
  * response shape is unknown.
  * @undocumented
- * @access Denied with AccessNotPermittedByApplicationScope even when signed in with every scope the portal offers. Key-only probe answer: WebAuthRequired.
- * @restricted A third-party application cannot call this route.
+ * @access Denied to OAuth applications, but accepted with a bungie.net session cookie, so it can work from a browser extension or the site itself, never from a server application. Key-only probe answer: WebAuthRequired.
  */
 export async function getEncodedInviteUrlSequence(http: BungieHttpProtocol): Promise<BungieNetResponse<unknown>> {
   const baseUrl = `https://www.bungie.net/Platform/PnP/Invite/Encode/`;
@@ -102,8 +101,7 @@ export async function getEncodedInviteUrlSequence(http: BungieHttpProtocol): Pro
  * change or disappear without notice. The path parameters are unnamed and the
  * response shape is unknown.
  * @undocumented
- * @access Denied with AccessNotPermittedByApplicationScope even when signed in with every scope the portal offers. Key-only probe answer: WebAuthRequired.
- * @restricted A third-party application cannot call this route.
+ * @access Denied to OAuth applications, but accepted with a bungie.net session cookie, so it can work from a browser extension or the site itself, never from a server application. Key-only probe answer: WebAuthRequired.
  */
 export async function getPlayerContext(
   http: BungieHttpProtocol,
@@ -119,8 +117,7 @@ export async function getPlayerContext(
  * change or disappear without notice. The path parameters are unnamed and the
  * response shape is unknown.
  * @undocumented
- * @access Denied with AccessNotPermittedByApplicationScope even when signed in with every scope the portal offers. Key-only probe answer: WebAuthRequired.
- * @restricted A third-party application cannot call this route.
+ * @access Denied to OAuth applications, but accepted with a bungie.net session cookie, so it can work from a browser extension or the site itself, never from a server application. Key-only probe answer: WebAuthRequired.
  */
 export async function getPlayerContextWithEncodedMembershipId(
   http: BungieHttpProtocol,

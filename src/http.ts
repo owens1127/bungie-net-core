@@ -8,7 +8,7 @@ export interface BungieHttpClientOptions {
   userAgent: string;
   accessToken?: string;
   /**
-   * The value of the bungleatk cookie, sent as the x-csrf header. Routes that only accept a bungie.net session cookie
+   * The value of the bungled cookie, sent as the x-csrf header. Routes that only accept a bungie.net session cookie
    * (for example from a browser extension running on bungie.net) also need it.
    */
   csrfToken?: string;

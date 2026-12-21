@@ -18,8 +18,7 @@ import { BungieNetResponse } from '../interfaces/BungieNetResponse.js';
  * change or disappear without notice. The path parameters are unnamed and the
  * response shape is unknown.
  * @undocumented
- * @access Denied with AccessNotPermittedByApplicationScope even when signed in with every scope the portal offers. Key-only probe answer: WebAuthRequired.
- * @restricted A third-party application cannot call this route.
+ * @access Bungie answers that this route is retired. Key-only probe answer: WebAuthRequired.
  */
 export async function checkGroupConversationReadState(
   http: BungieHttpProtocol,
@@ -113,8 +112,7 @@ export async function getAllianceJoinInvitations(
  * change or disappear without notice. The path parameters are unnamed and the
  * response shape is unknown.
  * @undocumented
- * @access Denied with AccessNotPermittedByApplicationScope even when signed in with every scope the portal offers. Key-only probe answer: WebAuthRequired.
- * @restricted A third-party application cannot call this route.
+ * @access Bungie answers that this route is retired. Key-only probe answer: WebAuthRequired.
  */
 export async function getConversationById(
   http: BungieHttpProtocol,
@@ -130,7 +128,7 @@ export async function getConversationById(
  * change or disappear without notice. The path parameters are unnamed and the
  * response shape is unknown.
  * @undocumented
- * @access Denied with AccessNotPermittedByApplicationScope even when signed in with every scope the portal offers. Key-only probe answer: WebAuthRequired.
+ * @access Denied to OAuth applications, and a signed-in bungie.net session answers InsufficientPrivileges, so it is for staff or specific accounts only. Key-only probe answer: WebAuthRequired.
  * @restricted A third-party application cannot call this route.
  */
 export async function getConversationByIdV2(
@@ -149,8 +147,7 @@ export async function getConversationByIdV2(
  * change or disappear without notice. The path parameters are unnamed and the
  * response shape is unknown.
  * @undocumented
- * @access Denied with AccessNotPermittedByApplicationScope even when signed in with every scope the portal offers. Key-only probe answer: WebAuthRequired.
- * @restricted A third-party application cannot call this route.
+ * @access Bungie answers that this route is retired. Key-only probe answer: WebAuthRequired.
  */
 export async function getConversationThreadV2(
   http: BungieHttpProtocol,
@@ -168,7 +165,7 @@ export async function getConversationThreadV2(
  * change or disappear without notice. The path parameters are unnamed and the
  * response shape is unknown.
  * @undocumented
- * @access Denied with AccessNotPermittedByApplicationScope even when signed in with every scope the portal offers. Key-only probe answer: WebAuthRequired.
+ * @access Denied to OAuth applications, and a signed-in bungie.net session answers InsufficientPrivileges, so it is for staff or specific accounts only. Key-only probe answer: WebAuthRequired.
  * @restricted A third-party application cannot call this route.
  */
 export async function getConversationThreadV3(
@@ -190,8 +187,7 @@ export async function getConversationThreadV3(
  * change or disappear without notice. The path parameters are unnamed and the
  * response shape is unknown.
  * @undocumented
- * @access Denied with AccessNotPermittedByApplicationScope even when signed in with every scope the portal offers. Key-only probe answer: WebAuthRequired.
- * @restricted A third-party application cannot call this route.
+ * @access Bungie answers that this route is retired. Key-only probe answer: WebAuthRequired.
  */
 export async function getConversationWithMemberId(
   http: BungieHttpProtocol,
@@ -207,8 +203,7 @@ export async function getConversationWithMemberId(
  * change or disappear without notice. The path parameters are unnamed and the
  * response shape is unknown.
  * @undocumented
- * @access Denied with AccessNotPermittedByApplicationScope even when signed in with every scope the portal offers. Key-only probe answer: WebAuthRequired.
- * @restricted A third-party application cannot call this route.
+ * @access Denied to OAuth applications, but accepted with a bungie.net session cookie, so it can work from a browser extension or the site itself, never from a server application. Key-only probe answer: WebAuthRequired.
  */
 export async function getConversationWithMemberIdV2(
   http: BungieHttpProtocol,
@@ -226,8 +221,7 @@ export async function getConversationWithMemberIdV2(
  * change or disappear without notice. The path parameters are unnamed and the
  * response shape is unknown.
  * @undocumented
- * @access Denied with AccessNotPermittedByApplicationScope even when signed in with every scope the portal offers. Key-only probe answer: WebAuthRequired.
- * @restricted A third-party application cannot call this route.
+ * @access Bungie answers that this route is retired. Key-only probe answer: WebAuthRequired.
  */
 export async function getConversationsV2(
   http: BungieHttpProtocol,
@@ -244,8 +238,7 @@ export async function getConversationsV2(
  * change or disappear without notice. The path parameters are unnamed and the
  * response shape is unknown.
  * @undocumented
- * @access Denied with AccessNotPermittedByApplicationScope even when signed in with every scope the portal offers. Key-only probe answer: WebAuthRequired.
- * @restricted A third-party application cannot call this route.
+ * @access Bungie answers that this route is retired. Key-only probe answer: WebAuthRequired.
  */
 export async function getConversationsV3(
   http: BungieHttpProtocol,
@@ -262,8 +255,7 @@ export async function getConversationsV3(
  * change or disappear without notice. The path parameters are unnamed and the
  * response shape is unknown.
  * @undocumented
- * @access Denied with AccessNotPermittedByApplicationScope even when signed in with every scope the portal offers. Key-only probe answer: WebAuthRequired.
- * @restricted A third-party application cannot call this route.
+ * @access Bungie answers that this route is retired. Key-only probe answer: WebAuthRequired.
  */
 export async function getConversationsV5(
   http: BungieHttpProtocol,
@@ -281,8 +273,7 @@ export async function getConversationsV5(
  * change or disappear without notice. The path parameters are unnamed and the
  * response shape is unknown.
  * @undocumented
- * @access Denied with AccessNotPermittedByApplicationScope even when signed in with every scope the portal offers. Key-only probe answer: WebAuthRequired.
- * @restricted A third-party application cannot call this route.
+ * @access Bungie answers that this route is retired. Key-only probe answer: WebAuthRequired.
  */
 export async function getGroupConversations(
   http: BungieHttpProtocol,
@@ -300,8 +291,7 @@ export async function getGroupConversations(
  * change or disappear without notice. The path parameters are unnamed and the
  * response shape is unknown.
  * @undocumented
- * @access Denied with AccessNotPermittedByApplicationScope even when signed in with every scope the portal offers. Key-only probe answer: WebAuthRequired.
- * @restricted A third-party application cannot call this route.
+ * @access Bungie answers that this route is retired. Key-only probe answer: WebAuthRequired.
  */
 export async function getGroupConversationsV2(
   http: BungieHttpProtocol,
@@ -336,8 +326,7 @@ export async function getInvitationDetails(
  * change or disappear without notice. The path parameters are unnamed and the
  * response shape is unknown.
  * @undocumented
- * @access Denied with AccessNotPermittedByApplicationScope even when signed in with every scope the portal offers. Key-only probe answer: WebAuthRequired.
- * @restricted A third-party application cannot call this route.
+ * @access Bungie answers that this route is retired. Key-only probe answer: WebAuthRequired.
  */
 export async function getTotalConversationCount(http: BungieHttpProtocol): Promise<BungieNetResponse<unknown>> {
   const baseUrl = `https://www.bungie.net/Platform/Message/GetTotalConversationCount/`;
@@ -350,8 +339,7 @@ export async function getTotalConversationCount(http: BungieHttpProtocol): Promi
  * change or disappear without notice. The path parameters are unnamed and the
  * response shape is unknown.
  * @undocumented
- * @access Denied with AccessNotPermittedByApplicationScope even when signed in with every scope the portal offers. Key-only probe answer: WebAuthRequired.
- * @restricted A third-party application cannot call this route.
+ * @access Bungie answers that this route is retired. Key-only probe answer: WebAuthRequired.
  */
 export async function getUnreadConversationCountV2(http: BungieHttpProtocol): Promise<BungieNetResponse<unknown>> {
   const baseUrl = `https://www.bungie.net/Platform/Message/GetUnreadPrivateConversationCount/`;
@@ -364,8 +352,7 @@ export async function getUnreadConversationCountV2(http: BungieHttpProtocol): Pr
  * change or disappear without notice. The path parameters are unnamed and the
  * response shape is unknown.
  * @undocumented
- * @access Denied with AccessNotPermittedByApplicationScope even when signed in with every scope the portal offers. Key-only probe answer: WebAuthRequired.
- * @restricted A third-party application cannot call this route.
+ * @access Bungie answers that this route is retired. Key-only probe answer: WebAuthRequired.
  */
 export async function getUnreadConversationCountV4(http: BungieHttpProtocol): Promise<BungieNetResponse<unknown>> {
   const baseUrl = `https://www.bungie.net/Platform/Message/GetUnreadConversationCountV4/`;
@@ -378,8 +365,7 @@ export async function getUnreadConversationCountV4(http: BungieHttpProtocol): Pr
  * change or disappear without notice. The path parameters are unnamed and the
  * response shape is unknown.
  * @undocumented
- * @access Denied with AccessNotPermittedByApplicationScope even when signed in with every scope the portal offers. Key-only probe answer: WebAuthRequired.
- * @restricted A third-party application cannot call this route.
+ * @access Bungie answers that this route is retired. Key-only probe answer: WebAuthRequired.
  */
 export async function getUnreadGroupConversationCount(http: BungieHttpProtocol): Promise<BungieNetResponse<unknown>> {
   const baseUrl = `https://www.bungie.net/Platform/Message/GetUnreadGroupConversationCount/`;
@@ -392,8 +378,7 @@ export async function getUnreadGroupConversationCount(http: BungieHttpProtocol):
  * change or disappear without notice. The path parameters are unnamed and the
  * response shape is unknown.
  * @undocumented
- * @access Denied with AccessNotPermittedByApplicationScope even when signed in with every scope the portal offers. Key-only probe answer: WebAuthRequired.
- * @restricted A third-party application cannot call this route.
+ * @access Bungie answers that this route is retired. Key-only probe answer: WebAuthRequired.
  */
 export async function leaveConversation(
   http: BungieHttpProtocol,

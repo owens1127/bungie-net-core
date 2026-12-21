@@ -15,7 +15,18 @@ export interface HiddenRoute {
   errorStatus: string | null;
   /** What the same GET route did when called signed in with every scope the portal offers. */
   /** What the same route did with a bungie.net session cookie instead of an OAuth token. */
-  webSession?: { errorStatus: string | null; outcome: 'accepted' | 'rejected' | 'scope-not-granted' | 'unknown' };
+  webSession?: {
+    errorStatus: string | null;
+    outcome:
+      | 'works'
+      | 'reachable'
+      | 'insufficient-privileges'
+      | 'retired'
+      | 'broken'
+      | 'rejected'
+      | 'scope-not-granted'
+      | 'unknown';
+  };
   signedIn?: {
     errorStatus: string | null;
     outcome: 'accepted' | 'scope-not-granted' | 'needs-web-session' | 'unknown';
@@ -81,13 +92,23 @@ export class UndocumentedEndpointGenerator {
   /** The key-only probe, refined by the signed-in probe where there was one. */
   private effectiveAccess(route: HiddenRoute): ObservedAccess {
     if (route.signedIn?.outcome === 'accepted') return 'signed-in';
-    if (route.webSession?.outcome === 'accepted') return 'web-session';
+    const session = route.webSession?.outcome;
+    if (session === 'works' || session === 'reachable') return 'web-session';
+    if (session === 'insufficient-privileges') return 'restricted';
+    if (session === 'retired') return 'retired';
+    if (session === 'broken') return 'broken';
     if (route.signedIn?.outcome === 'scope-not-granted') return 'restricted';
     return route.access;
   }
 
   private noteFor(route: HiddenRoute): string {
-    if (route.signedIn?.outcome === 'scope-not-granted' && route.webSession?.outcome !== 'accepted') {
+    if (route.webSession?.outcome === 'insufficient-privileges') {
+      return 'Denied to OAuth applications, and a signed-in bungie.net session answers InsufficientPrivileges, so it is for staff or specific accounts only.';
+    }
+    if (
+      route.signedIn?.outcome === 'scope-not-granted' &&
+      !this.effectiveAccess(route).match(/web-session|retired|broken/)
+    ) {
       return 'Denied with AccessNotPermittedByApplicationScope even when signed in with every scope the portal offers.';
     }
     return ACCESS_NOTES[this.effectiveAccess(route)];

@@ -14,7 +14,7 @@ require('dotenv').config({ path: path.join(root, '.env') });
 const { BUNGIE_API_KEY, BUNGIE_WEB_COOKIE } = process.env;
 if (!BUNGIE_API_KEY || !BUNGIE_WEB_COOKIE) throw new Error('BUNGIE_API_KEY and BUNGIE_WEB_COOKIE are required');
 
-const csrf = /(?:^|;\s*)bungleatk=([^;]+)/.exec(BUNGIE_WEB_COOKIE)?.[1];
+const csrf = /(?:^|;\s*)bungled=([^;]+)/.exec(BUNGIE_WEB_COOKIE)?.[1];
 const inventoryFile = path.join(root, 'generator', 'overrides.hidden-routes.json');
 const AUTH_ERRORS = new Set([
   'WebAuthRequired',
@@ -23,6 +23,22 @@ const AUTH_ERRORS = new Set([
   'UserNotLoggedIn'
 ]);
 
+/** Success and parameter errors both mean the session was accepted; the other answers say why it was not useful. */
+const classify = (body, status) => {
+  if (!body) return 'unknown';
+  if (AUTH_ERRORS.has(status)) return 'rejected';
+  if (status === 'AccessNotPermittedByApplicationScope') return 'scope-not-granted';
+  if (status === 'Success') return 'works';
+  if (status === 'InsufficientPrivileges') return 'insufficient-privileges';
+  if (status === 'SystemDisabled' || status === 'ServiceRetired') return 'retired';
+  if (status === 'UnhandledException') return 'broken';
+  return 'reachable';
+};
+
+/** GET routes whose names say they change state; a session cookie can really do these. */
+const CHANGES_STATE =
+  /^(Notification\.ResetNotification|Tokens\.Claim|Tokens\.Apply|User\.Generate|User\.ZendeskHelpAuthenticate|.*\.(Reset|Delete|Remove|Leave|Revoke|Change|Update|Set)\w*)$/;
+
 (async () => {
   const inventory = JSON.parse(fs.readFileSync(inventoryFile, 'utf8'));
   const queue = inventory.filter(
@@ -30,6 +46,7 @@ const AUTH_ERRORS = new Set([
       route.method === 'GET' &&
       !route.operation.startsWith('Admin.') &&
       !/Admin$/.test(route.operation) &&
+      !CHANGES_STATE.test(route.operation) &&
       (route.signedIn?.outcome === 'scope-not-granted' || route.signedIn?.outcome === 'needs-web-session')
   );
   const total = queue.length;

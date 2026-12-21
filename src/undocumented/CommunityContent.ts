@@ -64,8 +64,7 @@ export async function editContent(
  * change or disappear without notice. The path parameters are unnamed and the
  * response shape is unknown.
  * @undocumented
- * @access Denied with AccessNotPermittedByApplicationScope even when signed in with every scope the portal offers. Key-only probe answer: WebAuthRequired.
- * @restricted A third-party application cannot call this route.
+ * @access Bungie answers that this route is retired. Key-only probe answer: WebAuthRequired.
  */
 export async function getApprovalQueue(
   http: BungieHttpProtocol,

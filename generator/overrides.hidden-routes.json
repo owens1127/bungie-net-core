@@ -544,6 +544,10 @@
     "signedIn": {
       "errorStatus": "AccessNotPermittedByApplicationScope",
       "outcome": "scope-not-granted"
+    },
+    "webSession": {
+      "errorStatus": "InsufficientPrivileges",
+      "outcome": "insufficient-privileges"
     }
   },
   {
@@ -575,6 +579,10 @@
     "signedIn": {
       "errorStatus": "AccessNotPermittedByApplicationScope",
       "outcome": "scope-not-granted"
+    },
+    "webSession": {
+      "errorStatus": "InsufficientPrivileges",
+      "outcome": "insufficient-privileges"
     }
   },
   {
@@ -588,6 +596,10 @@
     "signedIn": {
       "errorStatus": "AccessNotPermittedByApplicationScope",
       "outcome": "scope-not-granted"
+    },
+    "webSession": {
+      "errorStatus": "InsufficientPrivileges",
+      "outcome": "insufficient-privileges"
     }
   },
   {
@@ -659,6 +671,10 @@
     "signedIn": {
       "errorStatus": "AccessNotPermittedByApplicationScope",
       "outcome": "scope-not-granted"
+    },
+    "webSession": {
+      "errorStatus": "SystemDisabled",
+      "outcome": "retired"
     }
   },
   {
@@ -681,6 +697,10 @@
     "signedIn": {
       "errorStatus": "AccessNotPermittedByApplicationScope",
       "outcome": "scope-not-granted"
+    },
+    "webSession": {
+      "errorStatus": "UnhandledException",
+      "outcome": "broken"
     }
   },
   {
@@ -694,6 +714,10 @@
     "signedIn": {
       "errorStatus": "AccessNotPermittedByApplicationScope",
       "outcome": "scope-not-granted"
+    },
+    "webSession": {
+      "errorStatus": "SystemDisabled",
+      "outcome": "retired"
     }
   },
   {
@@ -707,6 +731,10 @@
     "signedIn": {
       "errorStatus": "AccessNotPermittedByApplicationScope",
       "outcome": "scope-not-granted"
+    },
+    "webSession": {
+      "errorStatus": "Success",
+      "outcome": "works"
     }
   },
   {
@@ -720,6 +748,10 @@
     "signedIn": {
       "errorStatus": "AccessNotPermittedByApplicationScope",
       "outcome": "scope-not-granted"
+    },
+    "webSession": {
+      "errorStatus": "Success",
+      "outcome": "works"
     }
   },
   {
@@ -751,6 +783,10 @@
     "signedIn": {
       "errorStatus": "AccessNotPermittedByApplicationScope",
       "outcome": "scope-not-granted"
+    },
+    "webSession": {
+      "errorStatus": "Success",
+      "outcome": "works"
     }
   },
   {
@@ -764,6 +800,10 @@
     "signedIn": {
       "errorStatus": "AccessNotPermittedByApplicationScope",
       "outcome": "scope-not-granted"
+    },
+    "webSession": {
+      "errorStatus": "ParameterNotFound",
+      "outcome": "reachable"
     }
   },
   {
@@ -777,6 +817,10 @@
     "signedIn": {
       "errorStatus": "AccessNotPermittedByApplicationScope",
       "outcome": "scope-not-granted"
+    },
+    "webSession": {
+      "errorStatus": "ParameterNotFound",
+      "outcome": "reachable"
     }
   },
   {
@@ -862,6 +906,10 @@
     "signedIn": {
       "errorStatus": "WebAuthRequired",
       "outcome": "needs-web-session"
+    },
+    "webSession": {
+      "errorStatus": "PSNExForbidden",
+      "outcome": "reachable"
     }
   },
   {
@@ -875,6 +923,10 @@
     "signedIn": {
       "errorStatus": "AccessNotPermittedByApplicationScope",
       "outcome": "scope-not-granted"
+    },
+    "webSession": {
+      "errorStatus": "DestinyAccountNotFound",
+      "outcome": "reachable"
     }
   },
   {
@@ -937,6 +989,10 @@
     "signedIn": {
       "errorStatus": "AccessNotPermittedByApplicationScope",
       "outcome": "scope-not-granted"
+    },
+    "webSession": {
+      "errorStatus": "SystemDisabled",
+      "outcome": "retired"
     }
   },
   {
@@ -1098,6 +1154,10 @@
     "signedIn": {
       "errorStatus": "AccessNotPermittedByApplicationScope",
       "outcome": "scope-not-granted"
+    },
+    "webSession": {
+      "errorStatus": "InsufficientPrivileges",
+      "outcome": "insufficient-privileges"
     }
   },
   {
@@ -1111,6 +1171,10 @@
     "signedIn": {
       "errorStatus": "AccessNotPermittedByApplicationScope",
       "outcome": "scope-not-granted"
+    },
+    "webSession": {
+      "errorStatus": "InsufficientPrivileges",
+      "outcome": "insufficient-privileges"
     }
   },
   {
@@ -1124,6 +1188,10 @@
     "signedIn": {
       "errorStatus": "AccessNotPermittedByApplicationScope",
       "outcome": "scope-not-granted"
+    },
+    "webSession": {
+      "errorStatus": "FireteamFinderResponseNotFound",
+      "outcome": "reachable"
     }
   },
   {
@@ -1137,6 +1205,10 @@
     "signedIn": {
       "errorStatus": "AccessNotPermittedByApplicationScope",
       "outcome": "scope-not-granted"
+    },
+    "webSession": {
+      "errorStatus": "InsufficientPrivileges",
+      "outcome": "insufficient-privileges"
     }
   },
   {
@@ -1150,6 +1222,10 @@
     "signedIn": {
       "errorStatus": "AccessNotPermittedByApplicationScope",
       "outcome": "scope-not-granted"
+    },
+    "webSession": {
+      "errorStatus": "InsufficientPrivileges",
+      "outcome": "insufficient-privileges"
     }
   },
   {
@@ -1163,6 +1239,10 @@
     "signedIn": {
       "errorStatus": "AccessNotPermittedByApplicationScope",
       "outcome": "scope-not-granted"
+    },
+    "webSession": {
+      "errorStatus": "InsufficientPrivileges",
+      "outcome": "insufficient-privileges"
     }
   },
   {
@@ -1176,6 +1256,10 @@
     "signedIn": {
       "errorStatus": "AccessNotPermittedByApplicationScope",
       "outcome": "scope-not-granted"
+    },
+    "webSession": {
+      "errorStatus": "InsufficientPrivileges",
+      "outcome": "insufficient-privileges"
     }
   },
   {
@@ -1189,6 +1273,10 @@
     "signedIn": {
       "errorStatus": "AccessNotPermittedByApplicationScope",
       "outcome": "scope-not-granted"
+    },
+    "webSession": {
+      "errorStatus": "InsufficientPrivileges",
+      "outcome": "insufficient-privileges"
     }
   },
   {
@@ -1202,6 +1290,10 @@
     "signedIn": {
       "errorStatus": "AccessNotPermittedByApplicationScope",
       "outcome": "scope-not-granted"
+    },
+    "webSession": {
+      "errorStatus": "InsufficientPrivileges",
+      "outcome": "insufficient-privileges"
     }
   },
   {
@@ -1215,6 +1307,10 @@
     "signedIn": {
       "errorStatus": "AccessNotPermittedByApplicationScope",
       "outcome": "scope-not-granted"
+    },
+    "webSession": {
+      "errorStatus": "InsufficientPrivileges",
+      "outcome": "insufficient-privileges"
     }
   },
   {
@@ -1577,6 +1673,10 @@
     "signedIn": {
       "errorStatus": "AccessNotPermittedByApplicationScope",
       "outcome": "scope-not-granted"
+    },
+    "webSession": {
+      "errorStatus": "Success",
+      "outcome": "works"
     }
   },
   {
@@ -1590,6 +1690,10 @@
     "signedIn": {
       "errorStatus": "AccessNotPermittedByApplicationScope",
       "outcome": "scope-not-granted"
+    },
+    "webSession": {
+      "errorStatus": "Success",
+      "outcome": "works"
     }
   },
   {
@@ -1603,6 +1707,10 @@
     "signedIn": {
       "errorStatus": "AccessNotPermittedByApplicationScope",
       "outcome": "scope-not-granted"
+    },
+    "webSession": {
+      "errorStatus": "InsufficientPrivileges",
+      "outcome": "insufficient-privileges"
     }
   },
   {
@@ -1616,6 +1724,10 @@
     "signedIn": {
       "errorStatus": "AccessNotPermittedByApplicationScope",
       "outcome": "scope-not-granted"
+    },
+    "webSession": {
+      "errorStatus": "Success",
+      "outcome": "works"
     }
   },
   {
@@ -1647,6 +1759,10 @@
     "signedIn": {
       "errorStatus": "AccessNotPermittedByApplicationScope",
       "outcome": "scope-not-granted"
+    },
+    "webSession": {
+      "errorStatus": "InsufficientPrivileges",
+      "outcome": "insufficient-privileges"
     }
   },
   {
@@ -1660,6 +1776,10 @@
     "signedIn": {
       "errorStatus": "AccessNotPermittedByApplicationScope",
       "outcome": "scope-not-granted"
+    },
+    "webSession": {
+      "errorStatus": "Success",
+      "outcome": "works"
     }
   },
   {
@@ -1691,6 +1811,10 @@
     "signedIn": {
       "errorStatus": "AccessNotPermittedByApplicationScope",
       "outcome": "scope-not-granted"
+    },
+    "webSession": {
+      "errorStatus": "SystemDisabled",
+      "outcome": "retired"
     }
   },
   {
@@ -1748,6 +1872,10 @@
     "signedIn": {
       "errorStatus": "AccessNotPermittedByApplicationScope",
       "outcome": "scope-not-granted"
+    },
+    "webSession": {
+      "errorStatus": "SystemDisabled",
+      "outcome": "retired"
     }
   },
   {
@@ -1761,6 +1889,10 @@
     "signedIn": {
       "errorStatus": "AccessNotPermittedByApplicationScope",
       "outcome": "scope-not-granted"
+    },
+    "webSession": {
+      "errorStatus": "InsufficientPrivileges",
+      "outcome": "insufficient-privileges"
     }
   },
   {
@@ -1774,6 +1906,10 @@
     "signedIn": {
       "errorStatus": "AccessNotPermittedByApplicationScope",
       "outcome": "scope-not-granted"
+    },
+    "webSession": {
+      "errorStatus": "SystemDisabled",
+      "outcome": "retired"
     }
   },
   {
@@ -1787,6 +1923,10 @@
     "signedIn": {
       "errorStatus": "AccessNotPermittedByApplicationScope",
       "outcome": "scope-not-granted"
+    },
+    "webSession": {
+      "errorStatus": "SystemDisabled",
+      "outcome": "retired"
     }
   },
   {
@@ -1800,6 +1940,10 @@
     "signedIn": {
       "errorStatus": "AccessNotPermittedByApplicationScope",
       "outcome": "scope-not-granted"
+    },
+    "webSession": {
+      "errorStatus": "SystemDisabled",
+      "outcome": "retired"
     }
   },
   {
@@ -1813,6 +1957,10 @@
     "signedIn": {
       "errorStatus": "AccessNotPermittedByApplicationScope",
       "outcome": "scope-not-granted"
+    },
+    "webSession": {
+      "errorStatus": "SystemDisabled",
+      "outcome": "retired"
     }
   },
   {
@@ -1826,6 +1974,10 @@
     "signedIn": {
       "errorStatus": "AccessNotPermittedByApplicationScope",
       "outcome": "scope-not-granted"
+    },
+    "webSession": {
+      "errorStatus": "InsufficientPrivileges",
+      "outcome": "insufficient-privileges"
     }
   },
   {
@@ -1839,6 +1991,10 @@
     "signedIn": {
       "errorStatus": "AccessNotPermittedByApplicationScope",
       "outcome": "scope-not-granted"
+    },
+    "webSession": {
+      "errorStatus": "SystemDisabled",
+      "outcome": "retired"
     }
   },
   {
@@ -1852,6 +2008,10 @@
     "signedIn": {
       "errorStatus": "AccessNotPermittedByApplicationScope",
       "outcome": "scope-not-granted"
+    },
+    "webSession": {
+      "errorStatus": "NotFound",
+      "outcome": "reachable"
     }
   },
   {
@@ -1865,6 +2025,10 @@
     "signedIn": {
       "errorStatus": "AccessNotPermittedByApplicationScope",
       "outcome": "scope-not-granted"
+    },
+    "webSession": {
+      "errorStatus": "SystemDisabled",
+      "outcome": "retired"
     }
   },
   {
@@ -1878,6 +2042,10 @@
     "signedIn": {
       "errorStatus": "AccessNotPermittedByApplicationScope",
       "outcome": "scope-not-granted"
+    },
+    "webSession": {
+      "errorStatus": "SystemDisabled",
+      "outcome": "retired"
     }
   },
   {
@@ -1904,6 +2072,10 @@
     "signedIn": {
       "errorStatus": "AccessNotPermittedByApplicationScope",
       "outcome": "scope-not-granted"
+    },
+    "webSession": {
+      "errorStatus": "SystemDisabled",
+      "outcome": "retired"
     }
   },
   {
@@ -1917,6 +2089,10 @@
     "signedIn": {
       "errorStatus": "AccessNotPermittedByApplicationScope",
       "outcome": "scope-not-granted"
+    },
+    "webSession": {
+      "errorStatus": "SystemDisabled",
+      "outcome": "retired"
     }
   },
   {
@@ -1930,6 +2106,10 @@
     "signedIn": {
       "errorStatus": "AccessNotPermittedByApplicationScope",
       "outcome": "scope-not-granted"
+    },
+    "webSession": {
+      "errorStatus": "SystemDisabled",
+      "outcome": "retired"
     }
   },
   {
@@ -1943,6 +2123,10 @@
     "signedIn": {
       "errorStatus": "AccessNotPermittedByApplicationScope",
       "outcome": "scope-not-granted"
+    },
+    "webSession": {
+      "errorStatus": "SystemDisabled",
+      "outcome": "retired"
     }
   },
   {
@@ -1956,6 +2140,10 @@
     "signedIn": {
       "errorStatus": "AccessNotPermittedByApplicationScope",
       "outcome": "scope-not-granted"
+    },
+    "webSession": {
+      "errorStatus": "SystemDisabled",
+      "outcome": "retired"
     }
   },
   {
@@ -2068,6 +2256,10 @@
     "signedIn": {
       "errorStatus": "AccessNotPermittedByApplicationScope",
       "outcome": "scope-not-granted"
+    },
+    "webSession": {
+      "errorStatus": "Success",
+      "outcome": "works"
     }
   },
   {
@@ -2081,6 +2273,10 @@
     "signedIn": {
       "errorStatus": "AccessNotPermittedByApplicationScope",
       "outcome": "scope-not-granted"
+    },
+    "webSession": {
+      "errorStatus": "ServiceRetired",
+      "outcome": "retired"
     }
   },
   {
@@ -2107,6 +2303,10 @@
     "signedIn": {
       "errorStatus": "AccessNotPermittedByApplicationScope",
       "outcome": "scope-not-granted"
+    },
+    "webSession": {
+      "errorStatus": "Success",
+      "outcome": "works"
     }
   },
   {
@@ -2156,6 +2356,10 @@
     "signedIn": {
       "errorStatus": "AccessNotPermittedByApplicationScope",
       "outcome": "scope-not-granted"
+    },
+    "webSession": {
+      "errorStatus": "Success",
+      "outcome": "works"
     }
   },
   {
@@ -2169,6 +2373,10 @@
     "signedIn": {
       "errorStatus": "AccessNotPermittedByApplicationScope",
       "outcome": "scope-not-granted"
+    },
+    "webSession": {
+      "errorStatus": "Success",
+      "outcome": "works"
     }
   },
   {
@@ -2182,6 +2390,10 @@
     "signedIn": {
       "errorStatus": "AccessNotPermittedByApplicationScope",
       "outcome": "scope-not-granted"
+    },
+    "webSession": {
+      "errorStatus": "Success",
+      "outcome": "works"
     }
   },
   {
@@ -2311,6 +2523,10 @@
     "signedIn": {
       "errorStatus": "AccessNotPermittedByApplicationScope",
       "outcome": "scope-not-granted"
+    },
+    "webSession": {
+      "errorStatus": "UnhandledException",
+      "outcome": "broken"
     }
   },
   {
@@ -2405,6 +2621,10 @@
     "signedIn": {
       "errorStatus": "AccessNotPermittedByApplicationScope",
       "outcome": "scope-not-granted"
+    },
+    "webSession": {
+      "errorStatus": "InsufficientPrivileges",
+      "outcome": "insufficient-privileges"
     }
   },
   {
@@ -2418,6 +2638,10 @@
     "signedIn": {
       "errorStatus": "AccessNotPermittedByApplicationScope",
       "outcome": "scope-not-granted"
+    },
+    "webSession": {
+      "errorStatus": "Success",
+      "outcome": "works"
     }
   },
   {
@@ -2431,6 +2655,10 @@
     "signedIn": {
       "errorStatus": "AccessNotPermittedByApplicationScope",
       "outcome": "scope-not-granted"
+    },
+    "webSession": {
+      "errorStatus": "InsufficientPrivileges",
+      "outcome": "insufficient-privileges"
     }
   },
   {
@@ -2444,6 +2672,10 @@
     "signedIn": {
       "errorStatus": "AccessNotPermittedByApplicationScope",
       "outcome": "scope-not-granted"
+    },
+    "webSession": {
+      "errorStatus": "InsufficientPrivileges",
+      "outcome": "insufficient-privileges"
     }
   },
   {
@@ -2466,6 +2698,10 @@
     "signedIn": {
       "errorStatus": "AccessNotPermittedByApplicationScope",
       "outcome": "scope-not-granted"
+    },
+    "webSession": {
+      "errorStatus": "Success",
+      "outcome": "works"
     }
   },
   {
@@ -2479,6 +2715,10 @@
     "signedIn": {
       "errorStatus": "AccessNotPermittedByApplicationScope",
       "outcome": "scope-not-granted"
+    },
+    "webSession": {
+      "errorStatus": "Success",
+      "outcome": "works"
     }
   },
   {
@@ -2492,6 +2732,10 @@
     "signedIn": {
       "errorStatus": "AccessNotPermittedByApplicationScope",
       "outcome": "scope-not-granted"
+    },
+    "webSession": {
+      "errorStatus": "SystemDisabled",
+      "outcome": "retired"
     }
   },
   {
@@ -2505,6 +2749,10 @@
     "signedIn": {
       "errorStatus": "AccessNotPermittedByApplicationScope",
       "outcome": "scope-not-granted"
+    },
+    "webSession": {
+      "errorStatus": "SystemDisabled",
+      "outcome": "retired"
     }
   },
   {
@@ -2518,6 +2766,10 @@
     "signedIn": {
       "errorStatus": "AccessNotPermittedByApplicationScope",
       "outcome": "scope-not-granted"
+    },
+    "webSession": {
+      "errorStatus": "InsufficientPrivileges",
+      "outcome": "insufficient-privileges"
     }
   },
   {
@@ -2531,6 +2783,10 @@
     "signedIn": {
       "errorStatus": "AccessNotPermittedByApplicationScope",
       "outcome": "scope-not-granted"
+    },
+    "webSession": {
+      "errorStatus": "SystemDisabled",
+      "outcome": "retired"
     }
   },
   {
@@ -2544,6 +2800,10 @@
     "signedIn": {
       "errorStatus": "AccessNotPermittedByApplicationScope",
       "outcome": "scope-not-granted"
+    },
+    "webSession": {
+      "errorStatus": "Success",
+      "outcome": "works"
     }
   },
   {
@@ -2575,6 +2835,10 @@
     "signedIn": {
       "errorStatus": "AccessNotPermittedByApplicationScope",
       "outcome": "scope-not-granted"
+    },
+    "webSession": {
+      "errorStatus": "SystemDisabled",
+      "outcome": "retired"
     }
   },
   {
@@ -2588,6 +2852,10 @@
     "signedIn": {
       "errorStatus": "AccessNotPermittedByApplicationScope",
       "outcome": "scope-not-granted"
+    },
+    "webSession": {
+      "errorStatus": "SystemDisabled",
+      "outcome": "retired"
     }
   },
   {
@@ -2717,6 +2985,10 @@
     "signedIn": {
       "errorStatus": "AccessNotPermittedByApplicationScope",
       "outcome": "scope-not-granted"
+    },
+    "webSession": {
+      "errorStatus": "Success",
+      "outcome": "works"
     }
   },
   {
@@ -2756,6 +3028,10 @@
     "signedIn": {
       "errorStatus": "AccessNotPermittedByApplicationScope",
       "outcome": "scope-not-granted"
+    },
+    "webSession": {
+      "errorStatus": "SystemDisabled",
+      "outcome": "retired"
     }
   },
   {
@@ -2769,6 +3045,10 @@
     "signedIn": {
       "errorStatus": "AccessNotPermittedByApplicationScope",
       "outcome": "scope-not-granted"
+    },
+    "webSession": {
+      "errorStatus": "SystemDisabled",
+      "outcome": "retired"
     }
   },
   {
@@ -2782,6 +3062,10 @@
     "signedIn": {
       "errorStatus": "AccessNotPermittedByApplicationScope",
       "outcome": "scope-not-granted"
+    },
+    "webSession": {
+      "errorStatus": "Success",
+      "outcome": "works"
     }
   },
   {
@@ -2821,6 +3105,10 @@
     "signedIn": {
       "errorStatus": "AccessNotPermittedByApplicationScope",
       "outcome": "scope-not-granted"
+    },
+    "webSession": {
+      "errorStatus": "Success",
+      "outcome": "works"
     }
   },
   {
@@ -2834,6 +3122,10 @@
     "signedIn": {
       "errorStatus": "AccessNotPermittedByApplicationScope",
       "outcome": "scope-not-granted"
+    },
+    "webSession": {
+      "errorStatus": "Success",
+      "outcome": "works"
     }
   },
   {
@@ -2847,6 +3139,10 @@
     "signedIn": {
       "errorStatus": "AccessNotPermittedByApplicationScope",
       "outcome": "scope-not-granted"
+    },
+    "webSession": {
+      "errorStatus": "UnhandledException",
+      "outcome": "broken"
     }
   },
   {
@@ -2860,6 +3156,10 @@
     "signedIn": {
       "errorStatus": "AccessNotPermittedByApplicationScope",
       "outcome": "scope-not-granted"
+    },
+    "webSession": {
+      "errorStatus": "Success",
+      "outcome": "works"
     }
   },
   {
@@ -2886,6 +3186,10 @@
     "signedIn": {
       "errorStatus": "AccessNotPermittedByApplicationScope",
       "outcome": "scope-not-granted"
+    },
+    "webSession": {
+      "errorStatus": "Success",
+      "outcome": "works"
     }
   },
   {
@@ -2899,6 +3203,10 @@
     "signedIn": {
       "errorStatus": "AccessNotPermittedByApplicationScope",
       "outcome": "scope-not-granted"
+    },
+    "webSession": {
+      "errorStatus": "Success",
+      "outcome": "works"
     }
   },
   {
@@ -2943,6 +3251,10 @@
     "signedIn": {
       "errorStatus": "AccessNotPermittedByApplicationScope",
       "outcome": "scope-not-granted"
+    },
+    "webSession": {
+      "errorStatus": "Success",
+      "outcome": "works"
     }
   },
   {
@@ -3122,6 +3434,10 @@
     "signedIn": {
       "errorStatus": "AccessNotPermittedByApplicationScope",
       "outcome": "scope-not-granted"
+    },
+    "webSession": {
+      "errorStatus": "Success",
+      "outcome": "works"
     }
   }
 ]
