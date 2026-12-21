@@ -2,17 +2,13 @@ import fs from 'fs';
 import path from 'path';
 import { endpointMeta } from '../../src/meta';
 import { ContractReport, createValidator } from './contract-report';
-import { fixturesDir, ObservedEndpoints } from './fixtures';
+import { entityDefinitionTables, fixturesDir, ObservedEndpoints } from './fixtures';
 import schemas from './schemas.generated.json';
 
 const observedFile = path.join(fixturesDir, 'observed.json');
 const observed: ObservedEndpoints = fs.existsSync(observedFile)
   ? JSON.parse(fs.readFileSync(observedFile, 'utf8'))
   : {};
-/** Responses generic over the manifest table are validated against the table the capture requested. */
-const entityDefinitionTables: Record<string, string> = {
-  'Destiny2.getDestinyEntityDefinition': 'DestinyInventoryItemDefinition'
-};
 const WEB_AUTH_REQUIRED = 99;
 const SUCCESS = 1;
 

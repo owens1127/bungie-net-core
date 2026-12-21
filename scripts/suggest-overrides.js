@@ -22,7 +22,9 @@ const manifestVersion = JSON.parse(fs.readFileSync(manifestFile, 'utf8')).versio
 
 let added = 0;
 for (const file of fs.readdirSync(reportsDir)) {
-  for (const divergence of JSON.parse(fs.readFileSync(path.join(reportsDir, file), 'utf8'))) {
+  const divergences = JSON.parse(fs.readFileSync(path.join(reportsDir, file), 'utf8'));
+  if (!Array.isArray(divergences)) continue;
+  for (const divergence of divergences) {
     if (!divergence.component) continue;
     const source = file.startsWith('manifest.')
       ? `manifest ${manifestVersion}`

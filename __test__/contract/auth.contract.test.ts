@@ -3,7 +3,7 @@ import fs from 'fs';
 import path from 'path';
 import { endpointMeta } from '../../src/meta';
 import { ContractReport } from './contract-report';
-import { fixturesDir, ObservedEndpoints } from './fixtures';
+import { entityDefinitionTables, fixturesDir, ObservedEndpoints } from './fixtures';
 import schemas from './schemas.generated.json';
 
 const authDir = path.join(fixturesDir, 'authenticated');
@@ -42,9 +42,11 @@ describeAuthenticated('authenticated captures (run npm run auth:login, then npm 
     if (!body) return;
 
     it(`${name}: the authenticated response matches the generated types`, () => {
-      const validate = ajv.compile({ ...(schemas.endpoints as any)[name], definitions: schemas.definitions });
+      const table = entityDefinitionTables[name];
+      const schema = table ? (schemas.manifest as any)[table] : (schemas.endpoints as any)[name];
+      const validate = ajv.compile({ ...schema, definitions: schemas.definitions });
       const report = new ContractReport(name);
-      if (!validate(body)) report.record(validate.errors, name);
+      if (!validate(table ? body.Response : body)) report.record(validate.errors, name);
 
       const reportFile = path.join(fixturesDir, 'reports', `authenticated.${name}.json`);
       fs.mkdirSync(path.dirname(reportFile), { recursive: true });
@@ -52,13 +54,20 @@ describeAuthenticated('authenticated captures (run npm run auth:login, then npm 
       expect(report.list.map(d => `${d.kind} ${d.path} ${d.detail}`)).toEqual([]);
     });
 
-    it(`${name}: signing in does not remove anything the anonymous response had`, () => {
-      const anonymous = readFixture(fixturesDir, name);
-      if (!anonymous) return;
-      const authenticatedPaths = propertyPaths(body);
-      const lost = [...propertyPaths(anonymous)].filter(p => !authenticatedPaths.has(p));
-      expect(lost).toEqual([]);
-    });
+    const sameAccountAnonymous = readFixture(path.join(authDir, 'anonymous'), name);
+    if (sameAccountAnonymous) {
+      it(`${name}: signing in adds to the same account's anonymous response and removes nothing`, () => {
+        const signedInPaths = propertyPaths(body);
+        const anonymousPaths = propertyPaths(sameAccountAnonymous);
+        const removed = [...anonymousPaths].filter(p => !signedInPaths.has(p));
+        const added = [...signedInPaths].filter(p => !anonymousPaths.has(p)).sort();
+
+        const reportFile = path.join(fixturesDir, 'reports', `auth-diff.${name}.json`);
+        fs.mkdirSync(path.dirname(reportFile), { recursive: true });
+        fs.writeFileSync(reportFile, JSON.stringify({ addedBySigningIn: added, removedBySigningIn: removed }, null, 2));
+        expect(removed).toEqual([]);
+      });
+    }
   });
 
   Object.entries(observed).forEach(([name, outcome]) => {
@@ -68,8 +77,12 @@ describeAuthenticated('authenticated captures (run npm run auth:login, then npm 
         expect(outcome.errorStatus).toEqual('Success'));
     }
     if (endpoint?.status === 'scoped') {
-      it(`${name}: the signed-in call is accepted (needs ${endpoint.scopes.join(', ')})`, () => {
-        expect({ errorStatus: outcome.errorStatus }).toEqual({ errorStatus: 'Success' });
+      // An application only holds the scopes ticked in the Bungie portal, so a scope it lacks is a finding recorded in
+      // scope-matrix.json, not a type error. What must never happen is the access token itself being refused.
+      it(`${name}: the token is accepted (needs ${endpoint.scopes.join(', ')})`, () => {
+        expect(['Success', 'AccessNotPermittedByApplicationScope', 'InsufficientPrivileges']).toContain(
+          outcome.errorStatus
+        );
       });
     }
   });

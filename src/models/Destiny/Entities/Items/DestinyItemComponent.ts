@@ -97,7 +97,7 @@ export interface DestinyItemComponent {
    * DestinyInventoryItemDefinition.tooltipNotifications for any special tooltip
    * messages that need to be shown for this item.
    */
-  readonly tooltipNotificationIndexes: number[];
+  readonly tooltipNotificationIndexes?: number[];
   /**
    * The identifier for the currently-selected metric definition, to be displayed on
    * the emblem nameplate. Mapped to DestinyMetricDefinition in the manifest.

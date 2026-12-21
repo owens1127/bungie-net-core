@@ -49,6 +49,12 @@ const configured = !!(BUNGIE_API_KEY && BUNGIE_CLIENT_ID && BUNGIE_CLIENT_SECRET
     const cases = [...captureCases.filter(c => !overridden.has(c.name)), ...scoped];
     const observed = await signedIn.run(cases, path.join(fixturesDir, 'authenticated'));
 
+    // The same account fetched without signing in, so the contract run can show exactly what signing in adds.
+    await anonymous.run(
+      scoped.filter(c => c.name === 'Destiny2.getProfile'),
+      path.join(fixturesDir, 'authenticated', 'anonymous')
+    );
+
     const matrix = Object.entries(observed).map(([endpoint, outcome]) => ({
       endpoint,
       scopes: (endpointMeta as Record<string, { scopes: readonly string[] }>)[endpoint]?.scopes ?? [],

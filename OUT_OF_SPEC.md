@@ -217,7 +217,7 @@ Applied to the spec before generation; see overrides.observed.json for the evide
 - `Destiny.DestinyActivityTreeType` unlisted enum values: 5, 6.
 - `Destiny.DestinyProgression` optional: rewardItemSocketOverrideStates, rewardItemStates, seasonResets.
 - `Destiny.Entities.Characters.DestinyCharacterActivitiesComponent` optional: currentActivityModeHashes, currentActivityModeTypes.
-- `Destiny.Entities.Items.DestinyItemComponent` optional: itemValueVisibility, metricObjective. undocumented: dismantlePermission: number.
+- `Destiny.Entities.Items.DestinyItemComponent` optional: itemValueVisibility, metricObjective, tooltipNotificationIndexes. undocumented: dismantlePermission: number.
 - `Destiny.Entities.Items.DestinyItemInstanceComponent` optional: energy, primaryStat.
 - `Destiny.Entities.Items.DestinyItemObjectivesComponent` optional: flavorObjective.
 - `Destiny.Entities.Items.DestinyItemSocketState` optional: enableFailIndexes.
@@ -237,11 +237,13 @@ Applied to the spec before generation; see overrides.observed.json for the evide
 - `Destiny.Responses.DestinyProfileUserInfoCard` optional: iconPath, platformSilver, supplementalDisplayName.
 - `Destiny.Sockets.DestinyItemPlug` optional: enableFailIndexes, insertFailIndexes, plugObjectives.
 - `Destiny.Sockets.DestinyItemPlugBase` optional: enableFailIndexes, insertFailIndexes.
+- `DestinyInventoryItemLiteDefinition` manifest table typed as a subset of DestinyInventoryItemDefinition (15 required, 24 optional properties).
 - `DictionaryComponentResponseOfint64AndDestinyCurrenciesComponent` optional: data.
 - `GroupsV2.GroupNameSearchRequest` optional: groupType.
 - `GroupsV2.GroupQuery` optional: creationDate, currentPage, groupType, itemsPerPage, localeFilter, name, requestContinuationToken, sortBy, tagText.
 - `GroupsV2.GroupUserInfoCard` optional: supplementalDisplayName.
 - `Queries.PagedQuery` optional: requestContinuationToken. undocumented: contentType: string, tags: array:string.
+- `responses:boolean` optional: DetailedErrorTrace.
 - `responses:CEDictionaryOfstringAndstring` optional: DetailedErrorTrace.
 - `responses:CEListOfGlobalAlert` optional: DetailedErrorTrace.
 - `responses:Common.Models.CoreSettingsConfiguration` optional: DetailedErrorTrace.
@@ -257,6 +259,8 @@ Applied to the spec before generation; see overrides.observed.json for the evide
 - `responses:ListOfGroupTheme` optional: DetailedErrorTrace.
 - `responses:ListOfUserTheme` optional: DetailedErrorTrace.
 - `responses:ReadOnlyDictionaryOfstringAndDestinyHistoricalStatsDefinition` optional: DetailedErrorTrace.
+- `responses:Social.Friends.BungieFriendListResponse` optional: DetailedErrorTrace.
+- `responses:Social.Friends.BungieFriendRequestListResponse` optional: DetailedErrorTrace.
 - `responses:Trending.TrendingCategories` optional: DetailedErrorTrace.
 - `responses:User.UserMembershipData` optional: DetailedErrorTrace.
 - `responses:User.UserSearchResponse` optional: DetailedErrorTrace.
@@ -267,10 +271,9 @@ Applied to the spec before generation; see overrides.observed.json for the evide
 - `SingleComponentResponseOfDestinyVendorReceiptsComponent` optional: data.
 - `Trending.TrendingEntry` optional: featureImage, items, mp4Video, webmVideo.
 - `User.ExactSearchRequest` optional: displayNameCode.
-- `User.GeneralUser` optional: context, fbDisplayName, normalizedName, profilePictureWidePath, psnDisplayName, xboxDisplayName.
+- `User.GeneralUser` optional: blizzardDisplayName, context, egsDisplayName, fbDisplayName, normalizedName, profilePictureWidePath, psnDisplayName, stadiaDisplayName, twitchDisplayName, xboxDisplayName.
 - `User.UserInfoCard` optional: applicableMembershipTypes, iconPath, supplementalDisplayName.
 - `User.UserSearchPrefixRequest` optional: displayNamePrefix.
-- `DestinyInventoryItemLiteDefinition` manifest table typed as a subset of DestinyInventoryItemDefinition (15 required, 24 optional properties).
 
 ## Endpoint classification overrides
 

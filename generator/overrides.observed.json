@@ -2551,6 +2551,12 @@
   },
   {
     "kind": "optional",
+    "component": "Destiny.Entities.Items.DestinyItemComponent",
+    "property": "tooltipNotificationIndexes",
+    "evidence": "observed in live data (capture authenticated)"
+  },
+  {
+    "kind": "optional",
     "component": "Destiny.Entities.Items.DestinyItemInstanceComponent",
     "property": "energy",
     "evidence": "observed in live data (capture endpoint)"
@@ -2850,6 +2856,55 @@
     "evidence": "observed in live data (capture endpoint)"
   },
   {
+    "kind": "subsetTable",
+    "component": "DestinyInventoryItemLiteDefinition",
+    "of": "DestinyInventoryItemDefinition",
+    "required": [
+      "acquireRewardSiteHash",
+      "acquireUnlockHash",
+      "allowActions",
+      "breakerType",
+      "classType",
+      "defaultDamageType",
+      "displayProperties",
+      "doesPostmasterPullHaveSideEffects",
+      "equippable",
+      "inventory",
+      "isWrapper",
+      "itemSubType",
+      "itemType",
+      "nonTransferrable",
+      "specialItemType"
+    ],
+    "optional": [
+      "backgroundColor",
+      "breakerTypeHash",
+      "collectibleHash",
+      "damageTypeHashes",
+      "damageTypes",
+      "defaultDamageTypeHash",
+      "displaySource",
+      "equippingBlock",
+      "iconWatermark",
+      "itemCategoryHashes",
+      "itemTypeAndTierDisplayName",
+      "itemTypeDisplayName",
+      "loreHash",
+      "perks",
+      "quality",
+      "seasonHash",
+      "secondaryIcon",
+      "secondaryOverlay",
+      "secondarySpecial",
+      "setData",
+      "talentGrid",
+      "tooltipNotifications",
+      "uiItemDisplayStyle",
+      "value"
+    ],
+    "evidence": "observed in live data (manifest rows carry no hash, index, or redacted, and every key exists on DestinyInventoryItemDefinition)"
+  },
+  {
     "kind": "optional",
     "component": "DictionaryComponentResponseOfint64AndDestinyCurrenciesComponent",
     "property": "data",
@@ -2943,6 +2998,12 @@
   },
   {
     "kind": "optional",
+    "component": "responses:boolean",
+    "property": "DetailedErrorTrace",
+    "evidence": "observed in live data (capture authenticated)"
+  },
+  {
+    "kind": "optional",
     "component": "responses:CEDictionaryOfstringAndstring",
     "property": "DetailedErrorTrace",
     "evidence": "observed in live data (capture endpoint)"
@@ -3033,6 +3094,18 @@
   },
   {
     "kind": "optional",
+    "component": "responses:Social.Friends.BungieFriendListResponse",
+    "property": "DetailedErrorTrace",
+    "evidence": "observed in live data (capture authenticated)"
+  },
+  {
+    "kind": "optional",
+    "component": "responses:Social.Friends.BungieFriendRequestListResponse",
+    "property": "DetailedErrorTrace",
+    "evidence": "observed in live data (capture authenticated)"
+  },
+  {
+    "kind": "optional",
     "component": "responses:Trending.TrendingCategories",
     "property": "DetailedErrorTrace",
     "evidence": "observed in live data (capture endpoint)"
@@ -3112,8 +3185,20 @@
   {
     "kind": "optional",
     "component": "User.GeneralUser",
+    "property": "blizzardDisplayName",
+    "evidence": "observed in live data (capture authenticated)"
+  },
+  {
+    "kind": "optional",
+    "component": "User.GeneralUser",
     "property": "context",
     "evidence": "observed in live data (capture endpoint)"
+  },
+  {
+    "kind": "optional",
+    "component": "User.GeneralUser",
+    "property": "egsDisplayName",
+    "evidence": "observed in live data (capture authenticated)"
   },
   {
     "kind": "optional",
@@ -3138,6 +3223,18 @@
     "component": "User.GeneralUser",
     "property": "psnDisplayName",
     "evidence": "observed in live data (capture endpoint)"
+  },
+  {
+    "kind": "optional",
+    "component": "User.GeneralUser",
+    "property": "stadiaDisplayName",
+    "evidence": "observed in live data (capture authenticated)"
+  },
+  {
+    "kind": "optional",
+    "component": "User.GeneralUser",
+    "property": "twitchDisplayName",
+    "evidence": "observed in live data (capture authenticated)"
   },
   {
     "kind": "optional",
@@ -3168,54 +3265,5 @@
     "component": "User.UserSearchPrefixRequest",
     "property": "displayNamePrefix",
     "evidence": "observed in live data (payload probe, server accepted the property omitted)"
-  },
-  {
-    "kind": "subsetTable",
-    "component": "DestinyInventoryItemLiteDefinition",
-    "of": "DestinyInventoryItemDefinition",
-    "required": [
-      "acquireRewardSiteHash",
-      "acquireUnlockHash",
-      "allowActions",
-      "breakerType",
-      "classType",
-      "defaultDamageType",
-      "displayProperties",
-      "doesPostmasterPullHaveSideEffects",
-      "equippable",
-      "inventory",
-      "isWrapper",
-      "itemSubType",
-      "itemType",
-      "nonTransferrable",
-      "specialItemType"
-    ],
-    "optional": [
-      "backgroundColor",
-      "breakerTypeHash",
-      "collectibleHash",
-      "damageTypeHashes",
-      "damageTypes",
-      "defaultDamageTypeHash",
-      "displaySource",
-      "equippingBlock",
-      "iconWatermark",
-      "itemCategoryHashes",
-      "itemTypeAndTierDisplayName",
-      "itemTypeDisplayName",
-      "loreHash",
-      "perks",
-      "quality",
-      "seasonHash",
-      "secondaryIcon",
-      "secondaryOverlay",
-      "secondarySpecial",
-      "setData",
-      "talentGrid",
-      "tooltipNotifications",
-      "uiItemDisplayStyle",
-      "value"
-    ],
-    "evidence": "observed in live data (manifest rows carry no hash, index, or redacted, and every key exists on DestinyInventoryItemDefinition)"
   }
 ]

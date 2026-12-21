@@ -2166,12 +2166,8 @@
     "userTitleDisplay",
     "statusText",
     "statusDate",
-    "blizzardDisplayName",
     "steamDisplayName",
-    "stadiaDisplayName",
-    "twitchDisplayName",
-    "cachedBungieGlobalDisplayName",
-    "egsDisplayName"
+    "cachedBungieGlobalDisplayName"
    ],
    "additionalProperties": false,
    "x-component": "schemas:User.GeneralUser"
@@ -4787,8 +4783,7 @@
     "ThrottleSeconds",
     "ErrorStatus",
     "Message",
-    "MessageData",
-    "DetailedErrorTrace"
+    "MessageData"
    ],
    "additionalProperties": false,
    "x-component": "responses:boolean"
@@ -9660,8 +9655,7 @@
     "transferStatus",
     "lockable",
     "state",
-    "isWrapper",
-    "tooltipNotificationIndexes"
+    "isWrapper"
    ],
    "additionalProperties": false,
    "x-component": "schemas:Destiny.Entities.Items.DestinyItemComponent"
@@ -18541,8 +18535,7 @@
     "ThrottleSeconds",
     "ErrorStatus",
     "Message",
-    "MessageData",
-    "DetailedErrorTrace"
+    "MessageData"
    ],
    "additionalProperties": false,
    "x-component": "responses:Social.Friends.BungieFriendListResponse"
@@ -18655,8 +18648,7 @@
     "ThrottleSeconds",
     "ErrorStatus",
     "Message",
-    "MessageData",
-    "DetailedErrorTrace"
+    "MessageData"
    ],
    "additionalProperties": false,
    "x-component": "responses:Social.Friends.BungieFriendRequestListResponse"
