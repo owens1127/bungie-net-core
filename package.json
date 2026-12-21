@@ -66,7 +66,7 @@
   "scripts": {
     "create": "git submodule add https://github.com/Bungie-net/api api-src && git submodule init",
     "build": "rm -rf build && tsc -p generator/tsconfig.generator.json",
-    "generate": "npm run build && node build/index.mjs && tsc -p tsconfig.json --noEmit",
+    "generate": "npm run build && node build/cli.mjs && tsc -p tsconfig.json --noEmit",
     "format": "prettier --config .prettierrc '{generator,scripts,__test__}/**/*.{ts,mts,js}' --write",
     "test": "jest",
     "checks": "npm run lint && npm run test:unit && npm run contract && npm run build:lib",
@@ -79,7 +79,7 @@
     "build:lib": "rm -rf dist && tsc -p tsconfig.esm.json && tsc -p tsconfig.cjs.json && echo '{\"type\":\"module\"}' > dist/esm/package.json && echo '{\"type\":\"commonjs\"}' > dist/cjs/package.json",
     "prepublishOnly": "npm run build:lib",
     "lint": "tsc -p tsconfig.json --noEmit && prettier --config .prettierrc --check '{generator,scripts,__test__}/**/*.{ts,mts,js}'",
-    "clean": "npm run build && node build/index.mjs --clean",
+    "clean": "npm run build && node build/cli.mjs --clean",
     "spec:update": "node scripts/spec-update.js",
     "manifest:refresh": "node scripts/refresh-manifest-tables.js",
     "preversion": "npm run verify && npm run build:lib",

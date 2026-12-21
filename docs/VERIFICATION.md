@@ -10,9 +10,13 @@ Everything runs from npm scripts. Put a Bungie API key in a `.env` file (`BUNGIE
 
 `npm run capture` calls a fixed list of read-only endpoints (the list is `__test__/contract/capture-cases.ts`) and downloads every manifest table into `__fixtures__/`, which is not committed. `CAPTURE_REFRESH=1` re-downloads tables that already exist.
 
+`npm run capture:variants` calls endpoints many ways instead of once. It searches for accounts, then follows ids from each response into every profile component group, each character, activity histories per mode, stats, post-game reports, item instances, clans, forum, content and trending, and a sample of definitions from each manifest table. Each successful response is kept under `__fixtures__/variants/<endpoint>/`, and every outcome, including failures, goes in `observed.json` there. The first full run made 1,276 calls across 400 accounts and covers 56 of 135 endpoints and 71% of the spec's properties; `npm run coverage` prints the current numbers and which services are least observed. A property that never appears in any captured response stays as the spec says, so coverage is also the measure of what the verification cannot see.
+
 `npm run discover` downloads the bungie.net website's JavaScript, extracts every API route it calls, and probes each GET route with only an API key to classify it as needing user authentication, reachable with just a key, restricted, retired, or dead. POST routes are never probed unless `PROBE_POST=1` is set, because a POST can write.
 
 `npm run contract` validates the captured responses and manifest rows against JSON Schemas generated from the same corrected spec that produces the types, and checks the route inventory. A failure names the property, how it diverges (missing, extra, wrong type, unlisted enum value), and an example.
+
+The variants contract test also fails if an endpoint labelled public ever answers `WebAuthRequired` or a missing-key error, which is how `User.getCredentialTypesForTargetAccount` was found to be scoped rather than public.
 
 `npm run verify` runs generate then contract against whatever is already captured. `npm run verify:refresh` captures, discovers, and probes payloads first.
 
@@ -20,7 +24,7 @@ Everything runs from npm scripts. Put a Bungie API key in a `.env` file (`BUNGIE
 
 All knowledge about where the library departs from the spec lives in the generator's overrides, and `OUT_OF_SPEC.md` is generated from them. Do not edit `OUT_OF_SPEC.md` by hand.
 
-`generator/overrides.mts` holds corrections made by a person, each with the evidence for it: endpoint classifications, host and parameter-location fixes, and text patches to generated code. `generator/overrides.observed.json` holds corrections derived from real data. `npm run suggest` reads the failures from the last contract run and merges safe ones into that file: a property the spec calls required but real data omits becomes optional, an undocumented property is added as optional with the type seen in the data, and an unlisted enum value is added as `Undocumented<value>`. Wrong types and nulls are never fixed automatically; they keep failing until someone decides what is right. `generator/overrides.hidden-routes.json` is the inventory of routes the website calls that the spec lacks, and `OUT_OF_SPEC.md` lists the ones that answer with only an API key.
+`generator/overrides.mts` holds corrections made by a person, each with the evidence for it: endpoint classifications, host and parameter-location fixes, and text patches to generated code. `generator/overrides.observed.json` holds corrections derived from real data. `npm run suggest` reads the failures from the last contract run and merges safe ones into that file: a property the spec calls required but real data omits becomes optional, an undocumented property is added as optional with the type seen in the data, and an unlisted enum value is added as `Undocumented<value>`. Wrong types and nulls are never fixed automatically; they keep failing until someone decides what is right, and the decision is recorded as a property retype in `overrides.mts` (for example, content item properties are strings, not objects, and help-article search answers an array). `generator/overrides.hidden-routes.json` is the inventory of routes the website calls that the spec lacks, and `OUT_OF_SPEC.md` lists the ones that answer with only an API key.
 
 A typical cycle after Bungie ships a patch: `npm run spec:update` to move to the latest spec and see which operations and schemas changed, `npm run manifest:refresh` if new manifest tables appeared, `npm run generate`, `npm run verify:refresh`, review the failures, `npm run suggest` for the safe ones, `npm run generate` again, and `npm run contract` until it passes.
 
@@ -51,6 +55,10 @@ Public profiles never show what a private one looks like, so `npm run capture` a
 ## Manifest tables without a spec schema
 
 `npm run infer-tables` reports the real shape of each table the spec has no schema for: its properties, the JSON types seen, and how many rows carry each. A table where every property is in every row and no type is mixed is safe to type. The contract run also checks that every row of these tables has the base fields `DestinyDefinition<unknown>` promises. `DestinyInventoryItemLiteDefinition` failed that check because its rows have no hash, index, or redacted field, and it is now typed as a subset of the full item definition from the recorded correction.
+
+## How the generator is organised
+
+`generator/cli.mts` builds a `GeneratorPipeline` (`pipeline.mts`) that runs, in order: `spec/` (read the OpenAPI document, apply the corrections, find every reachable schema and operation), `types/` (turn schemas into TypeScript types and decide optionality), `generators/` (one class per kind of output: models, the model and enum barrels, endpoints, the meta file, manifest types, JSON schemas), `emit/` (doc comments, imports, and the writer that applies text patches and formats with prettier), and `reports/` (`OUT_OF_SPEC.md`). Each generator receives what it needs through its constructor. The optionality rule and the corrected spec are shared by the type and JSON schema generators, so the tests check what ships. Refactors of the generator are verified by regenerating and requiring `src/`, `OUT_OF_SPEC.md`, and `schemas.generated.json` to be byte-identical.
 
 ## HTTP client
 

@@ -1,9 +1,9 @@
 import { ReferenceObject, SchemaObject } from 'openapi3-ts';
 
-type DefintionType = 'primitive' | 'normal' | 'genericParams' | 'appliedToInterface' | 'enum';
+type DefinitionType = 'primitive' | 'normal' | 'genericParams' | 'appliedToInterface' | 'enum';
 
-export interface DefinitionObject<T extends DefintionType = 'normal' | 'genericParams' | 'enum'> {
-  tags: Set<string>;
+/** A schema from the spec together with where and how it is emitted. */
+export interface DefinitionObject<T extends DefinitionType = 'normal' | 'genericParams' | 'enum'> {
   component: string;
   ref: SchemaObject;
   module: T extends 'primitive'
@@ -45,12 +45,7 @@ export interface DefinitionObject<T extends DefintionType = 'normal' | 'genericP
   };
 }
 
-export const DictionaryComponentPattern = /DictionaryComponentResponseOf(\w+)And(\w+)$/;
-export const SingleComponentPattern = /SingleComponentResponseOf(\w+)/;
-export const ItemComponentSetPattern = /DestinyItemComponentSetOf(\w+)/;
-export const DestinyVendorItemComponentSetPattern = /DestinyVendorItemComponentSetOf(\w+)/;
-export const BaseItemComponentSetPattern = /DestinyBaseItemComponentSetOf(\w+)/;
-
+/** The hand-written interfaces in src/interfaces that generated types are applied to. */
 export enum ServiceInterfaces {
   BungieResponse = 'BungieNetResponse',
   DictionaryComponent = 'DictionaryComponentResponse',
@@ -62,16 +57,11 @@ export enum ServiceInterfaces {
   DestinyDefinition = 'DestinyDefinition'
 }
 
+export const DictionaryComponentPattern = /DictionaryComponentResponseOf(\w+)And(\w+)$/;
+export const SingleComponentPattern = /SingleComponentResponseOf(\w+)/;
+export const ItemComponentSetPattern = /DestinyItemComponentSetOf(\w+)/;
+export const DestinyVendorItemComponentSetPattern = /DestinyVendorItemComponentSetOf(\w+)/;
+export const BaseItemComponentSetPattern = /DestinyBaseItemComponentSetOf(\w+)/;
+
 export const DestinyComponentTypeEnumComponent = '#/components/schemas/Destiny.DestinyComponentType';
-
 export const DestinyDefinitionModel = '#/components/schemas/Destiny.Definitions.DestinyDefinition';
-
-export type EndpointStatus = 'public' | 'scoped' | 'restricted' | 'preview' | 'obsolete' | 'disabled';
-
-export interface EndpointMeta {
-  status: EndpointStatus;
-  scopes: string[];
-  throttleSeconds?: number;
-  note?: string;
-  evidence?: string;
-}

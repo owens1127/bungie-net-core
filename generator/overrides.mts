@@ -5,7 +5,7 @@
  */
 
 import { SchemaObject } from 'openapi3-ts';
-import { EndpointMeta } from './types.mjs';
+import { EndpointMeta } from './model/endpoint-meta.mjs';
 
 export interface Evidence {
   evidence: string;
