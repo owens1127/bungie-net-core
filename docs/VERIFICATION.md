@@ -62,7 +62,7 @@ Public profiles never show what a private one looks like, so `npm run capture` a
 
 ## Releasing
 
-A release is a `v*` git tag on `master` whose name matches `package.json` (`v4.0.0-rc.1` for version `4.0.0-rc.1`); `release.yml` refuses a mismatch. The workflow builds, runs the consumer tests against the packed tarball, and publishes with provenance. A version with a hyphen is a prerelease and goes to the `next` npm tag, so `npm install bungie-net-core` keeps resolving the previous release. To rehearse, run the Release workflow by hand from the Actions tab or `gh workflow run release.yml`: with `publish` off it does everything except the final `npm publish --dry-run`.
+A release is a `v*` git tag on `master` whose name matches `package.json` (`v4.0.0-rc.1` for version `4.0.0-rc.1`); `release.yml` refuses a mismatch. The workflow builds, runs the consumer tests against the packed tarball, and publishes with provenance through npm trusted publishing, so there is no npm token to store: the package's settings on npmjs.com list this repository and `release.yml` as a trusted publisher. A version with a hyphen is a prerelease and goes to the `next` npm tag, so `npm install bungie-net-core` keeps resolving the previous release. To rehearse, run the Release workflow by hand from the Actions tab or `gh workflow run release.yml`: with `publish` off it does everything except the final `npm publish --dry-run`, which cannot check the trusted publisher entry; only a real publish does.
 
 ## HTTP client
 
