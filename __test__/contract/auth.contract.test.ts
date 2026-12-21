@@ -76,6 +76,13 @@ describeAuthenticated('authenticated captures (run npm run auth:login, then npm 
       it(`${name}: a public endpoint still succeeds when signed in`, () =>
         expect(outcome.errorStatus).toEqual('Success'));
     }
+    if (endpoint?.status === 'restricted' && endpoint.scopes.length) {
+      it(`${name}: needs ${endpoint.scopes.join(
+        ', '
+      )}, which the portal does not offer, so the live call is denied`, () => {
+        expect(outcome.errorStatus).not.toEqual('Success');
+      });
+    }
     if (endpoint?.status === 'scoped') {
       // An application only holds the scopes ticked in the Bungie portal, so a scope it lacks is a finding recorded in
       // scope-matrix.json, not a type error. What must never happen is the access token itself being refused.

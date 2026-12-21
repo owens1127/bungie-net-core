@@ -12,7 +12,9 @@ export interface EndpointMeta {
 export const endpointMeta = {
   'App.getApplicationApiUsage': {
     status: 'scoped',
-    scopes: ['ReadUserData']
+    scopes: ['ReadUserData'],
+    evidence: 'live signed-in capture, 2026-12-21',
+    note: 'Needs ReadUserData, but answered InsufficientPrivileges when signed in with the account that holds the application credentials, so something more is required.'
   },
   'App.getBungieApplications': {
     status: 'restricted',
@@ -139,8 +141,9 @@ export const endpointMeta = {
     scopes: ['ReadUserData']
   },
   'GroupV2.getRecommendedGroups': {
-    status: 'scoped',
-    scopes: ['ReadGroups']
+    status: 'restricted',
+    scopes: ['ReadGroups'],
+    note: 'Needs ReadGroups, which the Bungie application portal does not offer to third-party applications.'
   },
   'GroupV2.groupSearch': {
     status: 'public',
@@ -269,37 +272,37 @@ export const endpointMeta = {
   'Tokens.forceDropsRepair': {
     status: 'restricted',
     scopes: ['PartnerOfferGrant'],
-    note: 'Requires PartnerOfferGrant, which Bungie reserves for itself and partners.'
+    note: 'Needs PartnerOfferGrant, which the Bungie application portal does not offer to third-party applications.'
   },
   'Tokens.claimPartnerOffer': {
     status: 'restricted',
     scopes: ['PartnerOfferGrant'],
-    note: 'Requires PartnerOfferGrant, which Bungie reserves for itself and partners.'
+    note: 'Needs PartnerOfferGrant, which the Bungie application portal does not offer to third-party applications.'
   },
   'Tokens.applyMissingPartnerOffersWithoutClaim': {
     status: 'restricted',
     scopes: ['PartnerOfferGrant'],
-    note: 'Requires PartnerOfferGrant, which Bungie reserves for itself and partners.'
+    note: 'Needs PartnerOfferGrant, which the Bungie application portal does not offer to third-party applications.'
   },
   'Tokens.getPartnerOfferSkuHistory': {
     status: 'restricted',
     scopes: ['PartnerOfferGrant'],
-    note: 'Requires PartnerOfferGrant, which Bungie reserves for itself and partners.'
+    note: 'Needs PartnerOfferGrant, which the Bungie application portal does not offer to third-party applications.'
   },
   'Tokens.getPartnerRewardHistory': {
     status: 'restricted',
     scopes: ['PartnerOfferGrant'],
-    note: 'Requires PartnerOfferGrant, which Bungie reserves for itself and partners.'
+    note: 'Needs PartnerOfferGrant, which the Bungie application portal does not offer to third-party applications.'
   },
   'Tokens.getBungieRewardsForUser': {
-    status: 'scoped',
+    status: 'restricted',
     scopes: ['ReadAndApplyTokens'],
-    note: 'It is not documented how an ordinary application is granted this scope.'
+    note: 'Needs ReadAndApplyTokens, which the Bungie application portal does not offer to third-party applications.'
   },
   'Tokens.getBungieRewardsForPlatformUser': {
-    status: 'scoped',
+    status: 'restricted',
     scopes: ['ReadAndApplyTokens'],
-    note: 'It is not documented how an ordinary application is granted this scope.'
+    note: 'Needs ReadAndApplyTokens, which the Bungie application portal does not offer to third-party applications.'
   },
   'Tokens.getBungieRewardsList': {
     status: 'public',
@@ -426,7 +429,7 @@ export const endpointMeta = {
   'Destiny2.reportOffensivePostGameCarnageReportPlayer': {
     status: 'restricted',
     scopes: ['BnetWrite'],
-    note: 'Requires BnetWrite, which Bungie reserves for itself and partners.'
+    note: 'Needs BnetWrite, which the Bungie application portal does not offer to third-party applications.'
   },
   'Destiny2.getHistoricalStatsDefinition': {
     status: 'public',
@@ -481,9 +484,9 @@ export const endpointMeta = {
     scopes: []
   },
   'Destiny2.awaInitializeRequest': {
-    status: 'scoped',
+    status: 'restricted',
     scopes: ['AdvancedWriteActions'],
-    note: 'It is not documented how an ordinary application is granted this scope.'
+    note: 'Needs AdvancedWriteActions, which the Bungie application portal does not offer to third-party applications.'
   },
   'Destiny2.awaProvideAuthorizationResult': {
     status: 'restricted',
@@ -492,9 +495,9 @@ export const endpointMeta = {
     note: 'Called by the Bungie Destiny app to approve or reject an advanced write action, not by third-party clients.'
   },
   'Destiny2.awaGetActionToken': {
-    status: 'scoped',
+    status: 'restricted',
     scopes: ['AdvancedWriteActions'],
-    note: 'It is not documented how an ordinary application is granted this scope.'
+    note: 'Needs AdvancedWriteActions, which the Bungie application portal does not offer to third-party applications.'
   },
   'CommunityContent.getCommunityContent': {
     status: 'disabled',
@@ -533,12 +536,14 @@ export const endpointMeta = {
     note: 'Bungie answers SystemDisabled; the route is documented but switched off.'
   },
   'Fireteam.getMyClanFireteams': {
-    status: 'scoped',
-    scopes: ['ReadGroups']
+    status: 'restricted',
+    scopes: ['ReadGroups'],
+    note: 'Needs ReadGroups, which the Bungie application portal does not offer to third-party applications.'
   },
   'Fireteam.getClanFireteam': {
-    status: 'scoped',
-    scopes: ['ReadGroups']
+    status: 'restricted',
+    scopes: ['ReadGroups'],
+    note: 'Needs ReadGroups, which the Bungie application portal does not offer to third-party applications.'
   },
   'Social.getFriendList': {
     status: 'scoped',
@@ -551,27 +556,27 @@ export const endpointMeta = {
   'Social.issueFriendRequest': {
     status: 'restricted',
     scopes: ['BnetWrite'],
-    note: 'Requires BnetWrite, which Bungie reserves for itself and partners.'
+    note: 'Needs BnetWrite, which the Bungie application portal does not offer to third-party applications.'
   },
   'Social.acceptFriendRequest': {
     status: 'restricted',
     scopes: ['BnetWrite'],
-    note: 'Requires BnetWrite, which Bungie reserves for itself and partners.'
+    note: 'Needs BnetWrite, which the Bungie application portal does not offer to third-party applications.'
   },
   'Social.declineFriendRequest': {
     status: 'restricted',
     scopes: ['BnetWrite'],
-    note: 'Requires BnetWrite, which Bungie reserves for itself and partners.'
+    note: 'Needs BnetWrite, which the Bungie application portal does not offer to third-party applications.'
   },
   'Social.removeFriend': {
     status: 'restricted',
     scopes: ['BnetWrite'],
-    note: 'Requires BnetWrite, which Bungie reserves for itself and partners.'
+    note: 'Needs BnetWrite, which the Bungie application portal does not offer to third-party applications.'
   },
   'Social.removeFriendRequest': {
     status: 'restricted',
     scopes: ['BnetWrite'],
-    note: 'Requires BnetWrite, which Bungie reserves for itself and partners.'
+    note: 'Needs BnetWrite, which the Bungie application portal does not offer to third-party applications.'
   },
   'Social.getPlatformFriendList': {
     status: 'public',

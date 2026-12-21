@@ -9,7 +9,7 @@ import {
   textPatches
 } from './overrides.mjs';
 import { EndpointMeta } from './types.mjs';
-import { ObservedCorrection } from './overrides.mjs';
+import { ObservedCorrection, scopesOfferedToApplications } from './overrides.mjs';
 
 export function generateOutOfSpecReport(
   specVersion: string,
@@ -52,6 +52,11 @@ export function generateOutOfSpecReport(
     '',
     `Generated from \`generator/overrides.mts\`, \`generator/overrides.observed.json\`, and spec ${specVersion}. Do not edit by hand; add entries to the overrides files instead, each with evidence.`,
     '',
+    section(
+      'OAuth scopes',
+      `The Bungie portal offers ordinary applications only these scopes (${scopesOfferedToApplications.evidence}). Endpoints that need any other scope are restricted.`,
+      scopesOfferedToApplications.scopes.map(scope => `- \`${scope}\``)
+    ),
     section(
       'Restricted endpoints',
       'Never usable by a third-party application. They are exported from `bungie-net-core/restricted/*`, not from the normal service entry points.',

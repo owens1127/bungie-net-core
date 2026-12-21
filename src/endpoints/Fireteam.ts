@@ -17,8 +17,6 @@ import { FireteamPlatform } from '../models/Fireteam/FireteamPlatform.js';
 import { FireteamPublicSearchOption } from '../models/Fireteam/FireteamPublicSearchOption.js';
 import { FireteamSlotSearch } from '../models/Fireteam/FireteamSlotSearch.js';
 import { SearchResultOfFireteamSummary } from '../models/SearchResultOfFireteamSummary.js';
-import { SearchResultOfFireteamResponse } from '../models/SearchResultOfFireteamResponse.js';
-import { FireteamResponse } from '../models/Fireteam/FireteamResponse.js';
 
 /**
  * Gets a count of all active non-public fireteams for the specified clan. Maximum
@@ -125,64 +123,4 @@ export async function searchPublicAvailableClanFireteams(
     searchParams,
     body: undefined
   });
-}
-
-/**
- * Gets a listing of all fireteams that caller is an applicant, a member, or an
- * alternate of.
- * @see {@link https://bungie-net.github.io/#Fireteam.GetMyClanFireteams}
- * @requires OAuth scope: ReadGroups
- */
-export async function getMyClanFireteams(
-  http: BungieHttpProtocol,
-  params: {
-    /**
-     * If true, filter by clan. Otherwise, ignore the clan and show all of the user's
-     * fireteams.
-     */
-    groupFilter?: boolean;
-    /**
-     * The group id of the clan. (This parameter is ignored unless the optional query
-     * parameter groupFilter is true).
-     */
-    groupId: string;
-    /** If true, return fireteams that have been closed. */
-    includeClosed: boolean;
-    /** An optional language filter. */
-    langFilter?: string;
-    /** Deprecated parameter, ignored. */
-    page: number;
-    /** The platform filter. */
-    platform: FireteamPlatform;
-  }
-): Promise<BungieNetResponse<SearchResultOfFireteamResponse>> {
-  const baseUrl = `https://www.bungie.net/Platform/Fireteam/Clan/${params.groupId}/My/${params.platform}/${params.includeClosed}/${params.page}/`;
-  const searchParams = new URLSearchParams();
-  if (params.groupFilter !== undefined) searchParams.append('groupFilter', params.groupFilter.toString());
-  if (params.langFilter !== undefined) searchParams.append('langFilter', params.langFilter.toString());
-  return await http<BungieNetResponse<SearchResultOfFireteamResponse>>({
-    method: 'GET',
-    baseUrl,
-    searchParams,
-    body: undefined
-  });
-}
-
-/**
- * Gets a specific fireteam.
- * @see {@link https://bungie-net.github.io/#Fireteam.GetClanFireteam}
- * @requires OAuth scope: ReadGroups
- */
-export async function getClanFireteam(
-  http: BungieHttpProtocol,
-  params: {
-    /** The unique id of the fireteam. */
-    fireteamId: string;
-    /** The group id of the clan. */
-    groupId: string;
-  }
-): Promise<BungieNetResponse<FireteamResponse>> {
-  const baseUrl = `https://www.bungie.net/Platform/Fireteam/Clan/${params.groupId}/Summary/${params.fireteamId}/`;
-  const searchParams = undefined;
-  return await http<BungieNetResponse<FireteamResponse>>({ method: 'GET', baseUrl, searchParams, body: undefined });
 }

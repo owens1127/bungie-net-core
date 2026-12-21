@@ -18,7 +18,7 @@ import { BungieNetResponse } from '../interfaces/BungieNetResponse.js';
  * linked membership ids are valid inputs.
  * @see {@link https://bungie-net.github.io/#Social.IssueFriendRequest}
  * @requires OAuth scope: BnetWrite
- * @restricted Requires BnetWrite, which Bungie reserves for itself and partners.
+ * @restricted Needs BnetWrite, which the Bungie application portal does not offer to third-party applications.
  */
 export async function issueFriendRequest(
   http: BungieHttpProtocol,
@@ -37,7 +37,7 @@ export async function issueFriendRequest(
  * incoming friend request list, though no error will occur if they are not.
  * @see {@link https://bungie-net.github.io/#Social.AcceptFriendRequest}
  * @requires OAuth scope: BnetWrite
- * @restricted Requires BnetWrite, which Bungie reserves for itself and partners.
+ * @restricted Needs BnetWrite, which the Bungie application portal does not offer to third-party applications.
  */
 export async function acceptFriendRequest(
   http: BungieHttpProtocol,
@@ -56,7 +56,7 @@ export async function acceptFriendRequest(
  * incoming friend request list, though no error will occur if they are not.
  * @see {@link https://bungie-net.github.io/#Social.DeclineFriendRequest}
  * @requires OAuth scope: BnetWrite
- * @restricted Requires BnetWrite, which Bungie reserves for itself and partners.
+ * @restricted Needs BnetWrite, which the Bungie application portal does not offer to third-party applications.
  */
 export async function declineFriendRequest(
   http: BungieHttpProtocol,
@@ -75,7 +75,7 @@ export async function declineFriendRequest(
  * friend list, though no error will occur if they are not.
  * @see {@link https://bungie-net.github.io/#Social.RemoveFriend}
  * @requires OAuth scope: BnetWrite
- * @restricted Requires BnetWrite, which Bungie reserves for itself and partners.
+ * @restricted Needs BnetWrite, which the Bungie application portal does not offer to third-party applications.
  */
 export async function removeFriend(
   http: BungieHttpProtocol,
@@ -94,7 +94,7 @@ export async function removeFriend(
  * outgoing request friend list, though no error will occur if they are not.
  * @see {@link https://bungie-net.github.io/#Social.RemoveFriendRequest}
  * @requires OAuth scope: BnetWrite
- * @restricted Requires BnetWrite, which Bungie reserves for itself and partners.
+ * @restricted Needs BnetWrite, which the Bungie application portal does not offer to third-party applications.
  */
 export async function removeFriendRequest(
   http: BungieHttpProtocol,

@@ -13,60 +13,6 @@
 import { BungieHttpProtocol } from '../index.js';
 import { BungieNetResponse } from '../interfaces/BungieNetResponse.js';
 import { BungieRewardDisplay } from '../models/Tokens/BungieRewardDisplay.js';
-import { BungieMembershipType } from '../models/BungieMembershipType.js';
-
-/**
- * Returns the bungie rewards for the targeted user.
- * @see {@link https://bungie-net.github.io/#Tokens.GetBungieRewardsForUser}
- * @requires OAuth scope: ReadAndApplyTokens
- */
-export async function getBungieRewardsForUser(
-  http: BungieHttpProtocol,
-  params: {
-    /**
-     * bungie.net user membershipId for requested user rewards. If not self, elevated
-     * permissions are required.
-     */
-    membershipId: string;
-  }
-): Promise<BungieNetResponse<{ [key: string]: BungieRewardDisplay }>> {
-  const baseUrl = `https://www.bungie.net/Platform/Tokens/Rewards/GetRewardsForUser/${params.membershipId}/`;
-  const searchParams = undefined;
-  return await http<BungieNetResponse<{ [key: string]: BungieRewardDisplay }>>({
-    method: 'GET',
-    baseUrl,
-    searchParams,
-    body: undefined
-  });
-}
-
-/**
- * Returns the bungie rewards for the targeted user when a platform membership Id
- * and Type are used.
- * @see {@link https://bungie-net.github.io/#Tokens.GetBungieRewardsForPlatformUser}
- * @requires OAuth scope: ReadAndApplyTokens
- */
-export async function getBungieRewardsForPlatformUser(
-  http: BungieHttpProtocol,
-  params: {
-    /**
-     * users platform membershipId for requested user rewards. If not self, elevated
-     * permissions are required.
-     */
-    membershipId: string;
-    /** The target Destiny 2 membership type. */
-    membershipType: BungieMembershipType;
-  }
-): Promise<BungieNetResponse<{ [key: string]: BungieRewardDisplay }>> {
-  const baseUrl = `https://www.bungie.net/Platform/Tokens/Rewards/GetRewardsForPlatformUser/${params.membershipId}/${params.membershipType}/`;
-  const searchParams = undefined;
-  return await http<BungieNetResponse<{ [key: string]: BungieRewardDisplay }>>({
-    method: 'GET',
-    baseUrl,
-    searchParams,
-    body: undefined
-  });
-}
 
 /**
  * Returns a list of the current bungie rewards

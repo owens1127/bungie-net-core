@@ -14,12 +14,10 @@ import { BungieHttpProtocol } from '../index.js';
 import { BungieNetResponse } from '../interfaces/BungieNetResponse.js';
 import { GroupTheme } from '../models/Config/GroupTheme.js';
 import { BungieMembershipType } from '../models/BungieMembershipType.js';
-import { GroupDateRange } from '../models/GroupsV2/GroupDateRange.js';
-import { GroupType } from '../models/GroupsV2/GroupType.js';
-import { GroupV2Card } from '../models/GroupsV2/GroupV2Card.js';
 import { GroupQuery } from '../models/GroupsV2/GroupQuery.js';
 import { GroupSearchResponse } from '../models/GroupsV2/GroupSearchResponse.js';
 import { GroupResponse } from '../models/GroupsV2/GroupResponse.js';
+import { GroupType } from '../models/GroupsV2/GroupType.js';
 import { GroupNameSearchRequest } from '../models/GroupsV2/GroupNameSearchRequest.js';
 import { GroupOptionalConversation } from '../models/GroupsV2/GroupOptionalConversation.js';
 import { GroupEditAction } from '../models/GroupsV2/GroupEditAction.js';
@@ -87,26 +85,6 @@ export async function getUserClanInviteSetting(
   const baseUrl = `https://www.bungie.net/Platform/GroupV2/GetUserClanInviteSetting/${params.mType}/`;
   const searchParams = undefined;
   return await http<BungieNetResponse<boolean>>({ method: 'GET', baseUrl, searchParams, body: undefined });
-}
-
-/**
- * Gets groups recommended for you based on the groups to whom those you follow
- * belong.
- * @see {@link https://bungie-net.github.io/#GroupV2.GetRecommendedGroups}
- * @requires OAuth scope: ReadGroups
- */
-export async function getRecommendedGroups(
-  http: BungieHttpProtocol,
-  params: {
-    /** Requested range in which to pull recommended groups */
-    createDateRange: GroupDateRange;
-    /** Type of groups requested */
-    groupType: GroupType;
-  }
-): Promise<BungieNetResponse<GroupV2Card[]>> {
-  const baseUrl = `https://www.bungie.net/Platform/GroupV2/Recommended/${params.groupType}/${params.createDateRange}/`;
-  const searchParams = undefined;
-  return await http<BungieNetResponse<GroupV2Card[]>>({ method: 'POST', baseUrl, searchParams, body: undefined });
 }
 
 /**

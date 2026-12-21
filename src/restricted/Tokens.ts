@@ -15,13 +15,15 @@ import { BungieNetResponse } from '../interfaces/BungieNetResponse.js';
 import { PartnerOfferClaimRequest } from '../models/Tokens/PartnerOfferClaimRequest.js';
 import { PartnerOfferSkuHistoryResponse } from '../models/Tokens/PartnerOfferSkuHistoryResponse.js';
 import { PartnerRewardHistoryResponse } from '../models/Tokens/PartnerRewardHistoryResponse.js';
+import { BungieRewardDisplay } from '../models/Tokens/BungieRewardDisplay.js';
+import { BungieMembershipType } from '../models/BungieMembershipType.js';
 
 /**
  * Twitch Drops self-repair function - scans twitch for drops not marked as
  * fulfilled and resyncs them.
  * @see {@link https://bungie-net.github.io/#Tokens.ForceDropsRepair}
  * @requires OAuth scope: PartnerOfferGrant
- * @restricted Requires PartnerOfferGrant, which Bungie reserves for itself and partners.
+ * @restricted Needs PartnerOfferGrant, which the Bungie application portal does not offer to third-party applications.
  */
 export async function forceDropsRepair(http: BungieHttpProtocol): Promise<BungieNetResponse<boolean>> {
   const baseUrl = `https://www.bungie.net/Platform/Tokens/Partner/ForceDropsRepair/`;
@@ -33,7 +35,7 @@ export async function forceDropsRepair(http: BungieHttpProtocol): Promise<Bungie
  * Claim a partner offer as the authenticated user.
  * @see {@link https://bungie-net.github.io/#Tokens.ClaimPartnerOffer}
  * @requires OAuth scope: PartnerOfferGrant
- * @restricted Requires PartnerOfferGrant, which Bungie reserves for itself and partners.
+ * @restricted Needs PartnerOfferGrant, which the Bungie application portal does not offer to third-party applications.
  */
 export async function claimPartnerOffer(
   http: BungieHttpProtocol,
@@ -55,7 +57,7 @@ export async function claimPartnerOffer(
  * offer, but any already claimed offers will be applied to the game if not already.
  * @see {@link https://bungie-net.github.io/#Tokens.ApplyMissingPartnerOffersWithoutClaim}
  * @requires OAuth scope: PartnerOfferGrant
- * @restricted Requires PartnerOfferGrant, which Bungie reserves for itself and partners.
+ * @restricted Needs PartnerOfferGrant, which the Bungie application portal does not offer to third-party applications.
  */
 export async function applyMissingPartnerOffersWithoutClaim(
   http: BungieHttpProtocol,
@@ -79,7 +81,7 @@ export async function applyMissingPartnerOffersWithoutClaim(
  * permissions are required to see users that are not yourself.
  * @see {@link https://bungie-net.github.io/#Tokens.GetPartnerOfferSkuHistory}
  * @requires OAuth scope: PartnerOfferGrant
- * @restricted Requires PartnerOfferGrant, which Bungie reserves for itself and partners.
+ * @restricted Needs PartnerOfferGrant, which the Bungie application portal does not offer to third-party applications.
  */
 export async function getPartnerOfferSkuHistory(
   http: BungieHttpProtocol,
@@ -108,7 +110,7 @@ export async function getPartnerOfferSkuHistory(
  * and Twitch drops.
  * @see {@link https://bungie-net.github.io/#Tokens.GetPartnerRewardHistory}
  * @requires OAuth scope: PartnerOfferGrant
- * @restricted Requires PartnerOfferGrant, which Bungie reserves for itself and partners.
+ * @restricted Needs PartnerOfferGrant, which the Bungie application portal does not offer to third-party applications.
  */
 export async function getPartnerRewardHistory(
   http: BungieHttpProtocol,
@@ -122,6 +124,61 @@ export async function getPartnerRewardHistory(
   const baseUrl = `https://www.bungie.net/Platform/Tokens/Partner/History/${params.targetBnetMembershipId}/Application/${params.partnerApplicationId}/`;
   const searchParams = undefined;
   return await http<BungieNetResponse<PartnerRewardHistoryResponse>>({
+    method: 'GET',
+    baseUrl,
+    searchParams,
+    body: undefined
+  });
+}
+
+/**
+ * Returns the bungie rewards for the targeted user.
+ * @see {@link https://bungie-net.github.io/#Tokens.GetBungieRewardsForUser}
+ * @requires OAuth scope: ReadAndApplyTokens
+ * @restricted Needs ReadAndApplyTokens, which the Bungie application portal does not offer to third-party applications.
+ */
+export async function getBungieRewardsForUser(
+  http: BungieHttpProtocol,
+  params: {
+    /**
+     * bungie.net user membershipId for requested user rewards. If not self, elevated
+     * permissions are required.
+     */
+    membershipId: string;
+  }
+): Promise<BungieNetResponse<{ [key: string]: BungieRewardDisplay }>> {
+  const baseUrl = `https://www.bungie.net/Platform/Tokens/Rewards/GetRewardsForUser/${params.membershipId}/`;
+  const searchParams = undefined;
+  return await http<BungieNetResponse<{ [key: string]: BungieRewardDisplay }>>({
+    method: 'GET',
+    baseUrl,
+    searchParams,
+    body: undefined
+  });
+}
+
+/**
+ * Returns the bungie rewards for the targeted user when a platform membership Id
+ * and Type are used.
+ * @see {@link https://bungie-net.github.io/#Tokens.GetBungieRewardsForPlatformUser}
+ * @requires OAuth scope: ReadAndApplyTokens
+ * @restricted Needs ReadAndApplyTokens, which the Bungie application portal does not offer to third-party applications.
+ */
+export async function getBungieRewardsForPlatformUser(
+  http: BungieHttpProtocol,
+  params: {
+    /**
+     * users platform membershipId for requested user rewards. If not self, elevated
+     * permissions are required.
+     */
+    membershipId: string;
+    /** The target Destiny 2 membership type. */
+    membershipType: BungieMembershipType;
+  }
+): Promise<BungieNetResponse<{ [key: string]: BungieRewardDisplay }>> {
+  const baseUrl = `https://www.bungie.net/Platform/Tokens/Rewards/GetRewardsForPlatformUser/${params.membershipId}/${params.membershipType}/`;
+  const searchParams = undefined;
+  return await http<BungieNetResponse<{ [key: string]: BungieRewardDisplay }>>({
     method: 'GET',
     baseUrl,
     searchParams,

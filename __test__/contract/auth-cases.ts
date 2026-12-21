@@ -3,7 +3,7 @@ import * as App from '../../src/endpoints/App';
 import * as Destiny2 from '../../src/endpoints/Destiny2';
 import * as GroupV2 from '../../src/endpoints/GroupV2';
 import * as Social from '../../src/endpoints/Social';
-import * as Tokens from '../../src/endpoints/Tokens';
+import * as RestrictedTokens from '../../src/restricted/Tokens';
 import * as User from '../../src/endpoints/User';
 import { allProfileComponents, CaptureCase } from './capture-cases';
 
@@ -24,8 +24,16 @@ export const authenticatedCases = (context: AuthContext): CaptureCase[] => [
   { name: 'Social.getFriendList', call: http => Social.getFriendList(http) },
   { name: 'Social.getFriendRequestList', call: http => Social.getFriendRequestList(http) },
   {
-    name: 'Tokens.getBungieRewardsForUser',
-    call: http => Tokens.getBungieRewardsForUser(http, { membershipId: context.bungieMembershipId })
+    name: 'RestrictedTokens.getBungieRewardsForUser',
+    call: http => RestrictedTokens.getBungieRewardsForUser(http, { membershipId: context.bungieMembershipId })
+  },
+  {
+    name: 'RestrictedTokens.getBungieRewardsForPlatformUser',
+    call: http =>
+      RestrictedTokens.getBungieRewardsForPlatformUser(http, {
+        membershipId: context.destinyMembershipId,
+        membershipType: context.membershipType
+      })
   },
   {
     name: 'GroupV2.getUserClanInviteSetting',

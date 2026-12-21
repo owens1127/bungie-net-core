@@ -10,8 +10,30 @@ export interface Evidence {
   evidence: string;
 }
 
+/**
+ * The OAuth scopes the Bungie application portal lets an ordinary application select. ReadBasicUserProfile is always
+ * included. An endpoint that needs any other scope cannot be called by a third-party application, however the app is
+ * configured, and the live signed-in capture confirms it: those endpoints answer AccessNotPermittedByApplicationScope.
+ */
+export const scopesOfferedToApplications: { scopes: string[]; evidence: string } = {
+  scopes: [
+    'ReadBasicUserProfile',
+    'ReadDestinyInventoryAndVault',
+    'ReadDestinyVendorsAndAdvisors',
+    'MoveEquipDestinyItems',
+    'AdminGroups',
+    'ReadUserData'
+  ],
+  evidence:
+    'the scope checkboxes on the Bungie application portal, 2026-12-21, and live signed-in calls with every offered scope ticked'
+};
+
 /** Classifies an endpoint, taking precedence over what the spec's scopes and flags imply. Key: `Service.Operation`. */
 export const endpointOverrides: Record<string, Partial<EndpointMeta> & Evidence> = {
+  'App.GetApplicationApiUsage': {
+    note: 'Needs ReadUserData, but answered InsufficientPrivileges when signed in with the account that holds the application credentials, so something more is required.',
+    evidence: 'live signed-in capture, 2026-12-21'
+  },
   'Forum.GetRecruitmentThreadSummaries': {
     status: 'disabled',
     note: 'Bungie answers SystemDisabled; the route is documented but switched off.',

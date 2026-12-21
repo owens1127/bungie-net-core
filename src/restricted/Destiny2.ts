@@ -15,7 +15,10 @@ import { BungieHttpProtocol } from '../index.js';
 import { BungieNetResponse } from '../interfaces/BungieNetResponse.js';
 import { DestinyItemChangeResponse } from '../models/Destiny/Responses/DestinyItemChangeResponse.js';
 import { DestinyReportOffensePgcrRequest } from '../models/Destiny/Reporting/Requests/DestinyReportOffensePgcrRequest.js';
+import { AwaPermissionRequested } from '../models/Destiny/Advanced/AwaPermissionRequested.js';
+import { AwaInitializeResponse } from '../models/Destiny/Advanced/AwaInitializeResponse.js';
 import { AwaUserResponse } from '../models/Destiny/Advanced/AwaUserResponse.js';
+import { AwaAuthorizationResult } from '../models/Destiny/Advanced/AwaAuthorizationResult.js';
 
 /**
  * Insert a plug into a socketed item. I know how it sounds, but I assure you it's
@@ -53,7 +56,7 @@ export async function insertSocketPlug(
  * of violation, pretty please.
  * @see {@link https://bungie-net.github.io/#Destiny2.ReportOffensivePostGameCarnageReportPlayer}
  * @requires OAuth scope: BnetWrite
- * @restricted Requires BnetWrite, which Bungie reserves for itself and partners.
+ * @restricted Needs BnetWrite, which the Bungie application portal does not offer to third-party applications.
  */
 export async function reportOffensivePostGameCarnageReportPlayer(
   http: BungieHttpProtocol,
@@ -66,6 +69,27 @@ export async function reportOffensivePostGameCarnageReportPlayer(
   const baseUrl = `https://stats.bungie.net/Platform/Destiny2/Stats/PostGameCarnageReport/${params.activityId}/Report/`;
   const searchParams = undefined;
   return await http<BungieNetResponse<number>, DestinyReportOffensePgcrRequest>({
+    method: 'POST',
+    baseUrl,
+    searchParams,
+    body,
+    contentType: 'application/json'
+  });
+}
+
+/**
+ * Initialize a request to perform an advanced write action.
+ * @see {@link https://bungie-net.github.io/#Destiny2.AwaInitializeRequest}
+ * @requires OAuth scope: AdvancedWriteActions
+ * @restricted Needs AdvancedWriteActions, which the Bungie application portal does not offer to third-party applications.
+ */
+export async function awaInitializeRequest(
+  http: BungieHttpProtocol,
+  body: AwaPermissionRequested
+): Promise<BungieNetResponse<AwaInitializeResponse>> {
+  const baseUrl = `https://www.bungie.net/Platform/Destiny2/Awa/Initialize/`;
+  const searchParams = undefined;
+  return await http<BungieNetResponse<AwaInitializeResponse>, AwaPermissionRequested>({
     method: 'POST',
     baseUrl,
     searchParams,
@@ -92,5 +116,28 @@ export async function awaProvideAuthorizationResult(
     searchParams,
     body,
     contentType: 'application/json'
+  });
+}
+
+/**
+ * Returns the action token if user approves the request.
+ * @see {@link https://bungie-net.github.io/#Destiny2.AwaGetActionToken}
+ * @requires OAuth scope: AdvancedWriteActions
+ * @restricted Needs AdvancedWriteActions, which the Bungie application portal does not offer to third-party applications.
+ */
+export async function awaGetActionToken(
+  http: BungieHttpProtocol,
+  params: {
+    /** The identifier for the advanced write action request. */
+    correlationId: string;
+  }
+): Promise<BungieNetResponse<AwaAuthorizationResult>> {
+  const baseUrl = `https://www.bungie.net/Platform/Destiny2/Awa/GetActionToken/${params.correlationId}/`;
+  const searchParams = undefined;
+  return await http<BungieNetResponse<AwaAuthorizationResult>>({
+    method: 'GET',
+    baseUrl,
+    searchParams,
+    body: undefined
   });
 }

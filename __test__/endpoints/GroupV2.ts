@@ -27,7 +27,6 @@ import {
   getMembersOfGroup,
   getPendingMemberships,
   getPotentialGroupsForMember,
-  getRecommendedGroups,
   getUserClanInviteSetting,
   groupSearch,
   individualGroupInvite,
@@ -143,10 +142,6 @@ export const getPendingMembershipsTests: EndpointTestSuite<typeof getPendingMemb
 };
 export const getPotentialGroupsForMemberTests: EndpointTestSuite<typeof getPotentialGroupsForMember> = {
   endpoint: getPotentialGroupsForMember,
-  cases: []
-};
-export const getRecommendedGroupsTests: EndpointTestSuite<typeof getRecommendedGroups> = {
-  endpoint: getRecommendedGroups,
   cases: []
 };
 export const getUserClanInviteSettingTests: EndpointTestSuite<typeof getUserClanInviteSetting> = {

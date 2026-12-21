@@ -1,7 +1,5 @@
 import { EndpointTestSuite } from '../endpoints.test';
 import {
-  awaGetActionToken,
-  awaInitializeRequest,
   clearLoadout,
   equipItem,
   equipItems,
@@ -47,14 +45,6 @@ import { DestinyComponentType } from '../../src/enums/Destiny/DestinyComponentTy
 import { BungieMembershipType } from '../../src/enums/BungieMembershipType';
 import { PlatformErrorCodes } from '../../src/enums/Exceptions/PlatformErrorCodes';
 
-export const awaGetActionTokenTests: EndpointTestSuite<typeof awaGetActionToken> = {
-  endpoint: awaGetActionToken,
-  cases: []
-};
-export const awaInitializeRequestTests: EndpointTestSuite<typeof awaInitializeRequest> = {
-  endpoint: awaInitializeRequest,
-  cases: []
-};
 export const clearLoadoutTests: EndpointTestSuite<typeof clearLoadout> = {
   endpoint: clearLoadout,
   cases: []

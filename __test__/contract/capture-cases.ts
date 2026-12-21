@@ -4,6 +4,7 @@ import * as Content from '../../src/endpoints/Content';
 import * as Core from '../../src/endpoints/Core';
 import * as Destiny2 from '../../src/endpoints/Destiny2';
 import * as GroupV2 from '../../src/endpoints/GroupV2';
+import * as RestrictedGroupV2 from '../../src/restricted/GroupV2';
 import * as Trending from '../../src/endpoints/Trending';
 import * as User from '../../src/endpoints/User';
 import { BungieMembershipType } from '../../src/enums';
@@ -143,7 +144,7 @@ export const captureCases: CaptureCase[] = [
   { name: 'GroupV2.getAvailableThemes', call: http => GroupV2.getAvailableThemes(http) },
   {
     name: 'GroupV2.getRecommendedGroups',
-    call: http => GroupV2.getRecommendedGroups(http, { createDateRange: 0, groupType: 1 })
+    call: http => RestrictedGroupV2.getRecommendedGroups(http, { createDateRange: 0, groupType: 1 })
   },
   { name: 'App.getApplicationApiUsage', call: http => App.getApplicationApiUsage(http, { applicationId: 1 }) }
 ];

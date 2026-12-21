@@ -1,14 +1,11 @@
 import { OperationObject } from 'openapi3-ts';
 import path from 'path';
 import _ from 'underscore';
-import { endpointOverrides } from './overrides.mjs';
+import { endpointOverrides, scopesOfferedToApplications } from './overrides.mjs';
 import { EndpointMeta, EndpointStatus } from './types.mjs';
 import { writeOutFile } from './writing-utils.mjs';
 
-// Bungie's own scope text: "not meant to be used by third party applications", and the partner offer API.
-const RESTRICTED_SCOPES = new Set(['BnetWrite', 'PartnerOfferGrant']);
-// No source says how an ordinary app is granted these.
-const UNVERIFIED_SCOPES = new Set(['AdvancedWriteActions', 'ReadAndApplyTokens']);
+const offeredScopes = new Set(scopesOfferedToApplications.scopes);
 
 export function resolveEndpointMeta(summary: string, operation: OperationObject): EndpointMeta {
   const scopes = _.uniq(_.flatten(_.map(operation.security ?? [], requirement => _.flatten(_.values(requirement)))));
@@ -17,18 +14,20 @@ export function resolveEndpointMeta(summary: string, operation: OperationObject)
 
   const notes: string[] = [];
   let status: EndpointStatus = 'public';
-  if (scopes.some(scope => RESTRICTED_SCOPES.has(scope))) {
+  const unavailableScopes = scopes.filter(scope => !offeredScopes.has(scope));
+  if (unavailableScopes.length) {
     status = 'restricted';
-    notes.push(`Requires ${scopes.join(', ')}, which Bungie reserves for itself and partners.`);
+    notes.push(
+      `Needs ${unavailableScopes.join(
+        ', '
+      )}, which the Bungie application portal does not offer to third-party applications.`
+    );
   } else if ((operation.description ?? '').trimStart().startsWith('[OBSOLETE]')) {
     status = 'obsolete';
   } else if ('x-preview' in operation) {
     status = 'preview';
   } else if (scopes.length) {
     status = 'scoped';
-    if (scopes.some(scope => UNVERIFIED_SCOPES.has(scope))) {
-      notes.push('It is not documented how an ordinary application is granted this scope.');
-    }
   }
 
   const meta: EndpointMeta = {

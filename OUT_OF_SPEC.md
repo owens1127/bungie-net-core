@@ -1,23 +1,41 @@
 # Where this library differs from the Bungie spec
 Generated from `generator/overrides.mts`, `generator/overrides.observed.json`, and spec 2.21.9. Do not edit by hand; add entries to the overrides files instead, each with evidence.
+## OAuth scopes
+
+The Bungie portal offers ordinary applications only these scopes (the scope checkboxes on the Bungie application portal, 2026-12-21, and live signed-in calls with every offered scope ticked). Endpoints that need any other scope are restricted.
+
+- `ReadBasicUserProfile`
+- `ReadDestinyInventoryAndVault`
+- `ReadDestinyVendorsAndAdvisors`
+- `MoveEquipDestinyItems`
+- `AdminGroups`
+- `ReadUserData`
+
 ## Restricted endpoints
 
 Never usable by a third-party application. They are exported from `bungie-net-core/restricted/*`, not from the normal service entry points.
 
 - `App.getBungieApplications` (Lists Bungie-created applications; it has no use for a third-party client.; evidence: https://github.com/Bungie-net/api (operation description))
+- `Destiny2.awaGetActionToken` (scope: AdvancedWriteActions; Needs AdvancedWriteActions, which the Bungie application portal does not offer to third-party applications.)
+- `Destiny2.awaInitializeRequest` (scope: AdvancedWriteActions; Needs AdvancedWriteActions, which the Bungie application portal does not offer to third-party applications.)
 - `Destiny2.awaProvideAuthorizationResult` (Called by the Bungie Destiny app to approve or reject an advanced write action, not by third-party clients.; evidence: https://github.com/Bungie-net/api (operation description))
 - `Destiny2.insertSocketPlug` (scope: AdvancedWriteActions; Third-party apps cannot spend currencies on socket actions. Use insertSocketPlugFree.; evidence: https://github.com/Bungie-net/api#readme)
-- `Destiny2.reportOffensivePostGameCarnageReportPlayer` (scope: BnetWrite; Requires BnetWrite, which Bungie reserves for itself and partners.)
-- `Social.acceptFriendRequest` (scope: BnetWrite; Requires BnetWrite, which Bungie reserves for itself and partners.)
-- `Social.declineFriendRequest` (scope: BnetWrite; Requires BnetWrite, which Bungie reserves for itself and partners.)
-- `Social.issueFriendRequest` (scope: BnetWrite; Requires BnetWrite, which Bungie reserves for itself and partners.)
-- `Social.removeFriend` (scope: BnetWrite; Requires BnetWrite, which Bungie reserves for itself and partners.)
-- `Social.removeFriendRequest` (scope: BnetWrite; Requires BnetWrite, which Bungie reserves for itself and partners.)
-- `Tokens.applyMissingPartnerOffersWithoutClaim` (scope: PartnerOfferGrant; Requires PartnerOfferGrant, which Bungie reserves for itself and partners.)
-- `Tokens.claimPartnerOffer` (scope: PartnerOfferGrant; Requires PartnerOfferGrant, which Bungie reserves for itself and partners.)
-- `Tokens.forceDropsRepair` (scope: PartnerOfferGrant; Requires PartnerOfferGrant, which Bungie reserves for itself and partners.)
-- `Tokens.getPartnerOfferSkuHistory` (scope: PartnerOfferGrant; Requires PartnerOfferGrant, which Bungie reserves for itself and partners.)
-- `Tokens.getPartnerRewardHistory` (scope: PartnerOfferGrant; Requires PartnerOfferGrant, which Bungie reserves for itself and partners.)
+- `Destiny2.reportOffensivePostGameCarnageReportPlayer` (scope: BnetWrite; Needs BnetWrite, which the Bungie application portal does not offer to third-party applications.)
+- `Fireteam.getClanFireteam` (scope: ReadGroups; Needs ReadGroups, which the Bungie application portal does not offer to third-party applications.)
+- `Fireteam.getMyClanFireteams` (scope: ReadGroups; Needs ReadGroups, which the Bungie application portal does not offer to third-party applications.)
+- `GroupV2.getRecommendedGroups` (scope: ReadGroups; Needs ReadGroups, which the Bungie application portal does not offer to third-party applications.)
+- `Social.acceptFriendRequest` (scope: BnetWrite; Needs BnetWrite, which the Bungie application portal does not offer to third-party applications.)
+- `Social.declineFriendRequest` (scope: BnetWrite; Needs BnetWrite, which the Bungie application portal does not offer to third-party applications.)
+- `Social.issueFriendRequest` (scope: BnetWrite; Needs BnetWrite, which the Bungie application portal does not offer to third-party applications.)
+- `Social.removeFriend` (scope: BnetWrite; Needs BnetWrite, which the Bungie application portal does not offer to third-party applications.)
+- `Social.removeFriendRequest` (scope: BnetWrite; Needs BnetWrite, which the Bungie application portal does not offer to third-party applications.)
+- `Tokens.applyMissingPartnerOffersWithoutClaim` (scope: PartnerOfferGrant; Needs PartnerOfferGrant, which the Bungie application portal does not offer to third-party applications.)
+- `Tokens.claimPartnerOffer` (scope: PartnerOfferGrant; Needs PartnerOfferGrant, which the Bungie application portal does not offer to third-party applications.)
+- `Tokens.forceDropsRepair` (scope: PartnerOfferGrant; Needs PartnerOfferGrant, which the Bungie application portal does not offer to third-party applications.)
+- `Tokens.getBungieRewardsForPlatformUser` (scope: ReadAndApplyTokens; Needs ReadAndApplyTokens, which the Bungie application portal does not offer to third-party applications.)
+- `Tokens.getBungieRewardsForUser` (scope: ReadAndApplyTokens; Needs ReadAndApplyTokens, which the Bungie application portal does not offer to third-party applications.)
+- `Tokens.getPartnerOfferSkuHistory` (scope: PartnerOfferGrant; Needs PartnerOfferGrant, which the Bungie application portal does not offer to third-party applications.)
+- `Tokens.getPartnerRewardHistory` (scope: PartnerOfferGrant; Needs PartnerOfferGrant, which the Bungie application portal does not offer to third-party applications.)
 
 ## Preview endpoints
 
@@ -279,6 +297,7 @@ Applied to the spec before generation; see overrides.observed.json for the evide
 
 Classified differently from what the spec scopes imply.
 
+- `App.GetApplicationApiUsage`: undefined. Needs ReadUserData, but answered InsufficientPrivileges when signed in with the account that holds the application credentials, so something more is required. (live signed-in capture, 2026-12-21)
 - `Forum.GetRecruitmentThreadSummaries`: disabled. Bungie answers SystemDisabled; the route is documented but switched off. (live payload probe with an API key, 2026-12-21)
 - `CommunityContent.GetCommunityContent`: disabled. Bungie answers SystemDisabled; the route is documented but switched off. (live probe with an API key, 2026-12-21)
 - `Fireteam.GetActivePrivateClanFireteamCount`: disabled. Bungie answers SystemDisabled; the route is documented but switched off. (live probe with an API key, 2026-12-21)

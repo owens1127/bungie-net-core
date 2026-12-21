@@ -55,9 +55,6 @@ import { DestinyHistoricalWeaponStatsData } from '../models/Destiny/HistoricalSt
 import { DestinyAggregateActivityResults } from '../models/Destiny/HistoricalStats/DestinyAggregateActivityResults.js';
 import { DestinyMilestoneContent } from '../models/Destiny/Milestones/DestinyMilestoneContent.js';
 import { DestinyPublicMilestone } from '../models/Destiny/Milestones/DestinyPublicMilestone.js';
-import { AwaPermissionRequested } from '../models/Destiny/Advanced/AwaPermissionRequested.js';
-import { AwaInitializeResponse } from '../models/Destiny/Advanced/AwaInitializeResponse.js';
-import { AwaAuthorizationResult } from '../models/Destiny/Advanced/AwaAuthorizationResult.js';
 
 /**
  * Returns the current version of the manifest as a json object.
@@ -1139,48 +1136,6 @@ export async function getPublicMilestones(
   const baseUrl = `https://www.bungie.net/Platform/Destiny2/Milestones/`;
   const searchParams = undefined;
   return await http<BungieNetResponse<{ [key: number]: DestinyPublicMilestone }>>({
-    method: 'GET',
-    baseUrl,
-    searchParams,
-    body: undefined
-  });
-}
-
-/**
- * Initialize a request to perform an advanced write action.
- * @see {@link https://bungie-net.github.io/#Destiny2.AwaInitializeRequest}
- * @requires OAuth scope: AdvancedWriteActions
- */
-export async function awaInitializeRequest(
-  http: BungieHttpProtocol,
-  body: AwaPermissionRequested
-): Promise<BungieNetResponse<AwaInitializeResponse>> {
-  const baseUrl = `https://www.bungie.net/Platform/Destiny2/Awa/Initialize/`;
-  const searchParams = undefined;
-  return await http<BungieNetResponse<AwaInitializeResponse>, AwaPermissionRequested>({
-    method: 'POST',
-    baseUrl,
-    searchParams,
-    body,
-    contentType: 'application/json'
-  });
-}
-
-/**
- * Returns the action token if user approves the request.
- * @see {@link https://bungie-net.github.io/#Destiny2.AwaGetActionToken}
- * @requires OAuth scope: AdvancedWriteActions
- */
-export async function awaGetActionToken(
-  http: BungieHttpProtocol,
-  params: {
-    /** The identifier for the advanced write action request. */
-    correlationId: string;
-  }
-): Promise<BungieNetResponse<AwaAuthorizationResult>> {
-  const baseUrl = `https://www.bungie.net/Platform/Destiny2/Awa/GetActionToken/${params.correlationId}/`;
-  const searchParams = undefined;
-  return await http<BungieNetResponse<AwaAuthorizationResult>>({
     method: 'GET',
     baseUrl,
     searchParams,
