@@ -13,7 +13,7 @@ export interface BungieHttpClientOptions {
    */
   csrfToken?: string;
   /** Pass 'include' to send the browser's bungie.net cookies, for code running inside a bungie.net session. */
-  credentials?: RequestCredentials;
+  credentials?: 'omit' | 'same-origin' | 'include';
   fetch?: typeof fetch;
 }
 
