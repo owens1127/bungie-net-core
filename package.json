@@ -1,6 +1,6 @@
 {
   "name": "bungie-net-core",
-  "version": "4.0.0",
+  "version": "4.0.0-rc.1",
   "homepage": "https://github.com/owens1127/bungie-net-core",
   "description": "An easy way to interact with the Bungie.net API",
   "bugs": "https://github.com/owens1127/bungie-net-core/issues",

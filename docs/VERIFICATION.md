@@ -60,6 +60,10 @@ Public profiles never show what a private one looks like, so `npm run capture` a
 
 `generator/cli.mts` builds a `GeneratorPipeline` (`pipeline.mts`) that runs, in order: `spec/` (read the OpenAPI document, apply the corrections, find every reachable schema and operation), `types/` (turn schemas into TypeScript types and decide optionality), `generators/` (one class per kind of output: models, the model and enum barrels, endpoints, the meta file, manifest types, JSON schemas), `emit/` (doc comments, imports, and the writer that applies text patches and formats with prettier), and `reports/` (`OUT_OF_SPEC.md`). Each generator receives what it needs through its constructor. The optionality rule and the corrected spec are shared by the type and JSON schema generators, so the tests check what ships. Refactors of the generator are verified by regenerating and requiring `src/`, `OUT_OF_SPEC.md`, and `schemas.generated.json` to be byte-identical.
 
+## Releasing
+
+A release is a `v*` git tag on `master` whose name matches `package.json` (`v4.0.0-rc.1` for version `4.0.0-rc.1`); `release.yml` refuses a mismatch. The workflow builds, runs the consumer tests against the packed tarball, and publishes with provenance. A version with a hyphen is a prerelease and goes to the `next` npm tag, so `npm install bungie-net-core` keeps resolving the previous release. To rehearse, run the Release workflow by hand from the Actions tab or `gh workflow run release.yml`: with `publish` off it does everything except the final `npm publish --dry-run`.
+
 ## HTTP client
 
 `bungie-net-core/http` exports `BungieHttpClient`, a ready-made transport. It sends the API key and a User-Agent you provide, refuses non-https URLs, and throws `BungieNonJsonResponseError` when Bungie returns an HTML page and `BungieApiError` when the ErrorCode is not Success. The capture scripts use it, so every capture also exercises it against the live server.
