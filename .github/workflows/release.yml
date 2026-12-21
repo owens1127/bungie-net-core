@@ -48,6 +48,8 @@ jobs:
             npm publish --provenance --access public --tag "$dist_tag"
           else
             echo "Dry run: would publish $version under the $dist_tag tag"
-            echo "npm token belongs to: $(npm whoami)"
+            if [ -z "$NODE_AUTH_TOKEN" ]; then echo "The NPM_TOKEN secret is empty" >&2; exit 1; fi
+            npm_user="$(npm whoami)"
+            echo "npm token belongs to: $npm_user"
             npm publish --dry-run --access public --tag "$dist_tag"
           fi
