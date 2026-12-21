@@ -18,7 +18,8 @@ import { BungieNetResponse } from '../interfaces/BungieNetResponse.js';
  * change or disappear without notice. The path parameters are unnamed and the
  * response shape is unknown.
  * @undocumented
- * @access Answered WebAuthRequired to a call with only an API key, so it needs a signed-in user. Probe answer: WebAuthRequired.
+ * @access Denied with AccessNotPermittedByApplicationScope even when signed in with every scope the portal offers. Key-only probe answer: WebAuthRequired.
+ * @restricted A third-party application cannot call this route.
  */
 export async function getExploreSections(
   http: BungieHttpProtocol,

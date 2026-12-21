@@ -11,11 +11,17 @@ export interface HiddenRoute {
   method: 'GET' | 'POST';
   path: string;
   queryParams: string[];
-  access: ObservedAccess;
+  access: Exclude<ObservedAccess, 'signed-in'>;
   errorStatus: string | null;
+  /** What the same GET route did when called signed in with every scope the portal offers. */
+  signedIn?: {
+    errorStatus: string | null;
+    outcome: 'accepted' | 'scope-not-granted' | 'needs-web-session' | 'unknown';
+  };
 }
 
 const ACCESS_NOTES: Record<ObservedAccess, string> = {
+  'signed-in': 'Accepted a signed-in OAuth token carrying every scope the portal offers.',
   'user-auth': 'Answered WebAuthRequired to a call with only an API key, so it needs a signed-in user.',
   'key-only': 'Answered to a call with only an API key.',
   restricted: 'Answered as restricted.',
@@ -55,8 +61,8 @@ export class UndocumentedEndpointGenerator {
         meta[`Undocumented.${service}.${this.functionName(route)}`] = {
           status: 'undocumented',
           scopes: [],
-          access: route.access,
-          note: ACCESS_NOTES[route.access],
+          access: this.effectiveAccess(route),
+          note: this.noteFor(route),
           evidence: 'called by the bungie.net web app; probed with an API key and no user authentication'
         };
       });
@@ -66,6 +72,20 @@ export class UndocumentedEndpointGenerator {
       this.writer.writeTypeScript(`src/${file}`, contents);
     });
     return meta;
+  }
+
+  /** The key-only probe, refined by the signed-in probe where there was one. */
+  private effectiveAccess(route: HiddenRoute): ObservedAccess {
+    if (route.signedIn?.outcome === 'accepted') return 'signed-in';
+    if (route.signedIn?.outcome === 'scope-not-granted') return 'restricted';
+    return route.access;
+  }
+
+  private noteFor(route: HiddenRoute): string {
+    if (route.signedIn?.outcome === 'scope-not-granted') {
+      return 'Denied with AccessNotPermittedByApplicationScope even when signed in with every scope the portal offers.';
+    }
+    return ACCESS_NOTES[this.effectiveAccess(route)];
   }
 
   private functionName(route: HiddenRoute): string {
@@ -113,8 +133,10 @@ export class UndocumentedEndpointGenerator {
       `Not in the published spec: found by reading the bungie.net web app, so it can change or disappear without notice. The path parameters are unnamed and the response shape is unknown.`,
       [
         '@undocumented',
-        `@access ${ACCESS_NOTES[route.access]}${route.errorStatus ? ` Probe answer: ${route.errorStatus}.` : ''}`,
-        ...(route.access === 'restricted' ? ['@restricted Answered as restricted to a third-party probe.'] : [])
+        `@access ${this.noteFor(route)}${route.errorStatus ? ` Key-only probe answer: ${route.errorStatus}.` : ''}`,
+        ...(this.effectiveAccess(route) === 'restricted'
+          ? ['@restricted A third-party application cannot call this route.']
+          : [])
       ]
     );
 

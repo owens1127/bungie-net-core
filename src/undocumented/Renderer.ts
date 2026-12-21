@@ -18,7 +18,7 @@ import { BungieNetResponse } from '../interfaces/BungieNetResponse.js';
  * change or disappear without notice. The path parameters are unnamed and the
  * response shape is unknown.
  * @undocumented
- * @access Answered to a call with only an API key. Probe answer: ContentNotFound.
+ * @access Answered to a call with only an API key. Key-only probe answer: ContentNotFound.
  */
 export async function contentItemRenderableById(
   http: BungieHttpProtocol,
@@ -34,7 +34,7 @@ export async function contentItemRenderableById(
  * change or disappear without notice. The path parameters are unnamed and the
  * response shape is unknown.
  * @undocumented
- * @access Answered to a call with only an API key. Probe answer: ContentNotFound.
+ * @access Answered to a call with only an API key. Key-only probe answer: ContentNotFound.
  */
 export async function contentItemRenderableByTagAndType(
   http: BungieHttpProtocol,
@@ -51,7 +51,7 @@ export async function contentItemRenderableByTagAndType(
  * change or disappear without notice. The path parameters are unnamed and the
  * response shape is unknown.
  * @undocumented
- * @access Answered WebAuthRequired to a call with only an API key, so it needs a signed-in user. Probe answer: WebAuthRequired.
+ * @access Accepted a signed-in OAuth token carrying every scope the portal offers. Key-only probe answer: WebAuthRequired.
  */
 export async function crossSaveUserData(
   http: BungieHttpProtocol,
@@ -67,7 +67,7 @@ export async function crossSaveUserData(
  * change or disappear without notice. The path parameters are unnamed and the
  * response shape is unknown.
  * @undocumented
- * @access Answered WebAuthRequired to a call with only an API key, so it needs a signed-in user. Probe answer: WebAuthRequired.
+ * @access Accepted a signed-in OAuth token carrying every scope the portal offers. Key-only probe answer: WebAuthRequired.
  */
 export async function destiny2Entitlements(http: BungieHttpProtocol): Promise<BungieNetResponse<unknown>> {
   const baseUrl = `https://www.bungie.net/Platform/Renderer/Destiny2Entitlements/`;
@@ -80,7 +80,7 @@ export async function destiny2Entitlements(http: BungieHttpProtocol): Promise<Bu
  * change or disappear without notice. The path parameters are unnamed and the
  * response shape is unknown.
  * @undocumented
- * @access Bungie answers with an error for every call. Probe answer: UnhandledException.
+ * @access Bungie answers with an error for every call. Key-only probe answer: UnhandledException.
  */
 export async function seasonsUserData(http: BungieHttpProtocol): Promise<BungieNetResponse<unknown>> {
   const baseUrl = `https://www.bungie.net/Platform/Renderer/SeasonsUserData/`;
@@ -93,7 +93,7 @@ export async function seasonsUserData(http: BungieHttpProtocol): Promise<BungieN
  * change or disappear without notice. The path parameters are unnamed and the
  * response shape is unknown.
  * @undocumented
- * @access Answered to a call with only an API key. Probe answer: Success.
+ * @access Answered to a call with only an API key. Key-only probe answer: Success.
  */
 export async function serverLog(http: BungieHttpProtocol, body?: unknown): Promise<BungieNetResponse<unknown>> {
   const baseUrl = `https://www.bungie.net/Platform/Renderer/ServerLog/`;

@@ -18,7 +18,7 @@ import { BungieNetResponse } from '../interfaces/BungieNetResponse.js';
  * change or disappear without notice. The path parameters are unnamed and the
  * response shape is unknown.
  * @undocumented
- * @access Answered WebAuthRequired to a call with only an API key, so it needs a signed-in user. Probe answer: WebAuthRequired.
+ * @access Answered WebAuthRequired to a call with only an API key, so it needs a signed-in user. Key-only probe answer: WebAuthRequired.
  */
 export async function createGroup(http: BungieHttpProtocol, body?: unknown): Promise<BungieNetResponse<unknown>> {
   const baseUrl = `https://www.bungie.net/Platform/GroupV2/Create/`;
@@ -37,7 +37,7 @@ export async function createGroup(http: BungieHttpProtocol, body?: unknown): Pro
  * change or disappear without notice. The path parameters are unnamed and the
  * response shape is unknown.
  * @undocumented
- * @access Answered WebAuthRequired to a call with only an API key, so it needs a signed-in user. Probe answer: WebAuthRequired.
+ * @access Answered WebAuthRequired to a call with only an API key, so it needs a signed-in user. Key-only probe answer: WebAuthRequired.
  */
 export async function requestGroupMembership(
   http: BungieHttpProtocol,
@@ -61,7 +61,7 @@ export async function requestGroupMembership(
  * change or disappear without notice. The path parameters are unnamed and the
  * response shape is unknown.
  * @undocumented
- * @access Answered WebAuthRequired to a call with only an API key, so it needs a signed-in user. Probe answer: WebAuthRequired.
+ * @access Answered WebAuthRequired to a call with only an API key, so it needs a signed-in user. Key-only probe answer: WebAuthRequired.
  */
 export async function rescindGroupMembership(
   http: BungieHttpProtocol,
@@ -85,7 +85,7 @@ export async function rescindGroupMembership(
  * change or disappear without notice. The path parameters are unnamed and the
  * response shape is unknown.
  * @undocumented
- * @access Answered WebAuthRequired to a call with only an API key, so it needs a signed-in user. Probe answer: WebAuthRequired.
+ * @access Answered WebAuthRequired to a call with only an API key, so it needs a signed-in user. Key-only probe answer: WebAuthRequired.
  */
 export async function setUserClanInviteSetting(
   http: BungieHttpProtocol,

@@ -18,7 +18,7 @@ import { BungieNetResponse } from '../interfaces/BungieNetResponse.js';
  * change or disappear without notice. The path parameters are unnamed and the
  * response shape is unknown.
  * @undocumented
- * @access Answered WebAuthRequired to a call with only an API key, so it needs a signed-in user. Probe answer: WebAuthRequired.
+ * @access Answered WebAuthRequired to a call with only an API key, so it needs a signed-in user. Key-only probe answer: WebAuthRequired.
  */
 export async function approveFireteamThread(
   http: BungieHttpProtocol,
@@ -41,7 +41,7 @@ export async function approveFireteamThread(
  * change or disappear without notice. The path parameters are unnamed and the
  * response shape is unknown.
  * @undocumented
- * @access Answered WebAuthRequired to a call with only an API key, so it needs a signed-in user. Probe answer: WebAuthRequired.
+ * @access Answered WebAuthRequired to a call with only an API key, so it needs a signed-in user. Key-only probe answer: WebAuthRequired.
  */
 export async function changeLockState(
   http: BungieHttpProtocol,
@@ -65,7 +65,7 @@ export async function changeLockState(
  * change or disappear without notice. The path parameters are unnamed and the
  * response shape is unknown.
  * @undocumented
- * @access Answered WebAuthRequired to a call with only an API key, so it needs a signed-in user. Probe answer: WebAuthRequired.
+ * @access Answered WebAuthRequired to a call with only an API key, so it needs a signed-in user. Key-only probe answer: WebAuthRequired.
  */
 export async function changePinState(
   http: BungieHttpProtocol,
@@ -89,7 +89,7 @@ export async function changePinState(
  * change or disappear without notice. The path parameters are unnamed and the
  * response shape is unknown.
  * @undocumented
- * @access Answered WebAuthRequired to a call with only an API key, so it needs a signed-in user. Probe answer: WebAuthRequired.
+ * @access Answered WebAuthRequired to a call with only an API key, so it needs a signed-in user. Key-only probe answer: WebAuthRequired.
  */
 export async function createContentComment(
   http: BungieHttpProtocol,
@@ -111,7 +111,7 @@ export async function createContentComment(
  * change or disappear without notice. The path parameters are unnamed and the
  * response shape is unknown.
  * @undocumented
- * @access Answered WebAuthRequired to a call with only an API key, so it needs a signed-in user. Probe answer: WebAuthRequired.
+ * @access Answered WebAuthRequired to a call with only an API key, so it needs a signed-in user. Key-only probe answer: WebAuthRequired.
  */
 export async function createPost(http: BungieHttpProtocol, body?: unknown): Promise<BungieNetResponse<unknown>> {
   const baseUrl = `https://www.bungie.net/Platform/Forum/CreatePost/`;
@@ -130,7 +130,7 @@ export async function createPost(http: BungieHttpProtocol, body?: unknown): Prom
  * change or disappear without notice. The path parameters are unnamed and the
  * response shape is unknown.
  * @undocumented
- * @access Answered WebAuthRequired to a call with only an API key, so it needs a signed-in user. Probe answer: WebAuthRequired.
+ * @access Answered WebAuthRequired to a call with only an API key, so it needs a signed-in user. Key-only probe answer: WebAuthRequired.
  */
 export async function deletePost(
   http: BungieHttpProtocol,
@@ -153,7 +153,7 @@ export async function deletePost(
  * change or disappear without notice. The path parameters are unnamed and the
  * response shape is unknown.
  * @undocumented
- * @access Answered WebAuthRequired to a call with only an API key, so it needs a signed-in user. Probe answer: WebAuthRequired.
+ * @access Answered WebAuthRequired to a call with only an API key, so it needs a signed-in user. Key-only probe answer: WebAuthRequired.
  */
 export async function editPost(
   http: BungieHttpProtocol,
@@ -176,7 +176,7 @@ export async function editPost(
  * change or disappear without notice. The path parameters are unnamed and the
  * response shape is unknown.
  * @undocumented
- * @access Answered to a call with only an API key. Probe answer: TagInvalid.
+ * @access Answered to a call with only an API key. Key-only probe answer: TagInvalid.
  */
 export async function getForumTagCountEstimate(
   http: BungieHttpProtocol,
@@ -192,7 +192,7 @@ export async function getForumTagCountEstimate(
  * change or disappear without notice. The path parameters are unnamed and the
  * response shape is unknown.
  * @undocumented
- * @access Answered to a call with only an API key. Probe answer: ParameterNotFound.
+ * @access Answered to a call with only an API key. Key-only probe answer: ParameterNotFound.
  */
 export async function getPopularTags(
   http: BungieHttpProtocol,
@@ -210,7 +210,7 @@ export async function getPopularTags(
  * change or disappear without notice. The path parameters are unnamed and the
  * response shape is unknown.
  * @undocumented
- * @access Answered WebAuthRequired to a call with only an API key, so it needs a signed-in user. Probe answer: WebAuthRequired.
+ * @access Answered WebAuthRequired to a call with only an API key, so it needs a signed-in user. Key-only probe answer: WebAuthRequired.
  */
 export async function joinFireteamThread(
   http: BungieHttpProtocol,
@@ -233,7 +233,7 @@ export async function joinFireteamThread(
  * change or disappear without notice. The path parameters are unnamed and the
  * response shape is unknown.
  * @undocumented
- * @access Answered WebAuthRequired to a call with only an API key, so it needs a signed-in user. Probe answer: WebAuthRequired.
+ * @access Answered WebAuthRequired to a call with only an API key, so it needs a signed-in user. Key-only probe answer: WebAuthRequired.
  */
 export async function kickBanFireteamApplicant(
   http: BungieHttpProtocol,
@@ -257,7 +257,7 @@ export async function kickBanFireteamApplicant(
  * change or disappear without notice. The path parameters are unnamed and the
  * response shape is unknown.
  * @undocumented
- * @access Answered WebAuthRequired to a call with only an API key, so it needs a signed-in user. Probe answer: WebAuthRequired.
+ * @access Answered WebAuthRequired to a call with only an API key, so it needs a signed-in user. Key-only probe answer: WebAuthRequired.
  */
 export async function leaveFireteamThread(
   http: BungieHttpProtocol,
@@ -280,7 +280,7 @@ export async function leaveFireteamThread(
  * change or disappear without notice. The path parameters are unnamed and the
  * response shape is unknown.
  * @undocumented
- * @access Answered WebAuthRequired to a call with only an API key, so it needs a signed-in user. Probe answer: WebAuthRequired.
+ * @access Answered WebAuthRequired to a call with only an API key, so it needs a signed-in user. Key-only probe answer: WebAuthRequired.
  */
 export async function markReplyAsAnswer(
   http: BungieHttpProtocol,
@@ -304,7 +304,7 @@ export async function markReplyAsAnswer(
  * change or disappear without notice. The path parameters are unnamed and the
  * response shape is unknown.
  * @undocumented
- * @access Answered WebAuthRequired to a call with only an API key, so it needs a signed-in user. Probe answer: WebAuthRequired.
+ * @access Answered WebAuthRequired to a call with only an API key, so it needs a signed-in user. Key-only probe answer: WebAuthRequired.
  */
 export async function moderateGroupPost(
   http: BungieHttpProtocol,
@@ -328,7 +328,7 @@ export async function moderateGroupPost(
  * change or disappear without notice. The path parameters are unnamed and the
  * response shape is unknown.
  * @undocumented
- * @access Answered WebAuthRequired to a call with only an API key, so it needs a signed-in user. Probe answer: WebAuthRequired.
+ * @access Answered WebAuthRequired to a call with only an API key, so it needs a signed-in user. Key-only probe answer: WebAuthRequired.
  */
 export async function moderatePost(
   http: BungieHttpProtocol,
@@ -351,7 +351,7 @@ export async function moderatePost(
  * change or disappear without notice. The path parameters are unnamed and the
  * response shape is unknown.
  * @undocumented
- * @access Answered WebAuthRequired to a call with only an API key, so it needs a signed-in user. Probe answer: WebAuthRequired.
+ * @access Answered WebAuthRequired to a call with only an API key, so it needs a signed-in user. Key-only probe answer: WebAuthRequired.
  */
 export async function moderateTag(
   http: BungieHttpProtocol,
@@ -374,7 +374,7 @@ export async function moderateTag(
  * change or disappear without notice. The path parameters are unnamed and the
  * response shape is unknown.
  * @undocumented
- * @access Answered WebAuthRequired to a call with only an API key, so it needs a signed-in user. Probe answer: WebAuthRequired.
+ * @access Answered WebAuthRequired to a call with only an API key, so it needs a signed-in user. Key-only probe answer: WebAuthRequired.
  */
 export async function pollVote(
   http: BungieHttpProtocol,
@@ -398,7 +398,7 @@ export async function pollVote(
  * change or disappear without notice. The path parameters are unnamed and the
  * response shape is unknown.
  * @undocumented
- * @access Answered WebAuthRequired to a call with only an API key, so it needs a signed-in user. Probe answer: WebAuthRequired.
+ * @access Answered WebAuthRequired to a call with only an API key, so it needs a signed-in user. Key-only probe answer: WebAuthRequired.
  */
 export async function ratePost(
   http: BungieHttpProtocol,
@@ -422,7 +422,7 @@ export async function ratePost(
  * change or disappear without notice. The path parameters are unnamed and the
  * response shape is unknown.
  * @undocumented
- * @access Answered WebAuthRequired to a call with only an API key, so it needs a signed-in user. Probe answer: WebAuthRequired.
+ * @access Answered WebAuthRequired to a call with only an API key, so it needs a signed-in user. Key-only probe answer: WebAuthRequired.
  */
 export async function unmarkReplyAsAnswer(
   http: BungieHttpProtocol,
@@ -445,7 +445,7 @@ export async function unmarkReplyAsAnswer(
  * change or disappear without notice. The path parameters are unnamed and the
  * response shape is unknown.
  * @undocumented
- * @access Answered WebAuthRequired to a call with only an API key, so it needs a signed-in user. Probe answer: WebAuthRequired.
+ * @access Answered WebAuthRequired to a call with only an API key, so it needs a signed-in user. Key-only probe answer: WebAuthRequired.
  */
 export async function verifyCreatePostAvailability(
   http: BungieHttpProtocol,

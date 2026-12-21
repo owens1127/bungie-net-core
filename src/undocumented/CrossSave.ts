@@ -18,7 +18,7 @@ import { BungieNetResponse } from '../interfaces/BungieNetResponse.js';
  * change or disappear without notice. The path parameters are unnamed and the
  * response shape is unknown.
  * @undocumented
- * @access Answered WebAuthRequired to a call with only an API key, so it needs a signed-in user. Probe answer: WebAuthRequired.
+ * @access Answered WebAuthRequired to a call with only an API key, so it needs a signed-in user. Key-only probe answer: WebAuthRequired.
  */
 export async function clearCrossSavePairing(
   http: BungieHttpProtocol,
@@ -42,7 +42,8 @@ export async function clearCrossSavePairing(
  * change or disappear without notice. The path parameters are unnamed and the
  * response shape is unknown.
  * @undocumented
- * @access Answered WebAuthRequired to a call with only an API key, so it needs a signed-in user. Probe answer: WebAuthRequired.
+ * @access Denied with AccessNotPermittedByApplicationScope even when signed in with every scope the portal offers. Key-only probe answer: WebAuthRequired.
+ * @restricted A third-party application cannot call this route.
  */
 export async function getCrossSavePairValidationStatus(
   http: BungieHttpProtocol,
@@ -59,7 +60,8 @@ export async function getCrossSavePairValidationStatus(
  * change or disappear without notice. The path parameters are unnamed and the
  * response shape is unknown.
  * @undocumented
- * @access Answered WebAuthRequired to a call with only an API key, so it needs a signed-in user. Probe answer: WebAuthRequired.
+ * @access Denied with AccessNotPermittedByApplicationScope even when signed in with every scope the portal offers. Key-only probe answer: WebAuthRequired.
+ * @restricted A third-party application cannot call this route.
  */
 export async function getCrossSavePairingStatus(http: BungieHttpProtocol): Promise<BungieNetResponse<unknown>> {
   const baseUrl = `https://www.bungie.net/Platform/CrossSave/`;
@@ -72,7 +74,8 @@ export async function getCrossSavePairingStatus(http: BungieHttpProtocol): Promi
  * change or disappear without notice. The path parameters are unnamed and the
  * response shape is unknown.
  * @undocumented
- * @access Answered WebAuthRequired to a call with only an API key, so it needs a signed-in user. Probe answer: WebAuthRequired.
+ * @access Denied with AccessNotPermittedByApplicationScope even when signed in with every scope the portal offers. Key-only probe answer: WebAuthRequired.
+ * @restricted A third-party application cannot call this route.
  */
 export async function getCrossSaveUnpairValidationStatus(
   http: BungieHttpProtocol,
@@ -89,7 +92,7 @@ export async function getCrossSaveUnpairValidationStatus(
  * change or disappear without notice. The path parameters are unnamed and the
  * response shape is unknown.
  * @undocumented
- * @access Answered WebAuthRequired to a call with only an API key, so it needs a signed-in user. Probe answer: WebAuthRequired.
+ * @access Answered WebAuthRequired to a call with only an API key, so it needs a signed-in user. Key-only probe answer: WebAuthRequired.
  */
 export async function setCrossSavePairing(
   http: BungieHttpProtocol,

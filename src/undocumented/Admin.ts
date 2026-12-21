@@ -18,7 +18,7 @@ import { BungieNetResponse } from '../interfaces/BungieNetResponse.js';
  * change or disappear without notice. The path parameters are unnamed and the
  * response shape is unknown.
  * @undocumented
- * @access Answered to a call with only an API key. Probe answer: InvalidParameters.
+ * @access Answered to a call with only an API key. Key-only probe answer: InvalidParameters.
  */
 export async function adminUserSearch(
   http: BungieHttpProtocol,
@@ -35,7 +35,7 @@ export async function adminUserSearch(
  * change or disappear without notice. The path parameters are unnamed and the
  * response shape is unknown.
  * @undocumented
- * @access Answered WebAuthRequired to a call with only an API key, so it needs a signed-in user. Probe answer: WebAuthRequired.
+ * @access Answered WebAuthRequired to a call with only an API key, so it needs a signed-in user. Key-only probe answer: WebAuthRequired.
  */
 export async function bulkEditPost(http: BungieHttpProtocol, body?: unknown): Promise<BungieNetResponse<unknown>> {
   const baseUrl = `https://www.bungie.net/Platform/Admin/BulkEditPost/`;
@@ -54,7 +54,8 @@ export async function bulkEditPost(http: BungieHttpProtocol, body?: unknown): Pr
  * change or disappear without notice. The path parameters are unnamed and the
  * response shape is unknown.
  * @undocumented
- * @access Answered WebAuthRequired to a call with only an API key, so it needs a signed-in user. Probe answer: WebAuthRequired.
+ * @access Denied with AccessNotPermittedByApplicationScope even when signed in with every scope the portal offers. Key-only probe answer: WebAuthRequired.
+ * @restricted A third-party application cannot call this route.
  */
 export async function getAdminHistory(
   http: BungieHttpProtocol,
@@ -81,7 +82,7 @@ export async function getAdminHistory(
  * change or disappear without notice. The path parameters are unnamed and the
  * response shape is unknown.
  * @undocumented
- * @access Answered WebAuthRequired to a call with only an API key, so it needs a signed-in user. Probe answer: WebAuthRequired.
+ * @access Answered WebAuthRequired to a call with only an API key, so it needs a signed-in user. Key-only probe answer: WebAuthRequired.
  */
 export async function getAssignedReports(
   http: BungieHttpProtocol,
@@ -103,7 +104,8 @@ export async function getAssignedReports(
  * change or disappear without notice. The path parameters are unnamed and the
  * response shape is unknown.
  * @undocumented
- * @access Answered WebAuthRequired to a call with only an API key, so it needs a signed-in user. Probe answer: WebAuthRequired.
+ * @access Denied with AccessNotPermittedByApplicationScope even when signed in with every scope the portal offers. Key-only probe answer: WebAuthRequired.
+ * @restricted A third-party application cannot call this route.
  */
 export async function getAutoTriggerFromId(
   http: BungieHttpProtocol,
@@ -119,7 +121,7 @@ export async function getAutoTriggerFromId(
  * change or disappear without notice. The path parameters are unnamed and the
  * response shape is unknown.
  * @undocumented
- * @access Answered WebAuthRequired to a call with only an API key, so it needs a signed-in user. Probe answer: WebAuthRequired.
+ * @access Answered WebAuthRequired to a call with only an API key, so it needs a signed-in user. Key-only probe answer: WebAuthRequired.
  */
 export async function getDisciplinedReportsForMember(
   http: BungieHttpProtocol,
@@ -142,7 +144,8 @@ export async function getDisciplinedReportsForMember(
  * change or disappear without notice. The path parameters are unnamed and the
  * response shape is unknown.
  * @undocumented
- * @access Answered WebAuthRequired to a call with only an API key, so it needs a signed-in user. Probe answer: WebAuthRequired.
+ * @access Denied with AccessNotPermittedByApplicationScope even when signed in with every scope the portal offers. Key-only probe answer: WebAuthRequired.
+ * @restricted A third-party application cannot call this route.
  */
 export async function getGiftSubscriptionBountyHistory(
   http: BungieHttpProtocol,
@@ -161,7 +164,8 @@ export async function getGiftSubscriptionBountyHistory(
  * change or disappear without notice. The path parameters are unnamed and the
  * response shape is unknown.
  * @undocumented
- * @access Answered WebAuthRequired to a call with only an API key, so it needs a signed-in user. Probe answer: WebAuthRequired.
+ * @access Denied with AccessNotPermittedByApplicationScope even when signed in with every scope the portal offers. Key-only probe answer: WebAuthRequired.
+ * @restricted A third-party application cannot call this route.
  */
 export async function getPendingReportCount(http: BungieHttpProtocol): Promise<BungieNetResponse<unknown>> {
   const baseUrl = `https://www.bungie.net/Platform/Admin/Assigned/Count/`;
@@ -174,7 +178,8 @@ export async function getPendingReportCount(http: BungieHttpProtocol): Promise<B
  * change or disappear without notice. The path parameters are unnamed and the
  * response shape is unknown.
  * @undocumented
- * @access Answered WebAuthRequired to a call with only an API key, so it needs a signed-in user. Probe answer: WebAuthRequired.
+ * @access Denied with AccessNotPermittedByApplicationScope even when signed in with every scope the portal offers. Key-only probe answer: WebAuthRequired.
+ * @restricted A third-party application cannot call this route.
  */
 export async function getPostRevisionHistory(
   http: BungieHttpProtocol,
@@ -190,7 +195,8 @@ export async function getPostRevisionHistory(
  * change or disappear without notice. The path parameters are unnamed and the
  * response shape is unknown.
  * @undocumented
- * @access Answered WebAuthRequired to a call with only an API key, so it needs a signed-in user. Probe answer: WebAuthRequired.
+ * @access Denied with AccessNotPermittedByApplicationScope even when signed in with every scope the portal offers. Key-only probe answer: WebAuthRequired.
+ * @restricted A third-party application cannot call this route.
  */
 export async function getRecentDisciplineAndFlagHistoryForMember(
   http: BungieHttpProtocol,
@@ -207,7 +213,8 @@ export async function getRecentDisciplineAndFlagHistoryForMember(
  * change or disappear without notice. The path parameters are unnamed and the
  * response shape is unknown.
  * @undocumented
- * @access Answered WebAuthRequired to a call with only an API key, so it needs a signed-in user. Probe answer: WebAuthRequired.
+ * @access Denied with AccessNotPermittedByApplicationScope even when signed in with every scope the portal offers. Key-only probe answer: WebAuthRequired.
+ * @restricted A third-party application cannot call this route.
  */
 export async function getReportFromId(
   http: BungieHttpProtocol,
@@ -223,7 +230,7 @@ export async function getReportFromId(
  * change or disappear without notice. The path parameters are unnamed and the
  * response shape is unknown.
  * @undocumented
- * @access Answered WebAuthRequired to a call with only an API key, so it needs a signed-in user. Probe answer: WebAuthRequired.
+ * @access Answered WebAuthRequired to a call with only an API key, so it needs a signed-in user. Key-only probe answer: WebAuthRequired.
  */
 export async function getResolvedReports(
   http: BungieHttpProtocol,
@@ -245,8 +252,8 @@ export async function getResolvedReports(
  * change or disappear without notice. The path parameters are unnamed and the
  * response shape is unknown.
  * @undocumented
- * @access Answered as restricted. Probe answer: InsufficientPrivileges.
- * @restricted Answered as restricted to a third-party probe.
+ * @access Answered as restricted. Key-only probe answer: InsufficientPrivileges.
+ * @restricted A third-party application cannot call this route.
  */
 export async function getTokenDetails(
   http: BungieHttpProtocol,
@@ -264,7 +271,8 @@ export async function getTokenDetails(
  * change or disappear without notice. The path parameters are unnamed and the
  * response shape is unknown.
  * @undocumented
- * @access Answered WebAuthRequired to a call with only an API key, so it needs a signed-in user. Probe answer: WebAuthRequired.
+ * @access Denied with AccessNotPermittedByApplicationScope even when signed in with every scope the portal offers. Key-only probe answer: WebAuthRequired.
+ * @restricted A third-party application cannot call this route.
  */
 export async function getUserBanState(
   http: BungieHttpProtocol,
@@ -280,7 +288,8 @@ export async function getUserBanState(
  * change or disappear without notice. The path parameters are unnamed and the
  * response shape is unknown.
  * @undocumented
- * @access Answered WebAuthRequired to a call with only an API key, so it needs a signed-in user. Probe answer: WebAuthRequired.
+ * @access Denied with AccessNotPermittedByApplicationScope even when signed in with every scope the portal offers. Key-only probe answer: WebAuthRequired.
+ * @restricted A third-party application cannot call this route.
  */
 export async function getUserPostHistory(
   http: BungieHttpProtocol,
@@ -297,7 +306,8 @@ export async function getUserPostHistory(
  * change or disappear without notice. The path parameters are unnamed and the
  * response shape is unknown.
  * @undocumented
- * @access Answered WebAuthRequired to a call with only an API key, so it needs a signed-in user. Probe answer: WebAuthRequired.
+ * @access Denied with AccessNotPermittedByApplicationScope even when signed in with every scope the portal offers. Key-only probe answer: WebAuthRequired.
+ * @restricted A third-party application cannot call this route.
  */
 export async function getUserWebClientIpHistory(
   http: BungieHttpProtocol,
@@ -313,7 +323,7 @@ export async function getUserWebClientIpHistory(
  * change or disappear without notice. The path parameters are unnamed and the
  * response shape is unknown.
  * @undocumented
- * @access Answered WebAuthRequired to a call with only an API key, so it needs a signed-in user. Probe answer: WebAuthRequired.
+ * @access Answered WebAuthRequired to a call with only an API key, so it needs a signed-in user. Key-only probe answer: WebAuthRequired.
  */
 export async function globallyIgnoreItem(
   http: BungieHttpProtocol,
@@ -335,7 +345,7 @@ export async function globallyIgnoreItem(
  * change or disappear without notice. The path parameters are unnamed and the
  * response shape is unknown.
  * @undocumented
- * @access Answered WebAuthRequired to a call with only an API key, so it needs a signed-in user. Probe answer: WebAuthRequired.
+ * @access Answered WebAuthRequired to a call with only an API key, so it needs a signed-in user. Key-only probe answer: WebAuthRequired.
  */
 export async function grantGiftSubscription(
   http: BungieHttpProtocol,
@@ -357,7 +367,7 @@ export async function grantGiftSubscription(
  * change or disappear without notice. The path parameters are unnamed and the
  * response shape is unknown.
  * @undocumented
- * @access Answered WebAuthRequired to a call with only an API key, so it needs a signed-in user. Probe answer: WebAuthRequired.
+ * @access Answered WebAuthRequired to a call with only an API key, so it needs a signed-in user. Key-only probe answer: WebAuthRequired.
  */
 export async function overrideBanOnUser(
   http: BungieHttpProtocol,
@@ -380,7 +390,7 @@ export async function overrideBanOnUser(
  * change or disappear without notice. The path parameters are unnamed and the
  * response shape is unknown.
  * @undocumented
- * @access Answered WebAuthRequired to a call with only an API key, so it needs a signed-in user. Probe answer: WebAuthRequired.
+ * @access Answered WebAuthRequired to a call with only an API key, so it needs a signed-in user. Key-only probe answer: WebAuthRequired.
  */
 export async function overrideFireteamBanOnUser(
   http: BungieHttpProtocol,
@@ -403,7 +413,7 @@ export async function overrideFireteamBanOnUser(
  * change or disappear without notice. The path parameters are unnamed and the
  * response shape is unknown.
  * @undocumented
- * @access Answered WebAuthRequired to a call with only an API key, so it needs a signed-in user. Probe answer: WebAuthRequired.
+ * @access Answered WebAuthRequired to a call with only an API key, so it needs a signed-in user. Key-only probe answer: WebAuthRequired.
  */
 export async function overrideGlobalIgnore(
   http: BungieHttpProtocol,
@@ -425,7 +435,7 @@ export async function overrideGlobalIgnore(
  * change or disappear without notice. The path parameters are unnamed and the
  * response shape is unknown.
  * @undocumented
- * @access Answered WebAuthRequired to a call with only an API key, so it needs a signed-in user. Probe answer: WebAuthRequired.
+ * @access Answered WebAuthRequired to a call with only an API key, so it needs a signed-in user. Key-only probe answer: WebAuthRequired.
  */
 export async function overrideGroupWallBanOnUser(
   http: BungieHttpProtocol,
@@ -448,7 +458,7 @@ export async function overrideGroupWallBanOnUser(
  * change or disappear without notice. The path parameters are unnamed and the
  * response shape is unknown.
  * @undocumented
- * @access Answered WebAuthRequired to a call with only an API key, so it needs a signed-in user. Probe answer: WebAuthRequired.
+ * @access Answered WebAuthRequired to a call with only an API key, so it needs a signed-in user. Key-only probe answer: WebAuthRequired.
  */
 export async function overrideMsgBanOnUser(
   http: BungieHttpProtocol,
@@ -471,7 +481,7 @@ export async function overrideMsgBanOnUser(
  * change or disappear without notice. The path parameters are unnamed and the
  * response shape is unknown.
  * @undocumented
- * @access Answered WebAuthRequired to a call with only an API key, so it needs a signed-in user. Probe answer: WebAuthRequired.
+ * @access Answered WebAuthRequired to a call with only an API key, so it needs a signed-in user. Key-only probe answer: WebAuthRequired.
  */
 export async function overturnReport(http: BungieHttpProtocol, body?: unknown): Promise<BungieNetResponse<unknown>> {
   const baseUrl = `https://www.bungie.net/Platform/Admin/Reports/Overturn/`;
@@ -490,7 +500,7 @@ export async function overturnReport(http: BungieHttpProtocol, body?: unknown): 
  * change or disappear without notice. The path parameters are unnamed and the
  * response shape is unknown.
  * @undocumented
- * @access Answered WebAuthRequired to a call with only an API key, so it needs a signed-in user. Probe answer: WebAuthRequired.
+ * @access Answered WebAuthRequired to a call with only an API key, so it needs a signed-in user. Key-only probe answer: WebAuthRequired.
  */
 export async function resolveReport(http: BungieHttpProtocol, body?: unknown): Promise<BungieNetResponse<unknown>> {
   const baseUrl = `https://www.bungie.net/Platform/Admin/Assigned/Resolve/`;
@@ -509,7 +519,7 @@ export async function resolveReport(http: BungieHttpProtocol, body?: unknown): P
  * change or disappear without notice. The path parameters are unnamed and the
  * response shape is unknown.
  * @undocumented
- * @access Answered WebAuthRequired to a call with only an API key, so it needs a signed-in user. Probe answer: WebAuthRequired.
+ * @access Answered WebAuthRequired to a call with only an API key, so it needs a signed-in user. Key-only probe answer: WebAuthRequired.
  */
 export async function returnAssignedReports(
   http: BungieHttpProtocol,
@@ -531,7 +541,7 @@ export async function returnAssignedReports(
  * change or disappear without notice. The path parameters are unnamed and the
  * response shape is unknown.
  * @undocumented
- * @access Answered WebAuthRequired to a call with only an API key, so it needs a signed-in user. Probe answer: WebAuthRequired.
+ * @access Answered WebAuthRequired to a call with only an API key, so it needs a signed-in user. Key-only probe answer: WebAuthRequired.
  */
 export async function sendReportEmail(
   http: BungieHttpProtocol,

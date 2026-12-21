@@ -18,7 +18,7 @@ import { BungieNetResponse } from '../interfaces/BungieNetResponse.js';
  * change or disappear without notice. The path parameters are unnamed and the
  * response shape is unknown.
  * @undocumented
- * @access Answered to a call with only an API key. Probe answer: Success.
+ * @access Answered to a call with only an API key. Key-only probe answer: Success.
  */
 export async function appCloudDump(http: BungieHttpProtocol): Promise<BungieNetResponse<unknown>> {
   const baseUrl = `https://www.bungie.net/Platform/App/AppCloudDump/`;
@@ -31,7 +31,7 @@ export async function appCloudDump(http: BungieHttpProtocol): Promise<BungieNetR
  * change or disappear without notice. The path parameters are unnamed and the
  * response shape is unknown.
  * @undocumented
- * @access Answered to a call with only an API key. Probe answer: Success.
+ * @access Answered to a call with only an API key. Key-only probe answer: Success.
  */
 export async function applicationSearch(http: BungieHttpProtocol, body?: unknown): Promise<BungieNetResponse<unknown>> {
   const baseUrl = `https://www.bungie.net/Platform/App/Search/`;
@@ -50,7 +50,7 @@ export async function applicationSearch(http: BungieHttpProtocol, body?: unknown
  * change or disappear without notice. The path parameters are unnamed and the
  * response shape is unknown.
  * @undocumented
- * @access Answered WebAuthRequired to a call with only an API key, so it needs a signed-in user. Probe answer: WebAuthRequired.
+ * @access Answered WebAuthRequired to a call with only an API key, so it needs a signed-in user. Key-only probe answer: WebAuthRequired.
  */
 export async function changeApiKeyStatus(
   http: BungieHttpProtocol,
@@ -74,7 +74,7 @@ export async function changeApiKeyStatus(
  * change or disappear without notice. The path parameters are unnamed and the
  * response shape is unknown.
  * @undocumented
- * @access Answered WebAuthRequired to a call with only an API key, so it needs a signed-in user. Probe answer: WebAuthRequired.
+ * @access Answered WebAuthRequired to a call with only an API key, so it needs a signed-in user. Key-only probe answer: WebAuthRequired.
  */
 export async function createApiKey(
   http: BungieHttpProtocol,
@@ -97,7 +97,7 @@ export async function createApiKey(
  * change or disappear without notice. The path parameters are unnamed and the
  * response shape is unknown.
  * @undocumented
- * @access Answered WebAuthRequired to a call with only an API key, so it needs a signed-in user. Probe answer: WebAuthRequired.
+ * @access Answered WebAuthRequired to a call with only an API key, so it needs a signed-in user. Key-only probe answer: WebAuthRequired.
  */
 export async function createApplication(http: BungieHttpProtocol, body?: unknown): Promise<BungieNetResponse<unknown>> {
   const baseUrl = `https://www.bungie.net/Platform/App/CreateApplication/`;
@@ -116,7 +116,7 @@ export async function createApplication(http: BungieHttpProtocol, body?: unknown
  * change or disappear without notice. The path parameters are unnamed and the
  * response shape is unknown.
  * @undocumented
- * @access Answered WebAuthRequired to a call with only an API key, so it needs a signed-in user. Probe answer: WebAuthRequired.
+ * @access Answered WebAuthRequired to a call with only an API key, so it needs a signed-in user. Key-only probe answer: WebAuthRequired.
  */
 export async function editApplication(
   http: BungieHttpProtocol,
@@ -139,7 +139,7 @@ export async function editApplication(
  * change or disappear without notice. The path parameters are unnamed and the
  * response shape is unknown.
  * @undocumented
- * @access Answered to a call with only an API key. Probe answer: ParameterNotFound.
+ * @access Answered to a call with only an API key. Key-only probe answer: ParameterNotFound.
  */
 export async function getAccessTokensFromCode(
   http: BungieHttpProtocol,
@@ -161,7 +161,7 @@ export async function getAccessTokensFromCode(
  * change or disappear without notice. The path parameters are unnamed and the
  * response shape is unknown.
  * @undocumented
- * @access Answered to a call with only an API key. Probe answer: ParameterNotFound.
+ * @access Answered to a call with only an API key. Key-only probe answer: ParameterNotFound.
  */
 export async function getAccessTokensFromRefreshToken(
   http: BungieHttpProtocol,
@@ -183,7 +183,7 @@ export async function getAccessTokensFromRefreshToken(
  * change or disappear without notice. The path parameters are unnamed and the
  * response shape is unknown.
  * @undocumented
- * @access Answered to a call with only an API key. Probe answer: Success.
+ * @access Answered to a call with only an API key. Key-only probe answer: Success.
  */
 export async function getApplication(
   http: BungieHttpProtocol,
@@ -199,7 +199,8 @@ export async function getApplication(
  * change or disappear without notice. The path parameters are unnamed and the
  * response shape is unknown.
  * @undocumented
- * @access Answered WebAuthRequired to a call with only an API key, so it needs a signed-in user. Probe answer: WebAuthRequired.
+ * @access Denied with AccessNotPermittedByApplicationScope even when signed in with every scope the portal offers. Key-only probe answer: WebAuthRequired.
+ * @restricted A third-party application cannot call this route.
  */
 export async function getApplicationApiKeys(
   http: BungieHttpProtocol,
@@ -215,7 +216,7 @@ export async function getApplicationApiKeys(
  * change or disappear without notice. The path parameters are unnamed and the
  * response shape is unknown.
  * @undocumented
- * @access Answered to a call with only an API key. Probe answer: NotFound.
+ * @access Answered to a call with only an API key. Key-only probe answer: NotFound.
  */
 export async function getApplicationByApiKeyId(
   http: BungieHttpProtocol,
@@ -231,7 +232,7 @@ export async function getApplicationByApiKeyId(
  * change or disappear without notice. The path parameters are unnamed and the
  * response shape is unknown.
  * @undocumented
- * @access Answered to a call with only an API key. Probe answer: Success.
+ * @access Answered to a call with only an API key. Key-only probe answer: Success.
  */
 export async function getApplicationDeviceTypeByApiKey(
   http: BungieHttpProtocol,
@@ -247,7 +248,8 @@ export async function getApplicationDeviceTypeByApiKey(
  * change or disappear without notice. The path parameters are unnamed and the
  * response shape is unknown.
  * @undocumented
- * @access Answered WebAuthRequired to a call with only an API key, so it needs a signed-in user. Probe answer: WebAuthRequired.
+ * @access Denied with AccessNotPermittedByApplicationScope even when signed in with every scope the portal offers. Key-only probe answer: WebAuthRequired.
+ * @restricted A third-party application cannot call this route.
  */
 export async function getAuthorizationForUserAndApplication(
   http: BungieHttpProtocol,
@@ -264,7 +266,8 @@ export async function getAuthorizationForUserAndApplication(
  * change or disappear without notice. The path parameters are unnamed and the
  * response shape is unknown.
  * @undocumented
- * @access Answered WebAuthRequired to a call with only an API key, so it needs a signed-in user. Probe answer: WebAuthRequired.
+ * @access Denied with AccessNotPermittedByApplicationScope even when signed in with every scope the portal offers. Key-only probe answer: WebAuthRequired.
+ * @restricted A third-party application cannot call this route.
  */
 export async function getAuthorizations(
   http: BungieHttpProtocol,
@@ -323,7 +326,7 @@ export async function getOAuthTokens(http: BungieHttpProtocol, body?: unknown): 
  * change or disappear without notice. The path parameters are unnamed and the
  * response shape is unknown.
  * @undocumented
- * @access Answered WebAuthRequired to a call with only an API key, so it needs a signed-in user. Probe answer: WebAuthRequired.
+ * @access Answered WebAuthRequired to a call with only an API key, so it needs a signed-in user. Key-only probe answer: WebAuthRequired.
  */
 export async function privateApplicationSearch(
   http: BungieHttpProtocol,
@@ -345,7 +348,7 @@ export async function privateApplicationSearch(
  * change or disappear without notice. The path parameters are unnamed and the
  * response shape is unknown.
  * @undocumented
- * @access Answered WebAuthRequired to a call with only an API key, so it needs a signed-in user. Probe answer: WebAuthRequired.
+ * @access Answered WebAuthRequired to a call with only an API key, so it needs a signed-in user. Key-only probe answer: WebAuthRequired.
  */
 export async function revokeAuthorization(
   http: BungieHttpProtocol,

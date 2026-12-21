@@ -9,7 +9,7 @@ export class MetaFileGenerator {
     const body = [
       "export type EndpointStatus = 'public' | 'scoped' | 'restricted' | 'preview' | 'obsolete' | 'disabled' | 'undocumented';",
       '',
-      "export type ObservedAccess = 'user-auth' | 'key-only' | 'restricted' | 'retired' | 'broken' | 'unknown';",
+      "export type ObservedAccess = 'user-auth' | 'signed-in' | 'key-only' | 'restricted' | 'retired' | 'broken' | 'unknown';",
       '',
       'export interface EndpointMeta {',
       '  status: EndpointStatus;',

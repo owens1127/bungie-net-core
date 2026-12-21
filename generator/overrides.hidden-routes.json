@@ -42,7 +42,11 @@
     "queryParams": ["continuationToken", "applicationId", "correlationId", "daysInPast", "activityType"],
     "access": "user-auth",
     "errorStatus": "WebAuthRequired",
-    "evidence": "called by the bungie.net web app; probed with an API key and no user authentication"
+    "evidence": "called by the bungie.net web app; probed with an API key and no user authentication",
+    "signedIn": {
+      "errorStatus": "InsufficientPrivileges",
+      "outcome": "accepted"
+    }
   },
   {
     "operation": "Activity.GetEntitiesFollowedByCurrentUserV2",
@@ -51,7 +55,11 @@
     "queryParams": [],
     "access": "user-auth",
     "errorStatus": "WebAuthRequired",
-    "evidence": "called by the bungie.net web app; probed with an API key and no user authentication"
+    "evidence": "called by the bungie.net web app; probed with an API key and no user authentication",
+    "signedIn": {
+      "errorStatus": "Success",
+      "outcome": "accepted"
+    }
   },
   {
     "operation": "Activity.GetEntitiesFollowedByUserV2",
@@ -186,7 +194,11 @@
     "queryParams": ["membershipFilter", "startdate", "enddate", "groupIdFilter"],
     "access": "user-auth",
     "errorStatus": "WebAuthRequired",
-    "evidence": "called by the bungie.net web app; probed with an API key and no user authentication"
+    "evidence": "called by the bungie.net web app; probed with an API key and no user authentication",
+    "signedIn": {
+      "errorStatus": "AccessNotPermittedByApplicationScope",
+      "outcome": "scope-not-granted"
+    }
   },
   {
     "operation": "Admin.GetAssignedReports",
@@ -204,7 +216,11 @@
     "queryParams": [],
     "access": "user-auth",
     "errorStatus": "WebAuthRequired",
-    "evidence": "called by the bungie.net web app; probed with an API key and no user authentication"
+    "evidence": "called by the bungie.net web app; probed with an API key and no user authentication",
+    "signedIn": {
+      "errorStatus": "AccessNotPermittedByApplicationScope",
+      "outcome": "scope-not-granted"
+    }
   },
   {
     "operation": "Admin.GetDisciplinedReportsForMember",
@@ -222,7 +238,11 @@
     "queryParams": ["broadcasterTwitchName"],
     "access": "user-auth",
     "errorStatus": "WebAuthRequired",
-    "evidence": "called by the bungie.net web app; probed with an API key and no user authentication"
+    "evidence": "called by the bungie.net web app; probed with an API key and no user authentication",
+    "signedIn": {
+      "errorStatus": "AccessNotPermittedByApplicationScope",
+      "outcome": "scope-not-granted"
+    }
   },
   {
     "operation": "Admin.GetPendingReportCount",
@@ -231,7 +251,11 @@
     "queryParams": [],
     "access": "user-auth",
     "errorStatus": "WebAuthRequired",
-    "evidence": "called by the bungie.net web app; probed with an API key and no user authentication"
+    "evidence": "called by the bungie.net web app; probed with an API key and no user authentication",
+    "signedIn": {
+      "errorStatus": "AccessNotPermittedByApplicationScope",
+      "outcome": "scope-not-granted"
+    }
   },
   {
     "operation": "Admin.GetPostRevisionHistory",
@@ -240,7 +264,11 @@
     "queryParams": [],
     "access": "user-auth",
     "errorStatus": "WebAuthRequired",
-    "evidence": "called by the bungie.net web app; probed with an API key and no user authentication"
+    "evidence": "called by the bungie.net web app; probed with an API key and no user authentication",
+    "signedIn": {
+      "errorStatus": "AccessNotPermittedByApplicationScope",
+      "outcome": "scope-not-granted"
+    }
   },
   {
     "operation": "Admin.GetRecentDisciplineAndFlagHistoryForMember",
@@ -249,7 +277,11 @@
     "queryParams": [],
     "access": "user-auth",
     "errorStatus": "WebAuthRequired",
-    "evidence": "called by the bungie.net web app; probed with an API key and no user authentication"
+    "evidence": "called by the bungie.net web app; probed with an API key and no user authentication",
+    "signedIn": {
+      "errorStatus": "AccessNotPermittedByApplicationScope",
+      "outcome": "scope-not-granted"
+    }
   },
   {
     "operation": "Admin.GetReportFromId",
@@ -258,7 +290,11 @@
     "queryParams": [],
     "access": "user-auth",
     "errorStatus": "WebAuthRequired",
-    "evidence": "called by the bungie.net web app; probed with an API key and no user authentication"
+    "evidence": "called by the bungie.net web app; probed with an API key and no user authentication",
+    "signedIn": {
+      "errorStatus": "AccessNotPermittedByApplicationScope",
+      "outcome": "scope-not-granted"
+    }
   },
   {
     "operation": "Admin.GetResolvedReports",
@@ -285,7 +321,11 @@
     "queryParams": [],
     "access": "user-auth",
     "errorStatus": "WebAuthRequired",
-    "evidence": "called by the bungie.net web app; probed with an API key and no user authentication"
+    "evidence": "called by the bungie.net web app; probed with an API key and no user authentication",
+    "signedIn": {
+      "errorStatus": "AccessNotPermittedByApplicationScope",
+      "outcome": "scope-not-granted"
+    }
   },
   {
     "operation": "Admin.GetUserPostHistory",
@@ -294,7 +334,11 @@
     "queryParams": [],
     "access": "user-auth",
     "errorStatus": "WebAuthRequired",
-    "evidence": "called by the bungie.net web app; probed with an API key and no user authentication"
+    "evidence": "called by the bungie.net web app; probed with an API key and no user authentication",
+    "signedIn": {
+      "errorStatus": "AccessNotPermittedByApplicationScope",
+      "outcome": "scope-not-granted"
+    }
   },
   {
     "operation": "Admin.GetUserWebClientIpHistory",
@@ -303,7 +347,11 @@
     "queryParams": [],
     "access": "user-auth",
     "errorStatus": "WebAuthRequired",
-    "evidence": "called by the bungie.net web app; probed with an API key and no user authentication"
+    "evidence": "called by the bungie.net web app; probed with an API key and no user authentication",
+    "signedIn": {
+      "errorStatus": "AccessNotPermittedByApplicationScope",
+      "outcome": "scope-not-granted"
+    }
   },
   {
     "operation": "Admin.GloballyIgnoreItem",
@@ -492,7 +540,11 @@
     "queryParams": [],
     "access": "user-auth",
     "errorStatus": "WebAuthRequired",
-    "evidence": "called by the bungie.net web app; probed with an API key and no user authentication"
+    "evidence": "called by the bungie.net web app; probed with an API key and no user authentication",
+    "signedIn": {
+      "errorStatus": "AccessNotPermittedByApplicationScope",
+      "outcome": "scope-not-granted"
+    }
   },
   {
     "operation": "App.GetApplicationByApiKeyId",
@@ -519,7 +571,11 @@
     "queryParams": [],
     "access": "user-auth",
     "errorStatus": "WebAuthRequired",
-    "evidence": "called by the bungie.net web app; probed with an API key and no user authentication"
+    "evidence": "called by the bungie.net web app; probed with an API key and no user authentication",
+    "signedIn": {
+      "errorStatus": "AccessNotPermittedByApplicationScope",
+      "outcome": "scope-not-granted"
+    }
   },
   {
     "operation": "App.GetAuthorizations",
@@ -528,7 +584,11 @@
     "queryParams": ["currentPage"],
     "access": "user-auth",
     "errorStatus": "WebAuthRequired",
-    "evidence": "called by the bungie.net web app; probed with an API key and no user authentication"
+    "evidence": "called by the bungie.net web app; probed with an API key and no user authentication",
+    "signedIn": {
+      "errorStatus": "AccessNotPermittedByApplicationScope",
+      "outcome": "scope-not-granted"
+    }
   },
   {
     "operation": "App.GetOAuthClientCredentialToken",
@@ -591,7 +651,11 @@
     "queryParams": [],
     "access": "user-auth",
     "errorStatus": "WebAuthRequired",
-    "evidence": "called by the bungie.net web app; probed with an API key and no user authentication"
+    "evidence": "called by the bungie.net web app; probed with an API key and no user authentication",
+    "signedIn": {
+      "errorStatus": "AccessNotPermittedByApplicationScope",
+      "outcome": "scope-not-granted"
+    }
   },
   {
     "operation": "CommunityContent.SubmitContent",
@@ -609,7 +673,11 @@
     "queryParams": [],
     "access": "user-auth",
     "errorStatus": "WebAuthRequired",
-    "evidence": "called by the bungie.net web app; probed with an API key and no user authentication"
+    "evidence": "called by the bungie.net web app; probed with an API key and no user authentication",
+    "signedIn": {
+      "errorStatus": "AccessNotPermittedByApplicationScope",
+      "outcome": "scope-not-granted"
+    }
   },
   {
     "operation": "CompanionPermission.GetFireteamPermission",
@@ -618,7 +686,11 @@
     "queryParams": [],
     "access": "user-auth",
     "errorStatus": "WebAuthRequired",
-    "evidence": "called by the bungie.net web app; probed with an API key and no user authentication"
+    "evidence": "called by the bungie.net web app; probed with an API key and no user authentication",
+    "signedIn": {
+      "errorStatus": "AccessNotPermittedByApplicationScope",
+      "outcome": "scope-not-granted"
+    }
   },
   {
     "operation": "CompanionPermission.GetGroupPermission",
@@ -627,7 +699,11 @@
     "queryParams": [],
     "access": "user-auth",
     "errorStatus": "WebAuthRequired",
-    "evidence": "called by the bungie.net web app; probed with an API key and no user authentication"
+    "evidence": "called by the bungie.net web app; probed with an API key and no user authentication",
+    "signedIn": {
+      "errorStatus": "AccessNotPermittedByApplicationScope",
+      "outcome": "scope-not-granted"
+    }
   },
   {
     "operation": "CompanionPermission.GetPermission",
@@ -636,7 +712,11 @@
     "queryParams": [],
     "access": "user-auth",
     "errorStatus": "WebAuthRequired",
-    "evidence": "called by the bungie.net web app; probed with an API key and no user authentication"
+    "evidence": "called by the bungie.net web app; probed with an API key and no user authentication",
+    "signedIn": {
+      "errorStatus": "AccessNotPermittedByApplicationScope",
+      "outcome": "scope-not-granted"
+    }
   },
   {
     "operation": "Content.GetNews",
@@ -663,7 +743,11 @@
     "queryParams": [],
     "access": "user-auth",
     "errorStatus": "WebAuthRequired",
-    "evidence": "called by the bungie.net web app; probed with an API key and no user authentication"
+    "evidence": "called by the bungie.net web app; probed with an API key and no user authentication",
+    "signedIn": {
+      "errorStatus": "AccessNotPermittedByApplicationScope",
+      "outcome": "scope-not-granted"
+    }
   },
   {
     "operation": "CrossSave.GetCrossSavePairValidationStatus",
@@ -672,7 +756,11 @@
     "queryParams": ["stateIdentifier"],
     "access": "user-auth",
     "errorStatus": "WebAuthRequired",
-    "evidence": "called by the bungie.net web app; probed with an API key and no user authentication"
+    "evidence": "called by the bungie.net web app; probed with an API key and no user authentication",
+    "signedIn": {
+      "errorStatus": "AccessNotPermittedByApplicationScope",
+      "outcome": "scope-not-granted"
+    }
   },
   {
     "operation": "CrossSave.GetCrossSaveUnpairValidationStatus",
@@ -681,7 +769,11 @@
     "queryParams": ["stateIdentifier"],
     "access": "user-auth",
     "errorStatus": "WebAuthRequired",
-    "evidence": "called by the bungie.net web app; probed with an API key and no user authentication"
+    "evidence": "called by the bungie.net web app; probed with an API key and no user authentication",
+    "signedIn": {
+      "errorStatus": "AccessNotPermittedByApplicationScope",
+      "outcome": "scope-not-granted"
+    }
   },
   {
     "operation": "CrossSave.SetCrossSavePairing",
@@ -762,7 +854,11 @@
     "queryParams": ["modes", "code"],
     "access": "user-auth",
     "errorStatus": "WebAuthRequired",
-    "evidence": "called by the bungie.net web app; probed with an API key and no user authentication"
+    "evidence": "called by the bungie.net web app; probed with an API key and no user authentication",
+    "signedIn": {
+      "errorStatus": "WebAuthRequired",
+      "outcome": "needs-web-session"
+    }
   },
   {
     "operation": "Destiny2.GetOriginalProfileSummaryForMembershipType",
@@ -771,7 +867,11 @@
     "queryParams": [],
     "access": "user-auth",
     "errorStatus": "WebAuthRequired",
-    "evidence": "called by the bungie.net web app; probed with an API key and no user authentication"
+    "evidence": "called by the bungie.net web app; probed with an API key and no user authentication",
+    "signedIn": {
+      "errorStatus": "AccessNotPermittedByApplicationScope",
+      "outcome": "scope-not-granted"
+    }
   },
   {
     "operation": "Destiny2.GetProfileInternal",
@@ -825,7 +925,11 @@
     "queryParams": [],
     "access": "user-auth",
     "errorStatus": "WebAuthRequired",
-    "evidence": "called by the bungie.net web app; probed with an API key and no user authentication"
+    "evidence": "called by the bungie.net web app; probed with an API key and no user authentication",
+    "signedIn": {
+      "errorStatus": "AccessNotPermittedByApplicationScope",
+      "outcome": "scope-not-granted"
+    }
   },
   {
     "operation": "ExternalSocial.GetAggregatedSocialFeed",
@@ -978,7 +1082,11 @@
     "queryParams": [],
     "access": "user-auth",
     "errorStatus": "WebAuthRequired",
-    "evidence": "called by the bungie.net web app; probed with an API key and no user authentication"
+    "evidence": "called by the bungie.net web app; probed with an API key and no user authentication",
+    "signedIn": {
+      "errorStatus": "AccessNotPermittedByApplicationScope",
+      "outcome": "scope-not-granted"
+    }
   },
   {
     "operation": "FireteamFinder.GetCharacterActivityAccess",
@@ -987,7 +1095,11 @@
     "queryParams": [],
     "access": "user-auth",
     "errorStatus": "WebAuthRequired",
-    "evidence": "called by the bungie.net web app; probed with an API key and no user authentication"
+    "evidence": "called by the bungie.net web app; probed with an API key and no user authentication",
+    "signedIn": {
+      "errorStatus": "AccessNotPermittedByApplicationScope",
+      "outcome": "scope-not-granted"
+    }
   },
   {
     "operation": "FireteamFinder.GetListing",
@@ -996,7 +1108,11 @@
     "queryParams": [],
     "access": "user-auth",
     "errorStatus": "WebAuthRequired",
-    "evidence": "called by the bungie.net web app; probed with an API key and no user authentication"
+    "evidence": "called by the bungie.net web app; probed with an API key and no user authentication",
+    "signedIn": {
+      "errorStatus": "AccessNotPermittedByApplicationScope",
+      "outcome": "scope-not-granted"
+    }
   },
   {
     "operation": "FireteamFinder.GetListingApplications",
@@ -1005,7 +1121,11 @@
     "queryParams": ["pageSize", "nextPageToken", "flags"],
     "access": "user-auth",
     "errorStatus": "WebAuthRequired",
-    "evidence": "called by the bungie.net web app; probed with an API key and no user authentication"
+    "evidence": "called by the bungie.net web app; probed with an API key and no user authentication",
+    "signedIn": {
+      "errorStatus": "AccessNotPermittedByApplicationScope",
+      "outcome": "scope-not-granted"
+    }
   },
   {
     "operation": "FireteamFinder.GetLobby",
@@ -1014,7 +1134,11 @@
     "queryParams": [],
     "access": "user-auth",
     "errorStatus": "WebAuthRequired",
-    "evidence": "called by the bungie.net web app; probed with an API key and no user authentication"
+    "evidence": "called by the bungie.net web app; probed with an API key and no user authentication",
+    "signedIn": {
+      "errorStatus": "AccessNotPermittedByApplicationScope",
+      "outcome": "scope-not-granted"
+    }
   },
   {
     "operation": "FireteamFinder.GetLobbyOffers",
@@ -1023,7 +1147,11 @@
     "queryParams": ["pageSize", "nextPageToken"],
     "access": "user-auth",
     "errorStatus": "WebAuthRequired",
-    "evidence": "called by the bungie.net web app; probed with an API key and no user authentication"
+    "evidence": "called by the bungie.net web app; probed with an API key and no user authentication",
+    "signedIn": {
+      "errorStatus": "AccessNotPermittedByApplicationScope",
+      "outcome": "scope-not-granted"
+    }
   },
   {
     "operation": "FireteamFinder.GetOffer",
@@ -1032,7 +1160,11 @@
     "queryParams": [],
     "access": "user-auth",
     "errorStatus": "WebAuthRequired",
-    "evidence": "called by the bungie.net web app; probed with an API key and no user authentication"
+    "evidence": "called by the bungie.net web app; probed with an API key and no user authentication",
+    "signedIn": {
+      "errorStatus": "AccessNotPermittedByApplicationScope",
+      "outcome": "scope-not-granted"
+    }
   },
   {
     "operation": "FireteamFinder.GetPlayerApplications",
@@ -1041,7 +1173,11 @@
     "queryParams": ["pageSize", "nextPageToken"],
     "access": "user-auth",
     "errorStatus": "WebAuthRequired",
-    "evidence": "called by the bungie.net web app; probed with an API key and no user authentication"
+    "evidence": "called by the bungie.net web app; probed with an API key and no user authentication",
+    "signedIn": {
+      "errorStatus": "AccessNotPermittedByApplicationScope",
+      "outcome": "scope-not-granted"
+    }
   },
   {
     "operation": "FireteamFinder.GetPlayerLobbies",
@@ -1050,7 +1186,11 @@
     "queryParams": ["pageSize", "nextPageToken"],
     "access": "user-auth",
     "errorStatus": "WebAuthRequired",
-    "evidence": "called by the bungie.net web app; probed with an API key and no user authentication"
+    "evidence": "called by the bungie.net web app; probed with an API key and no user authentication",
+    "signedIn": {
+      "errorStatus": "AccessNotPermittedByApplicationScope",
+      "outcome": "scope-not-granted"
+    }
   },
   {
     "operation": "FireteamFinder.GetPlayerOffers",
@@ -1059,7 +1199,11 @@
     "queryParams": ["pageSize", "nextPageToken"],
     "access": "user-auth",
     "errorStatus": "WebAuthRequired",
-    "evidence": "called by the bungie.net web app; probed with an API key and no user authentication"
+    "evidence": "called by the bungie.net web app; probed with an API key and no user authentication",
+    "signedIn": {
+      "errorStatus": "AccessNotPermittedByApplicationScope",
+      "outcome": "scope-not-granted"
+    }
   },
   {
     "operation": "FireteamFinder.HostLobby",
@@ -1401,7 +1545,11 @@
     "queryParams": [],
     "access": "user-auth",
     "errorStatus": "WebAuthRequired",
-    "evidence": "called by the bungie.net web app; probed with an API key and no user authentication"
+    "evidence": "called by the bungie.net web app; probed with an API key and no user authentication",
+    "signedIn": {
+      "errorStatus": "AccessNotPermittedByApplicationScope",
+      "outcome": "scope-not-granted"
+    }
   },
   {
     "operation": "Ignore.GetIgnoreStatusForUser",
@@ -1410,7 +1558,11 @@
     "queryParams": ["globalignore"],
     "access": "user-auth",
     "errorStatus": "WebAuthRequired",
-    "evidence": "called by the bungie.net web app; probed with an API key and no user authentication"
+    "evidence": "called by the bungie.net web app; probed with an API key and no user authentication",
+    "signedIn": {
+      "errorStatus": "AccessNotPermittedByApplicationScope",
+      "outcome": "scope-not-granted"
+    }
   },
   {
     "operation": "Ignore.GetReportContext",
@@ -1419,7 +1571,11 @@
     "queryParams": [],
     "access": "user-auth",
     "errorStatus": "WebAuthRequired",
-    "evidence": "called by the bungie.net web app; probed with an API key and no user authentication"
+    "evidence": "called by the bungie.net web app; probed with an API key and no user authentication",
+    "signedIn": {
+      "errorStatus": "AccessNotPermittedByApplicationScope",
+      "outcome": "scope-not-granted"
+    }
   },
   {
     "operation": "Ignore.GlobalIgnoreImportsAvailable",
@@ -1428,7 +1584,11 @@
     "queryParams": [],
     "access": "user-auth",
     "errorStatus": "WebAuthRequired",
-    "evidence": "called by the bungie.net web app; probed with an API key and no user authentication"
+    "evidence": "called by the bungie.net web app; probed with an API key and no user authentication",
+    "signedIn": {
+      "errorStatus": "AccessNotPermittedByApplicationScope",
+      "outcome": "scope-not-granted"
+    }
   },
   {
     "operation": "Ignore.IgnoreItem",
@@ -1455,7 +1615,11 @@
     "queryParams": [],
     "access": "user-auth",
     "errorStatus": "WebAuthRequired",
-    "evidence": "called by the bungie.net web app; probed with an API key and no user authentication"
+    "evidence": "called by the bungie.net web app; probed with an API key and no user authentication",
+    "signedIn": {
+      "errorStatus": "AccessNotPermittedByApplicationScope",
+      "outcome": "scope-not-granted"
+    }
   },
   {
     "operation": "Ignore.MyLastReport",
@@ -1464,7 +1628,11 @@
     "queryParams": [],
     "access": "user-auth",
     "errorStatus": "WebAuthRequired",
-    "evidence": "called by the bungie.net web app; probed with an API key and no user authentication"
+    "evidence": "called by the bungie.net web app; probed with an API key and no user authentication",
+    "signedIn": {
+      "errorStatus": "AccessNotPermittedByApplicationScope",
+      "outcome": "scope-not-granted"
+    }
   },
   {
     "operation": "Ignore.UnignoreItem",
@@ -1491,7 +1659,11 @@
     "queryParams": [],
     "access": "user-auth",
     "errorStatus": "WebAuthRequired",
-    "evidence": "called by the bungie.net web app; probed with an API key and no user authentication"
+    "evidence": "called by the bungie.net web app; probed with an API key and no user authentication",
+    "signedIn": {
+      "errorStatus": "AccessNotPermittedByApplicationScope",
+      "outcome": "scope-not-granted"
+    }
   },
   {
     "operation": "Message.CreateConversation",
@@ -1518,7 +1690,11 @@
     "queryParams": [],
     "access": "user-auth",
     "errorStatus": "WebAuthRequired",
-    "evidence": "called by the bungie.net web app; probed with an API key and no user authentication"
+    "evidence": "called by the bungie.net web app; probed with an API key and no user authentication",
+    "signedIn": {
+      "errorStatus": "SystemDisabled",
+      "outcome": "accepted"
+    }
   },
   {
     "operation": "Message.GetAllianceJoinInvitations",
@@ -1527,7 +1703,11 @@
     "queryParams": [],
     "access": "user-auth",
     "errorStatus": "WebAuthRequired",
-    "evidence": "called by the bungie.net web app; probed with an API key and no user authentication"
+    "evidence": "called by the bungie.net web app; probed with an API key and no user authentication",
+    "signedIn": {
+      "errorStatus": "SystemDisabled",
+      "outcome": "accepted"
+    }
   },
   {
     "operation": "Message.GetConversationById",
@@ -1536,7 +1716,11 @@
     "queryParams": [],
     "access": "user-auth",
     "errorStatus": "WebAuthRequired",
-    "evidence": "called by the bungie.net web app; probed with an API key and no user authentication"
+    "evidence": "called by the bungie.net web app; probed with an API key and no user authentication",
+    "signedIn": {
+      "errorStatus": "AccessNotPermittedByApplicationScope",
+      "outcome": "scope-not-granted"
+    }
   },
   {
     "operation": "Message.GetConversationByIdV2",
@@ -1545,7 +1729,11 @@
     "queryParams": ["format"],
     "access": "user-auth",
     "errorStatus": "WebAuthRequired",
-    "evidence": "called by the bungie.net web app; probed with an API key and no user authentication"
+    "evidence": "called by the bungie.net web app; probed with an API key and no user authentication",
+    "signedIn": {
+      "errorStatus": "AccessNotPermittedByApplicationScope",
+      "outcome": "scope-not-granted"
+    }
   },
   {
     "operation": "Message.GetConversationsV2",
@@ -1554,7 +1742,11 @@
     "queryParams": [],
     "access": "user-auth",
     "errorStatus": "WebAuthRequired",
-    "evidence": "called by the bungie.net web app; probed with an API key and no user authentication"
+    "evidence": "called by the bungie.net web app; probed with an API key and no user authentication",
+    "signedIn": {
+      "errorStatus": "AccessNotPermittedByApplicationScope",
+      "outcome": "scope-not-granted"
+    }
   },
   {
     "operation": "Message.GetConversationsV3",
@@ -1563,7 +1755,11 @@
     "queryParams": [],
     "access": "user-auth",
     "errorStatus": "WebAuthRequired",
-    "evidence": "called by the bungie.net web app; probed with an API key and no user authentication"
+    "evidence": "called by the bungie.net web app; probed with an API key and no user authentication",
+    "signedIn": {
+      "errorStatus": "AccessNotPermittedByApplicationScope",
+      "outcome": "scope-not-granted"
+    }
   },
   {
     "operation": "Message.GetConversationsV5",
@@ -1572,7 +1768,11 @@
     "queryParams": ["format"],
     "access": "user-auth",
     "errorStatus": "WebAuthRequired",
-    "evidence": "called by the bungie.net web app; probed with an API key and no user authentication"
+    "evidence": "called by the bungie.net web app; probed with an API key and no user authentication",
+    "signedIn": {
+      "errorStatus": "AccessNotPermittedByApplicationScope",
+      "outcome": "scope-not-granted"
+    }
   },
   {
     "operation": "Message.GetConversationThreadV2",
@@ -1581,7 +1781,11 @@
     "queryParams": [],
     "access": "user-auth",
     "errorStatus": "WebAuthRequired",
-    "evidence": "called by the bungie.net web app; probed with an API key and no user authentication"
+    "evidence": "called by the bungie.net web app; probed with an API key and no user authentication",
+    "signedIn": {
+      "errorStatus": "AccessNotPermittedByApplicationScope",
+      "outcome": "scope-not-granted"
+    }
   },
   {
     "operation": "Message.GetConversationThreadV3",
@@ -1590,7 +1794,11 @@
     "queryParams": ["format", "before", "after"],
     "access": "user-auth",
     "errorStatus": "WebAuthRequired",
-    "evidence": "called by the bungie.net web app; probed with an API key and no user authentication"
+    "evidence": "called by the bungie.net web app; probed with an API key and no user authentication",
+    "signedIn": {
+      "errorStatus": "AccessNotPermittedByApplicationScope",
+      "outcome": "scope-not-granted"
+    }
   },
   {
     "operation": "Message.GetConversationWithMemberId",
@@ -1599,7 +1807,11 @@
     "queryParams": [],
     "access": "user-auth",
     "errorStatus": "WebAuthRequired",
-    "evidence": "called by the bungie.net web app; probed with an API key and no user authentication"
+    "evidence": "called by the bungie.net web app; probed with an API key and no user authentication",
+    "signedIn": {
+      "errorStatus": "AccessNotPermittedByApplicationScope",
+      "outcome": "scope-not-granted"
+    }
   },
   {
     "operation": "Message.GetConversationWithMemberIdV2",
@@ -1608,7 +1820,11 @@
     "queryParams": ["format"],
     "access": "user-auth",
     "errorStatus": "WebAuthRequired",
-    "evidence": "called by the bungie.net web app; probed with an API key and no user authentication"
+    "evidence": "called by the bungie.net web app; probed with an API key and no user authentication",
+    "signedIn": {
+      "errorStatus": "AccessNotPermittedByApplicationScope",
+      "outcome": "scope-not-granted"
+    }
   },
   {
     "operation": "Message.GetGroupConversations",
@@ -1617,7 +1833,11 @@
     "queryParams": ["format"],
     "access": "user-auth",
     "errorStatus": "WebAuthRequired",
-    "evidence": "called by the bungie.net web app; probed with an API key and no user authentication"
+    "evidence": "called by the bungie.net web app; probed with an API key and no user authentication",
+    "signedIn": {
+      "errorStatus": "AccessNotPermittedByApplicationScope",
+      "outcome": "scope-not-granted"
+    }
   },
   {
     "operation": "Message.GetGroupConversationsV2",
@@ -1626,7 +1846,11 @@
     "queryParams": ["format"],
     "access": "user-auth",
     "errorStatus": "WebAuthRequired",
-    "evidence": "called by the bungie.net web app; probed with an API key and no user authentication"
+    "evidence": "called by the bungie.net web app; probed with an API key and no user authentication",
+    "signedIn": {
+      "errorStatus": "AccessNotPermittedByApplicationScope",
+      "outcome": "scope-not-granted"
+    }
   },
   {
     "operation": "Message.GetInvitationDetails",
@@ -1635,7 +1859,11 @@
     "queryParams": [],
     "access": "user-auth",
     "errorStatus": "WebAuthRequired",
-    "evidence": "called by the bungie.net web app; probed with an API key and no user authentication"
+    "evidence": "called by the bungie.net web app; probed with an API key and no user authentication",
+    "signedIn": {
+      "errorStatus": "SystemDisabled",
+      "outcome": "accepted"
+    }
   },
   {
     "operation": "Message.GetTotalConversationCount",
@@ -1644,7 +1872,11 @@
     "queryParams": [],
     "access": "user-auth",
     "errorStatus": "WebAuthRequired",
-    "evidence": "called by the bungie.net web app; probed with an API key and no user authentication"
+    "evidence": "called by the bungie.net web app; probed with an API key and no user authentication",
+    "signedIn": {
+      "errorStatus": "AccessNotPermittedByApplicationScope",
+      "outcome": "scope-not-granted"
+    }
   },
   {
     "operation": "Message.GetUnreadConversationCountV2",
@@ -1653,7 +1885,11 @@
     "queryParams": [],
     "access": "user-auth",
     "errorStatus": "WebAuthRequired",
-    "evidence": "called by the bungie.net web app; probed with an API key and no user authentication"
+    "evidence": "called by the bungie.net web app; probed with an API key and no user authentication",
+    "signedIn": {
+      "errorStatus": "AccessNotPermittedByApplicationScope",
+      "outcome": "scope-not-granted"
+    }
   },
   {
     "operation": "Message.GetUnreadConversationCountV4",
@@ -1662,7 +1898,11 @@
     "queryParams": [],
     "access": "user-auth",
     "errorStatus": "WebAuthRequired",
-    "evidence": "called by the bungie.net web app; probed with an API key and no user authentication"
+    "evidence": "called by the bungie.net web app; probed with an API key and no user authentication",
+    "signedIn": {
+      "errorStatus": "AccessNotPermittedByApplicationScope",
+      "outcome": "scope-not-granted"
+    }
   },
   {
     "operation": "Message.GetUnreadGroupConversationCount",
@@ -1671,7 +1911,11 @@
     "queryParams": [],
     "access": "user-auth",
     "errorStatus": "WebAuthRequired",
-    "evidence": "called by the bungie.net web app; probed with an API key and no user authentication"
+    "evidence": "called by the bungie.net web app; probed with an API key and no user authentication",
+    "signedIn": {
+      "errorStatus": "AccessNotPermittedByApplicationScope",
+      "outcome": "scope-not-granted"
+    }
   },
   {
     "operation": "Message.LeaveConversation",
@@ -1680,7 +1924,11 @@
     "queryParams": [],
     "access": "user-auth",
     "errorStatus": "WebAuthRequired",
-    "evidence": "called by the bungie.net web app; probed with an API key and no user authentication"
+    "evidence": "called by the bungie.net web app; probed with an API key and no user authentication",
+    "signedIn": {
+      "errorStatus": "AccessNotPermittedByApplicationScope",
+      "outcome": "scope-not-granted"
+    }
   },
   {
     "operation": "Message.ModerateGroupWall",
@@ -1788,7 +2036,11 @@
     "queryParams": ["timeout"],
     "access": "user-auth",
     "errorStatus": "WebAuthRequired",
-    "evidence": "called by the bungie.net web app; probed with an API key and no user authentication"
+    "evidence": "called by the bungie.net web app; probed with an API key and no user authentication",
+    "signedIn": {
+      "errorStatus": "AccessNotPermittedByApplicationScope",
+      "outcome": "scope-not-granted"
+    }
   },
   {
     "operation": "Notification.GetRecentNotificationCount",
@@ -1797,7 +2049,11 @@
     "queryParams": [],
     "access": "user-auth",
     "errorStatus": "WebAuthRequired",
-    "evidence": "called by the bungie.net web app; probed with an API key and no user authentication"
+    "evidence": "called by the bungie.net web app; probed with an API key and no user authentication",
+    "signedIn": {
+      "errorStatus": "AccessNotPermittedByApplicationScope",
+      "outcome": "scope-not-granted"
+    }
   },
   {
     "operation": "Notification.GetRecentNotifications",
@@ -1806,7 +2062,11 @@
     "queryParams": ["format"],
     "access": "user-auth",
     "errorStatus": "WebAuthRequired",
-    "evidence": "called by the bungie.net web app; probed with an API key and no user authentication"
+    "evidence": "called by the bungie.net web app; probed with an API key and no user authentication",
+    "signedIn": {
+      "errorStatus": "Success",
+      "outcome": "accepted"
+    }
   },
   {
     "operation": "Notification.ResetNotification",
@@ -1815,7 +2075,11 @@
     "queryParams": [],
     "access": "user-auth",
     "errorStatus": "WebAuthRequired",
-    "evidence": "called by the bungie.net web app; probed with an API key and no user authentication"
+    "evidence": "called by the bungie.net web app; probed with an API key and no user authentication",
+    "signedIn": {
+      "errorStatus": "AccessNotPermittedByApplicationScope",
+      "outcome": "scope-not-granted"
+    }
   },
   {
     "operation": "Notification.SendTestPushNotification",
@@ -1860,7 +2124,11 @@
     "queryParams": [],
     "access": "user-auth",
     "errorStatus": "WebAuthRequired",
-    "evidence": "called by the bungie.net web app; probed with an API key and no user authentication"
+    "evidence": "called by the bungie.net web app; probed with an API key and no user authentication",
+    "signedIn": {
+      "errorStatus": "AccessNotPermittedByApplicationScope",
+      "outcome": "scope-not-granted"
+    }
   },
   {
     "operation": "PnP.GetPlayerContext",
@@ -1869,7 +2137,11 @@
     "queryParams": [],
     "access": "user-auth",
     "errorStatus": "WebAuthRequired",
-    "evidence": "called by the bungie.net web app; probed with an API key and no user authentication"
+    "evidence": "called by the bungie.net web app; probed with an API key and no user authentication",
+    "signedIn": {
+      "errorStatus": "AccessNotPermittedByApplicationScope",
+      "outcome": "scope-not-granted"
+    }
   },
   {
     "operation": "PnP.GetPlayerContextWithEncodedMembershipId",
@@ -1878,7 +2150,11 @@
     "queryParams": [],
     "access": "user-auth",
     "errorStatus": "WebAuthRequired",
-    "evidence": "called by the bungie.net web app; probed with an API key and no user authentication"
+    "evidence": "called by the bungie.net web app; probed with an API key and no user authentication",
+    "signedIn": {
+      "errorStatus": "AccessNotPermittedByApplicationScope",
+      "outcome": "scope-not-granted"
+    }
   },
   {
     "operation": "PnP.KwsWebhook",
@@ -1959,7 +2235,11 @@
     "queryParams": [],
     "access": "user-auth",
     "errorStatus": "WebAuthRequired",
-    "evidence": "called by the bungie.net web app; probed with an API key and no user authentication"
+    "evidence": "called by the bungie.net web app; probed with an API key and no user authentication",
+    "signedIn": {
+      "errorStatus": "Success",
+      "outcome": "accepted"
+    }
   },
   {
     "operation": "Renderer.Destiny2Entitlements",
@@ -1968,7 +2248,11 @@
     "queryParams": [],
     "access": "user-auth",
     "errorStatus": "WebAuthRequired",
-    "evidence": "called by the bungie.net web app; probed with an API key and no user authentication"
+    "evidence": "called by the bungie.net web app; probed with an API key and no user authentication",
+    "signedIn": {
+      "errorStatus": "Success",
+      "outcome": "accepted"
+    }
   },
   {
     "operation": "Renderer.SeasonsUserData",
@@ -1995,7 +2279,11 @@
     "queryParams": [],
     "access": "user-auth",
     "errorStatus": "WebAuthRequired",
-    "evidence": "called by the bungie.net web app; probed with an API key and no user authentication"
+    "evidence": "called by the bungie.net web app; probed with an API key and no user authentication",
+    "signedIn": {
+      "errorStatus": "AccessNotPermittedByApplicationScope",
+      "outcome": "scope-not-granted"
+    }
   },
   {
     "operation": "Tokens.ApplyOfferToCurrentMembership",
@@ -2085,7 +2373,11 @@
     "queryParams": [],
     "access": "user-auth",
     "errorStatus": "WebAuthRequired",
-    "evidence": "called by the bungie.net web app; probed with an API key and no user authentication"
+    "evidence": "called by the bungie.net web app; probed with an API key and no user authentication",
+    "signedIn": {
+      "errorStatus": "AccessNotPermittedByApplicationScope",
+      "outcome": "scope-not-granted"
+    }
   },
   {
     "operation": "Tokens.EververseChangePurchaseHistory",
@@ -2094,7 +2386,11 @@
     "queryParams": [],
     "access": "user-auth",
     "errorStatus": "WebAuthRequired",
-    "evidence": "called by the bungie.net web app; probed with an API key and no user authentication"
+    "evidence": "called by the bungie.net web app; probed with an API key and no user authentication",
+    "signedIn": {
+      "errorStatus": "AccessNotPermittedByApplicationScope",
+      "outcome": "scope-not-granted"
+    }
   },
   {
     "operation": "Tokens.EververseSilverBalance",
@@ -2103,7 +2399,11 @@
     "queryParams": [],
     "access": "user-auth",
     "errorStatus": "WebAuthRequired",
-    "evidence": "called by the bungie.net web app; probed with an API key and no user authentication"
+    "evidence": "called by the bungie.net web app; probed with an API key and no user authentication",
+    "signedIn": {
+      "errorStatus": "AccessNotPermittedByApplicationScope",
+      "outcome": "scope-not-granted"
+    }
   },
   {
     "operation": "Tokens.EververseVendorPurchaseHistory",
@@ -2112,7 +2412,11 @@
     "queryParams": [],
     "access": "user-auth",
     "errorStatus": "WebAuthRequired",
-    "evidence": "called by the bungie.net web app; probed with an API key and no user authentication"
+    "evidence": "called by the bungie.net web app; probed with an API key and no user authentication",
+    "signedIn": {
+      "errorStatus": "AccessNotPermittedByApplicationScope",
+      "outcome": "scope-not-granted"
+    }
   },
   {
     "operation": "Tokens.GetCohortConfig",
@@ -2130,7 +2434,11 @@
     "queryParams": [],
     "access": "user-auth",
     "errorStatus": "WebAuthRequired",
-    "evidence": "called by the bungie.net web app; probed with an API key and no user authentication"
+    "evidence": "called by the bungie.net web app; probed with an API key and no user authentication",
+    "signedIn": {
+      "errorStatus": "AccessNotPermittedByApplicationScope",
+      "outcome": "scope-not-granted"
+    }
   },
   {
     "operation": "Tokens.GetCurrentUserThrottleState",
@@ -2139,7 +2447,11 @@
     "queryParams": [],
     "access": "user-auth",
     "errorStatus": "WebAuthRequired",
-    "evidence": "called by the bungie.net web app; probed with an API key and no user authentication"
+    "evidence": "called by the bungie.net web app; probed with an API key and no user authentication",
+    "signedIn": {
+      "errorStatus": "AccessNotPermittedByApplicationScope",
+      "outcome": "scope-not-granted"
+    }
   },
   {
     "operation": "Tokens.GetRAFEligibility",
@@ -2148,7 +2460,11 @@
     "queryParams": [],
     "access": "user-auth",
     "errorStatus": "WebAuthRequired",
-    "evidence": "called by the bungie.net web app; probed with an API key and no user authentication"
+    "evidence": "called by the bungie.net web app; probed with an API key and no user authentication",
+    "signedIn": {
+      "errorStatus": "AccessNotPermittedByApplicationScope",
+      "outcome": "scope-not-granted"
+    }
   },
   {
     "operation": "Tokens.GetRAFQuestProgress",
@@ -2157,7 +2473,11 @@
     "queryParams": [],
     "access": "user-auth",
     "errorStatus": "WebAuthRequired",
-    "evidence": "called by the bungie.net web app; probed with an API key and no user authentication"
+    "evidence": "called by the bungie.net web app; probed with an API key and no user authentication",
+    "signedIn": {
+      "errorStatus": "AccessNotPermittedByApplicationScope",
+      "outcome": "scope-not-granted"
+    }
   },
   {
     "operation": "Tokens.GetUserOfferHistory",
@@ -2166,7 +2486,11 @@
     "queryParams": [],
     "access": "user-auth",
     "errorStatus": "WebAuthRequired",
-    "evidence": "called by the bungie.net web app; probed with an API key and no user authentication"
+    "evidence": "called by the bungie.net web app; probed with an API key and no user authentication",
+    "signedIn": {
+      "errorStatus": "AccessNotPermittedByApplicationScope",
+      "outcome": "scope-not-granted"
+    }
   },
   {
     "operation": "Tokens.GetVeteranRewardStatus",
@@ -2175,7 +2499,11 @@
     "queryParams": [],
     "access": "user-auth",
     "errorStatus": "WebAuthRequired",
-    "evidence": "called by the bungie.net web app; probed with an API key and no user authentication"
+    "evidence": "called by the bungie.net web app; probed with an API key and no user authentication",
+    "signedIn": {
+      "errorStatus": "AccessNotPermittedByApplicationScope",
+      "outcome": "scope-not-granted"
+    }
   },
   {
     "operation": "Tokens.MarketplacePlatformCodeOfferHistory",
@@ -2184,7 +2512,11 @@
     "queryParams": [],
     "access": "user-auth",
     "errorStatus": "WebAuthRequired",
-    "evidence": "called by the bungie.net web app; probed with an API key and no user authentication"
+    "evidence": "called by the bungie.net web app; probed with an API key and no user authentication",
+    "signedIn": {
+      "errorStatus": "AccessNotPermittedByApplicationScope",
+      "outcome": "scope-not-granted"
+    }
   },
   {
     "operation": "Tokens.RAFClaimAsNewPlayer",
@@ -2211,7 +2543,11 @@
     "queryParams": [],
     "access": "user-auth",
     "errorStatus": "WebAuthRequired",
-    "evidence": "called by the bungie.net web app; probed with an API key and no user authentication"
+    "evidence": "called by the bungie.net web app; probed with an API key and no user authentication",
+    "signedIn": {
+      "errorStatus": "AccessNotPermittedByApplicationScope",
+      "outcome": "scope-not-granted"
+    }
   },
   {
     "operation": "Tokens.RAFGetVeteranBondDetails",
@@ -2220,7 +2556,11 @@
     "queryParams": [],
     "access": "user-auth",
     "errorStatus": "WebAuthRequired",
-    "evidence": "called by the bungie.net web app; probed with an API key and no user authentication"
+    "evidence": "called by the bungie.net web app; probed with an API key and no user authentication",
+    "signedIn": {
+      "errorStatus": "AccessNotPermittedByApplicationScope",
+      "outcome": "scope-not-granted"
+    }
   },
   {
     "operation": "Tokens.UpdateNewPlayerBondState",
@@ -2337,7 +2677,11 @@
     "queryParams": [],
     "access": "user-auth",
     "errorStatus": "WebAuthRequired",
-    "evidence": "called by the bungie.net web app; probed with an API key and no user authentication"
+    "evidence": "called by the bungie.net web app; probed with an API key and no user authentication",
+    "signedIn": {
+      "errorStatus": "AccessNotPermittedByApplicationScope",
+      "outcome": "scope-not-granted"
+    }
   },
   {
     "operation": "User.GetAvailableAvatars",
@@ -2346,7 +2690,11 @@
     "queryParams": [],
     "access": "user-auth",
     "errorStatus": "WebAuthRequired",
-    "evidence": "called by the bungie.net web app; probed with an API key and no user authentication"
+    "evidence": "called by the bungie.net web app; probed with an API key and no user authentication",
+    "signedIn": {
+      "errorStatus": "Success",
+      "outcome": "accepted"
+    }
   },
   {
     "operation": "User.GetAvailableAvatarsAdmin",
@@ -2355,7 +2703,11 @@
     "queryParams": [],
     "access": "user-auth",
     "errorStatus": "WebAuthRequired",
-    "evidence": "called by the bungie.net web app; probed with an API key and no user authentication"
+    "evidence": "called by the bungie.net web app; probed with an API key and no user authentication",
+    "signedIn": {
+      "errorStatus": "AccessNotPermittedByApplicationScope",
+      "outcome": "scope-not-granted"
+    }
   },
   {
     "operation": "User.GetBlizzardToSteamDestinyMigrationStatus",
@@ -2364,7 +2716,11 @@
     "queryParams": [],
     "access": "user-auth",
     "errorStatus": "WebAuthRequired",
-    "evidence": "called by the bungie.net web app; probed with an API key and no user authentication"
+    "evidence": "called by the bungie.net web app; probed with an API key and no user authentication",
+    "signedIn": {
+      "errorStatus": "AccessNotPermittedByApplicationScope",
+      "outcome": "scope-not-granted"
+    }
   },
   {
     "operation": "User.GetCountsForCurrentUser",
@@ -2373,7 +2729,11 @@
     "queryParams": [],
     "access": "user-auth",
     "errorStatus": "WebAuthRequired",
-    "evidence": "called by the bungie.net web app; probed with an API key and no user authentication"
+    "evidence": "called by the bungie.net web app; probed with an API key and no user authentication",
+    "signedIn": {
+      "errorStatus": "AccessNotPermittedByApplicationScope",
+      "outcome": "scope-not-granted"
+    }
   },
   {
     "operation": "User.GetCredentialTypesForAccount",
@@ -2382,7 +2742,11 @@
     "queryParams": [],
     "access": "user-auth",
     "errorStatus": "WebAuthRequired",
-    "evidence": "called by the bungie.net web app; probed with an API key and no user authentication"
+    "evidence": "called by the bungie.net web app; probed with an API key and no user authentication",
+    "signedIn": {
+      "errorStatus": "AccessNotPermittedByApplicationScope",
+      "outcome": "scope-not-granted"
+    }
   },
   {
     "operation": "User.GetCurrentBungieNetUser",
@@ -2391,7 +2755,11 @@
     "queryParams": [],
     "access": "user-auth",
     "errorStatus": "WebAuthRequired",
-    "evidence": "called by the bungie.net web app; probed with an API key and no user authentication"
+    "evidence": "called by the bungie.net web app; probed with an API key and no user authentication",
+    "signedIn": {
+      "errorStatus": "Success",
+      "outcome": "accepted"
+    }
   },
   {
     "operation": "User.GetCurrentUser",
@@ -2400,7 +2768,11 @@
     "queryParams": [],
     "access": "user-auth",
     "errorStatus": "WebAuthRequired",
-    "evidence": "called by the bungie.net web app; probed with an API key and no user authentication"
+    "evidence": "called by the bungie.net web app; probed with an API key and no user authentication",
+    "signedIn": {
+      "errorStatus": "Success",
+      "outcome": "accepted"
+    }
   },
   {
     "operation": "User.GetCurrentUserAuthContextState",
@@ -2409,7 +2781,11 @@
     "queryParams": [],
     "access": "user-auth",
     "errorStatus": "WebAuthRequired",
-    "evidence": "called by the bungie.net web app; probed with an API key and no user authentication"
+    "evidence": "called by the bungie.net web app; probed with an API key and no user authentication",
+    "signedIn": {
+      "errorStatus": "AccessNotPermittedByApplicationScope",
+      "outcome": "scope-not-granted"
+    }
   },
   {
     "operation": "User.GetForumUser",
@@ -2418,7 +2794,11 @@
     "queryParams": [],
     "access": "user-auth",
     "errorStatus": "WebAuthRequired",
-    "evidence": "called by the bungie.net web app; probed with an API key and no user authentication"
+    "evidence": "called by the bungie.net web app; probed with an API key and no user authentication",
+    "signedIn": {
+      "errorStatus": "AccessNotPermittedByApplicationScope",
+      "outcome": "scope-not-granted"
+    }
   },
   {
     "operation": "User.GetMarathonFriendInviteUrls",
@@ -2427,7 +2807,11 @@
     "queryParams": [],
     "access": "user-auth",
     "errorStatus": "WebAuthRequired",
-    "evidence": "called by the bungie.net web app; probed with an API key and no user authentication"
+    "evidence": "called by the bungie.net web app; probed with an API key and no user authentication",
+    "signedIn": {
+      "errorStatus": "AccessNotPermittedByApplicationScope",
+      "outcome": "scope-not-granted"
+    }
   },
   {
     "operation": "User.GetMobileAppPairingsUncached",
@@ -2436,7 +2820,11 @@
     "queryParams": [],
     "access": "user-auth",
     "errorStatus": "WebAuthRequired",
-    "evidence": "called by the bungie.net web app; probed with an API key and no user authentication"
+    "evidence": "called by the bungie.net web app; probed with an API key and no user authentication",
+    "signedIn": {
+      "errorStatus": "AccessNotPermittedByApplicationScope",
+      "outcome": "scope-not-granted"
+    }
   },
   {
     "operation": "User.GetNotificationSettings",
@@ -2445,7 +2833,11 @@
     "queryParams": [],
     "access": "user-auth",
     "errorStatus": "WebAuthRequired",
-    "evidence": "called by the bungie.net web app; probed with an API key and no user authentication"
+    "evidence": "called by the bungie.net web app; probed with an API key and no user authentication",
+    "signedIn": {
+      "errorStatus": "Success",
+      "outcome": "accepted"
+    }
   },
   {
     "operation": "User.GetSmsValidationStatus",
@@ -2454,7 +2846,11 @@
     "queryParams": [],
     "access": "user-auth",
     "errorStatus": "WebAuthRequired",
-    "evidence": "called by the bungie.net web app; probed with an API key and no user authentication"
+    "evidence": "called by the bungie.net web app; probed with an API key and no user authentication",
+    "signedIn": {
+      "errorStatus": "AccessNotPermittedByApplicationScope",
+      "outcome": "scope-not-granted"
+    }
   },
   {
     "operation": "User.GetSubscriptionStatusForCurrentUser",
@@ -2463,7 +2859,11 @@
     "queryParams": [],
     "access": "user-auth",
     "errorStatus": "WebAuthRequired",
-    "evidence": "called by the bungie.net web app; probed with an API key and no user authentication"
+    "evidence": "called by the bungie.net web app; probed with an API key and no user authentication",
+    "signedIn": {
+      "errorStatus": "AccessNotPermittedByApplicationScope",
+      "outcome": "scope-not-granted"
+    }
   },
   {
     "operation": "User.GetUserBirthdayAndCountryAdmin",
@@ -2472,7 +2872,11 @@
     "queryParams": [],
     "access": "user-auth",
     "errorStatus": "WebAuthRequired",
-    "evidence": "called by the bungie.net web app; probed with an API key and no user authentication"
+    "evidence": "called by the bungie.net web app; probed with an API key and no user authentication",
+    "signedIn": {
+      "errorStatus": "Success",
+      "outcome": "accepted"
+    }
   },
   {
     "operation": "User.InitiateBlizzardToSteamDestinyMigration",
@@ -2499,7 +2903,11 @@
     "queryParams": [],
     "access": "user-auth",
     "errorStatus": "WebAuthRequired",
-    "evidence": "called by the bungie.net web app; probed with an API key and no user authentication"
+    "evidence": "called by the bungie.net web app; probed with an API key and no user authentication",
+    "signedIn": {
+      "errorStatus": "AccessNotPermittedByApplicationScope",
+      "outcome": "scope-not-granted"
+    }
   },
   {
     "operation": "User.RegisterMobileAppPair",
@@ -2670,6 +3078,10 @@
     "queryParams": [],
     "access": "user-auth",
     "errorStatus": "WebAuthRequired",
-    "evidence": "called by the bungie.net web app; probed with an API key and no user authentication"
+    "evidence": "called by the bungie.net web app; probed with an API key and no user authentication",
+    "signedIn": {
+      "errorStatus": "AccessNotPermittedByApplicationScope",
+      "outcome": "scope-not-granted"
+    }
   }
 ]

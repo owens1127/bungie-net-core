@@ -1,6 +1,6 @@
 export type EndpointStatus = 'public' | 'scoped' | 'restricted' | 'preview' | 'obsolete' | 'disabled' | 'undocumented';
 
-export type ObservedAccess = 'user-auth' | 'key-only' | 'restricted' | 'retired' | 'broken' | 'unknown';
+export type ObservedAccess = 'user-auth' | 'signed-in' | 'key-only' | 'restricted' | 'retired' | 'broken' | 'unknown';
 
 export interface EndpointMeta {
   status: EndpointStatus;
@@ -639,15 +639,15 @@ export const endpointMeta = {
   'Undocumented.Activity.getDestinyItemActivities': {
     status: 'undocumented',
     scopes: [],
-    access: 'user-auth',
-    note: 'Answered WebAuthRequired to a call with only an API key, so it needs a signed-in user.',
+    access: 'signed-in',
+    note: 'Accepted a signed-in OAuth token carrying every scope the portal offers.',
     evidence: 'called by the bungie.net web app; probed with an API key and no user authentication'
   },
   'Undocumented.Activity.getEntitiesFollowedByCurrentUserV2': {
     status: 'undocumented',
     scopes: [],
-    access: 'user-auth',
-    note: 'Answered WebAuthRequired to a call with only an API key, so it needs a signed-in user.',
+    access: 'signed-in',
+    note: 'Accepted a signed-in OAuth token carrying every scope the portal offers.',
     evidence: 'called by the bungie.net web app; probed with an API key and no user authentication'
   },
   'Undocumented.Activity.getEntitiesFollowedByUserV2': {
@@ -751,8 +751,8 @@ export const endpointMeta = {
   'Undocumented.Admin.getAdminHistory': {
     status: 'undocumented',
     scopes: [],
-    access: 'user-auth',
-    note: 'Answered WebAuthRequired to a call with only an API key, so it needs a signed-in user.',
+    access: 'restricted',
+    note: 'Denied with AccessNotPermittedByApplicationScope even when signed in with every scope the portal offers.',
     evidence: 'called by the bungie.net web app; probed with an API key and no user authentication'
   },
   'Undocumented.Admin.getAssignedReports': {
@@ -765,8 +765,8 @@ export const endpointMeta = {
   'Undocumented.Admin.getAutoTriggerFromId': {
     status: 'undocumented',
     scopes: [],
-    access: 'user-auth',
-    note: 'Answered WebAuthRequired to a call with only an API key, so it needs a signed-in user.',
+    access: 'restricted',
+    note: 'Denied with AccessNotPermittedByApplicationScope even when signed in with every scope the portal offers.',
     evidence: 'called by the bungie.net web app; probed with an API key and no user authentication'
   },
   'Undocumented.Admin.getDisciplinedReportsForMember': {
@@ -779,36 +779,36 @@ export const endpointMeta = {
   'Undocumented.Admin.getGiftSubscriptionBountyHistory': {
     status: 'undocumented',
     scopes: [],
-    access: 'user-auth',
-    note: 'Answered WebAuthRequired to a call with only an API key, so it needs a signed-in user.',
+    access: 'restricted',
+    note: 'Denied with AccessNotPermittedByApplicationScope even when signed in with every scope the portal offers.',
     evidence: 'called by the bungie.net web app; probed with an API key and no user authentication'
   },
   'Undocumented.Admin.getPendingReportCount': {
     status: 'undocumented',
     scopes: [],
-    access: 'user-auth',
-    note: 'Answered WebAuthRequired to a call with only an API key, so it needs a signed-in user.',
+    access: 'restricted',
+    note: 'Denied with AccessNotPermittedByApplicationScope even when signed in with every scope the portal offers.',
     evidence: 'called by the bungie.net web app; probed with an API key and no user authentication'
   },
   'Undocumented.Admin.getPostRevisionHistory': {
     status: 'undocumented',
     scopes: [],
-    access: 'user-auth',
-    note: 'Answered WebAuthRequired to a call with only an API key, so it needs a signed-in user.',
+    access: 'restricted',
+    note: 'Denied with AccessNotPermittedByApplicationScope even when signed in with every scope the portal offers.',
     evidence: 'called by the bungie.net web app; probed with an API key and no user authentication'
   },
   'Undocumented.Admin.getRecentDisciplineAndFlagHistoryForMember': {
     status: 'undocumented',
     scopes: [],
-    access: 'user-auth',
-    note: 'Answered WebAuthRequired to a call with only an API key, so it needs a signed-in user.',
+    access: 'restricted',
+    note: 'Denied with AccessNotPermittedByApplicationScope even when signed in with every scope the portal offers.',
     evidence: 'called by the bungie.net web app; probed with an API key and no user authentication'
   },
   'Undocumented.Admin.getReportFromId': {
     status: 'undocumented',
     scopes: [],
-    access: 'user-auth',
-    note: 'Answered WebAuthRequired to a call with only an API key, so it needs a signed-in user.',
+    access: 'restricted',
+    note: 'Denied with AccessNotPermittedByApplicationScope even when signed in with every scope the portal offers.',
     evidence: 'called by the bungie.net web app; probed with an API key and no user authentication'
   },
   'Undocumented.Admin.getResolvedReports': {
@@ -828,22 +828,22 @@ export const endpointMeta = {
   'Undocumented.Admin.getUserBanState': {
     status: 'undocumented',
     scopes: [],
-    access: 'user-auth',
-    note: 'Answered WebAuthRequired to a call with only an API key, so it needs a signed-in user.',
+    access: 'restricted',
+    note: 'Denied with AccessNotPermittedByApplicationScope even when signed in with every scope the portal offers.',
     evidence: 'called by the bungie.net web app; probed with an API key and no user authentication'
   },
   'Undocumented.Admin.getUserPostHistory': {
     status: 'undocumented',
     scopes: [],
-    access: 'user-auth',
-    note: 'Answered WebAuthRequired to a call with only an API key, so it needs a signed-in user.',
+    access: 'restricted',
+    note: 'Denied with AccessNotPermittedByApplicationScope even when signed in with every scope the portal offers.',
     evidence: 'called by the bungie.net web app; probed with an API key and no user authentication'
   },
   'Undocumented.Admin.getUserWebClientIpHistory': {
     status: 'undocumented',
     scopes: [],
-    access: 'user-auth',
-    note: 'Answered WebAuthRequired to a call with only an API key, so it needs a signed-in user.',
+    access: 'restricted',
+    note: 'Denied with AccessNotPermittedByApplicationScope even when signed in with every scope the portal offers.',
     evidence: 'called by the bungie.net web app; probed with an API key and no user authentication'
   },
   'Undocumented.Admin.globallyIgnoreItem': {
@@ -989,8 +989,8 @@ export const endpointMeta = {
   'Undocumented.App.getApplicationApiKeys': {
     status: 'undocumented',
     scopes: [],
-    access: 'user-auth',
-    note: 'Answered WebAuthRequired to a call with only an API key, so it needs a signed-in user.',
+    access: 'restricted',
+    note: 'Denied with AccessNotPermittedByApplicationScope even when signed in with every scope the portal offers.',
     evidence: 'called by the bungie.net web app; probed with an API key and no user authentication'
   },
   'Undocumented.App.getApplicationByApiKeyId': {
@@ -1010,15 +1010,15 @@ export const endpointMeta = {
   'Undocumented.App.getAuthorizationForUserAndApplication': {
     status: 'undocumented',
     scopes: [],
-    access: 'user-auth',
-    note: 'Answered WebAuthRequired to a call with only an API key, so it needs a signed-in user.',
+    access: 'restricted',
+    note: 'Denied with AccessNotPermittedByApplicationScope even when signed in with every scope the portal offers.',
     evidence: 'called by the bungie.net web app; probed with an API key and no user authentication'
   },
   'Undocumented.App.getAuthorizations': {
     status: 'undocumented',
     scopes: [],
-    access: 'user-auth',
-    note: 'Answered WebAuthRequired to a call with only an API key, so it needs a signed-in user.',
+    access: 'restricted',
+    note: 'Denied with AccessNotPermittedByApplicationScope even when signed in with every scope the portal offers.',
     evidence: 'called by the bungie.net web app; probed with an API key and no user authentication'
   },
   'Undocumented.App.getOAuthClientCredentialToken': {
@@ -1066,8 +1066,8 @@ export const endpointMeta = {
   'Undocumented.CommunityContent.getApprovalQueue': {
     status: 'undocumented',
     scopes: [],
-    access: 'user-auth',
-    note: 'Answered WebAuthRequired to a call with only an API key, so it needs a signed-in user.',
+    access: 'restricted',
+    note: 'Denied with AccessNotPermittedByApplicationScope even when signed in with every scope the portal offers.',
     evidence: 'called by the bungie.net web app; probed with an API key and no user authentication'
   },
   'Undocumented.CommunityContent.submitContent': {
@@ -1080,29 +1080,29 @@ export const endpointMeta = {
   'Undocumented.CompanionPermission.getDirectAcls': {
     status: 'undocumented',
     scopes: [],
-    access: 'user-auth',
-    note: 'Answered WebAuthRequired to a call with only an API key, so it needs a signed-in user.',
+    access: 'restricted',
+    note: 'Denied with AccessNotPermittedByApplicationScope even when signed in with every scope the portal offers.',
     evidence: 'called by the bungie.net web app; probed with an API key and no user authentication'
   },
   'Undocumented.CompanionPermission.getFireteamPermission': {
     status: 'undocumented',
     scopes: [],
-    access: 'user-auth',
-    note: 'Answered WebAuthRequired to a call with only an API key, so it needs a signed-in user.',
+    access: 'restricted',
+    note: 'Denied with AccessNotPermittedByApplicationScope even when signed in with every scope the portal offers.',
     evidence: 'called by the bungie.net web app; probed with an API key and no user authentication'
   },
   'Undocumented.CompanionPermission.getGroupPermission': {
     status: 'undocumented',
     scopes: [],
-    access: 'user-auth',
-    note: 'Answered WebAuthRequired to a call with only an API key, so it needs a signed-in user.',
+    access: 'restricted',
+    note: 'Denied with AccessNotPermittedByApplicationScope even when signed in with every scope the portal offers.',
     evidence: 'called by the bungie.net web app; probed with an API key and no user authentication'
   },
   'Undocumented.CompanionPermission.getPermission': {
     status: 'undocumented',
     scopes: [],
-    access: 'user-auth',
-    note: 'Answered WebAuthRequired to a call with only an API key, so it needs a signed-in user.',
+    access: 'restricted',
+    note: 'Denied with AccessNotPermittedByApplicationScope even when signed in with every scope the portal offers.',
     evidence: 'called by the bungie.net web app; probed with an API key and no user authentication'
   },
   'Undocumented.Content.getNews': {
@@ -1122,22 +1122,22 @@ export const endpointMeta = {
   'Undocumented.CrossSave.getCrossSavePairValidationStatus': {
     status: 'undocumented',
     scopes: [],
-    access: 'user-auth',
-    note: 'Answered WebAuthRequired to a call with only an API key, so it needs a signed-in user.',
+    access: 'restricted',
+    note: 'Denied with AccessNotPermittedByApplicationScope even when signed in with every scope the portal offers.',
     evidence: 'called by the bungie.net web app; probed with an API key and no user authentication'
   },
   'Undocumented.CrossSave.getCrossSavePairingStatus': {
     status: 'undocumented',
     scopes: [],
-    access: 'user-auth',
-    note: 'Answered WebAuthRequired to a call with only an API key, so it needs a signed-in user.',
+    access: 'restricted',
+    note: 'Denied with AccessNotPermittedByApplicationScope even when signed in with every scope the portal offers.',
     evidence: 'called by the bungie.net web app; probed with an API key and no user authentication'
   },
   'Undocumented.CrossSave.getCrossSaveUnpairValidationStatus': {
     status: 'undocumented',
     scopes: [],
-    access: 'user-auth',
-    note: 'Answered WebAuthRequired to a call with only an API key, so it needs a signed-in user.',
+    access: 'restricted',
+    note: 'Denied with AccessNotPermittedByApplicationScope even when signed in with every scope the portal offers.',
     evidence: 'called by the bungie.net web app; probed with an API key and no user authentication'
   },
   'Undocumented.CrossSave.setCrossSavePairing': {
@@ -1192,8 +1192,8 @@ export const endpointMeta = {
   'Undocumented.Destiny2.getOriginalProfileSummaryForMembershipType': {
     status: 'undocumented',
     scopes: [],
-    access: 'user-auth',
-    note: 'Answered WebAuthRequired to a call with only an API key, so it needs a signed-in user.',
+    access: 'restricted',
+    note: 'Denied with AccessNotPermittedByApplicationScope even when signed in with every scope the portal offers.',
     evidence: 'called by the bungie.net web app; probed with an API key and no user authentication'
   },
   'Undocumented.Destiny2.getProfileInternal': {
@@ -1234,8 +1234,8 @@ export const endpointMeta = {
   'Undocumented.Explore.getExploreSections': {
     status: 'undocumented',
     scopes: [],
-    access: 'user-auth',
-    note: 'Answered WebAuthRequired to a call with only an API key, so it needs a signed-in user.',
+    access: 'restricted',
+    note: 'Denied with AccessNotPermittedByApplicationScope even when signed in with every scope the portal offers.',
     evidence: 'called by the bungie.net web app; probed with an API key and no user authentication'
   },
   'Undocumented.ExternalSocial.getAggregatedSocialFeed': {
@@ -1353,71 +1353,71 @@ export const endpointMeta = {
   'Undocumented.FireteamFinder.getApplication': {
     status: 'undocumented',
     scopes: [],
-    access: 'user-auth',
-    note: 'Answered WebAuthRequired to a call with only an API key, so it needs a signed-in user.',
+    access: 'restricted',
+    note: 'Denied with AccessNotPermittedByApplicationScope even when signed in with every scope the portal offers.',
     evidence: 'called by the bungie.net web app; probed with an API key and no user authentication'
   },
   'Undocumented.FireteamFinder.getCharacterActivityAccess': {
     status: 'undocumented',
     scopes: [],
-    access: 'user-auth',
-    note: 'Answered WebAuthRequired to a call with only an API key, so it needs a signed-in user.',
+    access: 'restricted',
+    note: 'Denied with AccessNotPermittedByApplicationScope even when signed in with every scope the portal offers.',
     evidence: 'called by the bungie.net web app; probed with an API key and no user authentication'
   },
   'Undocumented.FireteamFinder.getListing': {
     status: 'undocumented',
     scopes: [],
-    access: 'user-auth',
-    note: 'Answered WebAuthRequired to a call with only an API key, so it needs a signed-in user.',
+    access: 'restricted',
+    note: 'Denied with AccessNotPermittedByApplicationScope even when signed in with every scope the portal offers.',
     evidence: 'called by the bungie.net web app; probed with an API key and no user authentication'
   },
   'Undocumented.FireteamFinder.getListingApplications': {
     status: 'undocumented',
     scopes: [],
-    access: 'user-auth',
-    note: 'Answered WebAuthRequired to a call with only an API key, so it needs a signed-in user.',
+    access: 'restricted',
+    note: 'Denied with AccessNotPermittedByApplicationScope even when signed in with every scope the portal offers.',
     evidence: 'called by the bungie.net web app; probed with an API key and no user authentication'
   },
   'Undocumented.FireteamFinder.getLobby': {
     status: 'undocumented',
     scopes: [],
-    access: 'user-auth',
-    note: 'Answered WebAuthRequired to a call with only an API key, so it needs a signed-in user.',
+    access: 'restricted',
+    note: 'Denied with AccessNotPermittedByApplicationScope even when signed in with every scope the portal offers.',
     evidence: 'called by the bungie.net web app; probed with an API key and no user authentication'
   },
   'Undocumented.FireteamFinder.getLobbyOffers': {
     status: 'undocumented',
     scopes: [],
-    access: 'user-auth',
-    note: 'Answered WebAuthRequired to a call with only an API key, so it needs a signed-in user.',
+    access: 'restricted',
+    note: 'Denied with AccessNotPermittedByApplicationScope even when signed in with every scope the portal offers.',
     evidence: 'called by the bungie.net web app; probed with an API key and no user authentication'
   },
   'Undocumented.FireteamFinder.getOffer': {
     status: 'undocumented',
     scopes: [],
-    access: 'user-auth',
-    note: 'Answered WebAuthRequired to a call with only an API key, so it needs a signed-in user.',
+    access: 'restricted',
+    note: 'Denied with AccessNotPermittedByApplicationScope even when signed in with every scope the portal offers.',
     evidence: 'called by the bungie.net web app; probed with an API key and no user authentication'
   },
   'Undocumented.FireteamFinder.getPlayerApplications': {
     status: 'undocumented',
     scopes: [],
-    access: 'user-auth',
-    note: 'Answered WebAuthRequired to a call with only an API key, so it needs a signed-in user.',
+    access: 'restricted',
+    note: 'Denied with AccessNotPermittedByApplicationScope even when signed in with every scope the portal offers.',
     evidence: 'called by the bungie.net web app; probed with an API key and no user authentication'
   },
   'Undocumented.FireteamFinder.getPlayerLobbies': {
     status: 'undocumented',
     scopes: [],
-    access: 'user-auth',
-    note: 'Answered WebAuthRequired to a call with only an API key, so it needs a signed-in user.',
+    access: 'restricted',
+    note: 'Denied with AccessNotPermittedByApplicationScope even when signed in with every scope the portal offers.',
     evidence: 'called by the bungie.net web app; probed with an API key and no user authentication'
   },
   'Undocumented.FireteamFinder.getPlayerOffers': {
     status: 'undocumented',
     scopes: [],
-    access: 'user-auth',
-    note: 'Answered WebAuthRequired to a call with only an API key, so it needs a signed-in user.',
+    access: 'restricted',
+    note: 'Denied with AccessNotPermittedByApplicationScope even when signed in with every scope the portal offers.',
     evidence: 'called by the bungie.net web app; probed with an API key and no user authentication'
   },
   'Undocumented.FireteamFinder.hostLobby': {
@@ -1675,15 +1675,15 @@ export const endpointMeta = {
   'Undocumented.Ignore.getIgnoreStatusForPost': {
     status: 'undocumented',
     scopes: [],
-    access: 'user-auth',
-    note: 'Answered WebAuthRequired to a call with only an API key, so it needs a signed-in user.',
+    access: 'restricted',
+    note: 'Denied with AccessNotPermittedByApplicationScope even when signed in with every scope the portal offers.',
     evidence: 'called by the bungie.net web app; probed with an API key and no user authentication'
   },
   'Undocumented.Ignore.getIgnoreStatusForUser': {
     status: 'undocumented',
     scopes: [],
-    access: 'user-auth',
-    note: 'Answered WebAuthRequired to a call with only an API key, so it needs a signed-in user.',
+    access: 'restricted',
+    note: 'Denied with AccessNotPermittedByApplicationScope even when signed in with every scope the portal offers.',
     evidence: 'called by the bungie.net web app; probed with an API key and no user authentication'
   },
   'Undocumented.Ignore.getIgnoresForUser': {
@@ -1696,15 +1696,15 @@ export const endpointMeta = {
   'Undocumented.Ignore.getReportContext': {
     status: 'undocumented',
     scopes: [],
-    access: 'user-auth',
-    note: 'Answered WebAuthRequired to a call with only an API key, so it needs a signed-in user.',
+    access: 'restricted',
+    note: 'Denied with AccessNotPermittedByApplicationScope even when signed in with every scope the portal offers.',
     evidence: 'called by the bungie.net web app; probed with an API key and no user authentication'
   },
   'Undocumented.Ignore.globalIgnoreImportsAvailable': {
     status: 'undocumented',
     scopes: [],
-    access: 'user-auth',
-    note: 'Answered WebAuthRequired to a call with only an API key, so it needs a signed-in user.',
+    access: 'restricted',
+    note: 'Denied with AccessNotPermittedByApplicationScope even when signed in with every scope the portal offers.',
     evidence: 'called by the bungie.net web app; probed with an API key and no user authentication'
   },
   'Undocumented.Ignore.ignoreItem': {
@@ -1724,15 +1724,15 @@ export const endpointMeta = {
   'Undocumented.Ignore.manageIgnoresForUser': {
     status: 'undocumented',
     scopes: [],
-    access: 'user-auth',
-    note: 'Answered WebAuthRequired to a call with only an API key, so it needs a signed-in user.',
+    access: 'restricted',
+    note: 'Denied with AccessNotPermittedByApplicationScope even when signed in with every scope the portal offers.',
     evidence: 'called by the bungie.net web app; probed with an API key and no user authentication'
   },
   'Undocumented.Ignore.myLastReport': {
     status: 'undocumented',
     scopes: [],
-    access: 'user-auth',
-    note: 'Answered WebAuthRequired to a call with only an API key, so it needs a signed-in user.',
+    access: 'restricted',
+    note: 'Denied with AccessNotPermittedByApplicationScope even when signed in with every scope the portal offers.',
     evidence: 'called by the bungie.net web app; probed with an API key and no user authentication'
   },
   'Undocumented.Ignore.unignoreItem': {
@@ -1752,8 +1752,8 @@ export const endpointMeta = {
   'Undocumented.Message.checkGroupConversationReadState': {
     status: 'undocumented',
     scopes: [],
-    access: 'user-auth',
-    note: 'Answered WebAuthRequired to a call with only an API key, so it needs a signed-in user.',
+    access: 'restricted',
+    note: 'Denied with AccessNotPermittedByApplicationScope even when signed in with every scope the portal offers.',
     evidence: 'called by the bungie.net web app; probed with an API key and no user authentication'
   },
   'Undocumented.Message.createConversation': {
@@ -1773,134 +1773,134 @@ export const endpointMeta = {
   'Undocumented.Message.getAllianceInvitedToJoinInvitations': {
     status: 'undocumented',
     scopes: [],
-    access: 'user-auth',
-    note: 'Answered WebAuthRequired to a call with only an API key, so it needs a signed-in user.',
+    access: 'signed-in',
+    note: 'Accepted a signed-in OAuth token carrying every scope the portal offers.',
     evidence: 'called by the bungie.net web app; probed with an API key and no user authentication'
   },
   'Undocumented.Message.getAllianceJoinInvitations': {
     status: 'undocumented',
     scopes: [],
-    access: 'user-auth',
-    note: 'Answered WebAuthRequired to a call with only an API key, so it needs a signed-in user.',
+    access: 'signed-in',
+    note: 'Accepted a signed-in OAuth token carrying every scope the portal offers.',
     evidence: 'called by the bungie.net web app; probed with an API key and no user authentication'
   },
   'Undocumented.Message.getConversationById': {
     status: 'undocumented',
     scopes: [],
-    access: 'user-auth',
-    note: 'Answered WebAuthRequired to a call with only an API key, so it needs a signed-in user.',
+    access: 'restricted',
+    note: 'Denied with AccessNotPermittedByApplicationScope even when signed in with every scope the portal offers.',
     evidence: 'called by the bungie.net web app; probed with an API key and no user authentication'
   },
   'Undocumented.Message.getConversationByIdV2': {
     status: 'undocumented',
     scopes: [],
-    access: 'user-auth',
-    note: 'Answered WebAuthRequired to a call with only an API key, so it needs a signed-in user.',
+    access: 'restricted',
+    note: 'Denied with AccessNotPermittedByApplicationScope even when signed in with every scope the portal offers.',
     evidence: 'called by the bungie.net web app; probed with an API key and no user authentication'
   },
   'Undocumented.Message.getConversationThreadV2': {
     status: 'undocumented',
     scopes: [],
-    access: 'user-auth',
-    note: 'Answered WebAuthRequired to a call with only an API key, so it needs a signed-in user.',
+    access: 'restricted',
+    note: 'Denied with AccessNotPermittedByApplicationScope even when signed in with every scope the portal offers.',
     evidence: 'called by the bungie.net web app; probed with an API key and no user authentication'
   },
   'Undocumented.Message.getConversationThreadV3': {
     status: 'undocumented',
     scopes: [],
-    access: 'user-auth',
-    note: 'Answered WebAuthRequired to a call with only an API key, so it needs a signed-in user.',
+    access: 'restricted',
+    note: 'Denied with AccessNotPermittedByApplicationScope even when signed in with every scope the portal offers.',
     evidence: 'called by the bungie.net web app; probed with an API key and no user authentication'
   },
   'Undocumented.Message.getConversationWithMemberId': {
     status: 'undocumented',
     scopes: [],
-    access: 'user-auth',
-    note: 'Answered WebAuthRequired to a call with only an API key, so it needs a signed-in user.',
+    access: 'restricted',
+    note: 'Denied with AccessNotPermittedByApplicationScope even when signed in with every scope the portal offers.',
     evidence: 'called by the bungie.net web app; probed with an API key and no user authentication'
   },
   'Undocumented.Message.getConversationWithMemberIdV2': {
     status: 'undocumented',
     scopes: [],
-    access: 'user-auth',
-    note: 'Answered WebAuthRequired to a call with only an API key, so it needs a signed-in user.',
+    access: 'restricted',
+    note: 'Denied with AccessNotPermittedByApplicationScope even when signed in with every scope the portal offers.',
     evidence: 'called by the bungie.net web app; probed with an API key and no user authentication'
   },
   'Undocumented.Message.getConversationsV2': {
     status: 'undocumented',
     scopes: [],
-    access: 'user-auth',
-    note: 'Answered WebAuthRequired to a call with only an API key, so it needs a signed-in user.',
+    access: 'restricted',
+    note: 'Denied with AccessNotPermittedByApplicationScope even when signed in with every scope the portal offers.',
     evidence: 'called by the bungie.net web app; probed with an API key and no user authentication'
   },
   'Undocumented.Message.getConversationsV3': {
     status: 'undocumented',
     scopes: [],
-    access: 'user-auth',
-    note: 'Answered WebAuthRequired to a call with only an API key, so it needs a signed-in user.',
+    access: 'restricted',
+    note: 'Denied with AccessNotPermittedByApplicationScope even when signed in with every scope the portal offers.',
     evidence: 'called by the bungie.net web app; probed with an API key and no user authentication'
   },
   'Undocumented.Message.getConversationsV5': {
     status: 'undocumented',
     scopes: [],
-    access: 'user-auth',
-    note: 'Answered WebAuthRequired to a call with only an API key, so it needs a signed-in user.',
+    access: 'restricted',
+    note: 'Denied with AccessNotPermittedByApplicationScope even when signed in with every scope the portal offers.',
     evidence: 'called by the bungie.net web app; probed with an API key and no user authentication'
   },
   'Undocumented.Message.getGroupConversations': {
     status: 'undocumented',
     scopes: [],
-    access: 'user-auth',
-    note: 'Answered WebAuthRequired to a call with only an API key, so it needs a signed-in user.',
+    access: 'restricted',
+    note: 'Denied with AccessNotPermittedByApplicationScope even when signed in with every scope the portal offers.',
     evidence: 'called by the bungie.net web app; probed with an API key and no user authentication'
   },
   'Undocumented.Message.getGroupConversationsV2': {
     status: 'undocumented',
     scopes: [],
-    access: 'user-auth',
-    note: 'Answered WebAuthRequired to a call with only an API key, so it needs a signed-in user.',
+    access: 'restricted',
+    note: 'Denied with AccessNotPermittedByApplicationScope even when signed in with every scope the portal offers.',
     evidence: 'called by the bungie.net web app; probed with an API key and no user authentication'
   },
   'Undocumented.Message.getInvitationDetails': {
     status: 'undocumented',
     scopes: [],
-    access: 'user-auth',
-    note: 'Answered WebAuthRequired to a call with only an API key, so it needs a signed-in user.',
+    access: 'signed-in',
+    note: 'Accepted a signed-in OAuth token carrying every scope the portal offers.',
     evidence: 'called by the bungie.net web app; probed with an API key and no user authentication'
   },
   'Undocumented.Message.getTotalConversationCount': {
     status: 'undocumented',
     scopes: [],
-    access: 'user-auth',
-    note: 'Answered WebAuthRequired to a call with only an API key, so it needs a signed-in user.',
+    access: 'restricted',
+    note: 'Denied with AccessNotPermittedByApplicationScope even when signed in with every scope the portal offers.',
     evidence: 'called by the bungie.net web app; probed with an API key and no user authentication'
   },
   'Undocumented.Message.getUnreadConversationCountV2': {
     status: 'undocumented',
     scopes: [],
-    access: 'user-auth',
-    note: 'Answered WebAuthRequired to a call with only an API key, so it needs a signed-in user.',
+    access: 'restricted',
+    note: 'Denied with AccessNotPermittedByApplicationScope even when signed in with every scope the portal offers.',
     evidence: 'called by the bungie.net web app; probed with an API key and no user authentication'
   },
   'Undocumented.Message.getUnreadConversationCountV4': {
     status: 'undocumented',
     scopes: [],
-    access: 'user-auth',
-    note: 'Answered WebAuthRequired to a call with only an API key, so it needs a signed-in user.',
+    access: 'restricted',
+    note: 'Denied with AccessNotPermittedByApplicationScope even when signed in with every scope the portal offers.',
     evidence: 'called by the bungie.net web app; probed with an API key and no user authentication'
   },
   'Undocumented.Message.getUnreadGroupConversationCount': {
     status: 'undocumented',
     scopes: [],
-    access: 'user-auth',
-    note: 'Answered WebAuthRequired to a call with only an API key, so it needs a signed-in user.',
+    access: 'restricted',
+    note: 'Denied with AccessNotPermittedByApplicationScope even when signed in with every scope the portal offers.',
     evidence: 'called by the bungie.net web app; probed with an API key and no user authentication'
   },
   'Undocumented.Message.leaveConversation': {
     status: 'undocumented',
     scopes: [],
-    access: 'user-auth',
-    note: 'Answered WebAuthRequired to a call with only an API key, so it needs a signed-in user.',
+    access: 'restricted',
+    note: 'Denied with AccessNotPermittedByApplicationScope even when signed in with every scope the portal offers.',
     evidence: 'called by the bungie.net web app; probed with an API key and no user authentication'
   },
   'Undocumented.Message.moderateGroupWall': {
@@ -1983,29 +1983,29 @@ export const endpointMeta = {
   'Undocumented.Notification.getRealTimeEvents': {
     status: 'undocumented',
     scopes: [],
-    access: 'user-auth',
-    note: 'Answered WebAuthRequired to a call with only an API key, so it needs a signed-in user.',
+    access: 'restricted',
+    note: 'Denied with AccessNotPermittedByApplicationScope even when signed in with every scope the portal offers.',
     evidence: 'called by the bungie.net web app; probed with an API key and no user authentication'
   },
   'Undocumented.Notification.getRecentNotificationCount': {
     status: 'undocumented',
     scopes: [],
-    access: 'user-auth',
-    note: 'Answered WebAuthRequired to a call with only an API key, so it needs a signed-in user.',
+    access: 'restricted',
+    note: 'Denied with AccessNotPermittedByApplicationScope even when signed in with every scope the portal offers.',
     evidence: 'called by the bungie.net web app; probed with an API key and no user authentication'
   },
   'Undocumented.Notification.getRecentNotifications': {
     status: 'undocumented',
     scopes: [],
-    access: 'user-auth',
-    note: 'Answered WebAuthRequired to a call with only an API key, so it needs a signed-in user.',
+    access: 'signed-in',
+    note: 'Accepted a signed-in OAuth token carrying every scope the portal offers.',
     evidence: 'called by the bungie.net web app; probed with an API key and no user authentication'
   },
   'Undocumented.Notification.resetNotification': {
     status: 'undocumented',
     scopes: [],
-    access: 'user-auth',
-    note: 'Answered WebAuthRequired to a call with only an API key, so it needs a signed-in user.',
+    access: 'restricted',
+    note: 'Denied with AccessNotPermittedByApplicationScope even when signed in with every scope the portal offers.',
     evidence: 'called by the bungie.net web app; probed with an API key and no user authentication'
   },
   'Undocumented.Notification.sendTestPushNotification': {
@@ -2039,22 +2039,22 @@ export const endpointMeta = {
   'Undocumented.PnP.getEncodedInviteUrlSequence': {
     status: 'undocumented',
     scopes: [],
-    access: 'user-auth',
-    note: 'Answered WebAuthRequired to a call with only an API key, so it needs a signed-in user.',
+    access: 'restricted',
+    note: 'Denied with AccessNotPermittedByApplicationScope even when signed in with every scope the portal offers.',
     evidence: 'called by the bungie.net web app; probed with an API key and no user authentication'
   },
   'Undocumented.PnP.getPlayerContext': {
     status: 'undocumented',
     scopes: [],
-    access: 'user-auth',
-    note: 'Answered WebAuthRequired to a call with only an API key, so it needs a signed-in user.',
+    access: 'restricted',
+    note: 'Denied with AccessNotPermittedByApplicationScope even when signed in with every scope the portal offers.',
     evidence: 'called by the bungie.net web app; probed with an API key and no user authentication'
   },
   'Undocumented.PnP.getPlayerContextWithEncodedMembershipId': {
     status: 'undocumented',
     scopes: [],
-    access: 'user-auth',
-    note: 'Answered WebAuthRequired to a call with only an API key, so it needs a signed-in user.',
+    access: 'restricted',
+    note: 'Denied with AccessNotPermittedByApplicationScope even when signed in with every scope the portal offers.',
     evidence: 'called by the bungie.net web app; probed with an API key and no user authentication'
   },
   'Undocumented.PnP.kwsWebhook': {
@@ -2116,15 +2116,15 @@ export const endpointMeta = {
   'Undocumented.Renderer.crossSaveUserData': {
     status: 'undocumented',
     scopes: [],
-    access: 'user-auth',
-    note: 'Answered WebAuthRequired to a call with only an API key, so it needs a signed-in user.',
+    access: 'signed-in',
+    note: 'Accepted a signed-in OAuth token carrying every scope the portal offers.',
     evidence: 'called by the bungie.net web app; probed with an API key and no user authentication'
   },
   'Undocumented.Renderer.destiny2Entitlements': {
     status: 'undocumented',
     scopes: [],
-    access: 'user-auth',
-    note: 'Answered WebAuthRequired to a call with only an API key, so it needs a signed-in user.',
+    access: 'signed-in',
+    note: 'Accepted a signed-in OAuth token carrying every scope the portal offers.',
     evidence: 'called by the bungie.net web app; probed with an API key and no user authentication'
   },
   'Undocumented.Renderer.seasonsUserData': {
@@ -2144,8 +2144,8 @@ export const endpointMeta = {
   'Undocumented.Social.bungieFriendNetworkSessionInvite': {
     status: 'undocumented',
     scopes: [],
-    access: 'user-auth',
-    note: 'Answered WebAuthRequired to a call with only an API key, so it needs a signed-in user.',
+    access: 'restricted',
+    note: 'Denied with AccessNotPermittedByApplicationScope even when signed in with every scope the portal offers.',
     evidence: 'called by the bungie.net web app; probed with an API key and no user authentication'
   },
   'Undocumented.Tokens.applyOfferToCurrentMembership': {
@@ -2214,29 +2214,29 @@ export const endpointMeta = {
   'Undocumented.Tokens.eververseCashoutInfo': {
     status: 'undocumented',
     scopes: [],
-    access: 'user-auth',
-    note: 'Answered WebAuthRequired to a call with only an API key, so it needs a signed-in user.',
+    access: 'restricted',
+    note: 'Denied with AccessNotPermittedByApplicationScope even when signed in with every scope the portal offers.',
     evidence: 'called by the bungie.net web app; probed with an API key and no user authentication'
   },
   'Undocumented.Tokens.eververseChangePurchaseHistory': {
     status: 'undocumented',
     scopes: [],
-    access: 'user-auth',
-    note: 'Answered WebAuthRequired to a call with only an API key, so it needs a signed-in user.',
+    access: 'restricted',
+    note: 'Denied with AccessNotPermittedByApplicationScope even when signed in with every scope the portal offers.',
     evidence: 'called by the bungie.net web app; probed with an API key and no user authentication'
   },
   'Undocumented.Tokens.eververseSilverBalance': {
     status: 'undocumented',
     scopes: [],
-    access: 'user-auth',
-    note: 'Answered WebAuthRequired to a call with only an API key, so it needs a signed-in user.',
+    access: 'restricted',
+    note: 'Denied with AccessNotPermittedByApplicationScope even when signed in with every scope the portal offers.',
     evidence: 'called by the bungie.net web app; probed with an API key and no user authentication'
   },
   'Undocumented.Tokens.eververseVendorPurchaseHistory': {
     status: 'undocumented',
     scopes: [],
-    access: 'user-auth',
-    note: 'Answered WebAuthRequired to a call with only an API key, so it needs a signed-in user.',
+    access: 'restricted',
+    note: 'Denied with AccessNotPermittedByApplicationScope even when signed in with every scope the portal offers.',
     evidence: 'called by the bungie.net web app; probed with an API key and no user authentication'
   },
   'Undocumented.Tokens.getCohortConfig': {
@@ -2249,50 +2249,50 @@ export const endpointMeta = {
   'Undocumented.Tokens.getCurrentUserOfferHistory': {
     status: 'undocumented',
     scopes: [],
-    access: 'user-auth',
-    note: 'Answered WebAuthRequired to a call with only an API key, so it needs a signed-in user.',
+    access: 'restricted',
+    note: 'Denied with AccessNotPermittedByApplicationScope even when signed in with every scope the portal offers.',
     evidence: 'called by the bungie.net web app; probed with an API key and no user authentication'
   },
   'Undocumented.Tokens.getCurrentUserThrottleState': {
     status: 'undocumented',
     scopes: [],
-    access: 'user-auth',
-    note: 'Answered WebAuthRequired to a call with only an API key, so it needs a signed-in user.',
+    access: 'restricted',
+    note: 'Denied with AccessNotPermittedByApplicationScope even when signed in with every scope the portal offers.',
     evidence: 'called by the bungie.net web app; probed with an API key and no user authentication'
   },
   'Undocumented.Tokens.getRAFEligibility': {
     status: 'undocumented',
     scopes: [],
-    access: 'user-auth',
-    note: 'Answered WebAuthRequired to a call with only an API key, so it needs a signed-in user.',
+    access: 'restricted',
+    note: 'Denied with AccessNotPermittedByApplicationScope even when signed in with every scope the portal offers.',
     evidence: 'called by the bungie.net web app; probed with an API key and no user authentication'
   },
   'Undocumented.Tokens.getRAFQuestProgress': {
     status: 'undocumented',
     scopes: [],
-    access: 'user-auth',
-    note: 'Answered WebAuthRequired to a call with only an API key, so it needs a signed-in user.',
+    access: 'restricted',
+    note: 'Denied with AccessNotPermittedByApplicationScope even when signed in with every scope the portal offers.',
     evidence: 'called by the bungie.net web app; probed with an API key and no user authentication'
   },
   'Undocumented.Tokens.getUserOfferHistory': {
     status: 'undocumented',
     scopes: [],
-    access: 'user-auth',
-    note: 'Answered WebAuthRequired to a call with only an API key, so it needs a signed-in user.',
+    access: 'restricted',
+    note: 'Denied with AccessNotPermittedByApplicationScope even when signed in with every scope the portal offers.',
     evidence: 'called by the bungie.net web app; probed with an API key and no user authentication'
   },
   'Undocumented.Tokens.getVeteranRewardStatus': {
     status: 'undocumented',
     scopes: [],
-    access: 'user-auth',
-    note: 'Answered WebAuthRequired to a call with only an API key, so it needs a signed-in user.',
+    access: 'restricted',
+    note: 'Denied with AccessNotPermittedByApplicationScope even when signed in with every scope the portal offers.',
     evidence: 'called by the bungie.net web app; probed with an API key and no user authentication'
   },
   'Undocumented.Tokens.marketplacePlatformCodeOfferHistory': {
     status: 'undocumented',
     scopes: [],
-    access: 'user-auth',
-    note: 'Answered WebAuthRequired to a call with only an API key, so it needs a signed-in user.',
+    access: 'restricted',
+    note: 'Denied with AccessNotPermittedByApplicationScope even when signed in with every scope the portal offers.',
     evidence: 'called by the bungie.net web app; probed with an API key and no user authentication'
   },
   'Undocumented.Tokens.rAFClaimAsNewPlayer': {
@@ -2312,15 +2312,15 @@ export const endpointMeta = {
   'Undocumented.Tokens.rAFGetNewPlayerBondDetails': {
     status: 'undocumented',
     scopes: [],
-    access: 'user-auth',
-    note: 'Answered WebAuthRequired to a call with only an API key, so it needs a signed-in user.',
+    access: 'restricted',
+    note: 'Denied with AccessNotPermittedByApplicationScope even when signed in with every scope the portal offers.',
     evidence: 'called by the bungie.net web app; probed with an API key and no user authentication'
   },
   'Undocumented.Tokens.rAFGetVeteranBondDetails': {
     status: 'undocumented',
     scopes: [],
-    access: 'user-auth',
-    note: 'Answered WebAuthRequired to a call with only an API key, so it needs a signed-in user.',
+    access: 'restricted',
+    note: 'Denied with AccessNotPermittedByApplicationScope even when signed in with every scope the portal offers.',
     evidence: 'called by the bungie.net web app; probed with an API key and no user authentication'
   },
   'Undocumented.Tokens.updateNewPlayerBondState': {
@@ -2410,113 +2410,113 @@ export const endpointMeta = {
   'Undocumented.User.generateKwsAdultVerificationUrl': {
     status: 'undocumented',
     scopes: [],
-    access: 'user-auth',
-    note: 'Answered WebAuthRequired to a call with only an API key, so it needs a signed-in user.',
+    access: 'restricted',
+    note: 'Denied with AccessNotPermittedByApplicationScope even when signed in with every scope the portal offers.',
     evidence: 'called by the bungie.net web app; probed with an API key and no user authentication'
   },
   'Undocumented.User.getAvailableAvatars': {
     status: 'undocumented',
     scopes: [],
-    access: 'user-auth',
-    note: 'Answered WebAuthRequired to a call with only an API key, so it needs a signed-in user.',
+    access: 'signed-in',
+    note: 'Accepted a signed-in OAuth token carrying every scope the portal offers.',
     evidence: 'called by the bungie.net web app; probed with an API key and no user authentication'
   },
   'Undocumented.User.getAvailableAvatarsAdmin': {
     status: 'undocumented',
     scopes: [],
-    access: 'user-auth',
-    note: 'Answered WebAuthRequired to a call with only an API key, so it needs a signed-in user.',
+    access: 'restricted',
+    note: 'Denied with AccessNotPermittedByApplicationScope even when signed in with every scope the portal offers.',
     evidence: 'called by the bungie.net web app; probed with an API key and no user authentication'
   },
   'Undocumented.User.getBlizzardToSteamDestinyMigrationStatus': {
     status: 'undocumented',
     scopes: [],
-    access: 'user-auth',
-    note: 'Answered WebAuthRequired to a call with only an API key, so it needs a signed-in user.',
+    access: 'restricted',
+    note: 'Denied with AccessNotPermittedByApplicationScope even when signed in with every scope the portal offers.',
     evidence: 'called by the bungie.net web app; probed with an API key and no user authentication'
   },
   'Undocumented.User.getCountsForCurrentUser': {
     status: 'undocumented',
     scopes: [],
-    access: 'user-auth',
-    note: 'Answered WebAuthRequired to a call with only an API key, so it needs a signed-in user.',
+    access: 'restricted',
+    note: 'Denied with AccessNotPermittedByApplicationScope even when signed in with every scope the portal offers.',
     evidence: 'called by the bungie.net web app; probed with an API key and no user authentication'
   },
   'Undocumented.User.getCredentialTypesForAccount': {
     status: 'undocumented',
     scopes: [],
-    access: 'user-auth',
-    note: 'Answered WebAuthRequired to a call with only an API key, so it needs a signed-in user.',
+    access: 'restricted',
+    note: 'Denied with AccessNotPermittedByApplicationScope even when signed in with every scope the portal offers.',
     evidence: 'called by the bungie.net web app; probed with an API key and no user authentication'
   },
   'Undocumented.User.getCurrentBungieNetUser': {
     status: 'undocumented',
     scopes: [],
-    access: 'user-auth',
-    note: 'Answered WebAuthRequired to a call with only an API key, so it needs a signed-in user.',
+    access: 'signed-in',
+    note: 'Accepted a signed-in OAuth token carrying every scope the portal offers.',
     evidence: 'called by the bungie.net web app; probed with an API key and no user authentication'
   },
   'Undocumented.User.getCurrentUser': {
     status: 'undocumented',
     scopes: [],
-    access: 'user-auth',
-    note: 'Answered WebAuthRequired to a call with only an API key, so it needs a signed-in user.',
+    access: 'signed-in',
+    note: 'Accepted a signed-in OAuth token carrying every scope the portal offers.',
     evidence: 'called by the bungie.net web app; probed with an API key and no user authentication'
   },
   'Undocumented.User.getCurrentUserAuthContextState': {
     status: 'undocumented',
     scopes: [],
-    access: 'user-auth',
-    note: 'Answered WebAuthRequired to a call with only an API key, so it needs a signed-in user.',
+    access: 'restricted',
+    note: 'Denied with AccessNotPermittedByApplicationScope even when signed in with every scope the portal offers.',
     evidence: 'called by the bungie.net web app; probed with an API key and no user authentication'
   },
   'Undocumented.User.getForumUser': {
     status: 'undocumented',
     scopes: [],
-    access: 'user-auth',
-    note: 'Answered WebAuthRequired to a call with only an API key, so it needs a signed-in user.',
+    access: 'restricted',
+    note: 'Denied with AccessNotPermittedByApplicationScope even when signed in with every scope the portal offers.',
     evidence: 'called by the bungie.net web app; probed with an API key and no user authentication'
   },
   'Undocumented.User.getMarathonFriendInviteUrls': {
     status: 'undocumented',
     scopes: [],
-    access: 'user-auth',
-    note: 'Answered WebAuthRequired to a call with only an API key, so it needs a signed-in user.',
+    access: 'restricted',
+    note: 'Denied with AccessNotPermittedByApplicationScope even when signed in with every scope the portal offers.',
     evidence: 'called by the bungie.net web app; probed with an API key and no user authentication'
   },
   'Undocumented.User.getMobileAppPairingsUncached': {
     status: 'undocumented',
     scopes: [],
-    access: 'user-auth',
-    note: 'Answered WebAuthRequired to a call with only an API key, so it needs a signed-in user.',
+    access: 'restricted',
+    note: 'Denied with AccessNotPermittedByApplicationScope even when signed in with every scope the portal offers.',
     evidence: 'called by the bungie.net web app; probed with an API key and no user authentication'
   },
   'Undocumented.User.getNotificationSettings': {
     status: 'undocumented',
     scopes: [],
-    access: 'user-auth',
-    note: 'Answered WebAuthRequired to a call with only an API key, so it needs a signed-in user.',
+    access: 'signed-in',
+    note: 'Accepted a signed-in OAuth token carrying every scope the portal offers.',
     evidence: 'called by the bungie.net web app; probed with an API key and no user authentication'
   },
   'Undocumented.User.getSmsValidationStatus': {
     status: 'undocumented',
     scopes: [],
-    access: 'user-auth',
-    note: 'Answered WebAuthRequired to a call with only an API key, so it needs a signed-in user.',
+    access: 'restricted',
+    note: 'Denied with AccessNotPermittedByApplicationScope even when signed in with every scope the portal offers.',
     evidence: 'called by the bungie.net web app; probed with an API key and no user authentication'
   },
   'Undocumented.User.getSubscriptionStatusForCurrentUser': {
     status: 'undocumented',
     scopes: [],
-    access: 'user-auth',
-    note: 'Answered WebAuthRequired to a call with only an API key, so it needs a signed-in user.',
+    access: 'restricted',
+    note: 'Denied with AccessNotPermittedByApplicationScope even when signed in with every scope the portal offers.',
     evidence: 'called by the bungie.net web app; probed with an API key and no user authentication'
   },
   'Undocumented.User.getUserBirthdayAndCountryAdmin': {
     status: 'undocumented',
     scopes: [],
-    access: 'user-auth',
-    note: 'Answered WebAuthRequired to a call with only an API key, so it needs a signed-in user.',
+    access: 'signed-in',
+    note: 'Accepted a signed-in OAuth token carrying every scope the portal offers.',
     evidence: 'called by the bungie.net web app; probed with an API key and no user authentication'
   },
   'Undocumented.User.initiateBlizzardToSteamDestinyMigration': {
@@ -2536,8 +2536,8 @@ export const endpointMeta = {
   'Undocumented.User.nameChangesAvailable': {
     status: 'undocumented',
     scopes: [],
-    access: 'user-auth',
-    note: 'Answered WebAuthRequired to a call with only an API key, so it needs a signed-in user.',
+    access: 'restricted',
+    note: 'Denied with AccessNotPermittedByApplicationScope even when signed in with every scope the portal offers.',
     evidence: 'called by the bungie.net web app; probed with an API key and no user authentication'
   },
   'Undocumented.User.registerMobileAppPair': {
@@ -2669,8 +2669,8 @@ export const endpointMeta = {
   'Undocumented.User.zendeskHelpAuthenticate': {
     status: 'undocumented',
     scopes: [],
-    access: 'user-auth',
-    note: 'Answered WebAuthRequired to a call with only an API key, so it needs a signed-in user.',
+    access: 'restricted',
+    note: 'Denied with AccessNotPermittedByApplicationScope even when signed in with every scope the portal offers.',
     evidence: 'called by the bungie.net web app; probed with an API key and no user authentication'
   }
 } as const satisfies Record<string, EndpointMeta>;
