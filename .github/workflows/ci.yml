@@ -1,0 +1,31 @@
+name: CI
+
+on:
+  push:
+    branches: [master]
+  pull_request:
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          submodules: true
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci --ignore-scripts
+      - name: Generated code is up to date
+        run: |
+          npm run generate
+          git diff --exit-code -- src OUT_OF_SPEC.md __test__/contract/schemas.generated.json
+      - run: npm run lint
+      - run: npm run build:lib
+      - name: Capture real Bungie responses
+        env:
+          BUNGIE_API_KEY: ${{ secrets.BUNGIE_API_KEY }}
+        run: npm run capture && npm run discover && npm run payloads
+      - name: Contract tests
+        run: npm run contract
