@@ -48,5 +48,6 @@ jobs:
             npm publish --provenance --access public --tag "$dist_tag"
           else
             echo "Dry run: would publish $version under the $dist_tag tag"
+            echo "npm token belongs to: $(npm whoami)"
             npm publish --dry-run --access public --tag "$dist_tag"
           fi
