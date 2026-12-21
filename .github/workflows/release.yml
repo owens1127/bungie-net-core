@@ -37,19 +37,20 @@ jobs:
           fi
       - run: npm run build:lib
       - run: npm run test:consumers
+      - name: Use an npm that supports trusted publishing
+        run: |
+          npm install -g npm@^11.5.1
+          npm --version
       - name: Publish
-        env:
-          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
         run: |
           version="$(node -p "require('./package.json').version")"
           # A prerelease (4.0.0-rc.1) goes to the next tag so that npm install keeps resolving the previous release.
           if [[ "$version" == *-* ]]; then dist_tag="next"; else dist_tag="latest"; fi
+          # No token is stored: npm exchanges this workflow's GitHub identity for a short-lived publish credential, which
+          # the trusted publisher entry on npmjs.com for this repository and release.yml must allow.
           if [[ "${{ github.ref_type }}" == "tag" || "${{ inputs.publish }}" == "true" ]]; then
             npm publish --provenance --access public --tag "$dist_tag"
           else
             echo "Dry run: would publish $version under the $dist_tag tag"
-            if [ -z "$NODE_AUTH_TOKEN" ]; then echo "The NPM_TOKEN secret is empty" >&2; exit 1; fi
-            npm_user="$(npm whoami)"
-            echo "npm token belongs to: $npm_user"
             npm publish --dry-run --access public --tag "$dist_tag"
           fi
