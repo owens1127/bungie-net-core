@@ -112,6 +112,7 @@
     "manifest:refresh": "node scripts/refresh-manifest-tables.js",
     "preversion": "npm run verify && npm run build:lib",
     "test:unit": "jest -c jest.unit.config.js",
+    "test:consumers": "npm run build:lib && jest -c jest.consumers.config.js",
     "payloads": "jest -c jest.contract.config.js payloads.probe",
     "auth:login": "node scripts/auth-login.js",
     "capture:auth": "jest -c jest.contract.config.js auth-capture",
