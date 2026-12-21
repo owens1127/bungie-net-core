@@ -14,7 +14,8 @@ const expandEntryPoints = (packageDir: string): string[] => {
       continue;
     }
     const directory = path.join(packageDir, path.dirname(target.import.replace('*', '')));
-    fs.readdirSync(directory)
+    const files = fs.readdirSync(directory, { recursive: true, encoding: 'utf8' });
+    files
       .filter(file => file.endsWith('.js'))
       .forEach(file => specifiers.push(name.replace('*', file.replace(/\.js$/, ''))));
   }
@@ -37,7 +38,8 @@ describe('every runtime entry point loads in plain Node', () => {
         'bungie-net-core',
         'bungie-net-core/http',
         'bungie-net-core/endpoints/Destiny2',
-        'bungie-net-core/restricted/Destiny2'
+        'bungie-net-core/restricted/Destiny2',
+        'bungie-net-core/restricted/undocumented/Destiny2'
       ])
     );
   });

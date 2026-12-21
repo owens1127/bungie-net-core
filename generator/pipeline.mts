@@ -9,6 +9,7 @@ import { EndpointGenerator } from './generators/endpoint-generator.mjs';
 import { JsonSchemaGenerator } from './generators/json-schema-generator.mjs';
 import { ManifestTypesGenerator } from './generators/manifest-types-generator.mjs';
 import { MetaFileGenerator } from './generators/meta-file-generator.mjs';
+import { UndocumentedEndpointGenerator } from './generators/undocumented-endpoint-generator.mjs';
 import { ModelGenerator } from './generators/model-generator.mjs';
 import { EndpointMeta } from './model/endpoint-meta.mjs';
 import { ObservedCorrection, optionalProperties, textPatches } from './overrides.mjs';
@@ -84,6 +85,7 @@ export class GeneratorPipeline {
       ...Object.entries(operationsByTag).map(([tag, operations]) => endpoints.generateService(tag, operations))
     );
     new MetaFileGenerator(writer).generate(endpointMeta);
+    new UndocumentedEndpointGenerator(this.paths.hiddenRoutesFile, comments, imports, writer, fileHeader).generate();
 
     new JsonSchemaGenerator(reader, optionality).generate(operationsByTag, this.paths.jsonSchemaFile);
     new OutOfSpecReport(this.paths.hiddenRoutesFile, this.paths.outOfSpecReportFile).write(
