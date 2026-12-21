@@ -66,6 +66,16 @@ export const endpointOverrides: Record<string, Partial<EndpointMeta> & Evidence>
     note: 'The spec lists no scope, but Bungie answers WebAuthRequired to a call made with only an API key.',
     evidence: 'live capture of 11 accounts with an API key, 2026-12-21'
   },
+  'GroupV2.AbdicateFoundership': {
+    status: 'scoped',
+    note: 'The spec lists no scope, but the operation is founder-only, so it needs a signed-in user. Not called live because it writes.',
+    evidence: 'operation description in the spec; not exercised live'
+  },
+  'GroupV2.RecoverGroupForFounder': {
+    status: 'scoped',
+    note: 'The spec lists no scope, but the operation is founder-only, so it needs a signed-in user. Not called live because it writes.',
+    evidence: 'operation description in the spec; not exercised live'
+  },
   'Destiny2.AwaProvideAuthorizationResult': {
     status: 'restricted',
     note: 'Called by the Bungie Destiny app to approve or reject an advanced write action, not by third-party clients.',

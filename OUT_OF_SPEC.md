@@ -364,6 +364,8 @@ Classified differently from what the spec scopes imply.
 - `Fireteam.GetAvailableClanFireteams`: disabled. Bungie answers SystemDisabled; the route is documented but switched off. (live probe with an API key, 2026-12-21)
 - `Fireteam.SearchPublicAvailableClanFireteams`: disabled. Bungie answers SystemDisabled; the route is documented but switched off. (live probe with an API key, 2026-12-21)
 - `User.GetCredentialTypesForTargetAccount`: scoped. The spec lists no scope, but Bungie answers WebAuthRequired to a call made with only an API key. (live capture of 11 accounts with an API key, 2026-12-21)
+- `GroupV2.AbdicateFoundership`: scoped. The spec lists no scope, but the operation is founder-only, so it needs a signed-in user. Not called live because it writes. (operation description in the spec; not exercised live)
+- `GroupV2.RecoverGroupForFounder`: scoped. The spec lists no scope, but the operation is founder-only, so it needs a signed-in user. Not called live because it writes. (operation description in the spec; not exercised live)
 - `Destiny2.AwaProvideAuthorizationResult`: restricted. Called by the Bungie Destiny app to approve or reject an advanced write action, not by third-party clients. (https://github.com/Bungie-net/api (operation description))
 - `App.GetBungieApplications`: restricted. Lists Bungie-created applications; it has no use for a third-party client. (https://github.com/Bungie-net/api (operation description))
 - `Destiny2.InsertSocketPlug`: restricted. Third-party apps cannot spend currencies on socket actions. Use insertSocketPlugFree. (https://github.com/Bungie-net/api#readme)

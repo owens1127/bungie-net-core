@@ -220,8 +220,10 @@ export const endpointMeta = {
     scopes: ['AdminGroups']
   },
   'GroupV2.abdicateFoundership': {
-    status: 'public',
-    scopes: []
+    status: 'scoped',
+    scopes: [],
+    evidence: 'operation description in the spec; not exercised live',
+    note: 'The spec lists no scope, but the operation is founder-only, so it needs a signed-in user. Not called live because it writes.'
   },
   'GroupV2.getPendingMemberships': {
     status: 'scoped',
@@ -256,8 +258,10 @@ export const endpointMeta = {
     scopes: []
   },
   'GroupV2.recoverGroupForFounder': {
-    status: 'public',
-    scopes: []
+    status: 'scoped',
+    scopes: [],
+    evidence: 'operation description in the spec; not exercised live',
+    note: 'The spec lists no scope, but the operation is founder-only, so it needs a signed-in user. Not called live because it writes.'
   },
   'GroupV2.getPotentialGroupsForMember': {
     status: 'public',
