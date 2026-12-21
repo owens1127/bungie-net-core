@@ -2,7 +2,8 @@
  * Gets a refresh token for your Bungie account and saves it to .env, so the authenticated capture can run. You need an
  * application registered at https://www.bungie.net/en/Application with OAuth Client Type "Confidential", a redirect URL
  * you control, and the scopes you want to test selected in the portal. Put BUNGIE_CLIENT_ID and BUNGIE_CLIENT_SECRET in
- * .env first. Tokens are never printed.
+ * .env first. Tokens are never printed. Pass the code as an argument (npm run auth:login -- <code>) when there is no
+ * interactive terminal, for example from a coding agent's shell.
  */
 const path = require('path');
 const readline = require('readline/promises');
@@ -23,9 +24,16 @@ require('dotenv').config({ path: envFile });
   console.log(`\n1. Open this link and approve the application:\n\n   ${url}\n`);
   console.log('2. You will be redirected to your redirect URL with ?code=... in the address bar.\n');
 
-  const prompt = readline.createInterface({ input: process.stdin, output: process.stdout });
-  const code = (await prompt.question('3. Paste the code value here: ')).trim();
-  prompt.close();
+  let code = process.argv[2]?.trim();
+  if (!code) {
+    if (!process.stdin.isTTY) {
+      console.log('Approve the link, then run again with the code: npm run auth:login -- <code>');
+      return;
+    }
+    const prompt = readline.createInterface({ input: process.stdin, output: process.stdout });
+    code = (await prompt.question('3. Paste the code value here: ')).trim();
+    prompt.close();
+  }
 
   const res = await fetch('https://www.bungie.net/Platform/App/OAuth/token/', {
     method: 'POST',
