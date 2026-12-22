@@ -1,13 +1,13 @@
 {
   "name": "bungie-net-core",
-  "version": "4.0.0-rc.1",
+  "version": "4.0.0",
   "homepage": "https://github.com/owens1127/bungie-net-core",
   "description": "An easy way to interact with the Bungie.net API",
   "bugs": "https://github.com/owens1127/bungie-net-core/issues",
   "license": "MIT",
   "repository": {
     "type": "git",
-    "url": "https://github.com/owens1127/bungie-net-core"
+    "url": "git+https://github.com/owens1127/bungie-net-core.git"
   },
   "keywords": [
     "Destiny 2",
