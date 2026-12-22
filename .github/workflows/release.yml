@@ -6,7 +6,7 @@ on:
   workflow_dispatch:
     inputs:
       publish:
-        description: 'Really publish to npm. Leave off to build, pack, and run npm publish --dry-run.'
+        description: 'Really stage the version on npm. Leave off to build, pack, and run npm stage publish --dry-run.'
         type: boolean
         default: false
 
@@ -48,9 +48,11 @@ jobs:
           if [[ "$version" == *-* ]]; then dist_tag="next"; else dist_tag="latest"; fi
           # No token is stored: npm exchanges this workflow's GitHub identity for a short-lived publish credential, which
           # the trusted publisher entry on npmjs.com for this repository and release.yml must allow.
+          # The trusted publisher does not allow a direct npm publish, so this stages the version. It goes live only
+          # when a maintainer approves it (npm stage approve, or the package page on npmjs.com), which asks for 2FA.
           if [[ "${{ github.ref_type }}" == "tag" || "${{ inputs.publish }}" == "true" ]]; then
-            npm publish --provenance --access public --tag "$dist_tag"
+            npm stage publish --provenance --access public --tag "$dist_tag"
           else
-            echo "Dry run: would publish $version under the $dist_tag tag"
-            npm publish --dry-run --access public --tag "$dist_tag"
+            echo "Dry run: would stage $version under the $dist_tag tag"
+            npm stage publish --dry-run --access public --tag "$dist_tag"
           fi
